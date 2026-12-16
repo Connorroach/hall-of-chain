@@ -2,6 +2,6 @@
 // (Supabase > Project Settings > API: "Project URL" and the publishable/anon key).
 // Never put the secret or service_role key here.
 window.BK_CONFIG = {
-  supabaseUrl: '',
-  supabaseKey: '',
+  supabaseUrl: 'https://cfxxqnbtfbogkappbwpy.supabase.co',
+  supabaseKey: 'sb_publishable_5kX0E_lwoEEK7Z9tR1Ss_Q_W_YcX_MG',
 };
