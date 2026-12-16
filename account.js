@@ -122,8 +122,8 @@ body[data-s=hockey] .acct-b{color:#fff}
   const dayOf = k => k.split(':')[3];
   const rowFor = (g, day) => ({
     user_id: session.user.id, day, sport: g.sp, level: g.lv, won: !!g.won,
-    points: g.won ? (g.pts || 0) : 0, moves: (g.chain || []).length, par: g.par || null,
-    score: g.score != null ? g.score : (g.won ? 10000 + (g.pts || 0) : (g.chain || []).length), game: g,
+    points: g.pts || 0, moves: (g.chain || []).length, par: g.par || null,
+    score: g.score != null ? g.score : (g.won ? 100000 : 0) + (g.pts || 0), game: g,
   });
   async function sync() {
     if (!session) return;
@@ -172,7 +172,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     if (location.hash !== '#me') return;
     const rows = data || [];
     const M = A.MODES, SP = A.SP;
-    const sum = rs => { const w = rs.filter(r => r.won); return { n: rs.length, w: w.length, best: w.length ? Math.max(...w.map(r => r.points)) : null, avg: rs.length ? Math.round(rs.reduce((a, r) => a + r.points, 0) / rs.length) : 0, fewest: w.length ? Math.min(...w.map(r => r.moves)) : null }; };
+    const sum = rs => { const w = rs.filter(r => r.won); return { n: rs.length, w: w.length, best: rs.length ? Math.max(...rs.map(r => r.points)) : null, avg: rs.length ? Math.round(rs.reduce((a, r) => a + r.points, 0) / rs.length) : 0, fewest: w.length ? Math.min(...w.map(r => r.moves)) : null }; };
     const streak = sp => { const days = new Set(rows.filter(r => r.sport === sp).map(r => r.day)); let s = 0; const d = new Date();
       const key = () => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       if (!days.has(key())) d.setDate(d.getDate() - 1);

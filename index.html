@@ -204,9 +204,14 @@ const TIME = 15; let tick = null;
 const stopClock = () => { clearInterval(tick); tick = null; };
 // scoring: beat the computer in as few moves as possible. score is a rank value only:
 // any win beats any loss, fewer moves beats more; among losses a longer chain ranks higher.
-// points: matching the fastest possible win (par) scores 1,000; more moves scale it down (par/moves); a loss scores 0.
-const pointsFor = g => !g.won ? 0 : (!g.par ? 1000 : Math.min(1000, Math.round(1000 * g.par / g.chain.length)));
-const scoreOf = g => g.won ? 10000 + (g.pts||0) : g.chain.length;   // rank value: wins above losses, then points, then longer chains
+// points: every correct answer scores by how hard its category is (TPTS by tier); beating the computer adds a bonus of
+// up to 1,000 (the full 1,000 for matching the fastest possible win, scaled by par/moves otherwise).
+const TPTS = [0,10,25,50,75,100];
+const ansPts = (D, c) => TPTS[TIER[D.type[c]]||1] || 10;
+const answerPts = g => { const D = DATA[g.sp]; return D ? g.chain.reduce((a,s)=>a+ansPts(D, s.c),0) : 0; };
+const winBonus = g => !g.won ? 0 : (!g.par ? 1000 : Math.min(1000, Math.round(1000 * g.par / g.chain.length)));
+const pointsFor = g => answerPts(g) + winBonus(g);
+const scoreOf = g => (g.won ? 100000 : 0) + pointsFor(g);   // rank value: wins above losses, then points
 const PAR = new Map();
 function ensurePar(g){
   const key = `${g.sp}|${g.lv}|${g.seed}|${g.start}`, m = MODES[g.lv];
@@ -386,14 +391,14 @@ async function sportPage(sp){
 function intro(sp, lv){
   const D = DATA[sp], g = newGame(sp,'daily',lv), M = MODES[lv];
   const saved = store.get(`daily:${sp}:${lv}:${todayKey()}`, null);
-  const st = l => {const r=store.get(`daily:${sp}:${l}:${todayKey()}`,null); return r&&r.over?(r.won?`${(r.pts||0).toLocaleString()} pts · ${movesTxt(r.chain.length)}`:'Done · not beaten'):r&&r.chain&&r.chain.length?'In progress':'Not played'};
+  const st = l => {const r=store.get(`daily:${sp}:${l}:${todayKey()}`,null); return r&&r.over?(r.won?`${(r.pts||0).toLocaleString()} pts · won`:`${(r.pts||0).toLocaleString()} pts`):r&&r.chain&&r.chain.length?'In progress':'Not played'};
   $('main').innerHTML = `<div class="wrap"><div class="board intro">
     <span class="pill">${SP[sp].lg} · Daily #${g.day+1}</span>
     <h2 style="margin-top:12px">Today’s opener: name a player who <em style="font-style:normal;color:var(--acc)">${esc(D.label[g.start])}</em></h2>
     <p>Then the computer picks something about your player and you name someone else who fits. Every category can only be used once. Stump the computer in as few moves as you can.</p>
     <div class="modes" role="radiogroup" aria-label="Difficulty">${Object.entries(MODES).map(([k,m])=>`<button role="radio" aria-checked="${k===lv}" class="mode-b${k===lv?' on':''}" data-l="${k}"><b>${m.name}</b><span>${st(k)}</span></button>`).join('')}</div>
     <p class="mdesc">${M.desc}</p>
-    <div class="rules"><div><b>1,000 points</b>for beating the computer in the fewest possible moves. <span id="parnote">Working out today’s fastest win…</span></div><div><b>Fewer points</b>for every extra move it takes you. Not beating it scores 0</div><div><b>15 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
+    <div class="rules"><div><b>Points for every answer</b>Easy categories are worth 10, the hardest 100. The longer your chain, the more you score</div><div><b>+1,000 bonus</b>for stumping the computer in the fewest possible moves, a bit less for every extra move. <span id="parnote">Working out today’s fastest win…</span></div><div><b>15 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
     <div class="row"><button class="btn big" id="go">${saved&&saved.over?'See today’s result':saved&&saved.chain&&saved.chain.length?'Resume today’s game':'Start today’s game'}</button><button class="btn ghost" id="free">Unlimited ${M.name}</button><button class="btn ghost" id="mpb">Multiplayer</button></div>
     ${lockHTML()}
   </div></div>`;
@@ -437,10 +442,10 @@ function play(){
   $('main').innerHTML = `<div class="wrap"><div class="game">
     <div class="board">
       <div class="meta"><span class="mode">${G.mode==='daily'?`${lg} Daily #${G.day+1}`:`${lg} Unlimited`} · ${LV.name}</span>
-        <div class="score"><div><b>${G.chain.length}</b><small>Moves</small></div>${G.par?`<div><b>${G.par}</b><small>Fastest win</small></div>`:''}</div></div>
+        <div class="score"><div><b>${pointsFor(G).toLocaleString()}</b><small>Points</small></div><div><b>${G.chain.length}</b><small>Moves</small></div>${G.par?`<div><b>${G.par}</b><small>Fastest win</small></div>`:''}</div></div>
       <p class="ask">${prev?`The computer looked at ${esc(D.P[prev.p][0])} and says:`:'Your opener:'}</p>
       <h2 class="cat">Name a player who <em>${esc(D.label[S.ask])}</em></h2>
-      ${prev?(prev.t===0?`<span class="tier">Fresh category</span><p class="because">We don’t know enough about ${esc(D.P[prev.p][0])} to count that as a stump, so the computer gets a fresh category.</p>`:`<span class="tier">${TNAME[TIER[D.type[S.ask]]]}</span>`):''}
+      ${prev?(prev.t===0?`<span class="tier">Fresh category</span><p class="because">We don’t know enough about ${esc(D.P[prev.p][0])} to count that as a stump, so the computer gets a fresh category.</p>`:`<span class="tier">${TNAME[TIER[D.type[S.ask]]]} · ${ansPts(D,S.ask)} pts</span>`):`<span class="tier">${ansPts(D,S.ask)} pts</span>`}
       ${G.lv==='rookie'?`<p class="because">${D.members[S.ask].filter(x=>D.P[x][3]&&!S.usedP.has(x)).length} well-known players in our records fit.</p>`:''}
       <div class="field"><input id="q" placeholder="Start typing a player’s name" autocomplete="off" spellcheck="false" aria-label="Player name" aria-autocomplete="list" aria-controls="sug"><div class="sug" id="sug" role="listbox"></div></div>
       <div class="clock" id="clock"><b id="cbar"></b></div><div class="secs" id="secs" aria-live="off"></div>
@@ -482,8 +487,8 @@ function play(){
 
 function chainHTML(){
   const D = DATA[G.sp];
-  if (!G.chain.length) return `<p class="empty">Your answers show up here. Fewer moves to beat the computer is better.</p>`;
-  return `<ol class="chain">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="who">${esc(D.P[s.p][0])}</div><div class="why">${esc(D.label[s.c])}</div></div><span class="pts">${s.t===9?'🏆':s.t===0?'fresh':(s.n?`${s.n} left`:'')}</span></li>`).join('')}</ol>`;
+  if (!G.chain.length) return `<p class="empty">Your answers show up here. Every answer earns points, and harder categories are worth more.</p>`;
+  return `<ol class="chain">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="who">${esc(D.P[s.p][0])}</div><div class="why">${esc(D.label[s.c])}</div></div><span class="pts">+${ansPts(D,s.c)}${s.t===9?' 🏆':''}</span></li>`).join('')}</ol>`;
 }
 
 function answer(p){
@@ -502,7 +507,7 @@ function answer(p){
     return ensurePar(g0).then(()=>{ if (g0.par && g0.chain.length < g0.par){ g0.par = g0.chain.length; } g0.pts = pointsFor(g0); g0.score = scoreOf(g0); if (G===g0){ save(); results(); } }); }
   step.t = minTier(D,o); step.n = o.length;
   G.chain.push(step); G.score = scoreOf(G); save(); play();
-  const m=$('msg'); m.className='msg good'; m.textContent=`Nice. The computer has ${o.length} thing${o.length===1?'':'s'} left to ask about ${D.P[p][0]}.`;
+  const m=$('msg'); m.className='msg good'; m.textContent=`+${ansPts(D,step.c)} points. The computer has ${o.length} thing${o.length===1?'':'s'} left to ask about ${D.P[p][0]}.`;
 }
 function miss(text){
   G.misses.push(1); save();
@@ -605,7 +610,7 @@ function stats(sp, lv){
   const d=new Date();
   for (let i=0;i<400;i++){ const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     const r=store.get(`daily:${sp}:${lv}:${k}`,null), done=!!(r&&r.over);
-    if(done){played++; if(r.won){wins++; best=Math.max(best||0, r.pts||0);}}
+    if(done){played++; if(r.won) wins++; best=Math.max(best||0, r.pts||0);}
     if(run){ if(done) streak++; else if(i>0) run=false; }
     d.setDate(d.getDate()-1); }
   return {played,wins,best,streak};
@@ -615,9 +620,10 @@ function results(){
   stopClock();
   const D = DATA[G.sp], sp=G.sp, lg=SP[sp].lg; LV = lvFor(G); S = derive(G);
   const st = stats(sp, G.lv);
-  if (G.won && G.pts == null){ G.pts = pointsFor(G); G.score = scoreOf(G); save(); }
+  { const p0 = pointsFor(G); if (G.pts !== p0){ G.pts = p0; G.score = scoreOf(G); save(); } }
   const head = G.won ? `You beat the computer in ${movesTxt(G.chain.length)}!` : G.timeout ? 'Time\u2019s up. The computer survived.' : 'The computer survived.';
-  const sub = G.won ? (G.par ? (G.chain.length<=G.par ? `That’s the fastest possible win. Perfect score.` : `The fastest possible win was ${movesTxt(G.par)}. Every extra move costs you points.`) : `Nobody had found a win in this puzzle. Perfect score.`) : `You got ${movesTxt(G.chain.length)} in without stumping it, so no points this time.`;
+  const ap = answerPts(G), wb = winBonus(G);
+  const sub = `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (the fastest win was ${movesTxt(G.par)}, so fewer moves = bigger bonus).`) : '.') : '. Stump the computer next time for up to 1,000 bonus points.');
   $('main').innerHTML = `<div class="wrap"><div class="board result">
     <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div><span class="pill">${LV.name}</span><h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
     ${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">Other sports</a></div>
@@ -664,7 +670,7 @@ function shareText(){
   const lg = SP[G.sp].lg, em = TILE_EMOJI;
   const tiles = G.chain.map(s=>em[tileOf(s)]).join('');
   return `${SP[G.sp].em} HALL OF CHAIN · ${lg} ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):''}\n`+
-    `${G.won?`🏆 ${(G.pts||0).toLocaleString()} pts · beat the computer in ${movesTxt(G.chain.length)}${G.par?` (fastest possible: ${G.par})`:''}`:`😤 0 pts · the computer survived my ${G.chain.length}-move chain`}\n${tiles}${G.timeout?' ⏱️':''}\n\n${TAGLINE}\n${SHARE_URL}`;
+    `${G.won?`🏆 ${(G.pts||0).toLocaleString()} pts · beat the computer in ${movesTxt(G.chain.length)}${G.par?` (fastest possible: ${G.par})`:''}`:`😤 ${(G.pts||0).toLocaleString()} pts · the computer survived my ${G.chain.length}-move chain`}\n${tiles}${G.timeout?' ⏱️':''}\n\n${TAGLINE}\n${SHARE_URL}`;
 }
 async function drawCard(){
   const T = CARD[G.sp], W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;

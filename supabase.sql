@@ -13,7 +13,7 @@ create table if not exists public.scores (
   sport text not null check (sport in ('football','basketball','baseball','hockey')),
   level text not null check (level in ('rookie','veteran','allpro','hof')),
   won boolean not null,
-  points int not null check (points between 0 and 1000),
+  points int not null check (points between 0 and 100000),
   moves int not null check (moves >= 0),
   par int,
   score int not null,
@@ -67,3 +67,7 @@ alter table public.profiles add column if not exists paid_at timestamptz;
 alter table public.profiles add column if not exists stripe_session text;
 revoke update on public.profiles from anon, authenticated;
 grant update (username) on public.profiles to authenticated;
+
+-- ---------- scoring update (points for every answer + win bonus) ----------
+alter table public.scores drop constraint if exists scores_points_check;
+alter table public.scores add constraint scores_points_check check (points between 0 and 100000);
