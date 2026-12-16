@@ -745,6 +745,7 @@ let MP = null; // {sp, code, r, me, host, st, seen, off, nm, ticker, unsub}
 const mpCode = () => Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
 async function getRoom(){
   try { const r = await window.claude?.use?.('room'); if (r) return r; } catch(e){}
+  try { const r = window.bkAccount && window.bkAccount.room && window.bkAccount.room(); if (r) return r; } catch(e){}
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return localRoom();   // local testing only
   return null;
 }

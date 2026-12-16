@@ -222,5 +222,33 @@ body[data-s=hockey] .acct-b{color:#fff}
       setTimeout(async () => { await loadProfile(); header(); await sync(); if (!recovering) refresh(); }, 0);
     });
   }
-  window.bkAccount = { init, page, gameDone, noRank };
+  // ---------- multiplayer rooms over Supabase Realtime presence (same calls as the claude.ai room) ----------
+  function room() {
+    if (!on) return null;
+    const me = Math.random().toString(36).slice(2, 10);
+    return { join: name => new Promise((resolve, reject) => {
+      const ch = sb.channel('hoc-' + name, { config: { presence: { key: me } } });
+      let mine = {}, joined = false, list = [];
+      const subs = new Set();
+      const read = () => { const st = ch.presenceState(); list = Object.entries(st).map(([peer, metas]) => {
+          const m = metas[metas.length - 1] || {}; const { presence_ref, ...presence } = m;
+          return { peer, isMe: peer === me, sameTab: peer === me, by: null, kind: 'viewer', guest: false, presence: presence.p || {}, updatedAt: presence.at || 0 };
+        });
+        if (!list.some(x => x.isMe)) list.push({ peer: me, isMe: true, sameTab: true, by: null, kind: 'viewer', guest: false, presence: mine, updatedAt: Date.now() });
+        return list; };
+      const fire = () => { const l = read(); subs.forEach(f => { try { f({ peers: l, joined: [], left: [], updated: [] }); } catch (e) {} }); };
+      ch.on('presence', { event: 'sync' }, fire);
+      let pending = null, timer = null, last = 0;
+      const send = () => { timer = null; last = Date.now(); if (joined) ch.track({ p: mine, at: Date.now() }); };
+      const api = { name,
+        presence: async patch => { mine = { ...mine }; for (const k in patch) { if (patch[k] === null) delete mine[k]; else mine[k] = patch[k]; }
+          fire(); if (!timer) { const wait = Math.max(0, 120 - (Date.now() - last)); timer = setTimeout(send, wait); } },
+        peers: () => read(), onPeers: f => { subs.add(f); setTimeout(fire, 0); return () => subs.delete(f); },
+        connected: () => joined, leave: async () => { try { await ch.untrack(); } catch (e) {} try { await sb.removeChannel(ch); } catch (e) {} } };
+      const to = setTimeout(() => { if (!joined) reject(new Error('timeout')); }, 10000);
+      ch.subscribe(status => { if (status === 'SUBSCRIBED') { joined = true; clearTimeout(to); ch.track({ p: mine, at: Date.now() }); resolve(api); }
+        else if ((status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') && !joined) { clearTimeout(to); reject(new Error(status)); } });
+    }) };
+  }
+  window.bkAccount = { init, page, gameDone, noRank, room };
 })();
