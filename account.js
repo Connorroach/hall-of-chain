@@ -151,7 +151,7 @@ body[data-s=hockey] .acct-b{color:#fff}
   }
   async function loadProfile() {
     if (!session) { profile = null; return; }
-    const { data } = await sb.from('profiles').select('username').eq('id', session.user.id).maybeSingle();
+    const { data } = await sb.from('profiles').select('username,paid').eq('id', session.user.id).maybeSingle();
     profile = data || null;
   }
   function refresh() {
@@ -217,9 +217,9 @@ body[data-s=hockey] .acct-b{color:#fff}
     sb.auth.onAuthStateChange((ev, s) => {
       const was = session && session.user.id; session = s;
       if (ev === 'PASSWORD_RECOVERY') { recovering = true; setTimeout(() => modal('newpw'), 0); }
-      if (!s) { profile = null; header(); if (was) refresh(); return; }
+      if (!s) { profile = null; header(); if (was) refresh(); else if (ev === 'INITIAL_SESSION') afterCheckout(); return; }
       if (was === s.user.id && ev !== 'USER_UPDATED') return;
-      setTimeout(async () => { await loadProfile(); header(); await sync(); if (!recovering) refresh(); }, 0);
+      setTimeout(async () => { await loadProfile(); header(); await sync(); if (!recovering) refresh(); afterCheckout(); }, 0);
     });
   }
   // ---------- multiplayer rooms over Supabase Realtime presence (same calls as the claude.ai room) ----------
@@ -250,5 +250,29 @@ body[data-s=hockey] .acct-b{color:#fff}
         else if ((status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') && !joined) { clearTimeout(to); reject(new Error(status)); } });
     }) };
   }
-  window.bkAccount = { init, page, gameDone, noRank, room };
+  // ---------- $5 unlock ----------
+  const paid = () => !!(profile && profile.paid);
+  function buy(msgEl) {
+    const say = t => { if (msgEl) msgEl.textContent = t; };
+    if (!on || !C.payUrl) return say('Payments aren’t switched on yet. Check back soon.');
+    if (!session) { say('Create a free account first, so your unlock works on every device.'); return modal('up'); }
+    const u = new URL(C.payUrl);
+    u.searchParams.set('client_reference_id', session.user.id);
+    if (session.user.email) u.searchParams.set('prefilled_email', session.user.email);
+    location.href = u.toString();
+  }
+  function toast(t) {
+    const d = document.createElement('div'); d.className = 'am-bg'; d.id = 'am';
+    d.innerHTML = `<div class="am"><button type="button" class="x" aria-label="Close">×</button><h2>${t[0]}</h2><p>${t[1]}</p><button class="btn" type="button">Let’s play</button></div>`;
+    close(); document.body.appendChild(d); d.querySelectorAll('button').forEach(b => b.onclick = close);
+  }
+  async function afterCheckout() {
+    if (!/[?&]unlocked=1/.test(location.search)) return;
+    history.replaceState(null, '', location.pathname + location.hash);
+    if (!session) return toast(['Thanks!', 'Sign in with the account you used to pay, and unlimited mode will be waiting.']);
+    for (let i = 0; i < 15 && !paid(); i++) { await new Promise(r => setTimeout(r, 2000)); await loadProfile(); }
+    if (paid()) { toast(['Unlimited unlocked 🏆', 'Play as many games as you want in every sport and difficulty.']); A.route(); }
+    else toast(['Payment received', 'Your unlock is still processing. Refresh in a minute. If it doesn’t show up, contact us and we’ll sort it out.']);
+  }
+  window.bkAccount = { init, page, gameDone, noRank, room, paid, buy };
 })();

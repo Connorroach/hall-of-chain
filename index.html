@@ -345,7 +345,8 @@ function derive(g){
 }
 
 // ---------- app ----------
-let G = null, S = null, unlocked = store.get('unlocked', false), db = null, user = null, uid = null;
+let G = null, S = null, unlocked = false, db = null, user = null, uid = null;
+const isUnl = () => unlocked || !!(window.bkAccount && window.bkAccount.paid && window.bkAccount.paid());
 (async()=>{
   try{ user = await window.claude?.use?.('user'); if (user && await user.isOwner()) { unlocked = true; } if(user) uid = await user.id?.(); }catch(e){}
   try{ db = await window.claude?.use?.('db'); }catch(e){ db = null }
@@ -407,19 +408,20 @@ function intro(sp, lv){
 }
 
 function lockHTML(){
-  if (unlocked) return '';
+  if (isUnl()) return '';
   return `<div class="lock" id="lock"><h4>Unlimited mode · $5 one time</h4><p>The daily game is free. Unlock unlimited games in all four sports with a one-time $5 payment.</p>
   <div class="row"><button class="btn" id="buy">Unlock for $5</button></div><p class="small" id="buymsg"></p></div>`;
 }
 function bindLock(){
   const b = $('buy'); if(!b) return;
   b.onclick = ()=>{
+    if (window.bkAccount && window.bkAccount.buy) return window.bkAccount.buy($('buymsg'));
     if (PAY_URL) { const a=document.createElement('a'); a.href=PAY_URL; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); $('buymsg').textContent='Finish checkout in the new tab, then come back.'; }
     else $('buymsg').textContent = 'Payments aren’t switched on yet. Check back soon.';
   };
 }
 function startFree(sp, lv){
-  if (!unlocked) { const l=$('lock'); if(l){l.scrollIntoView({behavior:'smooth',block:'center'}); $('buymsg').textContent='Unlimited mode needs the $5 unlock.'} return; }
+  if (!isUnl()) { const l=$('lock'); if(l){l.scrollIntoView({behavior:'smooth',block:'center'}); $('buymsg').textContent='Unlimited mode needs the $5 unlock.'} return; }
   const g = newGame(sp,'free',lv);
   if (MODES[lv].adapt){ const b=$('free'); if(b){ b.disabled=true; b.textContent='Setting up…'; } return ensurePar(g).then(()=>{ setG(g); play(); }); }
   setG(g); play();
@@ -627,8 +629,8 @@ function results(){
     ${G.mode==='daily'?lockHTML():''}
   </div></div>`;
   bindShare();
-  if ($('again')) $('again').onclick = ()=>{ unlocked ? startFree(sp, G.lv) : null; };
-  if ($('free')) $('free').onclick = ()=>{ if(unlocked){ startFree(sp, G.lv); } else { const l=$('lock'); l&&l.scrollIntoView({behavior:'smooth',block:'center'}); } };
+  if ($('again')) $('again').onclick = ()=>{ isUnl() ? startFree(sp, G.lv) : null; };
+  if ($('free')) $('free').onclick = ()=>{ if(isUnl()){ startFree(sp, G.lv); } else { const l=$('lock'); l&&l.scrollIntoView({behavior:'smooth',block:'center'}); } };
   bindLock();
   setTimeout(()=>{
     const el=$('route'); if(!el) return;

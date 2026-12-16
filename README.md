@@ -24,3 +24,10 @@ Until `config.js` is filled in, the Sign in button stays hidden and scores are k
 
 ## Rebuilding the data
 `scripts/` holds the Python scripts that build `data/*.json` from public sources (nflverse, sportsdataverse, Basketball-Reference datasets, the Lahman database, cfbfastR college rosters, and the Heisman.com finalist list in `finalists.txt`). They expect the raw downloads under `/root/data/`; paths are at the top of each script.
+
+## $5 unlimited unlock (Stripe)
+1. Create a Stripe Payment Link for a $5 one-off product. After payment, redirect to `https://hall-of-chain.vercel.app/?unlocked=1`. Put the link in `payUrl` in `config.js`.
+2. Run the latest `supabase.sql` (adds the `paid` column; players can't set it themselves).
+3. In Supabase, Edge Functions > Deploy a new function > via Editor, name it `stripe-webhook`, paste `supabase/functions/stripe-webhook/index.ts`, and turn off "Verify JWT".
+4. In Stripe, Developers > Webhooks > Add endpoint: `https://<project>.supabase.co/functions/v1/stripe-webhook`, event `checkout.session.completed`. Copy its signing secret (`whsec_...`) into Supabase Edge Functions > Secrets as `STRIPE_WEBHOOK_SECRET`.
+Players must be signed in to buy; the site passes their account id to Stripe as `client_reference_id`.

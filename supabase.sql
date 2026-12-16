@@ -59,3 +59,11 @@ language sql stable security definer set search_path = public as $$
 $$;
 grant execute on function public.day_scores(date, text, text) to anon, authenticated;
 grant execute on function public.username_taken(text) to anon, authenticated;
+
+-- ---------- $5 unlimited unlock ----------
+-- "paid" is set only by the stripe-webhook Edge Function (service role); players can't change it themselves.
+alter table public.profiles add column if not exists paid boolean not null default false;
+alter table public.profiles add column if not exists paid_at timestamptz;
+alter table public.profiles add column if not exists stripe_session text;
+revoke update on public.profiles from anon, authenticated;
+grant update (username) on public.profiles to authenticated;
