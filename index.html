@@ -461,11 +461,7 @@ function play(){
   q.oninput=()=>{
     const t=norm(q.value); hl=0;
     if (t.length<2){hits=[];return draw()}
-    const a=[],b=[],c=[];
-    for (let i=0;i<D.nm.length;i++){const n=D.nm[i]; if(!n.includes(t))continue; if(n.startsWith(t))a.push(i); else if(n.includes(' '+t))b.push(i); else c.push(i); if(a.length>40)break;}
-    const yrs=i=>{const s=String(D.P[i][1]);return +s.slice(-4)-+s.slice(0,4)};
-    const rank=x=>x.sort((i,j)=>(D.P[j][3]-D.P[i][3])||(yrs(j)-yrs(i)));
-    hits=[...rank(a),...rank(b),...rank(c)].slice(0,8); draw();
+    hits=findPlayers(D, t); draw();
   };
   q.onkeydown=e=>{
     if(e.key==='ArrowDown'){hl=Math.min(hl+1,hits.length-1);draw();e.preventDefault()}
@@ -966,12 +962,45 @@ function searchBox(q, sug, D, pick){
   const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}<small>${esc(D.P[i][2])} · ${esc(D.P[i][1])}</small></button>`).join(''); sug.classList.toggle('on', hits.length>0);
     sug.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault(); pick(+b.dataset.i)}); };
   q.oninput=()=>{ const t=norm(q.value); hl=0; if(t.length<2){hits=[];return draw()}
-    const a=[],b=[],c=[]; for (let i=0;i<D.nm.length;i++){const n=D.nm[i]; if(!n.includes(t))continue; if(n.startsWith(t))a.push(i); else if(n.includes(' '+t))b.push(i); else c.push(i); if(a.length>40)break;}
-    const yrs=i=>{const s=String(D.P[i][1]);return +s.slice(-4)-+s.slice(0,4)}; const rank=x=>x.sort((i,j)=>(D.P[j][3]-D.P[i][3])||(yrs(j)-yrs(i)));
-    hits=[...rank(a),...rank(b),...rank(c)].slice(0,8); draw(); };
+    hits=findPlayers(D, t); draw(); };
   q.onkeydown=e=>{ if(e.key==='ArrowDown'){hl=Math.min(hl+1,hits.length-1);draw();e.preventDefault()} else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);draw();e.preventDefault()}
     else if(e.key==='Enter'&&hits.length){pick(hits[hl]);e.preventDefault()} else if(e.key==='Escape'){hits=[];draw()} };
   q.onblur=()=>setTimeout(()=>sug.classList.remove('on'),150); q.focus({preventScroll:true});
+}
+
+// ---------- player search with typo tolerance ("autocorrect") ----------
+function lev(a, b, max){   // edit distance (with swaps), stops early once it passes max
+  const m=a.length, n=b.length; if (Math.abs(m-n)>max) return max+1;
+  let pp=null, p=Array.from({length:n+1},(_,j)=>j);
+  for (let i=1;i<=m;i++){ const c=[i]; let lo=i;
+    for (let j=1;j<=n;j++){ let v=Math.min(p[j]+1, c[j-1]+1, p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if (pp && i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) v=Math.min(v, pp[j-2]+1);
+      c.push(v); if (v<lo) lo=v; }
+    if (lo>max) return max+1; pp=p; p=c; }
+  return p[n];
+}
+const allow = len => len<=3 ? 0 : len<=5 ? 1 : 2;
+function findPlayers(D, t){
+  const yrs=i=>{const s=String(D.P[i][1]);return +s.slice(-4)-+s.slice(0,4)};
+  const pop=(i,j)=>(D.P[j][3]-D.P[i][3])||(yrs(j)-yrs(i));
+  const a=[],b=[],c=[];
+  for (let i=0;i<D.nm.length;i++){const n=D.nm[i]; if(!n.includes(t))continue; if(n.startsWith(t))a.push(i); else if(n.includes(' '+t))b.push(i); else c.push(i); if(a.length>40)break;}
+  const exact=[...a.sort(pop),...b.sort(pop),...c.sort(pop)].slice(0,8);
+  if (exact.length>=8 || t.replace(/ /g,'').length<4) return exact;
+  // fuzzy: every typed word must be close to a word in the name (or its start, like Steph for Stephen)
+  if (!D.nmt) { D.nmt = D.nm.map(n=>n.split(' ')); D.nmj = D.nm.map(n=>n.replace(/ /g,'')); }
+  const qt=t.split(' ').filter(Boolean), qj=t.replace(/ /g,''), seen=new Set(exact), fz=[];
+  for (let i=0;i<D.nm.length;i++){
+    if (seen.has(i)) continue;
+    const toks=D.nmt[i]; let tot=0, ok=true;
+    for (let k=0;k<qt.length && ok;k++){ const w=qt[k], last=k===qt.length-1, mx=allow(w.length); let best=mx+1;
+      for (const nt of toks){ const d = Math.min(lev(w, nt, mx), nt.length>w.length && (last || w.length>=4) ? lev(w, nt.slice(0,w.length), mx) : mx+1); if (d<best) best=d; if (!best) break; }
+      if (best>mx) ok=false; else tot+=best; }
+    if (!ok && qj.length>=6){ const mx=allow(qj.length), d=Math.min(lev(qj, D.nmj[i], mx), lev(qj, D.nmj[i].slice(0,qj.length), mx)); if (d<=mx){ ok=true; tot=d; } }
+    if (ok) fz.push([tot,i]);
+  }
+  fz.sort((x,y)=>x[0]-y[0] || pop(x[1],y[1]));
+  return [...exact, ...fz.map(x=>x[1])].slice(0,8);
 }
 
 function remAt(g, i){
