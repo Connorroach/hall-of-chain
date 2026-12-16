@@ -200,7 +200,7 @@ hockey:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid sli
 };
 const TIER = {team:1,pos:1,champ:1,num:2,col:2,dteam:2,award:2,allstar:2,pick1:2,honor:2,mile:2,hof:2,first:3,dyear:3,dround:3,bplace:3,bprov:3,journey:3,hand:3,bats:3,shoots:3,hs:3,intl:3,stat:3,heis:3,natty:3,coach:3,hstate:3,rival:3,age:3,career:3,oneteam:3,transfer:3,dad:3,pick:3,word:3,hyph:4,suffix:4,allit:3,size:4,month:4,letter:5,born:5};
 const TNAME = ['','Easy one','Getting harder','Deep cut','Digging deep','Last resort'];
-const TIME = 15; let tick = null;
+const TIME = 20; let tick = null;
 const stopClock = () => { clearInterval(tick); tick = null; };
 // scoring: beat the computer in as few moves as possible. score is a rank value only:
 // any win beats any loss, fewer moves beats more; among losses a longer chain ranks higher.
@@ -398,7 +398,7 @@ function intro(sp, lv){
     <p>Then the computer picks something about your player and you name someone else who fits. Every category can only be used once. Stump the computer in as few moves as you can.</p>
     <div class="modes" role="radiogroup" aria-label="Difficulty">${Object.entries(MODES).map(([k,m])=>`<button role="radio" aria-checked="${k===lv}" class="mode-b${k===lv?' on':''}" data-l="${k}"><b>${m.name}</b><span>${st(k)}</span></button>`).join('')}</div>
     <p class="mdesc">${M.desc}</p>
-    <div class="rules"><div><b>Points for every answer</b>Easy categories are worth 10, the hardest 100. The longer your chain, the more you score</div><div><b>+1,000 bonus</b>for stumping the computer in the fewest possible moves, a bit less for every extra move. <span id="parnote">Working out today’s fastest win…</span></div><div><b>15 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
+    <div class="rules"><div><b>Points for every answer</b>Easy categories are worth 10, the hardest 100. The longer your chain, the more you score</div><div><b>+1,000 bonus</b>for stumping the computer in the fewest possible moves, a bit less for every extra move. <span id="parnote">Working out today’s fastest win…</span></div><div><b>20 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
     <div class="row"><button class="btn big" id="go">${saved&&saved.over?'See today’s result':saved&&saved.chain&&saved.chain.length?'Resume today’s game':'Start today’s game'}</button><button class="btn ghost" id="free">Unlimited ${M.name}</button><button class="btn ghost" id="mpb">Multiplayer</button></div>
     ${lockHTML()}
   </div></div>`;
@@ -751,7 +751,7 @@ async function bindShare(){
 // ---------- multiplayer ----------
 // One player hosts; the host's page is the referee. Game state travels in the host's room presence
 // (absolute state, re-sent on every change), and each player's moves travel in their own presence.
-const MP_TIME = 15000, MPORD = {3:0,4:1,2:2,1:3,5:4};
+const MP_TIME = 20000, MPORD = {3:0,4:1,2:2,1:3,5:4};
 let MP = null; // {sp, code, r, me, host, st, seen, off, nm, ticker, unsub}
 const mpCode = () => Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
 async function getRoom(){
@@ -783,7 +783,7 @@ function mpLobby(sp, msg){
   $('main').innerHTML = `<div class="wrap"><div class="board intro mp">
     <span class="pill">${SP[sp].lg} · Multiplayer</span>
     <h2 style="margin-top:12px">Play your friends</h2>
-    <p>Take turns. Name a player who fits, then pick something about your player for the next person. The computer is the referee: your player has to really fit, and no player or category can be used twice. Can’t name someone in 15 seconds? You’re out. Last one standing wins.</p>
+    <p>Take turns. Name a player who fits, then pick something about your player for the next person. The computer is the referee: your player has to really fit, and no player or category can be used twice. Can’t name someone in 20 seconds? You’re out. Last one standing wins.</p>
     <label class="lbl" for="mpn">Your name</label>
     <div class="field"><input id="mpn" maxlength="16" placeholder="What should we call you?" value="${esc(nm)}" autocomplete="nickname"></div>
     <div class="row"><button class="btn big" id="mpNew">Create a room</button></div>
