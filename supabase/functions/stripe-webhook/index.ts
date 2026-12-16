@@ -28,7 +28,7 @@ Deno.serve(async (req) => {
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const s = event.data.object;
     const uid = s.client_reference_id;
-    const paidNow = s.payment_status === "paid" || s.payment_status === "no_payment_required";
+    const paidNow = s.payment_status === "paid" && s.amount_total >= 500 && s.currency === "usd"; // only a real $5 USD purchase unlocks
     if (uid && paidNow && /^[0-9a-f-]{36}$/i.test(uid)) {
       const url = Deno.env.get("SUPABASE_URL")!, key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
       const r = await fetch(`${url}/rest/v1/profiles?id=eq.${uid}`, {
