@@ -1,3 +1,4 @@
+import os
 import re, json, unicodedata
 from collections import defaultdict
 
@@ -134,7 +135,7 @@ class Builder:
         import os
         print(self.sport, 'players', len(pl), 'notable', sum(p[3] for p in pl), 'cats', len(cats), 'bytes', os.path.getsize(path))
 
-FIRSTNAMES = set("James Jordan Thomas Henry Allen Wallace Taylor Tyler Ryan Kelly Murray Russell George Paul Howard Douglas Grant Gordon Craig Dean Wayne Lewis Louis Martin Mitchell Morgan Nelson Owen Parker Quinn Scott Spencer Stanley Stewart Vincent Wesley Warren Floyd Lloyd Joseph Francis Frank Arthur Austin Carter Simon Isaac Jacob Samuel Benjamin Leonard Herman Raymond Ray Roy Lee Dale Glenn Carl Earl Fred Harold Harvey Marshall Mason Neal Oliver Perry Ralph Randall Reggie Roland Rodney Ross Russell Sanders Shelby Sidney Terry Tracy Troy Victor Walter Willis Winston Wade Wiley Keith Kirk Kyle Lane Lance Logan Luke Marcus Marion Miles Myles Nathan Neil Noel Norman Otis Patrick Phillip Phillips Rex Riley Rocky Ronald Rusty Shane Sherman Spencer Terrell Tony Travis Trent Vance Vernon Wilson Wyatt Xavier Zachary Jackson Mack Barry Bobby Gene Clark Cole Collins Conner Connor Curtis Dallas Darnell Dennis Derek Dwayne Elliott Ellis Emmett Everett Ford Franklin Gary Graham Grady Hayes Hunter Irving Jay Jerome Jimmy Johnny Kendall Kennedy Kent Lamar Lawrence Leon Lester Lindsey Lowell Lyle Lynn Maxwell Michael Milton Monroe Morris Murphy Nash Nolan Pierce Porter Preston Quincy Reed Reid Rhett Rogers Rollins Rowan Russell Sawyer Shaw Sheldon Sterling Stephens Sullivan Tanner Tate Thompson Tucker Turner Vaughn Wallace Ward Webster Wells Willard Williams Wright".split())
+FIRSTNAMES = set(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "firstnames.txt")).read().split())  # first names used by 4+ players in any league
 def lastfirst(name):
     toks=[t for t in name.split() if t.rstrip('.').upper() not in ('JR','SR','II','III','IV','V')]
     return len(toks)>=2 and toks[-1] in FIRSTNAMES
