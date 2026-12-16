@@ -205,11 +205,12 @@ const stopClock = () => { clearInterval(tick); tick = null; };
 // scoring: beat the computer in as few moves as possible. score is a rank value only:
 // any win beats any loss, fewer moves beats more; among losses a longer chain ranks higher.
 // points: every correct answer scores by how hard its category is (TPTS by tier); beating the computer adds a bonus of
-// up to 1,000 (the full 1,000 for matching the fastest possible win, scaled by par/moves otherwise).
+// up to 500 (the full 500 for matching the fastest possible win, scaled by par/moves otherwise).
 const TPTS = [0,10,25,50,75,100];
 const ansPts = (D, c) => TPTS[TIER[D.type[c]]||1] || 10;
 const answerPts = g => { const D = DATA[g.sp]; return D ? g.chain.reduce((a,s)=>a+ansPts(D, s.c),0) : 0; };
-const winBonus = g => !g.won ? 0 : (!g.par ? 1000 : Math.min(1000, Math.round(1000 * g.par / g.chain.length)));
+const WIN_MAX = 500;
+const winBonus = g => !g.won ? 0 : (!g.par ? WIN_MAX : Math.min(WIN_MAX, Math.round(WIN_MAX * g.par / g.chain.length)));
 const pointsFor = g => answerPts(g) + winBonus(g);
 const scoreOf = g => (g.won ? 100000 : 0) + pointsFor(g);   // rank value: wins above losses, then points
 const PAR = new Map();
@@ -398,7 +399,7 @@ function intro(sp, lv){
     <p>Then the computer picks something about your player and you name someone else who fits. Every category can only be used once. Stump the computer in as few moves as you can.</p>
     <div class="modes" role="radiogroup" aria-label="Difficulty">${Object.entries(MODES).map(([k,m])=>`<button role="radio" aria-checked="${k===lv}" class="mode-b${k===lv?' on':''}" data-l="${k}"><b>${m.name}</b><span>${st(k)}</span></button>`).join('')}</div>
     <p class="mdesc">${M.desc}</p>
-    <div class="rules"><div><b>Points for every answer</b>Easy categories are worth 10, the hardest 100. The longer your chain, the more you score</div><div><b>+1,000 bonus</b>for stumping the computer in the fewest possible moves, a bit less for every extra move. <span id="parnote">Working out today’s fastest win…</span></div><div><b>20 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
+    <div class="rules"><div><b>Points for every answer</b>Easy categories are worth 10, the hardest 100. The longer your chain, the more you score</div><div><b>+500 bonus</b>for stumping the computer in the fewest possible moves, a bit less for every extra move. <span id="parnote">Working out today’s fastest win…</span></div><div><b>20 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
     <div class="row"><button class="btn big" id="go">${saved&&saved.over?'See today’s result':saved&&saved.chain&&saved.chain.length?'Resume today’s game':'Start today’s game'}</button><button class="btn ghost" id="free">Unlimited ${M.name}</button><button class="btn ghost" id="mpb">Multiplayer</button></div>
     ${lockHTML()}
   </div></div>`;
@@ -623,7 +624,7 @@ function results(){
   { const p0 = pointsFor(G); if (G.pts !== p0){ G.pts = p0; G.score = scoreOf(G); save(); } }
   const head = G.won ? `You beat the computer in ${movesTxt(G.chain.length)}!` : G.timeout ? 'Time\u2019s up. The computer survived.' : 'The computer survived.';
   const ap = answerPts(G), wb = winBonus(G);
-  const sub = `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (the fastest win was ${movesTxt(G.par)}, so fewer moves = bigger bonus).`) : '.') : '. Stump the computer next time for up to 1,000 bonus points.');
+  const sub = `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (the fastest win was ${movesTxt(G.par)}, so fewer moves = bigger bonus).`) : '.') : '. Stump the computer next time for up to 500 bonus points.');
   $('main').innerHTML = `<div class="wrap"><div class="board result">
     <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div><span class="pill">${LV.name}</span><h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
     ${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">Other sports</a></div>
