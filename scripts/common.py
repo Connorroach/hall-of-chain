@@ -82,7 +82,7 @@ def name_cats(name):
     core = [t for t in toks if t.rstrip('.').upper() not in ('JR', 'SR', 'II', 'III', 'IV', 'V')]
     if len(core) >= 2:
         a, b = strip_acc(core[0])[0].upper(), strip_acc(core[-1])[0].upper()
-        if a == b and a.isalpha(): out.append(('allit', 'a', 'has matching first and last initials (like Kevin Kolb)'))
+        if a == b and a.isalpha(): out.append(('allit', 'a', 'has an alliterative name, with first and last names starting with the same letter'))
         out.append(('letter', b, f'has a last name starting with {b}'))
     return out
 
