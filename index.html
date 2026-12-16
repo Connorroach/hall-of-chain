@@ -656,9 +656,10 @@ const CARD = {
   baseball:{a:'#0d2a16',b:'#2f8139',stripe:'rgba(255,255,255,.06)',acc:'#e2231a',acc2:'#f5f1e6',ink:'#ffffff',font:"'Alfa Slab One'"},
   hockey:{a:'#0f1f2e',b:'#1f4e9e',stripe:'rgba(255,255,255,.07)',acc:'#d2232a',acc2:'#e9f3f9',ink:'#ffffff',font:"'Russo One'"}
 };
+const TILE_EMOJI = {win:'🏆',red:'🤯',orange:'👀',green:'🥱'};
 const tileOf = s => s.t===9 ? 'win' : (s.n||9)<=2 ? 'red' : (s.n||9)<=4 ? 'orange' : 'green';
 function shareText(){
-  const lg = SP[G.sp].lg, em = {win:'🏆',red:'🟥',orange:'🟧',green:'🟩'};
+  const lg = SP[G.sp].lg, em = TILE_EMOJI;
   const tiles = G.chain.map(s=>em[tileOf(s)]).join('');
   return `${SP[G.sp].em} HALL OF CHAIN · ${lg} ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):''}\n`+
     `${G.won?`🏆 ${(G.pts||0).toLocaleString()} pts · beat the computer in ${movesTxt(G.chain.length)}${G.par?` (fastest possible: ${G.par})`:''}`:`😤 0 pts · the computer survived my ${G.chain.length}-move chain`}\n${tiles}${G.timeout?' ⏱️':''}\n\n${TAGLINE}\n${SHARE_URL}`;
@@ -683,11 +684,12 @@ async function drawCard(){
   x.fillStyle = T.acc; roundRect(x, (W-bw)/2, 670, bw, 92, 46); x.fill();
   x.fillStyle = '#fff'; x.fillText(badge, W/2, 735);
   // tiles
-  const cols = { win:'#ffd23f', red:'#ff4d4d', orange:'#ff9f1a', green:'#38d27a' };
   const n = Math.min(G.chain.length, 40), per = Math.min(n, 10) || 1, sz = 64, gap = 14;
   const rowsN = Math.ceil(n/per), startY = 810;
   for (let i=0;i<n;i++){ const r=Math.floor(i/per), k=i%per, inRow=Math.min(per, n-r*per), x0=(W-(inRow*sz+(inRow-1)*gap))/2;
-    x.fillStyle = cols[tileOf(G.chain[i])]; roundRect(x, x0+k*(sz+gap), startY+r*(sz+gap), sz, sz, 12); x.fill(); }
+    const tx=x0+k*(sz+gap), ty0=startY+r*(sz+gap); x.fillStyle='rgba(0,0,0,.22)'; roundRect(x, tx, ty0, sz, sz, 14); x.fill();
+    x.save(); x.fillStyle='#fff'; x.textAlign='center'; x.textBaseline='middle'; x.font = `${sz-16}px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif`;
+    x.fillText(TILE_EMOJI[tileOf(G.chain[i])], tx+sz/2, ty0+sz/2+3); x.restore(); }
   // tagline
   const ty = startY + rowsN*(sz+gap) + 90;
   x.fillStyle = T.ink; x.font = F(70); x.fillText('Think you can beat me?', W/2, Math.max(ty, 1100));
@@ -705,6 +707,7 @@ function shareHTML(){
     <a class="btn ghost" id="shFb" target="_blank" rel="noopener">Facebook</a>
     <button class="btn ghost" id="shSave">Save image</button>
     <button class="btn ghost" id="shCopy">Copy</button></div>
+    <p class="small tilekey">Your answers in your share: 🥱 easy for the computer · 👀 getting close · 🤯 almost stumped it · 🏆 stumped it</p>
     <div id="copied" class="small" role="status"></div></div>`;
 }
 async function bindShare(){
