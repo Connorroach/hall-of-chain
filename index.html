@@ -47,6 +47,12 @@ a{color:inherit}
 .top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .top nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:#dfe6e0}
 .top nav a.on{background:var(--acc);color:#111}
+.homeb{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.homeb:hover{border-color:var(--acc2);color:var(--acc2)}
+.homeb svg{width:18px;height:18px}
+.homeb+nav{margin-left:0}
+body[data-s=home] .homeb{display:none}
+body[data-s=home] .homeb+nav{margin-left:auto}
 @media(max-width:640px){.top nav{display:none}}
 main{min-height:calc(100vh - 60px)}
 .wrap{max-width:1100px;margin:0 auto;padding:clamp(18px,4vw,40px) max(16px,4vw)}
@@ -198,7 +204,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <body data-s="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hocmark" viewBox="0 0 64 64"><defs><linearGradient id="hocg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#f2b705"/><stop offset="1" stop-color="#a86b00"/></linearGradient><clipPath id="hocc"><rect x="30" y="16" width="14" height="15"/></clipPath></defs><circle cx="32" cy="32" r="29.5" fill="#0d0d0d" stroke="url(#hocg)" stroke-width="3"/><g transform="rotate(-40 32 32)" fill="none"><rect x="8" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="8" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/><rect x="26" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="26" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/><g clip-path="url(#hocc)"><rect x="8" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="8" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/></g></g></symbol></svg>
 <header class="top"><a class="logo" href="#" aria-label="Hall of Chain home"><svg aria-hidden="true"><use href="#hocmark"/></svg><span class="wm"><span>Hall</span><i>of</i><span class="gold">Chain</span></span></a>
-<nav id="nav"><a href="#football">Football</a><a href="#basketball">Basketball</a><a href="#baseball">Baseball</a><a href="#hockey">Hockey</a></nav><span id="acct"></span></header>
+<a class="homeb" href="#" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><nav id="nav"><a href="#football">Football</a><a href="#basketball">Basketball</a><a href="#baseball">Baseball</a><a href="#hockey">Hockey</a></nav><span id="acct"></span></header>
 <main id="main"><div class="loading"><h1>Hall of Chain</h1><p>The daily sports trivia chain game for football, basketball, baseball and hockey fans. Name a player, Hall of Chain names something about them, and you name another player who fits. Stump Hall of Chain to win.</p>Loading…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -392,6 +398,7 @@ function route(){
   window.scrollTo(0,0);
 }
 addEventListener('hashchange', route);
+document.addEventListener('click', e=>{ const a=e.target.closest&&e.target.closest('.top a[href^="#"]'); if(a && a.getAttribute('href')===(location.hash||'#')){ e.preventDefault(); route(); } });
 
 const allDone = sp => Object.keys(MODES).every(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over);
 const LOCKSVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v4H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9zm3 4a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14z"/></svg>`;

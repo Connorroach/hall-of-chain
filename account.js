@@ -276,3 +276,15 @@ body[data-s=hockey] .acct-b{color:#fff}
   }
   window.bkAccount = { init, page, gameDone, noRank, room, paid, buy };
 })();
+// pick up new versions of the site: when someone goes back to the home page and the site has been updated since they opened it, reload
+(() => {
+  let tag = null, last = 0;
+  const etag = () => fetch('/', { method: 'HEAD', cache: 'no-store' }).then(r => r.headers.get('etag')).catch(() => null);
+  etag().then(t => { tag = t; last = Date.now(); });
+  addEventListener('hashchange', async () => {
+    if (location.hash && location.hash !== '#') return;
+    if (!tag || Date.now() - last < 60000) return;
+    last = Date.now(); const t = await etag();
+    if (t && t !== tag) location.reload();
+  });
+})();
