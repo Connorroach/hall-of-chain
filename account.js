@@ -292,7 +292,17 @@ body[data-s=hockey] .acct-b{color:#fff}
     if (paid()) { toast(['Unlimited unlocked 🏆', 'Play as many games as you want in every sport and difficulty.']); A.route(); }
     else toast(['Payment received', 'Your unlock is still processing. Refresh in a minute. If it doesn’t show up, contact us and we’ll sort it out.']);
   }
-  window.bkAccount = { init, page, gameDone, noRank, room, paid, buy };
+  // player feedback (wrong answers that should count, bugs, ideas): insert-only table, Connor reads it in Supabase
+  async function feedback(row) {
+    if (!sb) return false;
+    const clip = (v, n) => v == null ? null : String(v).slice(0, n);
+    const r = { kind: clip(row.kind, 20) || 'other', sport: clip(row.sport, 20), level: clip(row.level, 20), day: row.day || null,
+      player: clip(row.player, 80), category: clip(row.category, 120), message: clip(row.message, 1000), page: clip(location.hash || '/', 60),
+      user_id: session ? session.user.id : null };
+    const { error } = await sb.from('feedback').insert(r);
+    return !error;
+  }
+  window.bkAccount = { init, page, gameDone, noRank, room, paid, buy, feedback };
 })();
 // pick up new versions of the site: when someone goes back to the home page and the site has been updated since they opened it, reload
 (() => {

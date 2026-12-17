@@ -64,6 +64,14 @@ main{min-height:calc(100vh - 60px)}
 /* ---------- home ---------- */
 .home{background:#0d120e}
 .hero{text-align:center;padding:clamp(28px,6vw,64px) 16px 8px}
+.repb{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}.repok{font-weight:700}
+.fblink{background:none;border:0;color:#c9d3cb;font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:40px}
+.fb-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.fbm{background:var(--panel,#13201a);color:var(--cardink,#fff);border-radius:18px;padding:24px;width:100%;max-width:440px;max-height:92vh;overflow:auto;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.fbm h2{margin:0 0 8px;font-size:26px}.fbm label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+.fbm input,.fbm select,.fbm textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:2px solid var(--line,#2c3a33);background:rgba(127,127,127,.08);color:inherit;font:16px Inter,sans-serif}
+.fbm select option{color:#111}.fbm .btn{width:100%;margin-top:16px}
+.fbm .x{position:absolute;top:8px;right:10px;background:none;border:0;color:inherit;font-size:26px;cursor:pointer;min-width:44px;min-height:44px}
 .gatebox{display:flex;gap:12px;align-items:flex-start;margin:16px 0 8px;padding:14px 16px;border-radius:14px;border:2px solid #f2b705;background:rgba(242,183,5,.12);color:var(--cardink)}
 .gatebox .gl{flex:none;width:26px;height:26px;color:#f2b705}.gatebox .gl svg{width:100%;height:100%}
 .gatebox b{display:block;font-size:16px;line-height:1.3}.gatebox span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
@@ -490,7 +498,7 @@ function home(){
       <p>Name a player. Hall of Chain fires back with something about them. Name someone else who fits. Keep going until Hall of Chain runs out of things to say.</p>
       <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>Hall of Chain counters</b><span>Say Steph Curry, and it fires back: “Name someone who wore #30”, “went to Davidson”, “played for the Warriors”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump Hall of Chain in as few moves as you can.</span></div></div>
     </div>
-  </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters.</footer></div>`;
+  </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters.${fbLink()?`<div style="margin-top:10px">${fbLink()}</div>`:''}</footer></div>`;
 }
 
 async function sportPage(sp){
@@ -574,6 +582,35 @@ function bindNext(){
   if ($('nextfree')) $('nextfree').onclick = ()=> startFree(G.sp, G.lv);
   if ($('nextbuy')) $('nextbuy').onclick = ()=>{ const l=$('lock'); if(l){ l.scrollIntoView({behavior:'smooth',block:'center'}); const bb=$('buy'); bb&&bb.click(); } };
 }
+// ---------- feedback: wrong answers that should count, bugs, ideas (website only; saved to the Supabase feedback table) ----------
+const canFeedback = () => !!(window.bkAccount && window.bkAccount.feedback);
+const sendFeedback = row => { try { return window.bkAccount.feedback(row); } catch(e){ return Promise.resolve(false); } };
+const fbLink = () => canFeedback() ? `<button class="fblink notc" data-fb>Report a problem or an answer that should count</button>` : '';
+function openFeedback(){
+  const sp = (document.body.dataset.s in SP) ? document.body.dataset.s : '';
+  const bg = document.createElement('div'); bg.className = 'fb-bg';
+  bg.innerHTML = `<div class="fbm" role="dialog" aria-modal="true" aria-labelledby="fbh"><button class="x" aria-label="Close">×</button>
+    <h2 id="fbh">Help Us Make Hall of Chain Better</h2>
+    <label for="fbk">What's it about?</label><select id="fbk"><option value="answer">An answer that should count</option><option value="bug">Something broken</option><option value="idea">An idea</option><option value="other">Something else</option></select>
+    <div id="fbans"><label for="fbp">Player you named</label><input id="fbp" maxlength="80" autocomplete="off"><label for="fbc">Category (what Hall of Chain asked)</label><input id="fbc" maxlength="120" autocomplete="off" placeholder="e.g. went to Davidson"></div>
+    <label for="fbt">Details</label><textarea id="fbt" maxlength="1000" rows="4" placeholder="Tell us what happened"></textarea>
+    <button class="btn" id="fbgo">Send</button><p class="small" id="fbmsg" role="status"></p></div>`;
+  document.body.appendChild(bg);
+  const close = () => bg.remove(); bg.querySelector('.x').onclick = close; bg.onclick = e => { if (e.target === bg) close(); };
+  const k = bg.querySelector('#fbk'), sync = () => { bg.querySelector('#fbans').hidden = k.value !== 'answer'; }; k.onchange = sync; sync();
+  bg.querySelector('#fbgo').onclick = async () => {
+    const v = id => bg.querySelector(id).value.trim(), row = { kind: k.value, sport: sp || null, message: v('#fbt') || null };
+    if (k.value === 'answer'){ row.player = v('#fbp') || null; row.category = v('#fbc') || null; }
+    const msg = bg.querySelector('#fbmsg');
+    if (!row.message && !row.player){ msg.textContent = 'Add a few details first.'; return; }
+    bg.querySelector('#fbgo').disabled = true; msg.textContent = 'Sending…';
+    const ok = await sendFeedback(row);
+    if (ok){ msg.textContent = 'Thanks! We read every one.'; setTimeout(close, 1400); } else { msg.textContent = 'Couldn’t send that. Try again in a moment.'; bg.querySelector('#fbgo').disabled = false; }
+  };
+  bg.querySelector(k.value==='answer'?'#fbp':'#fbt').focus();
+}
+window.addEventListener('hashchange', () => document.querySelectorAll('.fb-bg').forEach(x=>x.remove()));
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fb]'); if (b){ e.preventDefault(); openFeedback(); } });
 function lockHTML(){
   if (isUnl()) return '';
   return `<div class="lock" id="lock"><h4>Unlimited mode · $5 one time</h4><p>The daily game is free. Unlock unlimited games in all four sports with a one-time $5 payment.</p>
@@ -671,7 +708,7 @@ function answer(p){
   const D = DATA[G.sp], msg = $('msg');
   const name = D.P[p][0];
   if (S.usedP.has(p)) return miss(`${name} is already in your chain.`);
-  if (!D.pc[p].has(S.ask)) return miss(`Our records don’t show that ${name} ${D.label[S.ask]}. Try again.`);
+  if (!D.pc[p].has(S.ask)) return miss(`Our records don’t show that ${name} ${D.label[S.ask]}. Try again.`, {kind:'answer', player:name, category:D.label[S.ask]});
   // valid
   const usedC = S.usedC, rem = Int32Array.from(S.rem);
   if (D.P[p][3]) for (const c of D.P[p][4]) rem[c]--;
@@ -685,9 +722,10 @@ function answer(p){
   G.chain.push(step); G.score = scoreOf(G); save(); play();
   const m=$('msg'); m.className='msg good'; m.textContent=`+${ansPts(D,step.c)} points. Hall of Chain has ${o.length} thing${o.length===1?'':'s'} left to ask about ${D.P[p][0]}.`;
 }
-function miss(text){
+function miss(text, rep){
   G.misses.push(1); save();
   const m=$('msg'); m.className='msg bad'; m.textContent = text;
+  if (rep && canFeedback()){ const b=document.createElement('button'); b.className='repb notc'; b.textContent='Think it should count? Tell us'; b.onclick=()=>{ sendFeedback(Object.assign({sport:G.sp, level:G.lv, day:todayKey()}, rep)); b.replaceWith(Object.assign(document.createElement('span'),{className:'repok',textContent:'Thanks! We’ll check it.'})); const q=$('q'); q&&q.focus(); }; m.append(' ', b); }
   const q=$('q'); q.value=''; q.focus();
 }
 
@@ -810,6 +848,7 @@ function results(){
       const b = bestFor(D, s.ask, new Set(s.usedC), new Set(s.usedP), remAt(G,i));
       return `<li><div class="q">${i+1}. Name a player who ${esc(D.label[s.ask])}. You said <b>${esc(D.P[G.chain[i].p][0])}</b>.</div><div class="a">${b.map(([v,q,n])=>`<span class="${v===100?'w':''}">${esc(D.P[q][0])}${v===100?' · instant win':` · ${n} comeback${n===1?'':'s'} left`}</span>`).join('')||'<span>No better answer</span>'}</div></li>`;}).join('') || '<li class="small">No answers this time.</li>'}</ul>
     ${G.mode==='daily'?lockHTML():''}
+    ${fbLink()?`<p style="text-align:center;margin-top:18px">${fbLink()}</p>`:''}
   </div></div>`;
   bindShare(); bindNext();
   if ($('again')) $('again').onclick = ()=>{ isUnl() ? startFree(sp, G.lv) : null; };
