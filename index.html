@@ -174,6 +174,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .stats span{font-size:12px;color:var(--mute)}
 .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
 .mode-b{min-height:64px;border-radius:12px;border:2px solid var(--line);background:rgba(127,127,127,.08);color:var(--cardink);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 12px;text-align:left}
+.nextbox{margin:18px 0 4px;padding:16px;border-radius:14px;background:rgba(255,255,255,.06);border:2px solid var(--acc)}.nextbox p{margin:0 0 10px}.nextbox .btn{min-height:56px;font:400 22px/1 var(--hfont);padding:0 28px}.nextbox .btn:not(.ghost){color:#fff}
 .mode-b{position:relative}.mode-b .mlock{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.45);border:1.5px solid #d4a73a;color:#f2c94c;display:grid;place-items:center}.mode-b .mlock svg{width:14px;height:14px}
 .mode-b b{font:400 18px/1.1 var(--hfont)}.mode-b span{font-size:13px;color:var(--mute)}
 .mode-b.on{border-color:var(--acc);background:var(--acc);color:#fff}.mode-b.on span{color:#fff}
@@ -482,6 +483,35 @@ function lockedPage(sp){
   $('seeres').onclick = ()=> intro(sp, store.get('lastlv','veteran'));
   bindLock();
 }
+// what to play next after a daily game: a harder level, then any level left, then the next sport, then multiplayer / unlimited
+function nextStep(sp, lv){
+  const L = Object.keys(MODES), done = (s,l)=>(store.get(`daily:${s}:${l}:${todayKey()}`,null)||{}).over;
+  const here = L.slice(L.indexOf(lv)+1).find(l=>!done(sp,l)) || L.find(l=>!done(sp,l));
+  if (here) return {sp, lv:here};
+  const ks = Object.keys(SP), i = ks.indexOf(sp);
+  for (let k=1;k<ks.length;k++){ const s2 = ks[(i+k)%ks.length]; const l2 = L.find(l=>!done(s2,l)); if (l2) return {sp:s2, lv:l2, other:true}; }
+  return null;
+}
+function nextHTML(sp, lv){
+  const n = nextStep(sp, lv);
+  if (n) return `<div class="nextbox"><p class="small">${n.other?`You’ve played all four ${SP[sp].name.toLowerCase()} puzzles today. Up next:`:'Up next:'}</p>
+    <button class="btn" id="nextb" data-sp="${n.sp}" data-lv="${n.lv}">${n.other?`Try ${SP[n.sp].name} · ${MODES[n.lv].name}`:`Try ${MODES[n.lv].name} Next`}</button></div>`;
+  return `<div class="nextbox"><p class="small">You’ve played every daily puzzle in all four sports today. New ones drop at midnight.</p>
+    <div class="row"><button class="btn" id="nextmp">Play Multiplayer</button>${isUnl()?`<button class="btn ghost" id="nextfree">Play Unlimited</button>`:`<button class="btn ghost" id="nextbuy">Unlock Unlimited for $5</button>`}</div></div>`;
+}
+function bindNext(){
+  const b = $('nextb');
+  if (b) b.onclick = async ()=>{
+    const sp = b.dataset.sp, lv = b.dataset.lv; store.set('lastlv', lv);
+    if (sp !== G.sp){ location.hash = sp; return; }
+    b.disabled = true; b.textContent = 'Setting up…';
+    const g = newGame(sp, 'daily', lv); if (MODES[lv].adapt) await ensurePar(g);
+    setG(g); save(); play(); window.scrollTo(0,0);
+  };
+  if ($('nextmp')) $('nextmp').onclick = ()=> mpLobby(G.sp);
+  if ($('nextfree')) $('nextfree').onclick = ()=> startFree(G.sp, G.lv);
+  if ($('nextbuy')) $('nextbuy').onclick = ()=>{ const l=$('lock'); if(l){ l.scrollIntoView({behavior:'smooth',block:'center'}); const bb=$('buy'); bb&&bb.click(); } };
+}
 function lockHTML(){
   if (isUnl()) return '';
   return `<div class="lock" id="lock"><h4>Unlimited mode · $5 one time</h4><p>The daily game is free. Unlock unlimited games in all four sports with a one-time $5 payment.</p>
@@ -692,6 +722,7 @@ function results(){
   const sub = `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (500 minus 20 for each of your ${G.chain.length-G.par} move${G.chain.length-G.par===1?'':'s'} over the fastest win of ${movesTxt(G.par)}).`) : '.') : '. Stump Hall of Chain next time for up to 500 bonus points.');
   $('main').innerHTML = `<div class="wrap"><div class="board result">
     <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div><span class="pill">${LV.name}</span><h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
+    ${G.mode==='daily'?nextHTML(sp, G.lv):''}
     ${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">Other sports</a></div>
     ${G.mode==='daily'?`<div class="stats"><div><b>${st.played}</b><span>Played</span></div><div><b>${st.wins}</b><span>Wins</span></div><div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.best==null?'—':st.best.toLocaleString()}</b><span>Best score</span></div></div>`:''}
     <h3>Fastest win</h3><div class="route" id="route"><p class="small">Working it out…</p></div>
@@ -700,7 +731,7 @@ function results(){
       return `<li><div class="q">${i+1}. Name a player who ${esc(D.label[s.ask])}. You said <b>${esc(D.P[G.chain[i].p][0])}</b>.</div><div class="a">${b.map(([v,q,n])=>`<span class="${v===100?'w':''}">${esc(D.P[q][0])}${v===100?' · instant win':` · ${n} comeback${n===1?'':'s'} left`}</span>`).join('')||'<span>No better answer</span>'}</div></li>`;}).join('') || '<li class="small">No answers this time.</li>'}</ul>
     ${G.mode==='daily'?lockHTML():''}
   </div></div>`;
-  bindShare();
+  bindShare(); bindNext();
   if ($('again')) $('again').onclick = ()=>{ isUnl() ? startFree(sp, G.lv) : null; };
   if ($('free')) $('free').onclick = ()=>{ if(isUnl()){ startFree(sp, G.lv); } else { const l=$('lock'); l&&l.scrollIntoView({behavior:'smooth',block:'center'}); } };
   bindLock();
