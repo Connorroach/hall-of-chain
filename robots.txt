@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hall-of-chain.vercel.app/sitemap.xml
