@@ -23,6 +23,8 @@ D = json.load(open(path)); cats = D['cats']
 D['players'] = [p for p in D['players'] if not str(p[1]).startswith('College')]
 col = {nn(c[1][len('went to '):]): i for i, c in enumerate(cats) if c[0] == 'col'}
 lab = {c[1][len('went to '):]: i for i, c in enumerate(cats) if c[0] == 'col'}
+from common import STATES
+hst = {c[1]: i for i, c in enumerate(cats) if c[0] == 'hstate'}
 r = pd.read_csv(src, low_memory=False)
 season = int(r.season.max()); r = r[r.season == season]
 seen = set(); add = 0
@@ -33,6 +35,10 @@ for x in r.itertuples():
     name = f'{fn} {ln}'
     cs = [lab[a] for a in ALIAS.get(x.team, []) if a in lab] or ([col[nn(x.team)]] if nn(x.team) in col else [])
     if not cs or (name, x.team) in seen: continue
+    st = getattr(x, 'home_state', None)  # hometown state (football rosters have it) also counts for "is from <state>"
+    if isinstance(st, str) and st in STATES and str(getattr(x, 'home_country', 'USA')) in ('USA', 'nan'):
+        h = hst.get(f'is from {STATES[st]} (hometown)')
+        if h is not None: cs = cs + [h]
     seen.add((name, x.team))
     pos = str(x.position) if isinstance(x.position, str) else ''
     D['players'].append([name, span, POS.get(pos, pos), 0, sorted(cs)]); add += 1
