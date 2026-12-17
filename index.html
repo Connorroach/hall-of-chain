@@ -586,6 +586,22 @@ function startFree(sp, lv){
 }
 // the answers of a finished game by name, so profiles can show them later even if the player list changes
 function namedAnswers(g){ const D = DATA[g.sp]; if (!D) return null; return (g.chain||[]).filter(s=>D.P[s.p] && D.label[s.c]!=null).map(s=>[D.P[s.p][0], D.label[s.c], ansPts(D, s.c)]); }
+// how niche an answer is: the share of players fitting that category who are better known (awards, stat seasons, long careers, notable flag)
+const FAMET = new Set(['stat','award','honor','allstar','hof','champ','mile','career','pick1','heis','pick','oneteam']);
+function fameOf(D){
+  if (D.fame) return D.fame;
+  return D.fame = D.P.map(p=>{ let a=0; for(const c of p[4]) if (FAMET.has(D.type[c])) a++; const y=String(p[1]||'').match(/\d{4}/g); return 4*a + .5*(y?(+y[y.length-1])-(+y[0])+1:1) + 6*(p[3]?1:0); });
+}
+function nicheAnswers(g){
+  const D = DATA[g.sp]; if (!D) return null; const F = fameOf(D);
+  if (!D.byLabel){ D.byLabel = new Map(D.label.map((l,i)=>[l,i])); D.byName = new Map(); D.P.forEach((p,i)=>{ const a=D.byName.get(p[0]); a?a.push(i):D.byName.set(p[0],[i]); }); }
+  const items = g.ans ? g.ans.map(a=>{ const c=D.byLabel.get(a[1]); const ids=D.byName.get(a[0])||[]; return [ids.find(i=>c!=null&&D.pc[i].has(c)), c]; })
+                      : (g.chain||[]).map(x=>[x.p, x.c]);
+  return items.filter(([p,c])=>p!=null && c!=null && D.P[p]).map(([p,c])=>{
+    const m = D.members[c]; let more = 0, tie = 0; for (const i of m){ if (F[i] > F[p]) more++; else if (F[i] === F[p] && i !== p) tie++; }
+    return [D.P[p][0], D.label[c], ansPts(D, c), Math.round(100*(more + tie/2)/Math.max(1, m.length-1)), m.length];
+  });
+}
 function save(){ if (G && G.mode==='daily'){ if (G.over && !G.ans) G.ans = namedAnswers(G); store.set(`daily:${G.sp}:${G.lv}:${todayKey()}`, G); } }
 
 function play(){
@@ -1166,7 +1182,7 @@ function remAt(g, i){
   for (let k=0;k<i;k++){ const p=g.chain[k].p; if(D.P[p][3]) for(const c of D.P[p][4]) rem[c]--; }
   return rem;
 }
-if (window.bkAccount) window.bkAccount.init({store, todayKey, SP, MODES, movesTxt, esc, route, answersOf: async g => g.ans || (await load(g.sp), namedAnswers(g))});
+if (window.bkAccount) window.bkAccount.init({store, todayKey, SP, MODES, movesTxt, esc, route, answersOf: async g => (await load(g.sp), nicheAnswers(g))});
 route();
 }
 </script>

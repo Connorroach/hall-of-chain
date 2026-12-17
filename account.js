@@ -167,7 +167,7 @@ body[data-s=hockey] .acct-b{color:#fff}
   async function page(main) {
     if (!on) { main.innerHTML = `<div class="wrap"><div class="board me"><h2>Profiles are coming soon</h2></div></div>`; return; }
     if (!session) {
-      main.innerHTML = `<div class="wrap"><div class="board me"><span class="pill">Profile</span><h2 style="margin-top:8px">Create a free account to get your profile</h2><p>Your profile keeps your best scores, times played, best answers and days-in-a-row streak for every sport, on any device.</p>
+      main.innerHTML = `<div class="wrap"><div class="board me"><span class="pill">Profile</span><h2 style="margin-top:8px">Create a free account to get your profile</h2><p>Your profile keeps your best scores, times played, nichest answers and days-in-a-row streak for every sport, on any device.</p>
         <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="me-up">Create free account</button><button class="btn ghost" id="me-in">Sign in</button></div></div></div>`;
       $('me-up').onclick = () => modal('up'); $('me-in').onclick = () => modal('in'); return;
     }
@@ -200,13 +200,13 @@ body[data-s=hockey] .acct-b{color:#fff}
       el.innerHTML = `<div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${best.toLocaleString()}</b><span>Best score</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
         <h3>Best scores</h3><table><tr><th>Difficulty</th><th class="n">Played</th><th class="n">Wins</th><th class="n">Best</th></tr>${Object.keys(M).map(l => { const x = rs.filter(r => r.level === l); return `<tr><td>${esc(M[l].name)}</td><td class="n">${x.length}</td><td class="n">${x.filter(r => r.won).length}</td><td class="n">${x.length ? Math.max(...x.map(r => r.points)).toLocaleString() : '—'}</td></tr>`; }).join('')}</table>
         <p class="small" style="margin:6px 0 0">${wins} win${wins === 1 ? '' : 's'} in ${rs.length} game${rs.length === 1 ? '' : 's'}</p>
-        <h3>Best answers</h3><div id="bestans"><p class="small">Loading…</p></div>
+        <h3>Nichest answers</h3><p class="small" style="margin:-4px 0 8px">Your deepest cuts: the least-known players you named, compared with everyone who fit that category.</p><div id="bestans"><p class="small">Loading…</p></div>
         <h3>Recent games</h3><table><tr><th>Date</th><th>Difficulty</th><th>Result</th><th class="n">Points</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${esc(M[r.level] ? M[r.level].name : r.level)}</td><td>${r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`;
       const all = [];
-      for (const r of rs) { if (!r.game) continue; let a = null; try { a = await A.answersOf(r.game); } catch (e) {} (a || []).forEach(x => all.push({ n: x[0], c: x[1], p: x[2], day: r.day, lv: r.level })); }
+      for (const r of rs) { if (!r.game) continue; let a = null; try { a = await A.answersOf(r.game); } catch (e) {} (a || []).forEach(x => { if (x[4] >= 5) all.push({ n: x[0], c: x[1], p: x[2], q: x[3], m: x[4], day: r.day, lv: r.level }); }); }
       if (cur !== sp || !$('bestans')) return;
-      const seen = new Set(), top = all.sort((a, b) => b.p - a.p || (a.day < b.day ? 1 : -1)).filter(x => { const k = x.n + '|' + x.c; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
-      $('bestans').innerHTML = top.length ? `<table>${top.map(x => `<tr><td><b>${esc(x.n)}</b><div class="small">Name a player who ${esc(x.c)}</div></td><td class="n"><span class="w">+${x.p}</span><div class="small">${fmt(x.day)}</div></td></tr>`).join('')}</table>` : '<p class="small">Your toughest answers will show up here.</p>';
+      const seen = new Set(), top = all.sort((a, b) => b.q - a.q || b.m - a.m || (a.day < b.day ? 1 : -1)).filter(x => { const k = x.n + '|' + x.c; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+      $('bestans').innerHTML = top.length ? `<table>${top.map(x => `<tr><td><b>${esc(x.n)}</b><div class="small">Name a player who ${esc(x.c)}</div></td><td class="n"><span class="w">Deeper than ${x.q}%</span><div class="small">of ${x.m.toLocaleString()} who fit · ${fmt(x.day)}</div></td></tr>`).join('')}</table>` : '<p class="small">Your deepest cuts will show up here.</p>';
     };
     main.querySelectorAll('.sptabs button').forEach(b => b.onclick = () => show(b.dataset.sp));
     show(SPORTS.includes(cur) ? cur : first);
