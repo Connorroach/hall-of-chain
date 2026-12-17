@@ -285,7 +285,7 @@ function ensurePar(g){
 const movesTxt = n => `${n} move${n===1?'':'s'}`;
 const MODES = {
   // order: groups of difficulty tiers the computer asks from, first group first. cap: how many facts it knows about any one player.
-  rookie:{name:'Rookie',order:[[1],[2],[3],[4]],cap:6,min:6,mult:1,pick:'any',desc:'Friendly questions: teams, positions, titles, numbers, colleges. Hall of Chain only knows a few things about each player, so you can stump it fast. You also see how many players fit.'},
+  rookie:{name:'Rookie',order:[[1],[2],[3],[4]],cap:6,min:6,by:{football:{min:3}},mult:1,pick:'any',desc:'Friendly questions: teams, positions, titles, numbers, colleges. Hall of Chain only knows a few things about each player, so you can stump it fast. You also see how many players fit.'},
   veteran:{name:'Veteran',order:[[2,3],[1],[4]],cap:7,min:4,mult:1.5,pick:'any',desc:'Mixes in the niche and fun stuff: stat seasons, awards, birthplaces, rivals, transfers, dads in the league, food in the name. Hard to stump, but doable.'},
   allpro:{name:'All-Pro',order:[[3,4],[2],[5],[1]],cap:8,min:3,mult:2,pick:'rare',desc:'Goes straight to hard, rare questions. It knows a lot, but not everything, so a sharp chain can stump it.'},
   hof:{name:'Hall of Fame',order:[[3,4],[2],[5],[1]],cap:12,adapt:[16,14,12,11,10,9,8],maxPar:35,min:2,mult:3,pick:'rare',desc:'The hardest, rarest questions first, and Hall of Chain knows everything we know. Stumping it takes real ball knowledge.'}
@@ -293,7 +293,7 @@ const MODES = {
 const rankOf = t => { const i = LV.order.findIndex(g=>g.includes(t)); return i<0 ? 99 : i; };
 let LV = MODES.veteran;
 // a game's mode settings; Hall of Fame tunes how much the computer knows per puzzle so every puzzle can be won
-const lvFor = g => { const m = MODES[g.lv] || MODES.hof; return g.cap != null && g.cap !== m.cap ? {...m, cap: g.cap} : m; };
+const lvFor = g => { let m = MODES[g.lv] || MODES.hof; if (m.by && m.by[g.sp]) m = {...m, ...m.by[g.sp]}; return g.cap != null && g.cap !== m.cap ? {...m, cap: g.cap} : m; };  // by: per-sport tuning
 const setG = g => { G = g; LV = lvFor(g); return g; };
 const PAY_URL = ''; // paste a Stripe Payment Link here to switch on the $5 unlock
 const LAUNCH = Date.UTC(2026,11,16);
@@ -332,7 +332,7 @@ async function load(sp, onp){
 // what the computer knows about a player in this mode (fixed per player, so used categories count against the cap)
 const KN = {};
 function known(D, p){
-  const key = LV.name+'|'+LV.cap+'|'+D.C, k = KN[key] || (KN[key] = new Map());
+  const KD = D.KN || (D.KN = {}), key = LV.name+'|'+LV.cap+'|'+LV.min+'|'+LV.order, k = KD[key] || (KD[key] = new Map());  // per sport, so two sports never share a cache
   let v = k.get(p); if (v) return v;
   v = D.P[p][4].filter(c=>rankOf(TIER[D.type[c]])<99 && D.ncount[c]>=LV.min);
   v.sort((a,b)=>rankOf(TIER[D.type[a]])-rankOf(TIER[D.type[b]]) || D.ncount[b]-D.ncount[a] || a-b);
@@ -386,7 +386,7 @@ function startCat(D, seed, day, lv){
 function newGame(sp, mode, lv){
   const D = DATA[sp];
   const seed = mode==='daily' ? hash(sp+todayKey()) : (Math.random()*4e9)>>>0;
-  LV = MODES[lv];
+  LV = lvFor({sp, lv});
   const g = {sp, mode, lv, seed, day: dayNo(), start:0, ask:0, chain:[],  misses:[], score:0, over:false, won:false, from:null};
   g.start = g.ask = startCat(D, seed, mode==='daily' ? g.day : null, lv);
   if (mode !== 'daily') { const today = startCat(D, 0, g.day, lv); for (let k=1; g.start===today && k<50; k++) g.start = g.ask = startCat(D, seed+k, null, lv); }
