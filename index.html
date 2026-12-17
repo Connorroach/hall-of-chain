@@ -240,9 +240,9 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <script>
 {
 const SP = {
-  football:{name:'Football',lg:'NFL',file:'data/football.json',size:3362330,em:'\u{1F3C8}',ball:'football',
+  football:{name:'Football',lg:'NFL',file:'data/football.json',size:4553604,em:'\u{1F3C8}',ball:'football',
     blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
-  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:589911,em:'\u{1F3C0}',ball:'basketball',
+  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:728040,em:'\u{1F3C0}',ball:'basketball',
     blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
   baseball:{name:'Baseball',lg:'MLB',file:'data/baseball.json',size:2847063,em:'⚾',ball:'baseball',
     blurb:'Every MLB player since 1871, through the 2026 rookies: teams, managers, awards, stats, birthplaces.'},
@@ -1217,7 +1217,7 @@ function lev(a, b, max){   // edit distance (with swaps), stops early once it pa
 }
 const allow = len => len<=3 ? 0 : len<=5 ? 1 : 2;
 function findPlayers(D, t){
-  const yrs=i=>{const s=String(D.P[i][1]);return +s.slice(-4)-+s.slice(0,4)};
+  const yrs=i=>{const s=String(D.P[i][1]), m=s.match(/\d{4}/g); return m && !s.startsWith('College') ? +m[m.length-1]-+m[0] : -1};  // current college players sort last
   const pop=(i,j)=>(D.P[j][3]-D.P[i][3])||(yrs(j)-yrs(i));
   const a=[],b=[],c=[];
   for (let i=0;i<D.nm.length;i++){const n=D.nm[i]; if(!n.includes(t))continue; if(n.startsWith(t))a.push(i); else if(n.includes(' '+t))b.push(i); else c.push(i); if(a.length>40)break;}

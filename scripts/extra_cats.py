@@ -40,6 +40,7 @@ def main(path):
         m = re.findall(r'\d{4}', s or ''); return (int(m[0]), int(m[-1])) if m else None
     dec = defaultdict(list)
     for i, p in enumerate(P):
+        if str(p[1]).startswith('College'): continue  # current college players only count for college questions
         y = yrs(p[1])
         if y:
             for dd in range(y[0] // 10 * 10, y[1] // 10 * 10 + 1, 10): dec[dd].append(i)
