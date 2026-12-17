@@ -64,6 +64,7 @@ main{min-height:calc(100vh - 60px)}
 /* ---------- home ---------- */
 .home{background:#0d120e}
 .hero{text-align:center;padding:clamp(28px,6vw,64px) 16px 8px}
+.hero.howto{padding:clamp(20px,4vw,40px) 16px 8px}
 .hero h1{font:800 clamp(44px,9vw,96px)/.95 'Saira Condensed',Impact,sans-serif;margin:0;text-transform:none}
 .hero h1 b{color:#ff6a13}
 .hero p{max-width:40em;margin:14px auto 0;color:#c9d3cb;font-size:17px}
@@ -77,6 +78,7 @@ main{min-height:calc(100vh - 60px)}
 .sports .tile{justify-content:flex-start;min-height:0;padding:0 0 16px;background:#111813;border:1px solid rgba(255,255,255,.1)}
 .sports .tile svg.art{position:relative;inset:auto;flex:none;height:170px;width:100%}
 .sports .tile h2{padding:14px 16px 0;color:#fff}
+.sports .tile[href="#basketball"] h2{font-size:clamp(18px,2.3vw,28px)}
 .sports .tile p{padding:0 16px;color:#d6ded8;font-size:14px;line-height:1.45;opacity:1}
 .sports .tile .st{margin:12px 16px 0;background:rgba(255,255,255,.1);color:#fff}
 @media(max-width:560px){.sports .tile svg.art{height:120px}.sports .tile h2{font-size:24px!important}.sports .tile[href="#basketball"] h2{font-size:clamp(13px,4vw,18px)!important}.sports .tile p{font-size:13px}}
@@ -474,10 +476,12 @@ function home(){
   const res = Object.keys(SP).map(sp=>{const done=Object.keys(MODES).filter(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over).map(l=>MODES[l].name);return done.length===Object.keys(MODES).length?(isUnl()?'All 4 played today':'All 4 played today · come back at midnight'):done.length?`Played today: ${done.join(', ')}`:'Today’s puzzle is live'});
   $('main').innerHTML = `<div class="home"><div class="wrap">
     <div class="hero"><svg class="mark" aria-hidden="true"><use href="#hocmark"/></svg><h1 class="wm" style="justify-content:center"><span>Hall</span><i>of</i><span class="gold">Chain</span></h1>
+    </div>
+    <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile${(allDone(k)||gated(k))&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${(allDone(k)||gated(k))&&!isUnl()?`<span class="tlock" title="${gated(k)?'Share with a friend to unlock':'All four of today’s puzzles played'}">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Roboto Slab'",hockey:"'Barlow Condensed'"})[k]},sans-serif">${s.name}</h2><span class="st">${gated(k)?'Share With a Friend to Unlock':res[i]}</span></a>`).join('')}</div>
+    <div class="hero howto">
       <p>Name a player. Hall of Chain fires back with something about them. Name someone else who fits. Keep going until Hall of Chain runs out of things to say.</p>
       <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>Hall of Chain counters</b><span>Say Steph Curry, and it fires back: “Name someone who wore #30”, “went to Davidson”, “played for the Warriors”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump Hall of Chain in as few moves as you can.</span></div></div>
     </div>
-    <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile${(allDone(k)||gated(k))&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${(allDone(k)||gated(k))&&!isUnl()?`<span class="tlock" title="${gated(k)?'Share with a friend to unlock':'All four of today’s puzzles played'}">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Roboto Slab'",hockey:"'Barlow Condensed'"})[k]},sans-serif">${s.name}</h2><span class="st">${gated(k)?'Share With a Friend to Unlock':res[i]}</span></a>`).join('')}</div>
   </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters.</footer></div>`;
 }
 
