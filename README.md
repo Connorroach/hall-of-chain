@@ -1,6 +1,6 @@
 # Hall of Chain
 
-Daily sports chain trivia for football, basketball, baseball and hockey. Name a player, the computer names something about them, name someone else who fits, and keep going until the computer runs out of things to ask.
+Daily sports chain trivia for football, basketball, baseball and hockey. Name a player, Hall of Chain names something about them, name someone else who fits, and keep going until Hall of Chain runs out of things to ask.
 
 ## What's here
 - `index.html`: the whole game (HTML, CSS and JavaScript in one file)

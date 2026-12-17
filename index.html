@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hall of Chain | Daily Sports Trivia Chain Game (NFL, NBA, MLB, NHL)</title>
-<meta name="description" content="Hall of Chain is a free daily sports trivia game. Name a player, the computer names something about them, and you keep the chain going. Football, basketball, baseball and hockey, four difficulties, multiplayer.">
+<meta name="description" content="Hall of Chain is a free daily sports trivia game. Name a player, Hall of Chain names something about them, and you keep the chain going. Football, basketball, baseball and hockey, four difficulties, multiplayer.">
 <link rel="canonical" href="https://hall-of-chain.vercel.app/">
 <meta name="theme-color" content="#101611">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -14,16 +14,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hall of Chain">
 <meta property="og:title" content="Hall of Chain: the daily sports chain game">
-<meta property="og:description" content="Name a player. The computer counters. Keep the chain going. Think you can beat me? First you got to beat the computer.">
+<meta property="og:description" content="Name a player. Hall of Chain counters. Keep the chain going. Think you can beat me? First you got to beat Hall of Chain.">
 <meta property="og:url" content="https://hall-of-chain.vercel.app/">
 <meta property="og:image" content="https://hall-of-chain.vercel.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hall of Chain: the daily sports chain game">
-<meta name="twitter:description" content="Name a player. The computer counters. Keep the chain going.">
+<meta name="twitter:description" content="Name a player. Hall of Chain counters. Keep the chain going.">
 <meta name="twitter:image" content="https://hall-of-chain.vercel.app/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Hall of Chain","alternateName":["Hall of Chains","HallOfChain"],"url":"https://hall-of-chain.vercel.app/"},{"@type":"VideoGame","name":"Hall of Chain","url":"https://hall-of-chain.vercel.app/","description":"A free daily sports trivia chain game for NFL, NBA, MLB and NHL fans.","genre":["Trivia","Sports","Puzzle"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","image":"https://hall-of-chain.vercel.app/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
-<meta name="claude:search" content="Hall of Chain is a daily sports chain game for football, basketball, baseball and hockey fans. You name a real player, the computer answers with something about that player, like a team, jersey number or college, and you must name another player who fits; categories can't repeat and you win by making the computer run out. Each sport has its own look: turf, hardwood, ballpark and ice, with a fewest-moves score, a daily puzzle, best answers and an unlimited mode.">
+<meta name="claude:search" content="Hall of Chain is a daily sports chain game for football, basketball, baseball and hockey fans. You name a real player, Hall of Chain answers with something about that player, like a team, jersey number or college, and you must name another player who fits; categories can't repeat and you win by making Hall of Chain run out. Each sport has its own look: turf, hardwood, ballpark and ice, with a fewest-moves score, a daily puzzle, best answers and an unlimited mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Bebas+Neue&family=Saira+Condensed:wght@700;800&family=Bungee&family=Alfa+Slab+One&family=Russo+One&display=swap" rel="stylesheet">
 <style>
@@ -199,7 +199,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hocmark" viewBox="0 0 64 64"><defs><linearGradient id="hocg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#f2b705"/><stop offset="1" stop-color="#a86b00"/></linearGradient><clipPath id="hocc"><rect x="30" y="16" width="14" height="15"/></clipPath></defs><circle cx="32" cy="32" r="29.5" fill="#0d0d0d" stroke="url(#hocg)" stroke-width="3"/><g transform="rotate(-40 32 32)" fill="none"><rect x="8" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="8" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/><rect x="26" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="26" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/><g clip-path="url(#hocc)"><rect x="8" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="8" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/></g></g></symbol></svg>
 <header class="top"><a class="logo" href="#" aria-label="Hall of Chain home"><svg aria-hidden="true"><use href="#hocmark"/></svg><span class="wm"><span>Hall</span><i>of</i><span class="gold">Chain</span></span></a>
 <nav id="nav"><a href="#football">Football</a><a href="#basketball">Basketball</a><a href="#baseball">Baseball</a><a href="#hockey">Hockey</a></nav><span id="acct"></span></header>
-<main id="main"><div class="loading"><h1>Hall of Chain</h1><p>The daily sports trivia chain game for football, basketball, baseball and hockey fans. Name a player, the computer names something about them, and you name another player who fits. Stump the computer to win.</p>Loading…</div></main>
+<main id="main"><div class="loading"><h1>Hall of Chain</h1><p>The daily sports trivia chain game for football, basketball, baseball and hockey fans. Name a player, Hall of Chain names something about them, and you name another player who fits. Stump Hall of Chain to win.</p>Loading…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="account.js"></script>
@@ -251,10 +251,10 @@ function ensurePar(g){
 const movesTxt = n => `${n} move${n===1?'':'s'}`;
 const MODES = {
   // order: groups of difficulty tiers the computer asks from, first group first. cap: how many facts it knows about any one player.
-  rookie:{name:'Rookie',order:[[1],[2]],cap:5,min:8,mult:1,pick:'any',desc:'Friendly questions: teams, positions, titles, numbers, colleges. The computer only knows a few things about each player, so you can stump it fast. You also see how many players fit.'},
+  rookie:{name:'Rookie',order:[[1],[2]],cap:5,min:8,mult:1,pick:'any',desc:'Friendly questions: teams, positions, titles, numbers, colleges. Hall of Chain only knows a few things about each player, so you can stump it fast. You also see how many players fit.'},
   veteran:{name:'Veteran',order:[[2,3],[1],[4]],cap:7,min:4,mult:1.5,pick:'any',desc:'Mixes in the niche and fun stuff: stat seasons, awards, birthplaces, rivals, transfers, dads in the league, food in the name. Hard to stump, but doable.'},
   allpro:{name:'All-Pro',order:[[3,4],[2],[5],[1]],cap:8,min:3,mult:2,pick:'rare',desc:'Goes straight to hard, rare questions. It knows a lot, but not everything, so a sharp chain can stump it.'},
-  hof:{name:'Hall of Fame',order:[[3,4],[2],[5],[1]],cap:12,adapt:[16,14,12,11,10,9,8],maxPar:35,min:2,mult:3,pick:'rare',desc:'The hardest, rarest questions first, and the computer knows everything we know. Stumping it takes real ball knowledge.'}
+  hof:{name:'Hall of Fame',order:[[3,4],[2],[5],[1]],cap:12,adapt:[16,14,12,11,10,9,8],maxPar:35,min:2,mult:3,pick:'rare',desc:'The hardest, rarest questions first, and Hall of Chain knows everything we know. Stumping it takes real ball knowledge.'}
 };
 const rankOf = t => { const i = LV.order.findIndex(g=>g.includes(t)); return i<0 ? 99 : i; };
 let LV = MODES.veteran;
@@ -400,8 +400,8 @@ function home(){
   const res = Object.keys(SP).map(sp=>{const done=Object.keys(MODES).filter(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over).map(l=>MODES[l].name);return done.length===Object.keys(MODES).length?(isUnl()?'All 4 played today':'All 4 played today · come back at midnight'):done.length?`Played today: ${done.join(', ')}`:'Today’s puzzle is live'});
   $('main').innerHTML = `<div class="home"><div class="wrap">
     <div class="hero"><svg class="mark" aria-hidden="true"><use href="#hocmark"/></svg><h1 class="wm" style="justify-content:center"><span>Hall</span><i>of</i><span class="gold">Chain</span></h1>
-      <p>Name a player. The computer fires back with something about them. Name someone else who fits. Keep going until the computer runs out of things to say.</p>
-      <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>The computer counters</b><span>“Name someone who wore #11”, “went to Michigan”, “played for the Browns”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump the computer in as few moves as you can.</span></div></div>
+      <p>Name a player. Hall of Chain fires back with something about them. Name someone else who fits. Keep going until Hall of Chain runs out of things to say.</p>
+      <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>Hall of Chain counters</b><span>“Name someone who wore #11”, “went to Michigan”, “played for the Browns”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump Hall of Chain in as few moves as you can.</span></div></div>
     </div>
     <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile${allDone(k)&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${allDone(k)&&!isUnl()?`<span class="tlock" title="All four of today’s puzzles played">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Alfa Slab One'",hockey:"'Russo One'"})[k]},sans-serif">${s.name}</h2><p>${s.blurb}</p><span class="st">${res[i]}</span></a>`).join('')}</div>
   </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters.</footer></div>`;
@@ -424,10 +424,10 @@ function intro(sp, lv){
   $('main').innerHTML = `<div class="wrap"><div class="board intro">
     <span class="pill">${SP[sp].lg} · Daily #${g.day+1}</span>
     <h2 style="margin-top:12px">Today’s opener: name a player who <em style="font-style:normal;color:var(--acc)">${esc(D.label[g.start])}</em></h2>
-    <p>Then the computer picks something about your player and you name someone else who fits. Every category can only be used once. Stump the computer in as few moves as you can.</p>
+    <p>Then Hall of Chain picks something about your player and you name someone else who fits. Every category can only be used once. Stump Hall of Chain in as few moves as you can.</p>
     <div class="modes" role="radiogroup" aria-label="Difficulty">${Object.entries(MODES).map(([k,m])=>`<button role="radio" aria-checked="${k===lv}" class="mode-b${k===lv?' on':''}" data-l="${k}"><b>${m.name}</b><span>${st(k)}</span></button>`).join('')}</div>
     <p class="mdesc">${M.desc}</p>
-    <div class="rules"><div><b>Points for every answer</b>Easy categories are worth 10, the hardest 100. The longer your chain, the more you score</div><div><b>+500 bonus</b>for stumping the computer in the fewest possible moves, minus 20 for every extra move. <span id="parnote">Working out today’s fastest win…</span></div><div><b>20 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
+    <div class="rules"><div><b>Points for every answer</b>Easy categories are worth 10, the hardest 100. The longer your chain, the more you score</div><div><b>+500 bonus</b>for stumping Hall of Chain in the fewest possible moves, minus 20 for every extra move. <span id="parnote">Working out today’s fastest win…</span></div><div><b>20 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
     <div class="row"><button class="btn big" id="go">${saved&&saved.over?'See today’s result':saved&&saved.chain&&saved.chain.length?'Resume today’s game':'Start today’s game'}</button><button class="btn ghost" id="free">Unlimited ${M.name}</button><button class="btn ghost" id="mpb">Multiplayer</button></div>
     ${lockHTML()}
   </div></div>`;
@@ -487,9 +487,9 @@ function play(){
     <div class="board">
       <div class="meta"><span class="mode">${G.mode==='daily'?`${lg} Daily #${G.day+1}`:`${lg} Unlimited`} · ${LV.name}</span>
         <div class="score"><div><b>${pointsFor(G).toLocaleString()}</b><small>Points</small></div><div><b>${G.chain.length}</b><small>Moves</small></div>${G.par?`<div><b>${G.par}</b><small>Fastest win</small></div>`:''}</div></div>
-      <p class="ask">${prev?`The computer looked at ${esc(D.P[prev.p][0])} and says:`:'Your opener:'}</p>
+      <p class="ask">${prev?`Hall of Chain looked at ${esc(D.P[prev.p][0])} and says:`:'Your opener:'}</p>
       <h2 class="cat">Name a player who <em>${esc(D.label[S.ask])}</em></h2>
-      ${prev?(prev.t===0?`<span class="tier">Fresh category</span><p class="because">We don’t know enough about ${esc(D.P[prev.p][0])} to count that as a stump, so the computer gets a fresh category.</p>`:`<span class="tier">${TNAME[TIER[D.type[S.ask]]]} · ${ansPts(D,S.ask)} pts</span>`):`<span class="tier">${ansPts(D,S.ask)} pts</span>`}
+      ${prev?(prev.t===0?`<span class="tier">Fresh category</span><p class="because">We don’t know enough about ${esc(D.P[prev.p][0])} to count that as a stump, so Hall of Chain gets a fresh category.</p>`:`<span class="tier">${TNAME[TIER[D.type[S.ask]]]} · ${ansPts(D,S.ask)} pts</span>`):`<span class="tier">${ansPts(D,S.ask)} pts</span>`}
       ${G.lv==='rookie'?`<p class="because">${D.members[S.ask].filter(x=>D.P[x][3]&&!S.usedP.has(x)).length} well-known players in our records fit.</p>`:''}
       <div class="field"><input id="q" placeholder="Start typing a player’s name" autocomplete="off" spellcheck="false" aria-label="Player name" aria-autocomplete="list" aria-controls="sug"><div class="sug" id="sug" role="listbox"></div></div>
       <div class="clock" id="clock"><b id="cbar"></b></div><div class="secs" id="secs" aria-live="off"></div>
@@ -543,11 +543,11 @@ function answer(p){
   const step = {p, c:S.ask, pts:0};
   if (!o.length && !rich(D,p)){ step.t = 0; G.chain.push(step); G.score = scoreOf(G); save(); return play(); }
   if (!o.length){ step.t = 9; G.chain.push(step); G.won = true; G.over = true; save(); stopClock(); const g0 = G;
-    const m=$('msg'); if(m){ m.className='msg good'; m.textContent='You stumped the computer! Scoring…'; }
+    const m=$('msg'); if(m){ m.className='msg good'; m.textContent='You stumped Hall of Chain! Scoring…'; }
     return ensurePar(g0).then(()=>{ if (g0.par && g0.chain.length < g0.par){ g0.par = g0.chain.length; } g0.pts = pointsFor(g0); g0.score = scoreOf(g0); if (G===g0){ save(); results(); } }); }
   step.t = minTier(D,o); step.n = o.length;
   G.chain.push(step); G.score = scoreOf(G); save(); play();
-  const m=$('msg'); m.className='msg good'; m.textContent=`+${ansPts(D,step.c)} points. The computer has ${o.length} thing${o.length===1?'':'s'} left to ask about ${D.P[p][0]}.`;
+  const m=$('msg'); m.className='msg good'; m.textContent=`+${ansPts(D,step.c)} points. Hall of Chain has ${o.length} thing${o.length===1?'':'s'} left to ask about ${D.P[p][0]}.`;
 }
 function miss(text){
   G.misses.push(1); save();
@@ -661,9 +661,9 @@ function results(){
   const D = DATA[G.sp], sp=G.sp, lg=SP[sp].lg; LV = lvFor(G); S = derive(G);
   const st = stats(sp, G.lv);
   { const p0 = pointsFor(G); if (G.pts !== p0){ G.pts = p0; G.score = scoreOf(G); save(); } }
-  const head = G.won ? `You beat the computer in ${movesTxt(G.chain.length)}!` : G.timeout ? 'Time\u2019s up. The computer survived.' : 'The computer survived.';
+  const head = G.won ? `You beat Hall of Chain in ${movesTxt(G.chain.length)}!` : G.timeout ? 'Time\u2019s up. Hall of Chain survived.' : 'Hall of Chain survived.';
   const ap = answerPts(G), wb = winBonus(G);
-  const sub = `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (500 minus 20 for each of your ${G.chain.length-G.par} move${G.chain.length-G.par===1?'':'s'} over the fastest win of ${movesTxt(G.par)}).`) : '.') : '. Stump the computer next time for up to 500 bonus points.');
+  const sub = `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (500 minus 20 for each of your ${G.chain.length-G.par} move${G.chain.length-G.par===1?'':'s'} over the fastest win of ${movesTxt(G.par)}).`) : '.') : '. Stump Hall of Chain next time for up to 500 bonus points.');
   $('main').innerHTML = `<div class="wrap"><div class="board result">
     <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div><span class="pill">${LV.name}</span><h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
     ${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">Other sports</a></div>
@@ -682,7 +682,7 @@ function results(){
     const el=$('route'); if(!el) return;
     ensurePar(G).then(r=>{ const el=$('route'); if(!el) return;
       if (!r.n){ el.innerHTML = '<p class="small">We couldn’t find a guaranteed win in this puzzle.</p>'; return; }
-      el.innerHTML = r.path.map(([a,q],i)=>`<div><b>${i+1}</b><span>Name a player who ${esc(D.label[a])}: <strong>${esc(D.P[q][0])}</strong>${i===r.path.length-1?'. The computer has nothing left to ask. Win.':''}</span></div>`).join('');
+      el.innerHTML = r.path.map(([a,q],i)=>`<div><b>${i+1}</b><span>Name a player who ${esc(D.label[a])}: <strong>${esc(D.P[q][0])}</strong>${i===r.path.length-1?'. Hall of Chain has nothing left to ask. Win.':''}</span></div>`).join('');
     });
   }, 30);
   if (G.mode==='daily') (window.bkAccount ? window.bkAccount.gameDone(G) : postScore()).then(vals=>{
@@ -697,7 +697,7 @@ function results(){
 // ---------- share card ----------
 const SHARE_URL = /claude\.ai|claudeusercontent/.test(location.host) ? 'https://claude.ai/artifact/9iJyH5UrwG1aUEiWGdj2Pp' : location.origin + '/';
 const MARK_URI = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22hocg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff6c2%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23f2b705%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a86b00%22/%3E%3C/linearGradient%3E%3CclipPath%20id%3D%22hocc%22%3E%3Crect%20x%3D%2230%22%20y%3D%2216%22%20width%3D%2214%22%20height%3D%2215%22/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229.5%22%20fill%3D%22%230d0d0d%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%223%22/%3E%3Cg%20transform%3D%22rotate%28-40%2032%2032%29%22%20fill%3D%22none%22%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22%230d0d0d%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%225.5%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22%230d0d0d%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%225.5%22/%3E%3Cg%20clip-path%3D%22url%28%23hocc%29%22%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22%230d0d0d%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%225.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E';
-const TAGLINE = 'Think you can beat me? First you got to beat the computer.';
+const TAGLINE = 'Think you can beat me? First you got to beat Hall of Chain.';
 const CARD = {
   football:{a:'#0b2a14',b:'#1f6b34',stripe:'rgba(255,255,255,.07)',acc:'#ff6a13',acc2:'#ffd23f',ink:'#ffffff',font:"'Saira Condensed'"},
   basketball:{a:'#2a1a0c',b:'#c98b4f',stripe:'rgba(0,0,0,.08)',acc:'#ff7a1a',acc2:'#ffe08a',ink:'#ffffff',font:'Bungee'},
@@ -710,7 +710,7 @@ function shareText(){
   const lg = SP[G.sp].lg, em = TILE_EMOJI;
   const tiles = G.chain.map(s=>em[tileOf(s)]).join('');
   return `${SP[G.sp].em} HALL OF CHAIN · ${lg} ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):''}\n`+
-    `${G.won?`🏆 ${(G.pts||0).toLocaleString()} pts · beat the computer in ${movesTxt(G.chain.length)}${G.par?` (fastest possible: ${G.par})`:''}`:`😤 ${(G.pts||0).toLocaleString()} pts · the computer survived my ${G.chain.length}-move chain`}\n${tiles}${G.timeout?' ⏱️':''}\n\n${TAGLINE}\n${SHARE_URL}`;
+    `${G.won?`🏆 ${(G.pts||0).toLocaleString()} pts · beat Hall of Chain in ${movesTxt(G.chain.length)}${G.par?` (fastest possible: ${G.par})`:''}`:`😤 ${(G.pts||0).toLocaleString()} pts · Hall of Chain survived my ${G.chain.length}-move chain`}\n${tiles}${G.timeout?' ⏱️':''}\n\n${TAGLINE}\n${SHARE_URL}`;
 }
 async function drawCard(){
   const T = CARD[G.sp], W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -727,7 +727,7 @@ async function drawCard(){
   x.textAlign = 'center'; x.fillStyle = T.acc2; x.font = F(300); x.fillText((G.pts||0).toLocaleString(), W/2, 560);
   x.font = '800 40px Inter, sans-serif'; x.fillStyle = T.ink; x.fillText('POINTS', W/2, 625);
   // badge
-  const badge = G.won ? `BEAT IT IN ${G.chain.length} MOVE${G.chain.length===1?'':'S'}` : 'THE COMPUTER SURVIVED';
+  const badge = G.won ? `BEAT IT IN ${G.chain.length} MOVE${G.chain.length===1?'':'S'}` : 'HALL OF CHAIN SURVIVED';
   x.font = F(56); const bw = x.measureText(badge).width + 80;
   x.fillStyle = T.acc; roundRect(x, (W-bw)/2, 670, bw, 92, 46); x.fill();
   x.fillStyle = '#fff'; x.fillText(badge, W/2, 735);
@@ -741,7 +741,7 @@ async function drawCard(){
   // tagline
   const ty = startY + rowsN*(sz+gap) + 90;
   x.fillStyle = T.ink; x.font = F(70); x.fillText('Think you can beat me?', W/2, Math.max(ty, 1100));
-  x.font = '600 40px Inter, sans-serif'; x.fillStyle = T.acc2; x.fillText('First you got to beat the computer.', W/2, Math.max(ty, 1100) + 64);
+  x.font = '600 40px Inter, sans-serif'; x.fillStyle = T.acc2; x.fillText('First you got to beat Hall of Chain.', W/2, Math.max(ty, 1100) + 64);
   x.font = '600 28px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText(new Date().toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}), W/2, H-60);
   return await new Promise(r => c.toBlob(r, 'image/png'));
 }
@@ -755,7 +755,7 @@ function shareHTML(){
     <a class="btn ghost" id="shFb" target="_blank" rel="noopener">Facebook</a>
     <button class="btn ghost" id="shSave">Save image</button>
     <button class="btn ghost" id="shCopy">Copy</button></div>
-    <p class="small tilekey">Your answers in your share: 🥱 easy for the computer · 👀 getting close · 🤯 almost stumped it · 🏆 stumped it</p>
+    <p class="small tilekey">Your answers in your share: 🥱 easy for Hall of Chain · 👀 getting close · 🤯 almost stumped it · 🏆 stumped it</p>
     <div id="copied" class="small" role="status"></div></div>`;
 }
 async function bindShare(){
@@ -823,7 +823,7 @@ function mpLobby(sp, msg){
   $('main').innerHTML = `<div class="wrap"><div class="board intro mp">
     <span class="pill">${SP[sp].lg} · Multiplayer</span>
     <h2 style="margin-top:12px">Play your friends</h2>
-    <p>Take turns. Name a player who fits, then pick something about your player for the next person. The computer is the referee: your player has to really fit, and no player or category can be used twice. Can’t name someone in 20 seconds? You’re out. Last one standing wins.</p>
+    <p>Take turns. Name a player who fits, then pick something about your player for the next person. Hall of Chain is the referee: your player has to really fit, and no player or category can be used twice. Can’t name someone in 20 seconds? You’re out. Last one standing wins.</p>
     <label class="lbl" for="mpn">Your name</label>
     <div class="field"><input id="mpn" maxlength="16" placeholder="What should we call you?" value="${esc(nm)}" autocomplete="nickname"></div>
     <div class="row"><button class="btn big" id="mpNew">Create a room</button></div>
@@ -904,7 +904,7 @@ function mpApply(peer, mv){   // host only: referee one move
   if (st.sg==='n' && mv.k==='name'){
     const q = mv.v|0; if (!(q>=0 && q<D.P.length) || st.up.includes(q) || !D.pc[q].has(st.ask)) return;
     st.up.push(q); st.cur = q; st.ch.push([st.tn, q, st.ask]); st.ev = '';
-    if (!mpPickable(D, st, q).length){ const c = mpFresh(D, st); st.uc.push(c); st.ask = c; st.ev = `Nothing left to ask about ${D.P[q][0]}, so the computer picked a fresh category.`; st.tn = mpNext(st, st.tn); st.sg='n'; }
+    if (!mpPickable(D, st, q).length){ const c = mpFresh(D, st); st.uc.push(c); st.ask = c; st.ev = `Nothing left to ask about ${D.P[q][0]}, so Hall of Chain picked a fresh category.`; st.tn = mpNext(st, st.tn); st.sg='n'; }
     else st.sg = 'p';
     st.dl = Date.now() + MP_TIME; mpPush();
   } else if (st.sg==='p' && mv.k==='pick'){
@@ -922,7 +922,7 @@ function mpHostTick(){
   if (st.ph!=='play' || Date.now() < st.dl) return;
   if (st.sg==='n'){ const p = st.pl[st.tn]; p[2]=1; st.ev = `${p[1]} ran out of time.`; mpAfterOut(); if (st.ph==='play') st.dl = Date.now()+MP_TIME; }
   else { const opts = mpPickable(D, st, st.cur); const c = opts.length ? opts[Math.floor(Math.random()*opts.length)] : mpFresh(D, st);
-    st.uc.push(c); st.ask=c; st.sg='n'; st.tn=mpNext(st, st.tn); st.dl=Date.now()+MP_TIME; st.ev=`Time ran out on the pick, so the computer chose.`; }
+    st.uc.push(c); st.ask=c; st.sg='n'; st.tn=mpNext(st, st.tn); st.dl=Date.now()+MP_TIME; st.ev=`Time ran out on the pick, so Hall of Chain chose.`; }
   mpPush();
 }
 function mpMove(k, v){
@@ -974,7 +974,7 @@ function mpRender(){
     } else {
       const p = st.cur, opts = mine ? mpPickable(D, st, p) : [];
       body = `<div class="chips">${chips}</div>
-        <p class="ask">${who} named <b>${esc(D.P[p][0])}</b>. ✔ The computer agrees.</p>
+        <p class="ask">${who} named <b>${esc(D.P[p][0])}</b>. ✔ Hall of Chain agrees.</p>
         <h2 class="cat">${mine?`Now pick what the next player has to match`:`${who} is picking a category…`}</h2>
         ${mine?`<p class="because">The most interesting picks are at the top. Anything you pick is something true about ${esc(D.P[p][0])}.</p><div class="picks">${opts.map(c=>`<button class="pick t${TIER[D.type[c]]}" data-c="${c}">${esc(D.label[c])}<small>${TNAME[TIER[D.type[c]]]}</small></button>`).join('')}</div>`:''}`;
     }
