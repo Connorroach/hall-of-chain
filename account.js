@@ -43,6 +43,10 @@ body[data-s=hockey] .acct-b{color:#fff}
 .me .tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin-top:16px}
 .me .tot b{display:block;font:400 28px/1.1 var(--hfont);color:var(--acc)}
 .me .tot span{font-size:12px;color:var(--mute)}
+.me .sptabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.me .sptabs button{border:2px solid var(--line);background:none;color:inherit;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.me .sptabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:560px){.me .tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
   document.head.appendChild(css);
 
@@ -52,7 +56,7 @@ body[data-s=hockey] .acct-b{color:#fff}
   function header() {
     const el = $('acct'); if (!el) return;
     if (!on) { el.innerHTML = ''; return; }
-    if (session) el.innerHTML = `<a class="acct-b" href="#me" title="My scores">${esc(profile && profile.username || 'My scores')}</a>`;
+    if (session) el.innerHTML = `<a class="acct-b" href="#me" title="Profile">${esc(profile && profile.username || 'Profile')}</a>`;
     else { el.innerHTML = `<button class="acct-b" id="acctin">Sign in</button>`; $('acctin').onclick = () => modal('up'); }
   }
 
@@ -161,37 +165,51 @@ body[data-s=hockey] .acct-b{color:#fff}
 
   // ---------- my scores page ----------
   async function page(main) {
-    if (!on) { main.innerHTML = `<div class="wrap"><div class="board me"><h2>Accounts are coming soon</h2><p>Your scores are saved on this device for now.</p></div></div>`; return; }
+    if (!on) { main.innerHTML = `<div class="wrap"><div class="board me"><h2>Profiles are coming soon</h2></div></div>`; return; }
     if (!session) {
-      main.innerHTML = `<div class="wrap"><div class="board me"><h2>My scores</h2><p>Create a free account to keep every daily result, your streaks and your best scores on any device.</p>
-        <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="me-up">Create account</button><button class="btn ghost" id="me-in">Sign in</button></div></div></div>`;
+      main.innerHTML = `<div class="wrap"><div class="board me"><span class="pill">Profile</span><h2 style="margin-top:8px">Create a free account to get your profile</h2><p>Your profile keeps your best scores, times played, best answers and days-in-a-row streak for every sport, on any device.</p>
+        <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="me-up">Create free account</button><button class="btn ghost" id="me-in">Sign in</button></div></div></div>`;
       $('me-up').onclick = () => modal('up'); $('me-in').onclick = () => modal('in'); return;
     }
-    main.innerHTML = `<div class="wrap"><div class="board me"><p>Loading your scores…</p></div></div>`;
-    const { data, error } = await sb.from('scores').select('day,sport,level,won,points,moves,par').eq('user_id', session.user.id).order('day', { ascending: false }).limit(2000);
+    main.innerHTML = `<div class="wrap"><div class="board me"><p>Loading your profile…</p></div></div>`;
+    const { data, error } = await sb.from('scores').select('day,sport,level,won,points,moves,par,game').eq('user_id', session.user.id).order('day', { ascending: false }).limit(2000);
     if (location.hash !== '#me') return;
-    const rows = data || [];
-    const M = A.MODES, SP = A.SP;
-    const sum = rs => { const w = rs.filter(r => r.won); return { n: rs.length, w: w.length, best: rs.length ? Math.max(...rs.map(r => r.points)) : null, avg: rs.length ? Math.round(rs.reduce((a, r) => a + r.points, 0) / rs.length) : 0, fewest: w.length ? Math.min(...w.map(r => r.moves)) : null }; };
-    const streak = sp => { const days = new Set(rows.filter(r => r.sport === sp).map(r => r.day)); let s = 0; const d = new Date();
-      const key = () => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      if (!days.has(key())) d.setDate(d.getDate() - 1);
-      while (days.has(key())) { s++; d.setDate(d.getDate() - 1); } return s; };
-    const all = sum(rows), longest = Math.max(0, ...SPORTS.map(streak));
-    const card = sp => { const rs = rows.filter(r => r.sport === sp); if (!rs.length) return '';
-      return `<div><h4>${esc(SP[sp].name)} · ${streak(sp)} day streak</h4><table><tr><th>Level</th><th class="n">Wins</th><th class="n">Best</th><th class="n">Avg</th></tr>${
-        Object.keys(M).map(l => { const s = sum(rs.filter(r => r.level === l)); return s.n ? `<tr><td>${esc(M[l].name)}</td><td class="n">${s.w}/${s.n}</td><td class="n">${s.best == null ? '—' : s.best.toLocaleString()}</td><td class="n">${s.avg.toLocaleString()}</td></tr>` : ''; }).join('')}</table></div>`; };
+    const rows = data || [], M = A.MODES, SP = A.SP;
+    const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const streaks = rs => { const days = new Set(rs.map(r => r.day)); let cur = 0; const d = new Date(); if (!days.has(ymd(d))) d.setDate(d.getDate() - 1);
+      while (days.has(ymd(d))) { cur++; d.setDate(d.getDate() - 1); }
+      let best = 0, run = 0, prev = null; for (const day of [...days].sort()) { const t = new Date(day + 'T12:00:00'); run = prev && (t - prev) / 864e5 < 1.5 ? run + 1 : 1; best = Math.max(best, run); prev = t; }
+      return { cur, best }; };
     const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    const first = (rows[0] && SPORTS.includes(rows[0].sport)) ? rows[0].sport : 'football';
+    let cur = A.store.get('profsp', first);
     main.innerHTML = `<div class="wrap"><div class="board me">
-      <div class="mhd"><div><span class="pill">My scores</span><h2 style="margin-top:8px">${esc(profile && profile.username || 'Player')}</h2></div><button class="btn ghost" id="me-out">Sign out</button></div>
-      ${error ? '<p>Couldn’t load your scores right now. Refresh to try again.</p>' : ''}
-      <div class="tot"><div><b>${all.n}</b><span>Daily games</span></div><div><b>${all.w}</b><span>Wins</span></div><div><b>${all.best == null ? '—' : all.best.toLocaleString()}</b><span>Best score</span></div><div><b>${longest}</b><span>Best current streak</span></div></div>
-      ${rows.length ? `<h3>By sport</h3><div class="sp">${SPORTS.map(card).join('')}</div>
-      <h3>Recent games</h3><table><tr><th>Date</th><th>Sport</th><th>Level</th><th>Result</th><th class="n">Points</th></tr>${rows.slice(0, 30).map(r => `<tr><td>${fmt(r.day)}</td><td>${esc(SP[r.sport] ? SP[r.sport].name : r.sport)}</td><td>${esc(M[r.level] ? M[r.level].name : r.level)}</td><td>${r.won ? `<span class="w">Won</span> in ${r.moves}${r.par ? ` (best ${r.par})` : ''}` : `Lost after ${r.moves}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`
-      : `<p style="margin-top:18px">No games yet. Play today’s puzzle in any sport and it will show up here.</p><a class="btn" href="#">Pick a sport</a>`}
-      <p class="small" style="margin-top:18px">Only daily games count here. Unlimited games aren’t saved.</p>
+      <div class="mhd"><div><span class="pill">Profile</span><h2 class="notc" style="margin-top:8px">${esc(profile && profile.username || 'Player')}</h2></div><button class="btn ghost" id="me-out">Sign out</button></div>
+      ${error ? '<p>Couldn’t load your profile right now. Refresh to try again.</p>' : ''}
+      <div class="sptabs" role="tablist">${SPORTS.map(sp => `<button role="tab" data-sp="${sp}">${esc(SP[sp].name)}</button>`).join('')}</div>
+      <div id="prof"></div>
+      <p class="small" style="margin-top:18px">Daily games only. Unlimited games aren’t saved.</p>
     </div></div>`;
     $('me-out').onclick = async () => { await sb.auth.signOut(); location.hash = ''; };
+    const show = async sp => {
+      cur = sp; A.store.set('profsp', sp);
+      main.querySelectorAll('.sptabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sp === sp));
+      const rs = rows.filter(r => r.sport === sp), el = $('prof');
+      if (!rs.length) { el.innerHTML = `<p style="margin-top:18px">No ${esc(SP[sp].name.toLowerCase())} games yet.</p><a class="btn" href="#${sp}">Play today’s ${esc(SP[sp].name.toLowerCase())} puzzle</a>`; return; }
+      const st = streaks(rs), wins = rs.filter(r => r.won).length, best = Math.max(...rs.map(r => r.points));
+      el.innerHTML = `<div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${best.toLocaleString()}</b><span>Best score</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
+        <h3>Best scores</h3><table><tr><th>Difficulty</th><th class="n">Played</th><th class="n">Wins</th><th class="n">Best</th></tr>${Object.keys(M).map(l => { const x = rs.filter(r => r.level === l); return `<tr><td>${esc(M[l].name)}</td><td class="n">${x.length}</td><td class="n">${x.filter(r => r.won).length}</td><td class="n">${x.length ? Math.max(...x.map(r => r.points)).toLocaleString() : '—'}</td></tr>`; }).join('')}</table>
+        <p class="small" style="margin:6px 0 0">${wins} win${wins === 1 ? '' : 's'} in ${rs.length} game${rs.length === 1 ? '' : 's'}</p>
+        <h3>Best answers</h3><div id="bestans"><p class="small">Loading…</p></div>
+        <h3>Recent games</h3><table><tr><th>Date</th><th>Difficulty</th><th>Result</th><th class="n">Points</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${esc(M[r.level] ? M[r.level].name : r.level)}</td><td>${r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`;
+      const all = [];
+      for (const r of rs) { if (!r.game) continue; let a = null; try { a = await A.answersOf(r.game); } catch (e) {} (a || []).forEach(x => all.push({ n: x[0], c: x[1], p: x[2], day: r.day, lv: r.level })); }
+      if (cur !== sp || !$('bestans')) return;
+      const seen = new Set(), top = all.sort((a, b) => b.p - a.p || (a.day < b.day ? 1 : -1)).filter(x => { const k = x.n + '|' + x.c; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+      $('bestans').innerHTML = top.length ? `<table>${top.map(x => `<tr><td><b>${esc(x.n)}</b><div class="small">Name a player who ${esc(x.c)}</div></td><td class="n"><span class="w">+${x.p}</span><div class="small">${fmt(x.day)}</div></td></tr>`).join('')}</table>` : '<p class="small">Your toughest answers will show up here.</p>';
+    };
+    main.querySelectorAll('.sptabs button').forEach(b => b.onclick = () => show(b.dataset.sp));
+    show(SPORTS.includes(cur) ? cur : first);
   }
 
   // ---------- hooks the game calls ----------

@@ -50,9 +50,11 @@ a{color:inherit}
 .homeb{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
 .homeb:hover{border-color:var(--acc2);color:var(--acc2)}
 .homeb svg{width:18px;height:18px}
+#acct .acct-b{max-width:130px;line-height:34px;display:inline-block}
+@media(max-width:560px){.homeb span{display:none}.homeb{padding:8px 10px}.top{gap:8px}.top .wm{font-size:24px}.logo svg{width:34px;height:34px}#acct .acct-b{max-width:96px}}
 .homeb+nav{margin-left:0}
-body[data-s=home] .homeb{display:none}
-body[data-s=home] .homeb+nav{margin-left:auto}
+body[data-s=home]:not([data-pg=me]):not([data-pg=credits]) .homeb{display:none}
+body[data-s=home]:not([data-pg=me]):not([data-pg=credits]) .homeb+nav{margin-left:auto}
 @media(max-width:640px){.top nav{display:none}}
 main{min-height:calc(100vh - 60px)}
 .wrap{max-width:1100px;margin:0 auto;padding:clamp(18px,4vw,40px) max(16px,4vw)}
@@ -400,7 +402,7 @@ const isUnl = () => unlocked || !!(window.bkAccount && window.bkAccount.paid && 
 
 function route(){
   stopClock(); mpLeave();
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1); document.body.dataset.pg = h;
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+h));
   if (h==='me' && window.bkAccount){ document.body.dataset.s='home'; window.bkAccount.page($('main')); window.scrollTo(0,0); return; }
   if (h==='credits'){ document.body.dataset.s='home'; $('main').innerHTML = `<div class="home"><div class="wrap"><div class="board" style="max-width:720px;margin:40px auto"><h2>Credits</h2>
@@ -419,6 +421,7 @@ addEventListener('hashchange', route);
 const SMALL = new Set('a an and as at but by for from in into nor of off on onto or per so than the to up via vs with yet'.split(' '));
 const TC_SEL = 'h1,h2,h3,h4,.btn,.mode-b b,.rules b,.how b,.pill,.why,.ask,.route li,.st,.mode,.score small,.picks b';
 function tcEl(el){
+  if (el.closest('.notc')) return;
   let first = true; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())){
     n.data = n.data.replace(/([A-Za-z][\w’'.#-]*)|([:.!?])/g, (m, word, punct) => {
@@ -575,7 +578,9 @@ function startFree(sp, lv){
   if (MODES[lv].adapt){ const b=$('free'); if(b){ b.disabled=true; b.textContent='Setting up…'; } return ensurePar(g).then(()=>{ setG(g); play(); }); }
   setG(g); play();
 }
-function save(){ if (G && G.mode==='daily') store.set(`daily:${G.sp}:${G.lv}:${todayKey()}`, G); }
+// the answers of a finished game by name, so profiles can show them later even if the player list changes
+function namedAnswers(g){ const D = DATA[g.sp]; if (!D) return null; return (g.chain||[]).filter(s=>D.P[s.p] && D.label[s.c]!=null).map(s=>[D.P[s.p][0], D.label[s.c], ansPts(D, s.c)]); }
+function save(){ if (G && G.mode==='daily'){ if (G.over && !G.ans) G.ans = namedAnswers(G); store.set(`daily:${G.sp}:${G.lv}:${todayKey()}`, G); } }
 
 function play(){
   stopClock();
@@ -1155,7 +1160,7 @@ function remAt(g, i){
   for (let k=0;k<i;k++){ const p=g.chain[k].p; if(D.P[p][3]) for(const c of D.P[p][4]) rem[c]--; }
   return rem;
 }
-if (window.bkAccount) window.bkAccount.init({store, todayKey, SP, MODES, movesTxt, esc, route});
+if (window.bkAccount) window.bkAccount.init({store, todayKey, SP, MODES, movesTxt, esc, route, answersOf: async g => g.ans || (await load(g.sp), namedAnswers(g))});
 route();
 }
 </script>
