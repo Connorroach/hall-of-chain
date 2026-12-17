@@ -64,6 +64,10 @@ main{min-height:calc(100vh - 60px)}
 /* ---------- home ---------- */
 .home{background:#0d120e}
 .hero{text-align:center;padding:clamp(28px,6vw,64px) 16px 8px}
+.gatebox{display:flex;gap:12px;align-items:flex-start;margin:16px 0 8px;padding:14px 16px;border-radius:14px;border:2px solid #f2b705;background:rgba(242,183,5,.12);color:var(--cardink)}
+.gatebox .gl{flex:none;width:26px;height:26px;color:#f2b705}.gatebox .gl svg{width:100%;height:100%}
+.gatebox b{display:block;font-size:16px;line-height:1.3}.gatebox span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+.gatebox.ok{border-color:var(--good);background:rgba(40,180,90,.12)}
 .hero.howto{padding:clamp(20px,4vw,40px) 16px 8px}
 .hero h1{font:800 clamp(44px,9vw,96px)/.95 'Saira Condensed',Impact,sans-serif;margin:0;text-transform:none}
 .hero h1 b{color:#ff6a13}
@@ -443,7 +447,11 @@ new MutationObserver(ms=>{ for (const m of ms) for (const nd of m.addedNodes) if
 document.addEventListener('click', e=>{ const a=e.target.closest&&e.target.closest('.top a[href^="#"]'); if(a && a.getAttribute('href')===(location.hash||'#')){ e.preventDefault(); route(); } });
 
 // first-time players get one sport; sharing the game with a friend unlocks the rest
-const markShared = () => { if (!store.get('shared', false)) { store.set('shared', true); } };
+const markShared = () => { if (!store.get('shared', false)) { store.set('shared', true); } const gb=$('gatebox'); if (gb){ gb.classList.add('ok'); gb.innerHTML='<b>Thanks for sharing! Every sport is unlocked.</b>'; } };
+// first-time players: say up front that sending results to a friend unlocks the other sports
+const gateOpen = () => !isUnl() && !store.get('shared', false);
+const otherSports = sp => { const n = Object.keys(SP).filter(k=>k!==sp).map(k=>SP[k].name); return n.slice(0,-1).join(', ')+' and '+n[n.length-1]; };
+const gateNote = (sp, after) => gateOpen() ? `<div class="gatebox" id="gatebox"><span class="gl">${LOCKSVG}</span><div><b>${after?'Send your results to a friend to unlock':'After this game, send your results to a friend to unlock'} ${otherSports(sp)}</b><span>New players start with one sport. ${after?'Tap Share, Text it or Copy below and every sport opens up for good.':'Sharing opens every sport for good.'}</span></div></div>` : '';
 (() => { // players from before this rule (games on an earlier day, or in 2+ sports) are already unlocked
   try { const sp = new Set(); let old = false;
     for (let i=0;i<localStorage.length;i++){ const m = /^bk5:daily:(\w+):\w+:(\d{4}-\d\d-\d\d)$/.exec(localStorage.key(i)||''); if (m){ sp.add(m[1]); if (m[2] !== todayKey()) old = true; } }
@@ -506,6 +514,7 @@ function intro(sp, lv){
     <h2 style="margin-top:12px">Today’s opener: name a player who <em style="font-style:normal;color:var(--acc)">${esc(D.label[g.start])}</em></h2>
     <p>Then Hall of Chain picks something about your player and you name someone else who fits. Every category can only be used once. Stump Hall of Chain in as few moves as you can.</p>
     <div class="modes" role="radiogroup" aria-label="Difficulty">${Object.entries(MODES).map(([k,m])=>`<button role="radio" aria-checked="${k===lv}" class="mode-b${k===lv?' on':''}" data-l="${k}"><b>${m.name}</b><span>${st(k)}</span>${(store.get(`daily:${sp}:${k}:${todayKey()}`,null)||{}).over?`<i class="mlock" title="Played today">${LOCKSVG}</i>`:''}</button>`).join('')}</div>
+    ${gateNote(sp, false)}
     <p class="mdesc">${M.desc}</p>
     <div class="rules"><div><b>Points for every answer</b>Easy categories are worth 10, the hardest 100. The longer your chain, the more you score</div><div><b>+500 bonus</b>for stumping Hall of Chain in the fewest possible moves, minus 20 for every extra move. <span id="parnote">Working out today’s fastest win…</span></div><div><b>20 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
     <div class="row"><button class="btn big" id="go">${saved&&saved.over?'See today’s result':saved&&saved.chain&&saved.chain.length?'Resume today’s game':'Start today’s game'}</button><button class="btn ghost" id="free">Unlimited ${M.name}</button><button class="btn ghost" id="mpb">Multiplayer</button></div>
@@ -794,7 +803,7 @@ function results(){
   $('main').innerHTML = `<div class="wrap"><div class="board result">
     <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div><span class="pill">${LV.name}</span><h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
     ${G.mode==='daily'?nextHTML(sp, G.lv):''}
-    ${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">Other sports</a></div>
+    ${gateNote(sp, true)}${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">Other sports</a></div>
     ${G.mode==='daily'?`<div class="stats"><div><b>${st.played}</b><span>Played</span></div><div><b>${st.wins}</b><span>Wins</span></div><div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.best==null?'—':st.best.toLocaleString()}</b><span>Best score</span></div></div>`:''}
     <h3>Fastest win</h3><div class="route" id="route"><p class="small">Working it out…</p></div>
     <h3>Best answers at each step</h3><ul class="best">${S.steps.map((s,i)=>{
