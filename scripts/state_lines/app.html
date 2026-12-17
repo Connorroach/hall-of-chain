@@ -67,7 +67,7 @@ svg.map{width:100%;height:auto;display:block}
 <!--GATE-->
 <script>
 const G=/*DATA*/null;
-const LAUNCH=Date.UTC(2026,11,17), Q=10, SECS=20, TRIES=3, KEY='bk4sl';
+const LAUNCH=Date.UTC(2026,11,17), Q=10, SECS=20, TRIES=3, KEY='bk4sl2';
 const TYPES={
  pro:{tag:'Pro teams',p:'Name a pro team (NFL, NBA, MLB or NHL) that plays in this state',tier:1},
  d1:{tag:'College',p:'Name a Division I school from this state',tier:1},
@@ -83,11 +83,16 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().re
 const POOL={};for(const t in TYPES){let p=G.pool[t];if(t==='cfb'||t==='hoops'){const m=new Map(G.pool.d1.map(a=>[a[0],a]));p.forEach(a=>m.has(a[0])||m.set(a[0],a));p=[...m.values()]}POOL[t]=p.map(a=>({n:a[0],k:a.map(norm)}))}
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function today(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-LAUNCH)/864e5)+1}
+// difficulty: question type + how many answers exist + how hard the state is to spot on a map
+const BASE={pro:1,d1:1.6,hoops:3.6,cfb:3.8,allstar:4.2,coach:6,mvp:6,hof:6.6};
+const TRICKY={Vermont:1,'New Hampshire':1,'Rhode Island':1,Connecticut:1,Delaware:1,Maryland:1,'West Virginia':1,Wyoming:1,Colorado:.8,'North Dakota':.6,'South Dakota':.6,Nebraska:.5,Kansas:.5,Iowa:.6,Missouri:.5,Arkansas:.6,Indiana:.6,Mississippi:.6,Alabama:.6,Utah:.5,Nevada:.4,'New Mexico':.5,Arizona:.4,Kentucky:.5,Tennessee:.4,'South Carolina':.5,'North Carolina':.3,Massachusetts:.6,'New Jersey':.7,Wisconsin:.4,Minnesota:.4,Illinois:.4,Ohio:.5,Georgia:.4,Oregon:.4,Washington:.3,Montana:.5,Idaho:.5,Pennsylvania:.4,Virginia:.6,Oklahoma:.2,Maine:.3,Louisiana:.1};
+const BUCKETS=(()=>{const c=[];for(const t in G.q)for(const s in G.q[t]){const n=G.q[t][s].length;c.push({t,s,d:BASE[t]+(TRICKY[s]||0)-0.45*Math.log2(n)})}
+ c.sort((a,b)=>a.d-b.d||(a.t+a.s<b.t+b.s?-1:1));const z=c.length/Q;return Array.from({length:Q},(_,k)=>c.slice(Math.round(k*z),Math.round((k+1)*z)))})();
 function puzzle(n){
- const r=rng(n*7919+13),pick=a=>a[Math.floor(r()*a.length)],shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- const slots=[...shuf(['pro','d1',pick(['pro','d1'])]),...shuf(['cfb','hoops','allstar',pick(['allstar','cfb','hoops','d1'])]),...shuf(['coach','mvp','hof'])];
+ const r=rng(n*7919+13),pick=a=>a[Math.floor(r()*a.length)];
  const used=new Set(),out=[];
- for(const t of slots){const min=TYPES[t].min||1;const c=Object.keys(G.q[t]).filter(s=>!used.has(s)&&G.q[t][s].length>=min);const s=pick(c);used.add(s);out.push({t,s})}
+ for(let k=0;k<Q;k++){let c=BUCKETS[k].filter(x=>!used.has(x.s));const prev=out[k-1]&&out[k-1].t;const v=c.filter(x=>x.t!==prev);if(v.length)c=v;
+  const q=pick(c);used.add(q.s);out.push({t:q.t,s:q.s,lv:k+1})}
  return out;
 }
 const N=today(),P=puzzle(N),saveKey=KEY+'-'+N;
@@ -107,7 +112,7 @@ function dots(){return `<div class="dots">${P.map((_,i)=>`<i class="${S.res[i]?(
 function home(){
  app.innerHTML=head()+`<h1>State <span>Lines</span></h1><p class="sub">Daily #${N} · ${Q} states · one at a time</p>
  <div class="mapbox">${mapSVG(null)}</div>
- <ul class="rules"><li><span class="num">1</span><span>A state lights up with a prompt, like <b>“Name an MVP born in this state.”</b></span></li>
+ <ul class="rules"><li><span class="num">1</span><span>A state lights up with a prompt, like <b>“Name an MVP born in this state.”</b> They start at <b>1/10</b> difficulty and climb to <b>10/10</b>.</span></li>
  <li><span class="num">2</span><span>You get <b>${SECS} seconds</b> and <b>${TRIES} guesses</b> per state.</span></li>
  <li><span class="num">3</span><span>Right answers score <b>50 points plus a speed bonus</b> (up to 100). Ten states, new ones every day.</span></li></ul>
  <button class="btn" id="go">${S.started?'Keep playing':'Play today’s states'}</button>`;
@@ -118,7 +123,7 @@ function ask(){
  if(S.i>=Q){S.done=true;save();return end()}
  const q=P[S.i],T=TYPES[q.t];tries=0;locked=false;
  app.innerHTML=head()+`<div class="top"><span>State ${S.i+1} of ${Q}</span>${dots()}<span>${S.pts} pts</span></div>
- <div class="tag">${T.tag}</div><div class="prompt">${T.p}</div>${T.note?`<div class="sub" style="margin:0;font-size:13px">${T.note}</div>`:''}
+ <div class="tag">Difficulty ${q.lv}/10 · ${T.tag}</div><div class="prompt">${T.p}</div>${T.note?`<div class="sub" style="margin:0;font-size:13px">${T.note}</div>`:''}
  <div class="mapbox" id="mb">${mapSVG(q.s)}</div>
  <div class="clock" id="clk"><div></div></div>
  <div class="ans"><input id="in" autocomplete="off" placeholder="Start typing…"><div class="dd" id="dd" hidden></div></div>
