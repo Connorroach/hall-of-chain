@@ -1,5 +1,4 @@
 import sys, glob, re
-sys.path.insert(0, '/root/data/build')
 import pandas as pd
 from collections import defaultdict
 from common import Builder, colleges, bio_cats, rival_cats, dad_cats, STATES
@@ -65,7 +64,22 @@ d = pd.concat(fr)
 d = d[d.season < 2002]
 cols = ['season','team','position','jersey_number','full_name','gsis_id','college','birth_date','status','height','weight']
 wk = pd.concat([pd.read_csv(f, low_memory=False, usecols=cols) for f in sorted(glob.glob('/root/data/nflw/w_*.csv'))])
-wk = wk[wk.status.isin(['ACT','RES','INA','PUP','SUS','EXE','NWT','RSN','RSR'])]
+# Kaggle "complete NFL player database" (name, position, debut, last season): everyone who appeared in a game.
+import os as _os, unicodedata as _ud
+def kn(x):
+    x = _ud.normalize('NFKD', str(x)).encode('ascii', 'ignore').decode().lower()
+    x = re.sub(r'\b(jr|sr|ii|iii|iv|v)\b', '', x); return re.sub(r'[^a-z]', '', x)
+KAG = pd.read_csv(_os.environ.get('KAGGLE', '/mnt/project-files/ball-knowledge-site/scripts/kaggle_nfl_players.csv'))
+KAG = KAG[pd.to_numeric(KAG.debut, errors='coerce').notna()]
+KR = defaultdict(list)
+for r in KAG.itertuples(): KR[kn(r.name)].append((int(r.debut), int(r.last)))
+_ok = wk.status.isin(['ACT','RES','INA','PUP','SUS','EXE','NWT','RSN','RSR'])
+_kg = [any(a <= int(y) <= z for a, z in KR.get(kn(n), [])) for n, y in zip(wk.full_name, wk.season)]
+print('kaggle-kept weekly rows', int((~_ok & pd.Series(_kg, index=wk.index)).sum()))
+_have = set(wk.loc[_ok, 'gsis_id'].dropna()) | set(d.gsis_id.dropna())
+_kg = pd.Series(_kg, index=wk.index) & ~wk.gsis_id.isin(_have)  # only players nflverse would otherwise leave out
+print('kaggle-kept weekly rows (new players only)', int(_kg.sum()))
+wk = wk[_ok | _kg]
 wk = wk.drop_duplicates(['gsis_id','full_name','season','team','jersey_number','position'])
 d = pd.concat([d, wk])
 d = d[d.full_name.notna()]
@@ -241,6 +255,29 @@ for key, g in d.groupby('key'):
                      sport='nfl', seasons=nseas, teams=teamset, y0=int(seasons[0]), y1=int(seasons[-1]))
     PLIST.append({'name': name, 'y0': int(seasons[0]), 'y1': int(seasons[-1]), 'born': bd0[:4] if bd0 else None})
     b.add(name, int(seasons[0]), int(seasons[-1]), SHORT.get(pos, ''), nseas >= 3, cats)
+# players in the Kaggle list that nflverse lacks entirely: add with position and years only
+KPOS = {'Defensive Back':'DB','Cornerback':'DB','Safety':'DB','Free Safety':'DB','Strong Safety':'DB','Free Saftey':'DB','Linebacker':'LB','Outside Linebacker':'LB','Inside Linebacker':'LB','Edge Rusher':'LB',
+ 'Wide Receiver':'WR','Flanker':'WR','Split End':'WR','Running back':'RB','Running Back':'RB','Fullback':'RB','Halfback':'RB','Back':'RB','Tailback':'RB','Wingback':'RB','Blocking Back':'RB',
+ 'Guard':'OL','Tackle':'OL','Center':'OL','Offensive Lineman':'OL','Offensive Tackle':'OL','Offensive Guard':'OL','Left Guard':'OL','Right Guard':'OL','Left Tackle':'OL','Right Tackle':'OL',
+ 'Defensive End':'DL','Defensive Tackle':'DL','Nose Tackle':'DL','Defensive Lineman':'DL','Middle Guard':'DL','Defensive Guard':'DL',
+ 'Tight End':'TE','Quarterback':'QB','Kicker':'K','Punter':'P','Long Snapper':'LS'}
+LONG = {v: k for k, v in SHORT.items()}
+HAVE = defaultdict(list); BYLAST = defaultdict(list)
+for p in b.players:
+    sp = p[1].split('–'); HAVE[kn(p[0])].append((int(sp[0]), int(sp[-1])))
+    for part in [p[0].split()[-1]] + re.split(r'-', p[0].split()[-1]):
+        BYLAST[kn(part)].append((int(sp[0]), int(sp[-1])))
+nk = 0
+for r in KAG.itertuples():
+    nm = str(r.name).strip().rstrip('+*').strip(); d0, d1 = int(r.debut), int(r.last)
+    if ' ' not in nm: continue  # one-word entries in this file are cut-off names
+    if any(abs(a - d0) <= 1 for a, z in HAVE.get(kn(nm), [])): continue
+    if any(abs(a - d0) <= 1 or (a <= d0 <= z) for a, z in BYLAST.get(kn(nm.split()[-1]), [])): continue  # probably a nickname of someone we have
+    sh = KPOS.get(r.position); lp = LONG.get(sh)
+    cats = [('pos', lp, f'played {lp}' if lp not in ('offensive line', 'defensive line') else f'played on the {lp}')] if lp else []
+    cats += bio_cats(nm, sport='nfl', seasons=d1 - d0 + 1, teams=set(), y0=d0, y1=d1)
+    b.add(nm, d0, d1, sh or '', False, cats); nk += 1
+print('kaggle-only players added', nk)
 # Heisman finalists (heisman.com, 1982-2025): match by name, and by school when two players share a name
 from collections import Counter as _C
 _cnt = _C(n for _, n, _ in FINIDX)
@@ -252,4 +289,4 @@ for i, n, col in FINIDX:
 for i in dad_cats(PLIST):
     pid = b.cat('dad', 'd', 'has a dad who also played in the league')
     b.players[i][4] = sorted(set(b.players[i][4]) | {pid})
-b.write('/mnt/project-files/ball-knowledge/data/football.json')
+import os; b.write(os.environ['OUT'])
