@@ -270,7 +270,7 @@ function ensurePar(g){
 const movesTxt = n => `${n} move${n===1?'':'s'}`;
 const MODES = {
   // order: groups of difficulty tiers the computer asks from, first group first. cap: how many facts it knows about any one player.
-  rookie:{name:'Rookie',order:[[1],[2]],cap:5,min:8,mult:1,pick:'any',desc:'Friendly questions: teams, positions, titles, numbers, colleges. Hall of Chain only knows a few things about each player, so you can stump it fast. You also see how many players fit.'},
+  rookie:{name:'Rookie',order:[[1],[2],[3]],cap:5,min:8,mult:1,pick:'any',desc:'Friendly questions: teams, positions, titles, numbers, colleges. Hall of Chain only knows a few things about each player, so you can stump it fast. You also see how many players fit.'},
   veteran:{name:'Veteran',order:[[2,3],[1],[4]],cap:7,min:4,mult:1.5,pick:'any',desc:'Mixes in the niche and fun stuff: stat seasons, awards, birthplaces, rivals, transfers, dads in the league, food in the name. Hard to stump, but doable.'},
   allpro:{name:'All-Pro',order:[[3,4],[2],[5],[1]],cap:8,min:3,mult:2,pick:'rare',desc:'Goes straight to hard, rare questions. It knows a lot, but not everything, so a sharp chain can stump it.'},
   hof:{name:'Hall of Fame',order:[[3,4],[2],[5],[1]],cap:12,adapt:[16,14,12,11,10,9,8],maxPar:35,min:2,mult:3,pick:'rare',desc:'The hardest, rarest questions first, and Hall of Chain knows everything we know. Stumping it takes real ball knowledge.'}
