@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "hall-of-chain.vercel.app" }], "destination": "https://www.hallofchaingame.com/", "permanent": true },
     { "source": "/:path*", "has": [{ "type": "host", "value": "hall-of-chain.vercel.app" }], "destination": "https://www.hallofchaingame.com/:path*", "permanent": true }
   ]
 }
