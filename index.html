@@ -108,6 +108,15 @@ main{min-height:calc(100vh - 60px)}
 @media(max-width:900px){.sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.how{grid-template-columns:1fr}.tile{min-height:220px}}
 footer{color:#97a39a;font-size:13px;text-align:center;padding:26px 16px 40px}
+.slpromo{display:flex;align-items:center;gap:16px;margin:18px auto 0;max-width:980px;padding:16px 20px;border-radius:18px;background:linear-gradient(100deg,#1f2a21,#2b1a0e);border:2px solid #ff6a13;color:#f3f6f2;text-decoration:none}
+.slpromo:hover{background:linear-gradient(100deg,#243026,#3a210f)}
+.slpromo svg{flex:none;width:44px;height:44px;color:#ff6a13}
+.slpromo div{flex:1;min-width:0}
+.slpromo b{display:block;font:800 26px/1 'Saira Condensed',Impact,sans-serif;text-transform:uppercase}
+.slpromo small{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ffd23f;color:#1a0d00;font:800 11px/1.5 Inter,sans-serif;text-transform:uppercase;vertical-align:middle}
+.slpromo span{display:block;color:#b9c4bb;font-size:14px;margin-top:4px}
+.slpromo i{font-style:normal;font-weight:800;color:#ff6a13;white-space:nowrap}
+@media(max-width:560px){.slpromo i{display:none}}
 
 /* ---------- sport themes ---------- */
 body[data-s=football]{--bg:#1b5e2e;--panel:#0d2414;--acc:#ff6a13;--acc2:#ffd23f;--hfont:'Saira Condensed',Impact,sans-serif;--card:#102c18}
@@ -507,6 +516,7 @@ function home(){
     <div class="hero"><svg class="mark" aria-hidden="true"><use href="#hocmark"/></svg><h1 class="wm" style="justify-content:center"><span>Hall</span><i>of</i><span class="gold">Chain</span></h1>
     </div>
     <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile${(allDone(k)||gated(k))&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${(allDone(k)||gated(k))&&!isUnl()?`<span class="tlock" title="${gated(k)?'Share with a friend to unlock':'All four of today’s puzzles played'}">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Roboto Slab'",hockey:"'Barlow Condensed'"})[k]},sans-serif">${s.name}</h2><span class="st">${gated(k)?'Share With a Friend to Unlock':res[i]}</span></a>`).join('')}</div>
+    <a class="slpromo" href="/states"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>State Lines<small>New · Members</small></b><span>A state lights up. Name an MVP, a champ or a coach from it. Ten states a day.</span></div><i>Play &rarr;</i></a>
     <div class="hero howto">
       <p>Name a player. Hall of Chain fires back with something about them. Name someone else who fits. Keep going until Hall of Chain runs out of things to say.</p>
       <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>Hall of Chain counters</b><span>Say Steph Curry, and it fires back: “Name someone who wore #30”, “went to Davidson”, “played for the Warriors”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump Hall of Chain in as few moves as you can.</span></div></div>

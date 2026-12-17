@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>State Lines · Hall of Chain</title>
+<meta name="claude:search" content="A daily sports trivia map game. A US state lights up with a prompt such as name an MVP born in this state, and the player has 20 seconds and three guesses to answer. Ten states a day, scored on speed, with a share card at the end. Similar to a geography quiz crossed with sports trivia.">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Saira+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101611;--ink:#f3f6f2;--mute:#b9c4bb;--panel:#151d17;--line:rgba(255,255,255,.14);--acc:#ff6a13;--acc2:#ffd23f;--good:#38d27a;--bad:#ff4d4d;--hfont:'Saira Condensed',Impact,sans-serif;--card:#1b241d}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 50% -200px,#1f2a21,var(--bg));color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.brand{font-family:var(--hfont);font-weight:800;font-size:22px;letter-spacing:.5px;text-transform:uppercase}
+.brand b{color:var(--acc)}a.brand{color:inherit;text-decoration:none}
+.lockp{margin-top:6px}.lockp p{color:var(--mute)}.lockp .msg{color:var(--acc2)}
+.pill{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#1a0d00}
+h1{font-family:var(--hfont);font-size:clamp(40px,9vw,64px);line-height:.95;margin:18px 0 6px;text-transform:uppercase}
+h1 span{color:var(--acc)}
+.sub{color:var(--mute);margin:0 0 18px}
+.btn{appearance:none;border:0;border-radius:12px;padding:14px 22px;font:800 17px Inter,sans-serif;cursor:pointer;background:var(--acc);color:#1a0d00}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.rules{display:grid;gap:8px;margin:16px 0;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;align-items:flex-start;color:var(--mute)}
+.rules li b{color:var(--ink)}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:#26322a;color:var(--acc2);font:800 13px/26px Inter;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--mute);font-size:14px;margin:6px 0}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:3px;background:#2a352d}.dots i.on{background:var(--acc2)}.dots i.ok{background:var(--good)}.dots i.no{background:var(--bad)}
+.prompt{font-family:var(--hfont);font-size:clamp(26px,6vw,38px);line-height:1.05;margin:8px 0 4px;text-transform:uppercase}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--acc2);margin-bottom:2px}
+.mapbox{position:relative;margin:8px -6px}
+svg.map{width:100%;height:auto;display:block}
+.map path{fill:#2b382e;stroke:#101611;stroke-width:1;transition:fill .3s}
+.map path.ok{fill:#2c8f55}.map path.no{fill:#a33b3b}
+.map path.cur{fill:var(--acc);animation:pulse 1.4s ease-in-out infinite}
+.map path.cur.ok{fill:var(--good);animation:none}.map path.cur.no{fill:var(--bad);animation:none}
+.map circle.ring{fill:none;stroke:var(--acc2);stroke-width:3;animation:ring 1.4s ease-in-out infinite}
+@keyframes pulse{50%{fill:#ffa15e}}@keyframes ring{50%{stroke-opacity:.35}}
+.stname{font-family:var(--hfont);font-weight:800;font-size:26px;fill:#fff;paint-order:stroke;stroke:#101611;stroke-width:5px;text-anchor:middle;text-transform:uppercase}
+.clock{height:8px;background:#26322a;border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.clock div{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:100%}
+.clock.low div{background:var(--bad)}
+.ans{position:relative}
+.ans input{width:100%;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:#0c120d;color:var(--ink);font:600 17px Inter,sans-serif;outline:none}
+.ans input:focus{border-color:var(--acc)}
+.dd{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#0c120d;border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:5;max-height:260px;overflow-y:auto}
+.dd div{padding:10px 14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05)}
+.dd div:hover,.dd div.sel{background:#1f2a21}
+.dd small{color:var(--mute)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:8px}
+.tries i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc2);margin-left:4px}.tries i.x{background:#3a463d}
+.msg{min-height:24px;font-weight:700;margin-top:8px}.msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
+.reveal{margin-top:10px;color:var(--mute);font-size:14px}.reveal b{color:var(--ink)}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.score{font-family:var(--hfont);font-size:72px;line-height:1;color:var(--acc2)}
+.list{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:#141c16;border-radius:10px;font-size:14px}
+.list li span:first-child{color:var(--mute)}.list li b.ok{color:var(--good)}.list li b.no{color:var(--bad)}
+.foot{color:var(--mute);font-size:13px;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#111;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<!--GATE-->
+<script>
+const G=/*DATA*/null;
+const LAUNCH=Date.UTC(2026,11,17), Q=10, SECS=20, TRIES=3, KEY='bk4sl';
+const TYPES={
+ pro:{tag:'Pro teams',p:'Name a pro team (NFL, NBA, MLB or NHL) that plays in this state',tier:1},
+ d1:{tag:'College',p:'Name a Division I school from this state',tier:1},
+ allstar:{tag:'Baseball',p:'Name an MLB All-Star born in this state',tier:2,min:3},
+ cfb:{tag:'College football',p:'Name a college football national champion from this state',tier:2,note:'AP, Coaches, BCS or CFP champion since 1936'},
+ hoops:{tag:'College hoops',p:'Name an NCAA men’s basketball champion from this state',tier:2},
+ coach:{tag:'NFL',p:'Name an NFL head coach born in this state',tier:3},
+ mvp:{tag:'Any league',p:'Name an MVP (NFL, NBA, MLB or NHL) born in this state',tier:3},
+ hof:{tag:'Baseball',p:'Name a Baseball Hall of Famer born in this state',tier:3},
+};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bsaint\b/g,'st').replace(/\bthe\b|\buniversity\b|\bof\b/g,'').replace(/[^a-z0-9]/g,'');
+// pools: school questions search every D1 school so the list doesn't give answers away
+const POOL={};for(const t in TYPES){let p=G.pool[t];if(t==='cfb'||t==='hoops'){const m=new Map(G.pool.d1.map(a=>[a[0],a]));p.forEach(a=>m.has(a[0])||m.set(a[0],a));p=[...m.values()]}POOL[t]=p.map(a=>({n:a[0],k:a.map(norm)}))}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function today(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-LAUNCH)/864e5)+1}
+function puzzle(n){
+ const r=rng(n*7919+13),pick=a=>a[Math.floor(r()*a.length)],shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const slots=[...shuf(['pro','d1',pick(['pro','d1'])]),...shuf(['cfb','hoops','allstar',pick(['allstar','cfb','hoops','d1'])]),...shuf(['coach','mvp','hof'])];
+ const used=new Set(),out=[];
+ for(const t of slots){const min=TYPES[t].min||1;const c=Object.keys(G.q[t]).filter(s=>!used.has(s)&&G.q[t][s].length>=min);const s=pick(c);used.add(s);out.push({t,s})}
+ return out;
+}
+const N=today(),P=puzzle(N),saveKey=KEY+'-'+N;
+let S=(()=>{try{return JSON.parse(localStorage.getItem(saveKey)||'null')}catch(e){return null}})()||{i:0,res:[],pts:0,done:false,started:false};
+const save=()=>{try{localStorage.setItem(saveKey,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),app=$('#app');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+function mapSVG(cur,showName){
+ let h='<svg class="map" viewBox="0 0 975 610">';
+ const mark={};S.res.forEach((r,i)=>mark[P[i].s]=r.ok?'ok':'no');
+ for(const [n,st] of Object.entries(G.states)){let c=mark[n]||'';if(n===cur)c+=' cur';h+=`<path d="${st.d}" class="${c}"/>`}
+ if(cur){const st=G.states[cur];if(st.a<2500)h+=`<circle class="ring" cx="${st.c[0]}" cy="${st.c[1]}" r="26"/>`;if(showName){const y=st.c[1]+(st.a<2500?-36:8);h+=`<text class="stname" x="${st.c[0]}" y="${y}">${cur}</text>`}}
+ return h+'</svg>';
+}
+const head=()=>`<header><a class="brand" href="${window.SL_HOME||'#'}">Hall of <b>Chain</b></a><span class="pill">Members only</span></header>`;
+function dots(){return `<div class="dots">${P.map((_,i)=>`<i class="${S.res[i]?(S.res[i].ok?'ok':'no'):(i===S.i&&!S.done?'on':'')}"></i>`).join('')}</div>`}
+function home(){
+ app.innerHTML=head()+`<h1>State <span>Lines</span></h1><p class="sub">Daily #${N} · ${Q} states · one at a time</p>
+ <div class="mapbox">${mapSVG(null)}</div>
+ <ul class="rules"><li><span class="num">1</span><span>A state lights up with a prompt, like <b>“Name an MVP born in this state.”</b></span></li>
+ <li><span class="num">2</span><span>You get <b>${SECS} seconds</b> and <b>${TRIES} guesses</b> per state.</span></li>
+ <li><span class="num">3</span><span>Right answers score <b>50 points plus a speed bonus</b> (up to 100). Ten states, new ones every day.</span></li></ul>
+ <button class="btn" id="go">${S.started?'Keep playing':'Play today’s states'}</button>`;
+ $('#go').onclick=()=>{S.started=true;save();ask()};
+}
+let timer=null,t0=0,tries=0,locked=false;
+function ask(){
+ if(S.i>=Q){S.done=true;save();return end()}
+ const q=P[S.i],T=TYPES[q.t];tries=0;locked=false;
+ app.innerHTML=head()+`<div class="top"><span>State ${S.i+1} of ${Q}</span>${dots()}<span>${S.pts} pts</span></div>
+ <div class="tag">${T.tag}</div><div class="prompt">${T.p}</div>${T.note?`<div class="sub" style="margin:0;font-size:13px">${T.note}</div>`:''}
+ <div class="mapbox" id="mb">${mapSVG(q.s)}</div>
+ <div class="clock" id="clk"><div></div></div>
+ <div class="ans"><input id="in" autocomplete="off" placeholder="Start typing…"><div class="dd" id="dd" hidden></div></div>
+ <div class="meta"><span class="tries" id="tr"></span><span id="sec">${SECS}s</span></div>
+ <div class="msg" id="msg"></div><div id="after"></div>`;
+ drawTries();const inp=$('#in');inp.focus();
+ let sel=0,items=[];
+ const render=()=>{const v=norm(inp.value);const dd=$('#dd');if(v.length<2){dd.hidden=true;items=[];return}
+  items=POOL[q.t].filter(o=>o.k.some(k=>k.includes(v))).sort((a,b)=>(b.k.some(k=>k.startsWith(v))-a.k.some(k=>k.startsWith(v)))).slice(0,8);
+  sel=0;dd.hidden=!items.length;dd.innerHTML=items.map((o,i)=>`<div data-i="${i}" class="${i===sel?'sel':''}">${o.n}</div>`).join('')};
+ inp.oninput=render;
+ inp.onkeydown=e=>{const dd=$('#dd');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!items.length)return;sel=(sel+(e.key==='ArrowDown'?1:items.length-1))%items.length;[...dd.children].forEach((c,i)=>c.classList.toggle('sel',i===sel))}
+  if(e.key==='Enter'){e.preventDefault();if(items.length&&!dd.hidden)guess(items[sel].n);else if(inp.value.trim()){const v=norm(inp.value);const o=POOL[q.t].find(o=>o.k.includes(v));guess(o?o.n:inp.value.trim())}}};
+ $('#dd').onmousedown=e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();guess(items[+d.dataset.i].n)}};
+ t0=performance.now();clearInterval(timer);timer=setInterval(tick,100);
+}
+function drawTries(){$('#tr').innerHTML='Guesses '+Array.from({length:TRIES},(_,i)=>`<i class="${i<tries?'x':''}"></i>`).join('')}
+function left(){return Math.max(0,SECS-(performance.now()-t0)/1000)}
+function tick(){const l=left();const c=$('#clk');if(!c)return clearInterval(timer);c.firstChild.style.width=(l/SECS*100)+'%';c.classList.toggle('low',l<5);$('#sec').textContent=Math.ceil(l)+'s';if(l<=0)finish(false,'Time’s up.')}
+function guess(name){
+ if(locked)return;const q=P[S.i],ans=G.q[q.t][q.s];const v=norm(name);
+ const hit=ans.find(a=>a.some(x=>norm(x)===v));
+ if(hit)return finish(true,hit[0]);
+ tries++;drawTries();$('#in').value='';$('#dd').hidden=true;
+ const m=$('#msg');m.className='msg bad';m.textContent=`${name} doesn’t count here.`;
+ if(tries>=TRIES)finish(false,'Out of guesses.');
+}
+function finish(ok,txt){
+ if(locked)return;locked=true;clearInterval(timer);
+ const q=P[S.i],l=left(),pts=ok?50+Math.round(l/SECS*50):0;
+ S.res.push({ok,a:ok?txt:null,p:pts});S.pts+=pts;S.i++;save();
+ $('#in').disabled=true;$('#dd').hidden=true;
+ $('#mb').innerHTML=mapSVG(q.s,true);$('#mb').querySelector('path.cur').classList.add(ok?'ok':'no');
+ const m=$('#msg');m.className='msg '+(ok?'good':'bad');m.textContent=ok?`${txt} counts! +${pts}`:txt;
+ const others=G.q[q.t][q.s].map(a=>a[0]).filter(n=>n!==txt);
+ $('#after').innerHTML=`<div class="reveal">${q.s}${ok?(others.length?' · also counted: ':''):' · answers included: '}<b>${others.slice(0,5).join(', ')}</b>${others.length>5?` and ${others.length-5} more`:''}</div>
+ <div class="row"><button class="btn" id="nx">${S.i>=Q?'See results':'Next state'}</button></div>`;
+ $('#nx').onclick=ask;$('#nx').focus();
+}
+function shareText(){return `Hall of Chain · State Lines #${N}\n${S.res.map(r=>r.ok?'🟩':'🟥').join('')}\n${S.res.filter(r=>r.ok).length}/${Q} states · ${S.pts} pts\nThink you know ball? First you got to beat Hall of Chain`}
+function end(){
+ const right=S.res.filter(r=>r.ok).length;
+ app.innerHTML=head()+`<h1>Final <span>Score</span></h1><div class="score">${S.pts}</div><p class="sub">${right} of ${Q} states · Daily #${N}</p>
+ <div class="mapbox">${mapSVG(null)}</div>
+ <ul class="list">${P.map((q,i)=>`<li><span>${q.s} · ${TYPES[q.t].tag}</span><b class="${S.res[i].ok?'ok':'no'}">${S.res[i].ok?S.res[i].a+' +'+S.res[i].p:'Missed'}</b></li>`).join('')}</ul>
+ <div class="row"><button class="btn" id="sh">Share score</button></div>
+ <p class="foot">New states at midnight. <span id="cd"></span></p>`;
+ $('#sh').onclick=async()=>{const t=shareText();try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Copied to clipboard')}}catch(e){}};
+ const cd=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d;const e=$('#cd');if(e)e.textContent=`Next one in ${Math.floor(m/36e5)}h ${Math.floor(m/6e4)%60}m.`};cd();setInterval(cd,30000);
+}
+function lockPage(a){
+ app.innerHTML=head()+`<h1>State <span>Lines</span></h1><p class="sub">Daily #${N} · ${Q} states · one at a time</p>
+ <div class="mapbox">${mapSVG(null)}</div>
+ <div class="card lockp"><b>State Lines is for Hall of Chain members.</b><p>A state lights up with a prompt like “Name an MVP born in this state.” Ten new states every day. Unlock it, plus unlimited games in all four sports, with a one-time $5 payment.</p>
+ <div class="row">${a.session?'<button class="btn" id="buy">Unlock for $5</button>':'<a class="btn" href="/#me" style="text-decoration:none">Sign in or create a free account</a>'}<a class="btn ghost" href="/" style="text-decoration:none">Back to Hall of Chain</a></div>
+ <p class="msg" id="buymsg">${a.session?'Already paid? Use the same account you paid with.':'Already a member? Sign in, then come back here.'}</p></div>`;
+ const b=$('#buy');if(b)b.onclick=()=>{if(!a.buy())$('#buymsg').textContent='Payments aren’t switched on yet. Check back soon.'};
+}
+const start=()=>S.done?end():home();
+if(window.SL_ACCESS){app.innerHTML=head()+'<p class="sub" style="margin-top:40px">Checking your membership…</p>';window.SL_ACCESS().then(a=>a.ok?start():lockPage(a)).catch(()=>lockPage({}))}else start();
+</script></body></html>
