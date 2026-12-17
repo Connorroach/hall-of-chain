@@ -403,6 +403,14 @@ function route(){
   const h = location.hash.slice(1);
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+h));
   if (h==='me' && window.bkAccount){ document.body.dataset.s='home'; window.bkAccount.page($('main')); window.scrollTo(0,0); return; }
+  if (h==='credits'){ document.body.dataset.s='home'; $('main').innerHTML = `<div class="home"><div class="wrap"><div class="board" style="max-width:720px;margin:40px auto"><h2>Credits</h2>
+    <p>Player data comes from these open sources. Thank you to everyone who maintains them.</p>
+    <ul class="small" style="font-size:15px;line-height:1.7">
+      <li>Football: nflverse (nflreadr data, CC BY 4.0) and cfbfastR college rosters; Heisman voting records from heisman.com</li>
+      <li>Basketball: Basketball Reference datasets compiled by sumitrodatta, and sportsdataverse</li>
+      <li>Baseball: the Lahman Baseball Database by Sean Lahman (CC BY-SA 3.0), the Chadwick Bureau register, and sportsdataverse</li>
+      <li>Hockey: TidyTuesday NHL player data and sportsdataverse NHL rosters</li>
+    </ul><p><a href="#">Back to Hall of Chain</a></p></div></div></div>`; window.scrollTo(0,0); return; }
   if (SP[h]) sportPage(h); else home();
   window.scrollTo(0,0);
 }
@@ -465,7 +473,7 @@ function home(){
       <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>Hall of Chain counters</b><span>Say Steph Curry, and it fires back: “Name someone who wore #30”, “went to Davidson”, “played for the Warriors”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump Hall of Chain in as few moves as you can.</span></div></div>
     </div>
     <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile${(allDone(k)||gated(k))&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${(allDone(k)||gated(k))&&!isUnl()?`<span class="tlock" title="${gated(k)?'Share with a friend to unlock':'All four of today’s puzzles played'}">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Roboto Slab'",hockey:"'Barlow Condensed'"})[k]},sans-serif">${s.name}</h2><span class="st">${gated(k)?'Share With a Friend to Unlock':res[i]}</span></a>`).join('')}</div>
-  </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters.</footer></div>`;
+  </div><footer>New daily puzzle in every sport at midnight. · <a href="#credits">Credits</a></footer></div>`;
 }
 
 async function sportPage(sp){
