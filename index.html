@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Hall of Chain","alternateName":["Hall of Chains","HallOfChain"],"url":"https://hall-of-chain.vercel.app/"},{"@type":"VideoGame","name":"Hall of Chain","url":"https://hall-of-chain.vercel.app/","description":"A free daily sports trivia chain game for NFL, NBA, MLB and NHL fans.","genre":["Trivia","Sports","Puzzle"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","image":"https://hall-of-chain.vercel.app/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 <meta name="claude:search" content="Hall of Chain is a daily sports chain game for football, basketball, baseball and hockey fans. You name a real player, Hall of Chain answers with something about that player, like a team, jersey number or college, and you must name another player who fits; categories can't repeat and you win by making Hall of Chain run out. Each sport has its own look: turf, hardwood, ballpark and ice, with a fewest-moves score, a daily puzzle, best answers and an unlimited mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Bebas+Neue&family=Saira+Condensed:wght@700;800&family=Bungee&family=Alfa+Slab+One&family=Russo+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Bebas+Neue&family=Saira+Condensed:wght@700;800&family=Bungee&family=Roboto+Slab:wght@800&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#101611;--ink:#f3f6f2;--mute:#b9c4bb;--panel:#151d17;--line:rgba(255,255,255,.14);--acc:#ff6a13;--acc2:#ffd23f;--good:#38d27a;--bad:#ff4d4d;--hfont:'Saira Condensed',Impact,sans-serif;--card:#1b241d;--cardink:#f3f6f2}
 *{box-sizing:border-box;min-width:0}
@@ -93,11 +93,11 @@ body[data-s=basketball] main{background:
   radial-gradient(circle at 50% 0,transparent 0 160px,rgba(255,255,255,.7) 160px 165px,transparent 165px),
   linear-gradient(90deg,transparent 49.7%,rgba(255,255,255,.7) 49.7% 50.3%,transparent 50.3%),
   repeating-linear-gradient(90deg,#d79c5e 0 46px,#c98b4f 46px 92px,#dba468 92px 138px,#c4844a 138px 184px)}
-body[data-s=baseball]{--bg:#2c7a35;--panel:#0f2a17;--acc:#e2231a;--acc2:#f5f1e6;--hfont:'Alfa Slab One',Georgia,serif;--card:#123220}
+body[data-s=baseball]{--bg:#2c7a35;--panel:#0f2a17;--acc:#e2231a;--acc2:#f5f1e6;--hfont:'Roboto Slab',Georgia,serif;--card:#123220}
 body[data-s=baseball] main{background:
   radial-gradient(ellipse 70% 55% at 50% 105%,#c4693a 0 60%,transparent 60.3%),
   repeating-linear-gradient(135deg,#2f8139 0 60px,#28722f 60px 120px)}
-body[data-s=hockey]{--bg:#e9f3f9;--panel:#ffffff;--acc:#d2232a;--acc2:#1f4e9e;--hfont:'Russo One',Impact,sans-serif;--card:#ffffff;--cardink:#0f1f2e;--ink:#0f1f2e;--mute:#4a5d6e;--line:rgba(15,31,46,.15);color-scheme:light}
+body[data-s=hockey]{--bg:#e9f3f9;--panel:#ffffff;--acc:#d2232a;--acc2:#1f4e9e;--hfont:'Barlow Condensed','Arial Narrow',sans-serif;--card:#ffffff;--cardink:#0f1f2e;--ink:#0f1f2e;--mute:#4a5d6e;--line:rgba(15,31,46,.15);color-scheme:light}
 body[data-s=hockey] main{background:
   radial-gradient(circle at 50% 50%,transparent 0 120px,rgba(31,78,158,.55) 120px 124px,transparent 124px),
   linear-gradient(90deg,transparent 30%,rgba(31,78,158,.6) 30% 31.5%,transparent 31.5% 49.3%,rgba(210,35,42,.65) 49.3% 50.7%,transparent 50.7% 68.5%,rgba(31,78,158,.6) 68.5% 70%,transparent 70%),
@@ -174,6 +174,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .stats span{font-size:12px;color:var(--mute)}
 .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
 .mode-b{min-height:64px;border-radius:12px;border:2px solid var(--line);background:rgba(127,127,127,.08);color:var(--cardink);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 12px;text-align:left}
+.mode-b{position:relative}.mode-b .mlock{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.45);border:1.5px solid #d4a73a;color:#f2c94c;display:grid;place-items:center}.mode-b .mlock svg{width:14px;height:14px}
 .mode-b b{font:400 18px/1.1 var(--hfont)}.mode-b span{font-size:13px;color:var(--mute)}
 .mode-b.on{border-color:var(--acc);background:var(--acc);color:#fff}.mode-b.on span{color:#fff}
 .mdesc{margin:10px 0 0;font-size:15px}
@@ -398,6 +399,24 @@ function route(){
   window.scrollTo(0,0);
 }
 addEventListener('hashchange', route);
+// Title Case for headings, buttons and category labels: capitalize every word except short joining words (and, of, the, to...)
+const SMALL = new Set('a an and as at but by for from in into nor of off on onto or per so than the to up via vs with yet'.split(' '));
+const TC_SEL = 'h1,h2,h3,h4,.btn,.mode-b b,.rules b,.how b,.pill,.why,.ask,.route li,.st,.mode,.score small,.picks b';
+function tcEl(el){
+  let first = true; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())){
+    n.data = n.data.replace(/([A-Za-z][\w’'.#-]*)|([:.!?])/g, (m, word, punct) => {
+      if (punct){ first = true; return m; }
+      const lw = word.toLowerCase(), wasFirst = first; first = false;
+      if (word !== lw && word[0] === word[0].toLowerCase()) return word;          // mixed case like iPhone, McDavid
+      if (!wasFirst && SMALL.has(lw)) return lw;
+      return word[0].toUpperCase() + word.slice(1);
+    });
+  }
+}
+function tcAll(root){ root.querySelectorAll(TC_SEL).forEach(tcEl); }
+new MutationObserver(ms=>{ for (const m of ms) for (const nd of m.addedNodes) if (nd.nodeType===1){ if (nd.matches(TC_SEL)) tcEl(nd); tcAll(nd); } else if (nd.nodeType===3 && nd.parentElement && nd.parentElement.matches(TC_SEL)) tcEl(nd.parentElement); })
+  .observe(document.body, {childList:true, subtree:true});
 document.addEventListener('click', e=>{ const a=e.target.closest&&e.target.closest('.top a[href^="#"]'); if(a && a.getAttribute('href')===(location.hash||'#')){ e.preventDefault(); route(); } });
 
 const allDone = sp => Object.keys(MODES).every(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over);
@@ -410,7 +429,7 @@ function home(){
       <p>Name a player. Hall of Chain fires back with something about them. Name someone else who fits. Keep going until Hall of Chain runs out of things to say.</p>
       <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>Hall of Chain counters</b><span>“Name someone who wore #11”, “went to Michigan”, “played for the Browns”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump Hall of Chain in as few moves as you can.</span></div></div>
     </div>
-    <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile${allDone(k)&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${allDone(k)&&!isUnl()?`<span class="tlock" title="All four of today’s puzzles played">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Alfa Slab One'",hockey:"'Russo One'"})[k]},sans-serif">${s.name}</h2><p>${s.blurb}</p><span class="st">${res[i]}</span></a>`).join('')}</div>
+    <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile${allDone(k)&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${allDone(k)&&!isUnl()?`<span class="tlock" title="All four of today’s puzzles played">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Roboto Slab'",hockey:"'Barlow Condensed'"})[k]},sans-serif">${s.name}</h2><p>${s.blurb}</p><span class="st">${res[i]}</span></a>`).join('')}</div>
   </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters.</footer></div>`;
 }
 
@@ -432,7 +451,7 @@ function intro(sp, lv){
     <span class="pill">${SP[sp].lg} · Daily #${g.day+1}</span>
     <h2 style="margin-top:12px">Today’s opener: name a player who <em style="font-style:normal;color:var(--acc)">${esc(D.label[g.start])}</em></h2>
     <p>Then Hall of Chain picks something about your player and you name someone else who fits. Every category can only be used once. Stump Hall of Chain in as few moves as you can.</p>
-    <div class="modes" role="radiogroup" aria-label="Difficulty">${Object.entries(MODES).map(([k,m])=>`<button role="radio" aria-checked="${k===lv}" class="mode-b${k===lv?' on':''}" data-l="${k}"><b>${m.name}</b><span>${st(k)}</span></button>`).join('')}</div>
+    <div class="modes" role="radiogroup" aria-label="Difficulty">${Object.entries(MODES).map(([k,m])=>`<button role="radio" aria-checked="${k===lv}" class="mode-b${k===lv?' on':''}" data-l="${k}"><b>${m.name}</b><span>${st(k)}</span>${(store.get(`daily:${sp}:${k}:${todayKey()}`,null)||{}).over?`<i class="mlock" title="Played today">${LOCKSVG}</i>`:''}</button>`).join('')}</div>
     <p class="mdesc">${M.desc}</p>
     <div class="rules"><div><b>Points for every answer</b>Easy categories are worth 10, the hardest 100. The longer your chain, the more you score</div><div><b>+500 bonus</b>for stumping Hall of Chain in the fewest possible moves, minus 20 for every extra move. <span id="parnote">Working out today’s fastest win…</span></div><div><b>20 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
     <div class="row"><button class="btn big" id="go">${saved&&saved.over?'See today’s result':saved&&saved.chain&&saved.chain.length?'Resume today’s game':'Start today’s game'}</button><button class="btn ghost" id="free">Unlimited ${M.name}</button><button class="btn ghost" id="mpb">Multiplayer</button></div>
@@ -708,8 +727,8 @@ const TAGLINE = 'Think you can beat me? First you got to beat Hall of Chain.';
 const CARD = {
   football:{a:'#0b2a14',b:'#1f6b34',stripe:'rgba(255,255,255,.07)',acc:'#ff6a13',acc2:'#ffd23f',ink:'#ffffff',font:"'Saira Condensed'"},
   basketball:{a:'#2a1a0c',b:'#c98b4f',stripe:'rgba(0,0,0,.08)',acc:'#ff7a1a',acc2:'#ffe08a',ink:'#ffffff',font:'Bungee'},
-  baseball:{a:'#0d2a16',b:'#2f8139',stripe:'rgba(255,255,255,.06)',acc:'#e2231a',acc2:'#f5f1e6',ink:'#ffffff',font:"'Alfa Slab One'"},
-  hockey:{a:'#0f1f2e',b:'#1f4e9e',stripe:'rgba(255,255,255,.07)',acc:'#d2232a',acc2:'#e9f3f9',ink:'#ffffff',font:"'Russo One'"}
+  baseball:{a:'#0d2a16',b:'#2f8139',stripe:'rgba(255,255,255,.06)',acc:'#e2231a',acc2:'#f5f1e6',ink:'#ffffff',font:"'Roboto Slab'"},
+  hockey:{a:'#0f1f2e',b:'#1f4e9e',stripe:'rgba(255,255,255,.07)',acc:'#d2232a',acc2:'#e9f3f9',ink:'#ffffff',font:"'Barlow Condensed'"}
 };
 const TILE_EMOJI = {win:'🏆',red:'🤯',orange:'👀',green:'🥱'};
 const tileOf = s => s.t===9 ? 'win' : (s.n||9)<=2 ? 'red' : (s.n||9)<=4 ? 'orange' : 'green';
