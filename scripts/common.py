@@ -12,11 +12,27 @@ ALIAS = {
  'Penn':'Penn','Pennsylvania':'Penn','California, Berkeley':'California','Cal':'California','Navy':'Navy','Naval Academy':'Navy',
  'Army':'Army','Texas at Austin':'Texas','California - Berkeley':'California','California - Los Angeles':'UCLA','California-Berkeley':'California','Southern California':'USC','Louisiana State':'LSU','Mississippi':'Ole Miss','Miami':'Miami','Military Academy':'Army','Georgia Institute of Technology':'Georgia Tech','Texas A & M':'Texas A&M','Texas A&M University':'Texas A&M',
 }
+FULLNAME = {
+    'California University of Pennsylvania': 'California (PA)', 'California Polytechnic State University - Pomona': 'Cal Poly Pomona',
+    'University of Maryland - Baltimore County': 'UMBC', 'University of Minnesota - Morris': 'Minnesota-Morris',
+    'Cornell College': 'Cornell College', 'Florida College': 'Florida College', 'Mississippi College': 'Mississippi College',
+    'Texas College': 'Texas College', 'Washington College': 'Washington College', 'Temple College': 'Temple College',
+    'Rhode Island College': 'Rhode Island College', 'Howard College': 'Howard College', 'Pacific University': 'Pacific University',
+    'New Orleans University': 'New Orleans University', 'East Central College': 'East Central College', 'Xavier College': 'Xavier College',
+    "St. Mary's College": "St. Mary's College", "St. John's College": "St. John's College", "St. Joseph's University": "St. Joseph's University",
+    'St. Thomas University': 'St. Thomas University', 'Southwestern College': 'Southwestern College', 'Trinity College': 'Trinity College',
+    'Union College': 'Union College', 'Lincoln College': 'Lincoln College',
+}
+
 def college(s):
     if not isinstance(s, str): return None
     s = s.strip()
     if not s or s.lower() in ('none','nan','no college','unknown'): return None
     s = re.sub(r'^The ', '', s)
+    # different schools that would otherwise collapse to the same short name (campuses, College vs University)
+    if s in FULLNAME: return FULLNAME[s]
+    m = re.match(r'^University of California - (.+)$', s)
+    if m: return {'Berkeley': 'California', 'Los Angeles': 'UCLA'}.get(m.group(1), 'UC ' + m.group(1))
     s = re.sub(r'^University of (the )?', '', s)
     s = re.sub(r' University$', '', s)
     s = re.sub(r' College$', '', s) if not re.search(r'Boston College|Community|Junior', s) else s
@@ -79,7 +95,8 @@ def name_cats(name):
     suf = toks[-1].rstrip('.').upper()
     if suf in ('JR', 'SR'): out.append(('suffix', 'jr' if suf == 'JR' else 'sr', 'is a Jr.' if suf == 'JR' else 'is a Sr.'))
     if suf in ('II', 'III', 'IV', 'V'): out.append(('suffix', 'roman', 'has a II, III or IV after their name'))
-    core = [t for t in toks if t.rstrip('.').upper() not in ('JR', 'SR', 'II', 'III', 'IV', 'V')]
+    # whole words only, so a hyphenated last name (Davis-Gaither) starts with its first part
+    core = [t for t in name.replace(',', ' ').split() if t.rstrip('.').upper() not in ('JR', 'SR', 'II', 'III', 'IV', 'V')]
     if len(core) >= 2:
         a, b = strip_acc(core[0])[0].upper(), strip_acc(core[-1])[0].upper()
         if a == b and a.isalpha(): out.append(('allit', 'a', 'has an alliterative name, with first and last names starting with the same letter'))

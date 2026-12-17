@@ -109,6 +109,8 @@ import re as _re
 _nn = lambda x: _re.sub(r'[^a-z]', '', str(x).lower())
 BYNAME = defaultdict(set)
 for r in cfb.itertuples(): BYNAME[(_nn(str(r.first_name) + str(r.last_name)), _nn(r.team))].add(r.athlete_id)
+ASEAS = defaultdict(set)  # college seasons per ESPN athlete, so a name match must line up with the NFL entry year
+for r in cfb.itertuples(): ASEAS[r.athlete_id].add(int(r.season))
 NATTY = set(cfb[[NATCH.get(int(y)) == t for y, t in zip(cfb.season, cfb.team)]].athlete_id)
 HST = {}
 for r in cfb.sort_values('season').itertuples():
@@ -229,9 +231,10 @@ for key, g in d.groupby('key'):
     if name in HEIS: cats.append(('heis', 'h', 'won the Heisman Trophy'))
     eids = {G2E[x] for x in gids if x in G2E}
     if True:
+        E0w = int(drec.season) if drec is not None else int(seasons[0])
         for col in g.college.dropna().unique():
             for one in str(col).split(';'):
-                eids |= BYNAME.get((_nn(name), _nn(one.strip())), set())
+                eids |= {e for e in BYNAME.get((_nn(name), _nn(one.strip())), set()) if E0w - 6 <= max(ASEAS[e]) <= E0w}
     nat = bool(eids & NATTY)
     if not nat:
         E0 = int(drec.season) if drec is not None else int(seasons[0])
@@ -241,8 +244,10 @@ for key, g in d.groupby('key'):
                 for one in extra.split(';'): mycols |= set(colleges(one.strip()))
         nat = any(mycols & NATPRE.get(y, set()) for y in range(max(E0 - 4, 1936), min(E0, 2004)))
     if nat: cats.append(('natty', 'n', 'won a college national title'))
-    hs = [HST[e] for e in eids if e in HST]
-    if hs: cats.append(('hstate', hs[0], f'is from {STATES[hs[0]]} (hometown)'))
+    hm = [(max(ASEAS[e]) if ASEAS[e] else 0, HST[e]) for e in eids if e in HST]  # the college record closest to the NFL entry wins
+    top = max((m for m, _ in hm), default=None)
+    hs = sorted({h for m, h in hm if m == top})
+    if len(hs) == 1: cats.append(('hstate', hs[0], f'is from {STATES[hs[0]]} (hometown)'))  # skip when matching college records disagree
     for c in set().union(*[COACH.get(x, set()) for x in gids]) if gids else []: cats.append(('coach', c, f'played for coach {c}'))
     if name in FIN: FINIDX.append((len(b.players), name, ' '.join(str(c) for c in g.college.dropna().unique())))
     raw = [c for c in g.college.dropna().unique()]

@@ -17,10 +17,13 @@ cfb['athlete_id'] = pd.to_numeric(cfb.athlete_id, errors='coerce').astype('Int64
 BY = collections.defaultdict(set); TEAMS = collections.defaultdict(set)
 for r in cfb.itertuples():
     BY[(nn(str(r.first_name) + str(r.last_name)), nn(r.team))].add(r.athlete_id); TEAMS[r.athlete_id].add(r.team)
+SEAS = collections.defaultdict(set)
+for r in cfb.itertuples(): SEAS[r.athlete_id].add(int(r.season))
 for p in D['players']:
     cs = set(p[4]); mycols = [cats[c][1][8:] for c in cs if cats[c][0] == 'col']
     eids = set()
-    for col in mycols: eids |= BY.get((nn(p[0]), nn(col)), set())
+    y0 = int(str(p[1]).split('–')[0])  # college seasons must come right before the NFL debut (no namesakes from other eras)
+    for col in mycols: eids |= {e for e in BY.get((nn(p[0]), nn(col)), set()) if y0 - 6 <= max(SEAS[e]) <= y0}
     eids.discard('<NA>')
     teams = set().union(*[TEAMS[e] for e in eids]) if eids else set()
     for t in teams:

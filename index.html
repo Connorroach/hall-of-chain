@@ -239,13 +239,13 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <script>
 {
 const SP = {
-  football:{name:'Football',lg:'NFL',file:'data/football.json',size:3357924,em:'\u{1F3C8}',ball:'football',
+  football:{name:'Football',lg:'NFL',file:'data/football.json',size:3362330,em:'\u{1F3C8}',ball:'football',
     blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
-  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:588480,em:'\u{1F3C0}',ball:'basketball',
+  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:589911,em:'\u{1F3C0}',ball:'basketball',
     blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
-  baseball:{name:'Baseball',lg:'MLB',file:'data/baseball.json',size:2846114,em:'⚾',ball:'baseball',
+  baseball:{name:'Baseball',lg:'MLB',file:'data/baseball.json',size:2847063,em:'⚾',ball:'baseball',
     blurb:'Every MLB player since 1871, through the 2026 rookies: teams, managers, awards, stats, birthplaces.'},
-  hockey:{name:'Hockey',lg:'NHL',file:'data/hockey.json',size:930582,em:'\u{1F3D2}',ball:'puck',
+  hockey:{name:'Hockey',lg:'NHL',file:'data/hockey.json',size:931428,em:'\u{1F3D2}',ball:'puck',
     blurb:'Every NHL roster since 1917: teams, sweater numbers, birthplaces, Cups.'}
 };
 const ART = {
@@ -324,7 +324,7 @@ async function load(sp, onp){
   const pc = P.map(p=>new Set(p[4]));
   P.forEach((p,i)=>{for(const c of p[4]){members[c].push(i); if(p[3])ncount[c]++}});
   const nm = P.map(p=>norm(p[0]) + (p[5] ? ' ' + norm(p[5]) : ''));
-  return DATA[sp] = {P,pc,type,label,members,ncount,nm,C,C0:j.c0||C};
+  return DATA[sp] = {P,pc,type,label,members,ncount,nm,C,C0:j.c0||C,op:j.op};
 }
 
 // ---------- engine ----------
@@ -363,6 +363,8 @@ function computerPick(D, cs, seed, rem){
 // daily opener: alternates a team and a college (teams only where there are no colleges),
 // walking a fixed shuffle so it doesn't repeat until the list runs out. Same for every player and every mode.
 function openers(D, type){
+  // frozen opener order (saved in the data file) so fixing or adding categories never changes the daily puzzles
+  if (D.op && D.op[type]){ const m = new Map(D.label.map((l,i)=>[l,i])); return D.op[type].map(l=>m.get(l)).filter(c=>c!=null); }
   const last = p => +String(D.P[p][1]).slice(-4), ok=[];
   let ok2=[];
   const gone = /^played for the (Oilers|Bobcats|SuperSonics|Bullets|Expos|Senators|Browns|Pilots|Colt \.45s|Indians|Thrashers|Coyotes|Nordiques|North Stars|Whalers|Scouts|Rockies|Barons|Seals|Golden Seals)$/;
@@ -440,8 +442,9 @@ function tcEl(el){
   if (el.closest('.notc')) return;
   let first = true; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())){
-    n.data = n.data.replace(/([A-Za-z][\w’'.#-]*)|([:.!?])/g, (m, word, punct) => {
+    n.data = n.data.replace(/([0-9]*[A-Za-z][\w’'.#-]*)|([:.!?])/g, (m, word, punct) => {
       if (punct){ first = true; return m; }
+      if (/^[0-9]/.test(word)){ first = false; return word; }   // 49ers, 76ers
       const lw = word.toLowerCase(), wasFirst = first; first = false;
       if (word !== lw && word[0] === word[0].toLowerCase()) return word;          // mixed case like iPhone, McDavid
       if (!wasFirst && SMALL.has(lw)) return lw;

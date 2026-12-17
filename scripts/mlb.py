@@ -1,5 +1,5 @@
 import sys, glob
-sys.path.insert(0, '/root/data/build')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import pandas as pd
 from collections import defaultdict
 from common import Builder, colleges, bio_cats, rival_cats, dad_cats
@@ -192,4 +192,4 @@ dads = dad_cats(PL)
 for i, (name, y0, y1, pos, notable, cats) in enumerate(ROWS):
     if i in dads: cats.append(('dad', 'd', 'has a father who also played in the majors'))
     b.add(name, y0, y1, pos, notable, cats)
-b.write('/mnt/project-files/ball-knowledge/data/baseball.json')
+b.write(__import__('os').environ.get('OUT', '/mnt/project-files/ball-knowledge/data/baseball.json'))

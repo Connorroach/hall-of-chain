@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, '/root/data/build')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import pandas as pd
 from collections import defaultdict
 from common import Builder, bio_cats, rival_cats, dad_cats
