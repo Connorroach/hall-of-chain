@@ -427,6 +427,33 @@ new MutationObserver(ms=>{ for (const m of ms) for (const nd of m.addedNodes) if
   .observe(document.body, {childList:true, subtree:true});
 document.addEventListener('click', e=>{ const a=e.target.closest&&e.target.closest('.top a[href^="#"]'); if(a && a.getAttribute('href')===(location.hash||'#')){ e.preventDefault(); route(); } });
 
+// first-time players get one sport; sharing the game with a friend unlocks the rest
+const markShared = () => { if (!store.get('shared', false)) { store.set('shared', true); } };
+(() => { // players from before this rule (games on an earlier day, or in 2+ sports) are already unlocked
+  try { const sp = new Set(); let old = false;
+    for (let i=0;i<localStorage.length;i++){ const m = /^bk5:daily:(\w+):\w+:(\d{4}-\d\d-\d\d)$/.exec(localStorage.key(i)||''); if (m){ sp.add(m[1]); if (m[2] !== todayKey()) old = true; } }
+    if (old || sp.size > 1) markShared(); else if (sp.size === 1 && !store.get('firstsport', null)) store.set('firstsport', [...sp][0]);
+  } catch(e){}
+})();
+const gated = sp => !isUnl() && !store.get('shared', false) && !!store.get('firstsport', null) && store.get('firstsport', null) !== sp;
+const inviteText = () => `I’ve been playing Hall of Chain, a daily sports chain game. Name a player, it fires back, and you have to keep the chain going. Think you can beat it?\n${SHARE_URL}`;
+function sharePage(sp){
+  const isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent), t = inviteText();
+  $('main').innerHTML = `<div class="wrap"><div class="board intro locked-pg">
+    <div class="biglock">${LOCKSVG}</div>
+    <span class="pill">${SP[sp].lg} · Locked</span>
+    <h2 style="margin-top:12px">Share Hall of Chain with a friend to unlock ${SP[sp].name.toLowerCase()}</h2>
+    <p>New players start with one sport. Send the game to a friend and every sport opens up for good.</p>
+    <div class="row"><button class="btn big" id="invNative">Share</button><a class="btn ghost" id="invSms" href="sms:${isApple?'&':'?'}body=${encodeURIComponent(t)}">Text a friend</a><a class="btn ghost" id="invWa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">WhatsApp</a><button class="btn ghost" id="invCopy">Copy link</button></div>
+    <p class="small" id="invmsg"></p>
+  </div></div>`;
+  const done = ()=>{ markShared(); $('invmsg').textContent = 'Thanks for sharing! Every sport is unlocked.'; setTimeout(()=>{ if (location.hash.slice(1)===sp) sportPage(sp); }, 1200); };
+  const nat = $('invNative'); if (!navigator.share) nat.hidden = true;
+  nat.onclick = async()=>{ try{ await navigator.share({text:t}); done(); }catch(e){ if (e && e.name!=='AbortError') $('invmsg').textContent='Your browser blocked the share sheet. Use Text a friend or Copy link.'; } };
+  $('invSms').onclick = ()=> setTimeout(done, 400);
+  $('invWa').onclick = ()=> setTimeout(done, 400);
+  $('invCopy').onclick = async()=>{ try{ await navigator.clipboard.writeText(t); }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(_){} ta.remove(); } done(); };
+}
 const allDone = sp => Object.keys(MODES).every(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over);
 const LOCKSVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v4H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9zm3 4a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14z"/></svg>`;
 function home(){
@@ -437,7 +464,7 @@ function home(){
       <p>Name a player. Hall of Chain fires back with something about them. Name someone else who fits. Keep going until Hall of Chain runs out of things to say.</p>
       <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>Hall of Chain counters</b><span>Say Steph Curry, and it fires back: “Name someone who wore #30”, “went to Davidson”, “played for the Warriors”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump Hall of Chain in as few moves as you can.</span></div></div>
     </div>
-    <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile${allDone(k)&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${allDone(k)&&!isUnl()?`<span class="tlock" title="All four of today’s puzzles played">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Roboto Slab'",hockey:"'Barlow Condensed'"})[k]},sans-serif">${s.name}</h2><span class="st">${res[i]}</span></a>`).join('')}</div>
+    <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile${(allDone(k)||gated(k))&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${(allDone(k)||gated(k))&&!isUnl()?`<span class="tlock" title="${gated(k)?'Share with a friend to unlock':'All four of today’s puzzles played'}">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Roboto Slab'",hockey:"'Barlow Condensed'"})[k]},sans-serif">${s.name}</h2><span class="st">${gated(k)?'Share With a Friend to Unlock':res[i]}</span></a>`).join('')}</div>
   </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters.</footer></div>`;
 }
 
@@ -447,6 +474,8 @@ async function sportPage(sp){
   try { await load(sp, f=>{const b=$('pb'); if(b) b.style.width=Math.min(100,f*100)+'%'}); }
   catch(e){ $('main').innerHTML = `<div class="wrap"><div class="board"><p>Couldn’t load the player list. Refresh to try again.</p></div></div>`; return; }
   if (document.body.dataset.s !== sp) return;
+  if (gated(sp)) return sharePage(sp);
+  if (!store.get('firstsport', null)) store.set('firstsport', sp);
   if (allDone(sp) && !isUnl()) return lockedPage(sp);
   intro(sp, store.get('lastlv','veteran'));
 }
@@ -835,13 +864,16 @@ async function bindShare(){
   const nat = $('shNative');
   if (!nat) return;
   if (!navigator.share) nat.hidden = true;
+  ['shSms','shX','shWa','shFb'].forEach(id=>{ const a=$(id); if (a) a.addEventListener('click', markShared); });
   nat.onclick = async()=>{
     try{
       if (file && navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], text});
       else await navigator.share({text});
+      markShared();
     }catch(e){ if (e && e.name!=='AbortError') msg.textContent='Your browser blocked the share sheet here. Use Text it, or Save image and Copy.'; }
   };
   $('shCopy').onclick = async()=>{
+    markShared();
     try{ await navigator.clipboard.writeText(text); msg.textContent='Copied. Paste it in the group chat.'; }
     catch(e){ msg.innerHTML='<textarea class="copybox" id="cb" readonly></textarea>'; $('cb').value=text; $('cb').select(); }
   };
