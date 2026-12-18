@@ -306,8 +306,9 @@ const MODES = {
 };
 const rankOf = t => { const i = LV.order.findIndex(g=>g.includes(t)); return i<0 ? 99 : i; };
 let LV = MODES.veteran;
+const VARIETY_DAY = 3;  // 2026-12-19: first daily with the per-game question shuffle (earlier dailies stay as played)
 // a game's mode settings; Hall of Fame tunes how much the computer knows per puzzle so every puzzle can be won
-const lvFor = g => { let m = MODES[g.lv] || MODES.hof; if (m.by && m.by[g.sp]) m = {...m, ...m.by[g.sp]}; return g.cap != null && g.cap !== m.cap ? {...m, cap: g.cap} : m; };  // by: per-sport tuning
+const lvFor = g => { let m = MODES[g.lv] || MODES.hof; if (m.by && m.by[g.sp]) m = {...m, ...m.by[g.sp]}; m = {...m, ks: g.seed && !(g.mode==='daily' && g.day < VARIETY_DAY) ? hash('k'+g.seed) : 0}; return g.cap != null && g.cap !== m.cap ? {...m, cap: g.cap} : m; };  // by: per-sport tuning; ks: per-game variety seed (dailies before VARIETY_DAY keep their old questions)
 const setG = g => { G = g; LV = lvFor(g); return g; };
 const PAY_URL = ''; // paste a Stripe Payment Link here to switch on the $5 unlock
 const LAUNCH = Date.UTC(2026,11,16);
@@ -346,10 +347,13 @@ async function load(sp, onp){
 // what the computer knows about a player in this mode (fixed per player, so used categories count against the cap)
 const KN = {};
 function known(D, p){
-  const KD = D.KN || (D.KN = {}), key = LV.name+'|'+LV.cap+'|'+LV.min+'|'+LV.order, k = KD[key] || (KD[key] = new Map());  // per sport, so two sports never share a cache
+  const KD = D.KN || (D.KN = {}), key = LV.name+'|'+LV.cap+'|'+LV.min+'|'+LV.order+'|'+(LV.ks||0), k = KD[key] || (KD[key] = new Map());  // per sport, so two sports never share a cache
   let v = k.get(p); if (v) return v;
   v = D.P[p][4].filter(c=>rankOf(TIER[D.type[c]])<99 && D.ncount[c]>=LV.min);
-  v.sort((a,b)=>rankOf(TIER[D.type[a]])-rankOf(TIER[D.type[b]]) || D.ncount[b]-D.ncount[a] || a-b);
+  // variety: categories about as common as each other (within a factor of ~4) are ordered by a per-game shuffle,
+  // so the same player brings up different questions in different games without making the mode easier or harder
+  const band = c => Math.floor(Math.log2(Math.max(1, D.ncount[c]))/2), mix = c => Math.imul((c+1) ^ (LV.ks||0), 2654435761) >>> 0;
+  v.sort((a,b)=>rankOf(TIER[D.type[a]])-rankOf(TIER[D.type[b]]) || band(b)-band(a) || (LV.ks ? mix(a)-mix(b) : D.ncount[b]-D.ncount[a]) || a-b);
   if (LV.cap) v = v.slice(0, LV.cap);
   k.set(p, v); return v;
 }
@@ -400,8 +404,8 @@ function startCat(D, seed, day, lv){
 function newGame(sp, mode, lv){
   const D = DATA[sp];
   const seed = mode==='daily' ? hash(sp+todayKey()) : (Math.random()*4e9)>>>0;
-  LV = lvFor({sp, lv});
   const g = {sp, mode, lv, seed, day: dayNo(), start:0, ask:0, chain:[],  misses:[], score:0, over:false, won:false, from:null};
+  LV = lvFor(g);
   g.start = g.ask = startCat(D, seed, mode==='daily' ? g.day : null, lv);
   if (mode !== 'daily') { const today = startCat(D, 0, g.day, lv); for (let k=1; g.start===today && k<50; k++) g.start = g.ask = startCat(D, seed+k, null, lv); }
   setTimeout(()=>ensurePar(g), 50);
