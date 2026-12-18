@@ -112,3 +112,17 @@ export async function makeReel(browser, o, outFile) {
   fs.rmSync(dir, { recursive: true, force: true });
   return outFile;
 }
+
+// Just the end card: a cover image plus a short still clip to append to gameplay reels.
+export async function makeEndCard(browser, o, coverFile, clipFile, secs = 3) {
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const t = o.t || { bg: '#101611', panel: '#151d17', acc: '#ff6a13', acc2: '#ffd23f', ink: '#f3f6f2', font: "'Bebas Neue'", em: '' };
+  await page.setContent(html({ pill: '', hook: ['', ''], kicker: '', headline: '', chipsTitle: '', chips: [], stat: '', ...o, t }), { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.setT(99));
+  await page.screenshot({ path: coverFile, type: 'jpeg', quality: 92 });
+  await page.close();
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-loop', '1', '-framerate', String(FPS), '-i', coverFile, '-t', String(secs),
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', String(FPS), clipFile]);
+  return { coverFile, clipFile };
+}

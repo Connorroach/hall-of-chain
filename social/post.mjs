@@ -1,10 +1,12 @@
 // Posts today's cards (from build.mjs) through Zernio (zernio.com), one API for X, Instagram and TikTok.
 // One post per game on each network, spread through the day (game i goes out at i*GAP hours):
 //   Instagram: the game's reel with a trending Instagram track (account must be connected with Facebook Login)
-//   TikTok:    the game's card as a photo post with TikTok's auto-added music (TikTok's API can't add sounds to videos)
+//   TikTok:    TIKTOK_MODE=video (default) posts the reel (TikTok's API can't add its sounds);
+//              draft sends it to the TikTok inbox to add a sound there; photo posts the card with TikTok's auto-added music
 //   X:         the game's card (no URL in the text: X charges $0.20 for posts with links)
 // Every Instagram reel uses its end card as the cover (instagramThumbnail), so the grid matches.
 // Env: ZERNIO_API_KEY (required unless DRY_RUN=1), OUT, GAP_HOURS (default 2),
+//      KINDS (default "daily,win,loss"), LIMIT (max posts this run),
 //      PLATFORMS (default "twitter,instagram,tiktok"; only connected accounts are used).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +15,8 @@ const API = 'https://zernio.com/api/v1';
 const KEY = (process.env.ZERNIO_API_KEY || '').trim().replace(/^Bearer\s+/i, '').replace(/^["']|["']$/g, '');
 const DRY = process.env.DRY_RUN === '1' || !KEY;
 const OUT = process.env.OUT || path.join(path.dirname(new URL(import.meta.url).pathname), 'out');
-const GAP = +(process.env.GAP_HOURS || process.env.X_GAP_HOURS || 2);
+const GAP = +(process.env.GAP_HOURS || process.env.X_GAP_HOURS || 1);
+const TIKTOK_MODE = (process.env.TIKTOK_MODE || 'video').toLowerCase(); // draft | video | photo
 const WANT = (process.env.PLATFORMS || 'twitter,instagram,tiktok').split(',').map(s => s.trim()).filter(Boolean);
 const posts = JSON.parse(fs.readFileSync(path.join(OUT, 'posts.json'), 'utf8'));
 
@@ -78,9 +81,14 @@ async function trending(accountId) {
 function plan(acc, tracks) {
   const jobs = [];
   const at = h => new Date(Date.now() + h * 3600e3).toISOString();
-  posts.games.forEach((g, i) => {
+  const all = Object.fromEntries([...posts.games, ...(posts.plays || [])].map(g => [g.id, g]));
+  const kinds = (process.env.KINDS || 'daily,win,loss').split(',').map(k => k.trim());
+  const kindOf = id => /-(win|loss)$/.exec(id)?.[1] || 'daily';
+  const list = (posts.order || posts.games.map(g => g.id)).filter(id => kinds.includes(kindOf(id))).map(id => all[id]).filter(Boolean)
+    .slice(0, +(process.env.LIMIT || 99));
+  list.forEach((g, i) => {
     const when = i === 0 ? { publishNow: true } : { scheduledFor: at(i * GAP) };
-    const caption = `${g.line}\n\nThen keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain #SportsTrivia`;
+    const caption = g.caption || `${g.line}\n\nThen keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain #SportsTrivia`;
     if (acc.instagram && g.reel) {
       const track = tracks[i % Math.max(1, tracks.length)];
       jobs.push({
@@ -97,7 +105,7 @@ function plan(acc, tracks) {
         },
       });
     }
-    if (acc.tiktok) jobs.push({
+    if (acc.tiktok && TIKTOK_MODE === 'photo' && g.file) jobs.push({
       label: `TikTok photo: ${g.id}`,
       body: {
         content: g.line.slice(0, 90),
@@ -107,7 +115,23 @@ function plan(acc, tracks) {
         ...when,
       },
     });
-    if (acc.twitter) jobs.push({
+    else if (acc.tiktok && g.reel) jobs.push({
+      // TikTok's API can't add TikTok sounds. 'draft' sends the reel to the TikTok inbox so a trending
+      // sound can be picked in the app before posting; 'video' posts it straight away (silent).
+      label: `TikTok ${TIKTOK_MODE === 'draft' ? 'draft' : 'video'}: ${g.id}`,
+      body: {
+        content: caption,
+        mediaItems: [{ type: 'video', file: g.reel }],
+        platforms: [{ platform: 'tiktok', accountId: acc.tiktok.id }],
+        tiktokSettings: {
+          privacy_level: 'PUBLIC_TO_EVERYONE', allow_comment: true, allow_duet: true, allow_stitch: true,
+          content_preview_confirmed: true, express_consent_given: true,
+          ...(TIKTOK_MODE === 'draft' ? { draft: true } : {}),
+        },
+        ...when,
+      },
+    });
+    if (acc.twitter && g.file) jobs.push({
       label: `X: ${g.id}`,
       body: {
         content: g.x,
@@ -134,7 +158,7 @@ if (KEY) { // with a key, always check the setup (read-only), even in a dry run
 }
 
 const tracks = KEY && acc.instagram ? await trending(acc.instagram.id) : [];
-if (tracks.length) console.log('Trending tracks:', tracks.slice(0, posts.games.length).map(t => `${t.title} - ${t.displayArtist}`).join(' | '));
+if (tracks.length) console.log('Trending tracks:', tracks.slice(0, 15).map(t => `${t.title} - ${t.displayArtist}`).join(' | '));
 const jobs = plan(acc, tracks);
 if (!jobs.length) { console.log('No connected accounts to post to.'); process.exit(0); }
 

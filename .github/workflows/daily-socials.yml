@@ -2,14 +2,22 @@ name: Daily social posts
 
 on:
   schedule:
-    # 14:07 UTC = 9:07 AM Eastern in winter (10:07 AM in summer)
-    - cron: '7 14 * * *'
+    # 13:43 UTC = 7:43 AM Central in winter: ~15 min to build, first post ~8 AM, then one an hour
+    - cron: '43 13 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
         description: 'Build the cards but do not post'
         type: boolean
         default: true
+      kinds:
+        description: 'Which reels to post (daily, win, loss)'
+        type: string
+        default: 'daily,win,loss'
+      limit:
+        description: 'Most posts this run (one an hour)'
+        type: string
+        default: '15'
   pull_request:
     paths: ['social/**', '.github/workflows/daily-socials.yml']
 
@@ -20,7 +28,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     defaults:
       run:
         working-directory: social
@@ -47,4 +55,6 @@ jobs:
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           DRY_RUN: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) && '0' || '1' }}
-          GAP_HOURS: '2'
+          GAP_HOURS: '1'
+          KINDS: ${{ inputs.kinds || 'daily,win,loss' }}
+          LIMIT: ${{ inputs.limit || '15' }}
