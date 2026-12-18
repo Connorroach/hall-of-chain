@@ -34,6 +34,15 @@ function html(o) {
   .small{margin-top:44px;text-align:center;font:600 56px/1.3 Inter;opacity:.8}
   .map{margin:60px auto 0;width:900px}.map svg{width:100%;height:auto}
   .map path{fill:${t.acc2}!important;opacity:.9;stroke:${t.panel};stroke-width:.6}
+  .end{background:#0d120e;color:#fff;justify-content:flex-start;padding-top:330px;align-items:center}
+  .end .glow{position:absolute;left:50%;top:560px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(242,184,40,.38),rgba(242,184,40,0) 65%)}
+  .badge{position:relative;width:330px;height:330px;border-radius:50%;background:#0b0b09;display:grid;place-items:center;box-shadow:0 0 60px rgba(242,184,40,.35)}
+  .badge svg{width:250px;height:250px}
+  .ewm{position:relative;margin-top:60px;display:flex;align-items:center;gap:22px;font:800 150px/1 'Saira Condensed',sans-serif}
+  .ewm i{font:800 52px/1 'Saira Condensed';font-style:normal;background:#f2b828;color:#16140f;border-radius:14px;padding:6px 14px}
+  .etop{position:relative;margin-top:60px;text-align:center;font:800 ${o.endTop.length > 26 ? 78 : 92}px/1.05 'Saira Condensed',sans-serif}
+  .esub{position:relative;margin-top:26px;text-align:center;font:700 50px/1.2 'Saira Condensed',sans-serif;color:#ff7a1a}
+  .end .url{position:relative;margin-top:70px}.end .small{position:relative;color:#c8c8be;opacity:1}
   .em{font-size:240px;text-align:center;line-height:1}
   </style></head><body>
   <div class="s" id="s1">
@@ -51,12 +60,14 @@ function html(o) {
     <div class="chips">${o.chips.map((c, i) => `<div class="chip" id="c${i}">${esc(c)}</div>`).join('')}</div>
     <div class="stat" id="stat">${o.stat}</div>
   </div>
-  <div class="s" id="s4">
-    <div class="brand">${o.logo}<span>Hall</span><i>OF</i><span class="g">Chain</span></div>
-    <div class="em">${o.t.em}</div>
-    <div class="hook" style="font-size:${t.h1 ? 112 : 150}px">${esc(o.endTop)}</div>
+  <div class="s end" id="s4">
+    <div class="glow"></div>
+    <div class="badge">${o.logo}</div>
+    <div class="ewm"><span>Hall</span><i>OF</i><span class="g">Chain</span></div>
+    <div class="etop">${esc(o.endTop)}</div>
+    <div class="esub">${esc(o.endSub || 'New puzzle daily · NFL · NBA · MLB · NHL')}</div>
     <div class="url">${esc(o.endUrl)}</div>
-    <div class="small">Link in bio</div>
+    <div class="small">Free to play · Link in bio</div>
   </div>
   <script>
   const $=id=>document.getElementById(id);
@@ -64,6 +75,7 @@ function html(o) {
   const win=(t,a,b,f=.35)=>Math.min(eo((t-a)/f), 1-eo((t-(b-f))/f));
   window.setT=t=>{
     const S=[['s1',0,2.8],['s2',2.8,8.4],['s3',8.4,11.4],['s4',11.4,99]];
+    if(t>=99){for(const [id] of S)$(id).style.opacity=id==='s4'?1:0;$('s4').style.transform='none';return}
     for(const [id,a,b] of S){const v=win(t,a,b);$(id).style.opacity=v;$(id).style.transform='scale('+(0.94+0.06*v)+')'}
     $('h1a').style.transform='translateY('+(1-eo((t-.15)/.5))*120+'px)';$('h1a').style.opacity=eo((t-.15)/.5);
     $('h1b').style.transform='scale('+(0.6+0.4*back((t-.55)/.5))+')';$('h1b').style.opacity=eo((t-.55)/.3);
@@ -90,6 +102,8 @@ export async function makeReel(browser, o, outFile) {
     await page.evaluate(t => window.setT(t), i / FPS);
     await page.screenshot({ path: path.join(dir, `${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 90 });
   }
+  await page.evaluate(() => window.setT(99));
+  await page.screenshot({ path: outFile.replace(/\.mp4$/, '-cover.jpg'), type: 'jpeg', quality: 92 });
   await page.close();
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, '%04d.jpg'),
     '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100',

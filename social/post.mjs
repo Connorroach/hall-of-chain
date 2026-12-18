@@ -3,6 +3,7 @@
 //   Instagram: the game's reel with a trending Instagram track (account must be connected with Facebook Login)
 //   TikTok:    the game's card as a photo post with TikTok's auto-added music (TikTok's API can't add sounds to videos)
 //   X:         the game's card (no URL in the text: X charges $0.20 for posts with links)
+// Every Instagram reel uses its end card as the cover (instagramThumbnail), so the grid matches.
 // Env: ZERNIO_API_KEY (required unless DRY_RUN=1), OUT, GAP_HOURS (default 2),
 //      PLATFORMS (default "twitter,instagram,tiktok"; only connected accounts are used).
 import fs from 'node:fs';
@@ -84,12 +85,13 @@ function plan(acc, tracks) {
       const track = tracks[i % Math.max(1, tracks.length)];
       jobs.push({
         label: `Instagram reel: ${g.id}${track ? ` (${track.title || track.audioId}${track.displayArtist ? ' - ' + track.displayArtist : ''})` : ' (no music)'}`,
+        cover: g.cover,
         body: {
           content: caption,
           mediaItems: [{ type: 'video', file: g.reel }],
           platforms: [{
             platform: 'instagram', accountId: acc.instagram.id,
-            platformSpecificData: { shareToFeed: true, ...(track ? { audioConfiguration: { audioId: track.audioId, audioVolume: 100, videoVolume: 0 } } : {}) },
+            platformSpecificData: { shareToFeed: true,  ...(track ? { audioConfiguration: { audioId: track.audioId, audioVolume: 100, videoVolume: 0 } } : {}) },
           }],
           ...when,
         },
@@ -139,6 +141,10 @@ if (!jobs.length) { console.log('No connected accounts to post to.'); process.ex
 const urls = {};
 let failed = 0;
 for (const job of jobs) {
+  if (job.cover) { // custom reel cover = the end card (Instagram can't change it after publishing)
+    if (!urls[job.cover]) urls[job.cover] = DRY ? `file://${job.cover}` : await upload(job.cover);
+    job.body.platforms[0].platformSpecificData.instagramThumbnail = urls[job.cover];
+  }
   for (const m of job.body.mediaItems) {
     if (!urls[m.file]) urls[m.file] = DRY ? `file://${m.file}` : await upload(m.file);
     m.url = urls[m.file]; delete m.file;

@@ -15,10 +15,10 @@ const OUT = process.env.OUT || path.join(path.dirname(new URL(import.meta.url).p
 fs.mkdirSync(OUT, { recursive: true });
 
 const SPORTS = {
-  football:   { lg: 'NFL', name: 'Football',   em: '🏈', bg: '#1b5e2e', panel: '#0d2414', acc: '#ff6a13', acc2: '#ffd23f', ink: '#f3f6f2', font: "'Saira Condensed'", tags: '#NFL #NFLTrivia #FootballTrivia', chips: ['Same college', 'Wore #12', 'Pro Bowler', 'Played QB'] },
-  basketball: { lg: 'NBA', name: 'Basketball', em: '🏀', bg: '#c98b4f', panel: '#1c130c', acc: '#ff7a1a', acc2: '#ffe08a', ink: '#f3f6f2', font: 'Bungee', h1: 76, tags: '#NBA #NBATrivia #BasketballTrivia', chips: ['Same college', 'All-Star', 'Wore #23', 'Lefty'] },
-  baseball:   { lg: 'MLB', name: 'Baseball',   em: '⚾', bg: '#2c7a35', panel: '#0f2a17', acc: '#e2231a', acc2: '#f5f1e6', ink: '#f3f6f2', font: "'Roboto Slab'", tags: '#MLB #MLBTrivia #BaseballTrivia', chips: ['Same team', 'All-Star', 'Bats left', 'Wore #42'] },
-  hockey:     { lg: 'NHL', name: 'Hockey',     em: '🏒', bg: '#e9f3f9', panel: '#ffffff', acc: '#d2232a', acc2: '#1f4e9e', ink: '#0f1f2e', font: "'Barlow Condensed'", tags: '#NHL #NHLTrivia #HockeyTrivia', chips: ['Same team', 'Born in Canada', 'Wore #99', 'Goalie'] },
+  football:   { lg: 'NFL', name: 'Football',   em: '🏈', bg: '#1b5e2e', panel: '#0d2414', acc: '#ff6a13', acc2: '#ffd23f', ink: '#f3f6f2', font: "'Saira Condensed'", tags: '#NFL #NFLTrivia #FootballTrivia', chips: ['Same college', 'Wore #12', 'Pro Bowler', 'Played QB'] , tagline: 'Think you can stump it?' },
+  basketball: { lg: 'NBA', name: 'Basketball', em: '🏀', bg: '#c98b4f', panel: '#1c130c', acc: '#ff7a1a', acc2: '#ffe08a', ink: '#f3f6f2', font: 'Bungee', h1: 76, tags: '#NBA #NBATrivia #BasketballTrivia', chips: ['Same college', 'All-Star', 'Wore #23', 'Lefty'] , tagline: 'How far can you take it?' },
+  baseball:   { lg: 'MLB', name: 'Baseball',   em: '⚾', bg: '#2c7a35', panel: '#0f2a17', acc: '#e2231a', acc2: '#f5f1e6', ink: '#f3f6f2', font: "'Roboto Slab'", tags: '#MLB #MLBTrivia #BaseballTrivia', chips: ['Same team', 'All-Star', 'Bats left', 'Wore #42'] , tagline: 'Think you’d beat the clock?' },
+  hockey:     { lg: 'NHL', name: 'Hockey',     em: '🏒', bg: '#e9f3f9', panel: '#ffffff', acc: '#d2232a', acc2: '#1f4e9e', ink: '#0f1f2e', font: "'Barlow Condensed'", tags: '#NHL #NHLTrivia #HockeyTrivia', chips: ['Same team', 'Born in Canada', 'Wore #99', 'Goalie'] , tagline: 'Drop your answer in the comments' },
 };
 const STATES_LAUNCH = Date.UTC(2026, 11, 17); // State Lines Daily #1 (states.html LAUNCH)
 
@@ -120,9 +120,9 @@ for (const [sp, t] of Object.entries(SPORTS)) {
     hook: ['Can you stump', 'Hall of Chain?'], kicker: 'Today’s opener', headline: head.replace(/ style="[^"]*"/, ''),
     chipsTitle: 'Then Hall of Chain fires back', chips: t.chips,
     stat: g.par ? `Fastest Veteran win today:<br><b>${g.par} moves</b>` : 'Keep the chain alive.<br><b>20 seconds per answer</b>',
-    endTop: `${t.lg} Daily #${g.day} is live`, endUrl: 'hallofchaingame.com',
+    endTop: t.tagline, endSub: `${t.lg} Daily #${g.day} is live · new puzzle daily`, endUrl: 'hallofchaingame.com',
   }, path.join(OUT, `${sp}.mp4`)) : null;
-  games.push({ reel,
+  games.push({ reel, cover: reel && reel.replace(/\.mp4$/, '-cover.jpg'),
     id: sp, file,
     x: `${line}\n\nThen keep the chain going until you stump Hall of Chain.${g.par ? ` Fastest Veteran win today: ${g.par} moves.` : ''} Free to play, link in bio.\n\n${t.tags.split(' ').slice(0, 2).join(' ')} #HallOfChain`,
     line,
@@ -147,9 +147,9 @@ for (const [sp, t] of Object.entries(SPORTS)) {
     hook: ['Know your', 'State Lines?'], kicker: 'One state lights up', headline: 'Name a team, school or player <em>that fits</em>', map,
     chipsTitle: 'Every day', chips: ['10 states', '20 seconds', '3 guesses', 'Difficulty 1 → 10'],
     stat: 'Niche answers <b>score more</b>',
-    endTop: `State Lines Daily #${n}`, endUrl: 'hallofchaingame.com/states',
+    endTop: 'Think you can go 10 for 10?', endSub: `State Lines Daily #${n} · new states daily · members`, endUrl: 'hallofchaingame.com/states',
   }, path.join(OUT, 'states.mp4')) : null;
-  games.push({ reel,
+  games.push({ reel, cover: reel && reel.replace(/\.mp4$/, '-cover.jpg'),
     id: 'states', file,
     x: `${line}\n\nOne state lights up with a prompt and you name a team, school or player that fits. Niche answers score more. Members only, link in bio.\n\n#SportsTrivia #HallOfChain`,
     line, tags: '#SportsTrivia #MapGame',
