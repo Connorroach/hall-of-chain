@@ -256,7 +256,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <script>
 {
 const SP = {
-  football:{name:'Football',lg:'NFL',file:'data/football.json',size:4678669,em:'\u{1F3C8}',ball:'football',
+  football:{name:'Football',lg:'NFL',file:'data/football.json',size:4677755,em:'\u{1F3C8}',ball:'football',
     blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
   basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:728040,em:'\u{1F3C0}',ball:'basketball',
     blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
@@ -301,10 +301,10 @@ function ensurePar(g){
 const movesTxt = n => `${n} move${n===1?'':'s'}`;
 const MODES = {
   // order: groups of difficulty tiers the computer asks from, first group first. cap: how many facts it knows about any one player.
-  rookie:{name:'Rookie',order:[[1],[2],[3],[4]],cap:6,min:6,by:{football:{min:3}},mult:1,pick:'any',desc:'Friendly questions: teams, positions, titles, numbers, colleges. Hall of Chain only knows a few things about each player, so you can stump it fast. You also see how many players fit.'},
+  rookie:{name:'Rookie',warm:4,late:{order:[[3,4],[2],[1]],cap:4,min:2},order:[[1],[2],[3],[4]],cap:6,min:6,by:{football:{min:3}},mult:1,pick:'any',desc:'Starts with friendly questions like teams, positions and decades, then plays to win with tougher ones. Hall of Chain only knows a few things about each player, so you can stump it. You also see how many players fit.'},
   veteran:{name:'Veteran',by:{football:{min:2,cap:8}},order:[[2,3],[1],[4]],cap:7,min:4,mult:1.5,pick:'any',desc:'Mixes in the niche and fun stuff: stat seasons, awards, birthplaces, rivals, transfers, dads in the league, food in the name. Hard to stump, but doable.'},
-  allpro:{name:'All-Pro',order:[[3,4],[2],[5],[1]],cap:8,min:3,mult:2,pick:'rare',desc:'Goes straight to hard, rare questions. It knows a lot, but not everything, so a sharp chain can stump it.'},
-  hof:{name:'Hall of Fame',order:[[3,4],[2],[5],[1]],cap:12,adapt:[16,14,12,11,10,9,8],maxPar:35,min:2,mult:3,pick:'rare',desc:'The hardest, rarest questions first, and Hall of Chain knows everything we know. Stumping it takes real ball knowledge.'}
+  allpro:{name:'All-Pro',order:[[3,4],[2],[5],[1]],cap:6,min:3,mult:2,pick:'rare',desc:'Goes straight to hard, rare questions. It knows a lot, but not everything, so a sharp chain can stump it.'},
+  hof:{name:'Hall of Fame',order:[[3,4],[2],[5],[1]],cap:12,adapt:[16,14,12,11,10,9,8,7,6,5],maxPar:35,min:2,mult:3,pick:'rare',desc:'The hardest, rarest questions first, and Hall of Chain knows everything we know. Stumping it takes real ball knowledge.'}
 };
 const rankOf = t => { const i = LV.order.findIndex(g=>g.includes(t)); return i<0 ? 99 : i; };
 let LV = MODES.veteran;
@@ -362,9 +362,31 @@ function known(D, p){
   if (LV.cap) v = v.slice(0, LV.cap);
   k.set(p, v); return v;
 }
-function opts(D, p, usedC, rem, pUsed){
+// near-duplicates (player report 2026-12-18: "7th round pick" then "7th round or later"): two categories about the same
+// thing (draft spot, team, position, college, era, home) where nearly every player in the smaller one is also in the other
+// same wording with a different number (top-5 / top-10 pick, 25+ / 30+ points, 3+ / 8+ teams) or one of these related pairs
+const DUPX = new Set(['dround|pick','dround|pick1','pick|pick1','pos|posteam','posteam|team','both|team','colteam|team','col|colteam','dteam|team','bplace|bprov','bplace|hstate','bprov|hstate']);
+function nearDup(D, a, b){
+  const ta = D.type[a], tb = D.type[b], tpl = c => D.label[c].replace(/[\d,.]+/g, '#');
+  if (ta === tb ? tpl(a) !== tpl(b) : !DUPX.has(ta < tb ? ta+'|'+tb : tb+'|'+ta)) return false;  // same type: only the same wording with a different number
+  const M = D.DUP || (D.DUP = new Map()), k = a < b ? a*65536+b : b*65536+a; let v = M.get(k);
+  if (v === undefined){ const [s, l] = D.ncount[a] <= D.ncount[b] ? [a, b] : [b, a]; let n = 0, both = 0;
+    for (const q of D.members[s]) if (D.P[q][3]){ n++; if (D.pc[q].has(l)) both++; }
+    v = n > 0 && both >= 0.9*n; M.set(k, v); }
+  return v;
+}
+// team/position/college pairs (played for the Bills → played for both the Bills and the Dolphins) are never asked back to back,
+// otherwise a team opener would wipe out too much of what Hall of Chain knows; the rest are kept apart all game
+const NEAR_SOON = new Set(['pos|posteam','posteam|team','both|team','colteam|team','col|colteam','dteam|team']);
+const nearUsed = (D, c, usedC) => { const u = [...usedC], n = u.length;
+  for (let i=0;i<n;i++){ const v = u[i]; if (!nearDup(D, c, v)) continue; const ta = D.type[c], tb = D.type[v];
+    if (i >= n-1 || !NEAR_SOON.has(ta < tb ? ta+'|'+tb : tb+'|'+ta)) return true; }
+  return false; };
+function opts(D, p, usedC, rem, pUsed, move){
+  // Rookie warm-up: after the first few easy questions, Hall of Chain digs into what it knows more deeply (LV.late)
+  if (LV.late && move != null && move >= LV.warm){ const keep = LV; LV = {...LV, ...LV.late, late:null}; try { return opts(D, p, usedC, rem, pUsed); } finally { LV = keep; } }
   const sub = (!pUsed && D.P[p][3]) ? 1 : 0, out=[];
-  for (const c of known(D,p)){ if(usedC.has(c)) continue; if(rem[c]-sub>=LV.min) out.push(c); }
+  for (const c of known(D,p)){ if(usedC.has(c) || nearUsed(D, c, usedC)) continue; if(rem[c]-sub>=(LV.ask||1)) out.push(c); }  // Connor 2026-12-18: it may ask with only 1-2 answers left
   return out;
 }
 const RICH = 6;
@@ -372,7 +394,7 @@ const HOME = {hstate:1, bplace:1, bprov:1};  // hometown / birthplace questions:
 const ERA = 1970;  // Connor 2026-12-18: questions mostly about the 70s and later
 const rich = (D, p) => D.P[p][4].length >= RICH;
 function freshPick(D, usedC, rem, seed){
-  const ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!usedC.has(c)&&t&&rankOf(t)===0&&t<=3&&rem[c]>=15&&!D.old[c]&&!(HOME[D.type[c]] && LV.name!=='Hall of Fame')) ok.push(c); }
+  const ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!usedC.has(c)&&t&&rankOf(t)===0&&t<=3&&rem[c]>=15&&!D.old[c]&&!(HOME[D.type[c]] && LV.name!=='Hall of Fame')&&!nearUsed(D, c, usedC)) ok.push(c); }
   return ok.length ? ok[Math.floor(rng(seed)()*ok.length)] : null;
 }
 const minTier = (D, cs) => cs.reduce((m,c)=>Math.min(m,TIER[D.type[c]]),9);
@@ -381,10 +403,15 @@ function prefGroup(D, cs){
   const r = cs.reduce((m,c)=>Math.min(m,rankOf(TIER[D.type[c]])),99);
   return cs.filter(c=>rankOf(TIER[D.type[c]])===r);
 }
-function computerPick(D, cs, seed, rem){
-  let pool = prefGroup(D, cs).sort((a,b)=>a-b);
+function computerPick(D, cs, seed, rem, move){
+  // Connor 2026-12-18: Hall of Chain always plays to win. It asks the question it knows with the fewest answers left
+  // (difficulty comes from how much it knows about each player, not from going easy).
+  // warm-up (Connor 2026-12-18): Rookie's first few questions are the easy kind, then it plays to win
+  const warm = LV.warm && move != null && move < LV.warm;
+  let pool = (warm ? prefGroup(D, cs) : cs.slice()).sort((a,b)=>a-b);
   if (pool.some(c=>!D.old[c])) pool = pool.filter(c=>!D.old[c]);  // prefer questions about the 70s and later
-  if (LV.pick==='rare' && rem){ pool.sort((a,b)=>rem[a]-rem[b] || a-b); pool = pool.slice(0,3); }
+  if (warm && rem){ const hi = Math.max(...pool.map(c=>rem[c])); pool = pool.filter(c=>rem[c]*2>=hi); }
+  else if (rem){ const lo = Math.min(...pool.map(c=>rem[c])); pool = pool.filter(c=>rem[c]===lo); }
   return pool[Math.floor(rng(seed)()*pool.length)];
 }
 // daily opener: alternates a team and a college (teams only where there are no colleges),
@@ -429,9 +456,9 @@ function derive(g){
     const p = g.chain[i].p;
     steps.push({ask, usedC:[...usedC], usedP:[...usedP], rem:null});
     usedP.add(p); if (D.P[p][3]) for (const c of D.P[p][4]) rem[c]--;
-    const o = opts(D, p, usedC, rem, true);
+    const o = opts(D, p, usedC, rem, true, i);
     if (!o.length && rich(D,p)) { ask = -1; break; }
-    ask = o.length ? computerPick(D, o, g.seed + i*7919 + 1, rem) : freshPick(D, usedC, rem, g.seed + i*7919 + 1); usedC.add(ask);
+    ask = o.length ? computerPick(D, o, g.seed + i*7919 + 1, rem, i) : freshPick(D, usedC, rem, g.seed + i*7919 + 1); usedC.add(ask);
     if (ask == null) { ask = -1; break; }
   }
   return {usedC, usedP, rem, ask, steps};
@@ -767,7 +794,7 @@ function answer(p){
   // valid
   const usedC = S.usedC, rem = Int32Array.from(S.rem);
   if (D.P[p][3]) for (const c of D.P[p][4]) rem[c]--;
-  const o = opts(D, p, usedC, rem, true);
+  const o = opts(D, p, usedC, rem, true, G.chain.length);
   const step = {p, c:S.ask, pts:0};
   if (!o.length && !rich(D,p)){ step.t = 0; G.chain.push(step); G.score = scoreOf(G); save(); return play(); }
   if (!o.length){ step.t = 9; G.chain.push(step); G.won = true; G.over = true; save(); stopClock(); const g0 = G;
@@ -801,9 +828,9 @@ function bestFor(D, ask, usedC, usedP, rem){
 function simStep(D, g, st, q){
   const usedC = new Set(st.usedC), usedP = new Set(st.usedP), rem = Int32Array.from(st.rem);
   usedP.add(q); if (D.P[q][3]) for (const c of D.P[q][4]) rem[c]--;
-  const o = opts(D, q, usedC, rem, true);
+  const o = opts(D, q, usedC, rem, true, st.i);
   if (!o.length && rich(D,q)) return {win:true, path: st.path.concat([[st.ask, q]])};
-  const ask = o.length ? computerPick(D, o, g.seed + st.i*7919 + 1, rem) : freshPick(D, usedC, rem, g.seed + st.i*7919 + 1);
+  const ask = o.length ? computerPick(D, o, g.seed + st.i*7919 + 1, rem, st.i) : freshPick(D, usedC, rem, g.seed + st.i*7919 + 1);
   if (ask == null) return null;
   usedC.add(ask);
   return {usedC, usedP, rem, ask, i: st.i+1, path: st.path.concat([[st.ask, q]])};
@@ -818,7 +845,7 @@ async function findPar(D, g, maxDepth=40, W=24, K=6){
         const local = [];
         for (const q of D.members[st.ask]){
           if (!D.P[q][3] || st.usedP.has(q)) continue;
-          const o = opts(D, q, st.usedC, st.rem, false);
+          const o = opts(D, q, st.usedC, st.rem, false, st.i);
           if (!o.length && rich(D,q)){ const w = simStep(D, g, st, q); if (w && w.win) return w.path; }
           local.push([o.length, q]);
         }
