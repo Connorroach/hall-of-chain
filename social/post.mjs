@@ -6,6 +6,7 @@
 //   X:         the game's card (no URL in the text: X charges $0.20 for posts with links)
 // Every Instagram reel uses its end card as the cover (instagramThumbnail), so the grid matches.
 // Env: ZERNIO_API_KEY (required unless DRY_RUN=1), OUT, GAP_HOURS (default 2),
+//      KINDS (default "daily,win,loss"), LIMIT (max posts this run),
 //      PLATFORMS (default "twitter,instagram,tiktok"; only connected accounts are used).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -81,7 +82,10 @@ function plan(acc, tracks) {
   const jobs = [];
   const at = h => new Date(Date.now() + h * 3600e3).toISOString();
   const all = Object.fromEntries([...posts.games, ...(posts.plays || [])].map(g => [g.id, g]));
-  const list = (posts.order || posts.games.map(g => g.id)).map(id => all[id]).filter(Boolean);
+  const kinds = (process.env.KINDS || 'daily,win,loss').split(',').map(k => k.trim());
+  const kindOf = id => /-(win|loss)$/.exec(id)?.[1] || 'daily';
+  const list = (posts.order || posts.games.map(g => g.id)).filter(id => kinds.includes(kindOf(id))).map(id => all[id]).filter(Boolean)
+    .slice(0, +(process.env.LIMIT || 99));
   list.forEach((g, i) => {
     const when = i === 0 ? { publishNow: true } : { scheduledFor: at(i * GAP) };
     const caption = g.caption || `${g.line}\n\nThen keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain #SportsTrivia`;

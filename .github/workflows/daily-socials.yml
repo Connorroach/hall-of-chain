@@ -10,6 +10,14 @@ on:
         description: 'Build the cards but do not post'
         type: boolean
         default: true
+      kinds:
+        description: 'Which reels to post (daily, win, loss)'
+        type: string
+        default: 'daily,win,loss'
+      limit:
+        description: 'Most posts this run (one an hour)'
+        type: string
+        default: '15'
   pull_request:
     paths: ['social/**', '.github/workflows/daily-socials.yml']
 
@@ -48,3 +56,5 @@ jobs:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           DRY_RUN: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) && '0' || '1' }}
           GAP_HOURS: '1'
+          KINDS: ${{ inputs.kinds || 'daily,win,loss' }}
+          LIMIT: ${{ inputs.limit || '15' }}
