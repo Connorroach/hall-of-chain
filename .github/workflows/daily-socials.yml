@@ -18,6 +18,18 @@ on:
         description: 'Most posts this run (one an hour)'
         type: string
         default: '15'
+      platforms:
+        description: 'Networks to post to (instagram, tiktok, twitter)'
+        type: string
+        default: 'twitter,instagram,tiktok'
+      gap_hours:
+        description: 'Hours between posts'
+        type: string
+        default: '1'
+      cancel_tiktok_photos:
+        description: 'First delete still-scheduled TikTok photo posts'
+        type: boolean
+        default: false
   pull_request:
     paths: ['social/**', '.github/workflows/daily-socials.yml']
 
@@ -45,16 +57,24 @@ jobs:
         env:
           SITE: https://www.hallofchaingame.com
           TZ_NAME: America/New_York
+          PLAYS: ${{ inputs.kinds == 'daily' && '0' || '1' }}
       - uses: actions/upload-artifact@v4
         with:
           name: cards
           path: social/out/
           retention-days: 14
+      - name: Remove scheduled TikTok photo posts
+        if: github.event_name == 'workflow_dispatch' && inputs.cancel_tiktok_photos
+        run: node cancel.mjs
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
       - name: Post to Instagram, TikTok and X
         run: node post.mjs
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           DRY_RUN: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) && '0' || '1' }}
-          GAP_HOURS: '1'
+          GAP_HOURS: ${{ inputs.gap_hours || '1' }}
+          PLATFORMS: ${{ inputs.platforms || 'twitter,instagram,tiktok' }}
           KINDS: ${{ inputs.kinds || 'daily,win,loss' }}
           LIMIT: ${{ inputs.limit || '15' }}
