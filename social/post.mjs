@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const API = 'https://zernio.com/api/v1';
-const KEY = process.env.ZERNIO_API_KEY;
+const KEY = (process.env.ZERNIO_API_KEY || '').trim().replace(/^Bearer\s+/i, '').replace(/^["']|["']$/g, '');
 const DRY = process.env.DRY_RUN === '1' || !KEY;
 const OUT = process.env.OUT || path.join(path.dirname(new URL(import.meta.url).pathname), 'out');
 const GAP = +(process.env.GAP_HOURS || process.env.X_GAP_HOURS || 2);
