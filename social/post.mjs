@@ -1,7 +1,8 @@
 // Posts today's cards (from build.mjs) through Zernio (zernio.com), one API for X, Instagram and TikTok.
 // One post per game on each network, spread through the day (game i goes out at i*GAP hours):
 //   Instagram: the game's reel with a trending Instagram track (account must be connected with Facebook Login)
-//   TikTok:    the game's card as a photo post with TikTok's auto-added music (TikTok's API can't add sounds to videos)
+//   TikTok:    TIKTOK_MODE=video (default) posts the reel (TikTok's API can't add its sounds);
+//              draft sends it to the TikTok inbox to add a sound there; photo posts the card with TikTok's auto-added music
 //   X:         the game's card (no URL in the text: X charges $0.20 for posts with links)
 // Every Instagram reel uses its end card as the cover (instagramThumbnail), so the grid matches.
 // Env: ZERNIO_API_KEY (required unless DRY_RUN=1), OUT, GAP_HOURS (default 2),
@@ -14,6 +15,7 @@ const KEY = (process.env.ZERNIO_API_KEY || '').trim().replace(/^Bearer\s+/i, '')
 const DRY = process.env.DRY_RUN === '1' || !KEY;
 const OUT = process.env.OUT || path.join(path.dirname(new URL(import.meta.url).pathname), 'out');
 const GAP = +(process.env.GAP_HOURS || process.env.X_GAP_HOURS || 2);
+const TIKTOK_MODE = (process.env.TIKTOK_MODE || 'video').toLowerCase(); // draft | video | photo
 const WANT = (process.env.PLATFORMS || 'twitter,instagram,tiktok').split(',').map(s => s.trim()).filter(Boolean);
 const posts = JSON.parse(fs.readFileSync(path.join(OUT, 'posts.json'), 'utf8'));
 
@@ -97,13 +99,29 @@ function plan(acc, tracks) {
         },
       });
     }
-    if (acc.tiktok) jobs.push({
+    if (acc.tiktok && TIKTOK_MODE === 'photo') jobs.push({
       label: `TikTok photo: ${g.id}`,
       body: {
         content: g.line.slice(0, 90),
         mediaItems: [{ type: 'image', file: g.file }],
         platforms: [{ platform: 'tiktok', accountId: acc.tiktok.id }],
         tiktokSettings: tiktokSettings(caption),
+        ...when,
+      },
+    });
+    else if (acc.tiktok && g.reel) jobs.push({
+      // TikTok's API can't add TikTok sounds. 'draft' sends the reel to the TikTok inbox so a trending
+      // sound can be picked in the app before posting; 'video' posts it straight away (silent).
+      label: `TikTok ${TIKTOK_MODE === 'draft' ? 'draft' : 'video'}: ${g.id}`,
+      body: {
+        content: caption,
+        mediaItems: [{ type: 'video', file: g.reel }],
+        platforms: [{ platform: 'tiktok', accountId: acc.tiktok.id }],
+        tiktokSettings: {
+          privacy_level: 'PUBLIC_TO_EVERYONE', allow_comment: true, allow_duet: true, allow_stitch: true,
+          content_preview_confirmed: true, express_consent_given: true,
+          ...(TIKTOK_MODE === 'draft' ? { draft: true } : {}),
+        },
         ...when,
       },
     });

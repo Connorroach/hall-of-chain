@@ -10,8 +10,9 @@ Every morning a GitHub Action (`.github/workflows/daily-socials.yml`, 9:07 AM Ea
    - **Instagram**: the game's reel with a different trending song from Instagram's library
      (only songs licensed for outside apps). Needs Instagram connected in Zernio with **Facebook Login**.
      If no track is available the reel posts with no music.
-   - **TikTok**: the game's card as a photo post with TikTok's auto-added music
-     (TikTok's API can't add its sounds to videos).
+   - **TikTok**: the game's reel as a video. TikTok's API can't attach TikTok sounds, so it has no music.
+     `TIKTOK_MODE=draft` sends it to the TikTok inbox instead (add a sound in the app and post);
+     `TIKTOK_MODE=photo` posts the card as a photo post with TikTok's auto-added music.
    - **X**: the game's card. No links in the text, because X charges $0.20 for a post with a URL.
    Networks that are not connected in Zernio are skipped, so you can add X or TikTok later.
 
