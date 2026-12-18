@@ -53,3 +53,15 @@ for t, d in qs.items():
     print(t, len(d), 'states', sum(len(v) for v in d.values()), 'answers', len(pools[t]), 'pool')
 json.dump({'states': STATES, 'q': qs, 'pool': pools}, open(os.path.join(HERE, 'game.json'), 'w'), separators=(',', ':'))
 print(os.path.getsize(os.path.join(HERE, 'game.json')))
+# Every player in all four sports, for the answer search (so any name can be picked, right or wrong).
+# One line per player "Name" or "Name|Alternate name", best-known first. Fetched by the page as sl-names.json.
+allp = {}
+for sp in ('football', 'basketball', 'baseball', 'hockey'):
+    d = json.load(open(DATA + sp + '.json'))
+    for p in d['players']:
+        if p[1].startswith('College'): continue  # current college players only count for college questions in the main game
+        k = p[0] if len(p) < 6 or not p[5] else p[0] + '|' + p[5]
+        allp[k] = max(allp.get(k, 0), len(p[4]))
+names = sorted(allp, key=lambda k: -allp[k])
+json.dump(names, open(os.path.join(HERE, '..', '..', 'sl-names.json'), 'w'), separators=(',', ':'))
+print('names', len(names), os.path.getsize(os.path.join(HERE, '..', '..', 'sl-names.json')))
