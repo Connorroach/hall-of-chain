@@ -40,6 +40,7 @@ def by_college(sport, labels):
         for st in sts: out.setdefault(st, []).append([p[0]])
     return out, pool
 add('heis', HEIS)
+for st in qs['heis']: qs['heis'][st].reverse()  # recent winners are the obvious ones
 qs['nflcol'], pools['nflcol'] = by_college('football', {'made a Pro Bowl'})
 qs['nbacol'], pools['nbacol'] = by_college('basketball', {'was an All-Star'})
 for t in ('pro', 'd1', 'bowl', 'heis'):

@@ -126,7 +126,7 @@ function home(){
  <div class="mapbox">${mapSVG(null)}</div>
  <ul class="rules"><li><span class="num">1</span><span>A state lights up with a prompt, like <b>“Name a team from this state that has won a Super Bowl.”</b> They start at <b>1/10</b> difficulty and climb to <b>10/10</b>.</span></li>
  <li><span class="num">2</span><span>You get <b>${SECS} seconds</b> and <b>${TRIES} guesses</b> per state.</span></li>
- <li><span class="num">3</span><span>Right answers score <b>50 points plus a speed bonus</b> (up to 100). Ten states, new ones every day.</span></li></ul>
+ <li><span class="num">3</span><span>Right answers score <b>50 points</b>, plus up to <b>50 for speed</b> and up to <b>50 for a niche answer</b>. The deeper the cut, the more it’s worth. Ten states, new ones every day.</span></li></ul>
  <button class="btn" id="go">${S.started?'Keep playing':'Play today’s states'}</button>`;
  $('#go').onclick=()=>{S.started=true;save();ask()};
 }
@@ -158,18 +158,19 @@ function tick(){const l=left();const c=$('#clk');if(!c)return clearInterval(time
 function guess(name){
  if(locked)return;const q=P[S.i],ans=G.q[q.t][q.s];const v=norm(name);
  const hit=ans.find(a=>a.some(x=>norm(x)===v));
- if(hit)return finish(true,hit[0]);
+ if(hit)return finish(true,hit[0],ans.indexOf(hit),ans.length);
  tries++;drawTries();$('#in').value='';$('#dd').hidden=true;
  const m=$('#msg');m.className='msg bad';m.textContent=`${name} doesn’t count here.`;
  if(tries>=TRIES)finish(false,'Out of guesses.');
 }
-function finish(ok,txt){
+function finish(ok,txt,rank,n){
  if(locked)return;locked=true;clearInterval(timer);
- const q=P[S.i],l=left(),pts=ok?50+Math.round(l/SECS*50):0;
- S.res.push({ok,a:ok?txt:null,p:pts});S.pts+=pts;S.i++;save();
+ // niche bonus: answers are listed most-obvious first, so the deeper in the list, the more it's worth (up to +50)
+ const q=P[S.i],l=left(),spd=ok?Math.round(l/SECS*50):0,nb=ok&&n>1?Math.round(rank/(n-1)*10)*5:0,pts=ok?50+spd+nb:0;
+ S.res.push({ok,a:ok?txt:null,p:pts,nb});S.pts+=pts;S.i++;save();
  $('#in').disabled=true;$('#dd').hidden=true;
  $('#mb').innerHTML=mapSVG(q.s,true);$('#mb').querySelector('path.cur').classList.add(ok?'ok':'no');
- const m=$('#msg');m.className='msg '+(ok?'good':'bad');m.textContent=ok?`${txt} counts! +${pts}`:txt;
+ const m=$('#msg');m.className='msg '+(ok?'good':'bad');m.textContent=ok?`${txt} counts! +${pts}${nb>=25?` (niche answer +${nb})`:nb?` (+${nb} niche)`:''}`:txt;
  const others=G.q[q.t][q.s].map(a=>a[0]).filter(n=>n!==txt);
  $('#after').innerHTML=`<div class="reveal">${q.s}${ok?(others.length?' · also counted: ':''):' · answers included: '}<b>${others.slice(0,5).join(', ')}</b>${others.length>5?` and ${others.length-5} more`:''}</div>
  <div class="row"><button class="btn" id="nx">${S.i>=Q?'See results':'Next state'}</button></div>`;
