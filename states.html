@@ -65,6 +65,8 @@ svg.map{width:100%;height:auto;display:block}
 .list li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:#141c16;border-radius:10px;font-size:14px}
 .list li span:first-child{color:var(--mute)}.list li b.ok{color:var(--good)}.list li b.no{color:var(--bad)}
 .foot{color:var(--mute);font-size:13px;margin-top:22px}
+.card-img{display:block;width:100%;max-width:420px;margin:8px auto;border-radius:16px;border:1px solid var(--line)}
+.sh .btn{padding:12px 16px;font-size:15px;text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#111;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s}
 .toast.on{opacity:1}
 </style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head><body>
@@ -204,16 +206,62 @@ function finish(ok,txt,rank,n){
  <div class="row"><button class="btn" id="nx">${S.i>=Q?'See results':'Next state'}</button></div>`;
  $('#nx').onclick=ask;$('#nx').focus();
 }
-function shareText(){return `Hall of Chain · State Lines #${N}\n${S.res.map(r=>r.ok?'🟩':'🟥').join('')}\n${S.res.filter(r=>r.ok).length}/${Q} states · ${S.pts} pts\nThink you know ball? First you got to beat Hall of Chain`}
+const SHARE_URL=window.SL_HOME?location.origin+'/states':'https://claude.ai/artifact/LmKArLwgikHEMbZXZa8Di3';
+function shareText(){return `🗺️ HALL OF CHAIN · STATE LINES #${N}\n${S.res.map(r=>r.ok?'🟩':'🟥').join('')}\n${S.res.filter(r=>r.ok).length}/${Q} states · ${S.pts.toLocaleString()} pts\n\nThink you know ball? First you got to beat Hall of Chain\n${SHARE_URL}`}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+async function drawCard(){
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const HF=s=>`800 ${s}px 'Saira Condensed', Impact, sans-serif`;
+ try{await Promise.all([document.fonts.load(HF(100)),document.fonts.load('800 40px Inter'),document.fonts.load('600 40px Inter')])}catch(e){}
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1f2a21');g.addColorStop(1,'#0c120d');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='#ff6a13';x.fillRect(0,0,W,18);x.fillRect(0,H-18,W,18);
+ x.textAlign='center';x.fillStyle='#f3f6f2';x.font=HF(64);x.fillText('HALL OF CHAIN',W/2,120);
+ x.fillStyle='#ff6a13';x.font=HF(110);x.fillText('STATE LINES',W/2,225);
+ x.font='600 34px Inter, sans-serif';x.fillStyle='rgba(255,255,255,.8)';x.fillText(`Daily #${N} · ${new Date().toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}`,W/2,280);
+ // map
+ const mark={};S.res.forEach((r,i)=>mark[P[i].s]=r.ok);const sc=0.98,ox=(W-975*sc)/2,oy=320;
+ x.save();x.translate(ox,oy);x.scale(sc,sc);x.lineWidth=1.5;x.strokeStyle='#0c120d';
+ for(const [n,st] of Object.entries(G.states)){const p=new Path2D(st.d);x.fillStyle=n in mark?(mark[n]?'#38d27a':'#ff4d4d'):'#2b382e';x.fill(p);x.stroke(p)}
+ x.restore();
+ // score + squares
+ x.fillStyle='#ffd23f';x.font=HF(190);x.fillText(S.pts.toLocaleString(),W/2,1080);
+ x.font='800 36px Inter, sans-serif';x.fillStyle='#f3f6f2';x.fillText(`POINTS · ${S.res.filter(r=>r.ok).length} OF ${Q} STATES`,W/2,1135);
+ const sz=56,gap=12,x0=(W-(Q*sz+(Q-1)*gap))/2;S.res.forEach((r,i)=>{x.fillStyle=r.ok?'#38d27a':'#ff4d4d';rr(x,x0+i*(sz+gap),1170,sz,sz,12);x.fill()});
+ x.font='600 34px Inter, sans-serif';x.fillStyle='#ffd23f';x.fillText('Think you know ball? First you got to beat Hall of Chain.',W/2,1290);
+ return await new Promise(r=>c.toBlob(r,'image/png'));
+}
 function end(){
  const right=S.res.filter(r=>r.ok).length;
  app.innerHTML=head()+`<h1>Final <span>Score</span></h1><div class="score">${S.pts}</div><p class="sub">${right} of ${Q} states · Daily #${N}</p>
  <div class="mapbox">${mapSVG(null)}</div>
  <ul class="list">${P.map((q,i)=>`<li><span>${q.s} · ${TYPES[q.t].tag}</span><b class="${S.res[i].ok?'ok':'no'}">${S.res[i].ok?S.res[i].a+' +'+S.res[i].p:'Missed'}</b></li>`).join('')}</ul>
- <div class="row"><button class="btn" id="sh">Share score</button></div>
+ <h2 class="prompt" style="margin-top:22px">Share your score</h2>
+ <img id="card" class="card-img" alt="Your State Lines score card" hidden>
+ <div class="row sh"><button class="btn" id="shNative">Share</button>
+ <a class="btn ghost" id="shX" target="_blank" rel="noopener">Post on X</a>
+ <a class="btn ghost" id="shFb" target="_blank" rel="noopener">Facebook</a>
+ <a class="btn ghost" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+ <a class="btn ghost" id="shSms">Text it</a>
+ <button class="btn ghost" id="shSave">Save image</button>
+ <button class="btn ghost" id="shCopy">Copy</button></div>
+ <p class="foot" id="copied" role="status">For Instagram or TikTok, tap Save image and post the picture.</p>
  <p class="foot">New states at midnight. <span id="cd"></span></p>`;
- $('#sh').onclick=async()=>{const t=shareText();try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Copied to clipboard')}}catch(e){}};
+ bindShare();
  const cd=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d;const e=$('#cd');if(e)e.textContent=`Next one in ${Math.floor(m/36e5)}h ${Math.floor(m/6e4)%60}m.`};cd();setInterval(cd,30000);
+}
+async function bindShare(){
+ const text=shareText(),msg=$('#copied'),E=encodeURIComponent,apple=/iPhone|iPad|Macintosh/.test(navigator.userAgent);
+ $('#shX').href=`https://twitter.com/intent/tweet?text=${E(text)}`;
+ $('#shFb').href=`https://www.facebook.com/sharer/sharer.php?u=${E(SHARE_URL)}&quote=${E(text)}`;
+ $('#shWa').href=`https://wa.me/?text=${E(text)}`;
+ $('#shSms').href=`sms:${apple?'&':'?'}body=${E(text)}`;
+ let blob=null;try{blob=await drawCard();const img=$('#card');if(img&&blob){img.src=URL.createObjectURL(blob);img.hidden=false}}catch(e){}
+ const file=blob?new File([blob],'state-lines.png',{type:'image/png'}):null,nat=$('#shNative');
+ if(!navigator.share)nat.hidden=true;
+ nat.onclick=async()=>{try{if(file&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text});else await navigator.share({text})}catch(e){if(e&&e.name!=='AbortError')msg.textContent='Your browser blocked the share sheet here. Use Save image and Copy instead.'}};
+ $('#shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(text);msg.textContent='Copied. Paste it anywhere.'}catch(e){msg.innerHTML='<textarea id="cb" readonly style="width:100%;height:120px"></textarea>';$('#cb').value=text;$('#cb').select()}};
+ $('#shSave').onclick=async()=>{if(!blob)return;try{const dl=await window.claude?.use?.('downloads');if(dl){await dl.save({filename:'state-lines.png',data:blob});msg.textContent='Saved.';return}}catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='state-lines.png';document.body.appendChild(a);a.click();a.remove();msg.textContent='Saved to your downloads.'};
 }
 function lockPage(a){
  app.innerHTML=head()+`<h1>State <span>Lines</span></h1><p class="sub">Daily #${N} · ${Q} states · one at a time</p>
