@@ -1,0 +1,49 @@
+name: Daily social posts
+
+on:
+  schedule:
+    # 14:07 UTC = 9:07 AM Eastern in winter (10:07 AM in summer)
+    - cron: '7 14 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build the cards but do not post'
+        type: boolean
+        default: true
+  pull_request:
+    paths: ['social/**', '.github/workflows/daily-socials.yml']
+
+concurrency:
+  group: daily-socials
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: social
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Build today's cards
+        run: node build.mjs
+        env:
+          SITE: https://www.hallofchaingame.com
+          TZ_NAME: America/New_York
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cards
+          path: social/out/
+          retention-days: 14
+      - name: Post to X, Instagram and TikTok
+        run: node post.mjs
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          DRY_RUN: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) && '0' || '1' }}
+          X_GAP_HOURS: '2'
