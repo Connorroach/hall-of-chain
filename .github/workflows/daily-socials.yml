@@ -30,6 +30,10 @@ on:
         description: 'First delete still-scheduled TikTok photo posts'
         type: boolean
         default: false
+      cancel_all_scheduled:
+        description: 'First delete EVERY still-scheduled post (to rebuild and requeue)'
+        type: boolean
+        default: false
   pull_request:
     paths: ['social/**', '.github/workflows/daily-socials.yml']
 
@@ -63,12 +67,13 @@ jobs:
           name: cards
           path: social/out/
           retention-days: 14
-      - name: Remove scheduled TikTok photo posts
-        if: github.event_name == 'workflow_dispatch' && inputs.cancel_tiktok_photos
+      - name: Remove scheduled posts
+        if: github.event_name == 'workflow_dispatch' && (inputs.cancel_tiktok_photos || inputs.cancel_all_scheduled)
         run: node cancel.mjs
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          CANCEL: ${{ inputs.cancel_all_scheduled && 'all' || 'tiktok-photos' }}
       - name: Post to Instagram, TikTok and X
         run: node post.mjs
         env:

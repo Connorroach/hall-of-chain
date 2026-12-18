@@ -121,7 +121,7 @@ for (const [sp, t] of Object.entries(SPORTS)) {
     t: { ...t, card: 'rgba(127,127,127,.14)' }, logo, pill: `${t.lg} · DAILY #${g.day}`,
     hook: ['Can you stump', 'Hall of Chain?'], kicker: 'Today’s opener', headline: head.replace(/ style="[^"]*"/, ''),
     chipsTitle: 'Then Hall of Chain fires back', chips: t.chips,
-    stat: g.par ? `Fastest Veteran win today:<br><b>${g.par} moves</b>` : 'Keep the chain alive.<br><b>20 seconds per answer</b>',
+    stat: g.par ? `Fastest Veteran win today:<br><b>${g.par} moves</b>` : 'Keep the chain alive.<br><b>25 seconds per answer</b>',
     endTop: t.tagline, endSub: `${t.lg} Daily #${g.day} is live · new puzzle daily`, endUrl: 'hallofchaingame.com',
   }, path.join(OUT, `${sp}.mp4`)) : null;
   games.push({ reel, cover: reel && reel.replace(/\.mp4$/, '-cover.jpg'),
@@ -139,15 +139,15 @@ for (const [sp, t] of Object.entries(SPORTS)) {
   await render(browser, cardHTML({
     logo, t, pill: `STATE LINES · DAILY #${n}`, kicker: 'New map game for members',
     headline: 'One state lights up. <em>Name what fits.</em>',
-    sub: '10 states, 20 seconds each, 3 guesses. Starts easy, ends at Difficulty 10. Niche answers score more.',
+    sub: '10 states, 25 seconds each, 3 guesses. Starts easy, ends at Difficulty 10. Niche answers score more.',
     foot: `Unlocked with Hall of Chain Unlimited<br><b>hallofchaingame.com/states</b>`,
   }), file);
-  const line = `🗺️ State Lines Daily #${n}: 10 states, 20 seconds each, Difficulty 1 to 10.`;
+  const line = `🗺️ State Lines Daily #${n}: 10 states, 25 seconds each, Difficulty 1 to 10.`;
   const map = fs.readFileSync(path.join(HERE, '..', 'scripts', 'us_mini.svg'), 'utf8');
   const reel = REELS ? await makeReel(browser, {
     t: { ...t, card: 'rgba(127,127,127,.14)' }, logo, pill: `STATE LINES · DAILY #${n}`,
     hook: ['Know your', 'State Lines?'], kicker: 'One state lights up', headline: 'Name a team, school or player <em>that fits</em>', map,
-    chipsTitle: 'Every day', chips: ['10 states', '20 seconds', '3 guesses', 'Difficulty 1 → 10'],
+    chipsTitle: 'Every day', chips: ['10 states', '25 seconds', '3 guesses', 'Difficulty 1 → 10'],
     stat: 'Niche answers <b>score more</b>',
     endTop: 'Think you can go 10 for 10?', endSub: `State Lines Daily #${n} · new states daily · members`, endUrl: 'hallofchaingame.com/states',
   }, path.join(OUT, 'states.mp4')) : null;
