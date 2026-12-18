@@ -53,7 +53,7 @@ function html(o) {
   <div class="s" id="s2">
     <div class="k">${esc(o.kicker)}</div>
     <h1>${o.headline}</h1>
-    ${o.map ? `<div class="map" id="map">${o.map}</div>` : `<div class="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(127,127,127,.3)" stroke-width="8"/><circle id="ring" cx="50" cy="50" r="44" fill="none" stroke="${t.acc}" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="num">20</b></div>`}
+    ${o.map ? `<div class="map" id="map">${o.map}</div>` : `<div class="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(127,127,127,.3)" stroke-width="8"/><circle id="ring" cx="50" cy="50" r="44" fill="none" stroke="${t.acc}" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="num">25</b></div>`}
   </div>
   <div class="s" id="s3">
     <div class="k">${esc(o.chipsTitle)}</div>
@@ -81,7 +81,7 @@ function html(o) {
     $('h1b').style.transform='scale('+(0.6+0.4*back((t-.55)/.5))+')';$('h1b').style.opacity=eo((t-.55)/.3);
     $('pill').style.transform='scale('+back((t-1.1)/.45)+')';
     const em=document.querySelector('h1 em'); if(em){em.style.transform='scale('+(0.5+0.5*back((t-3.4)/.5))+')';em.style.opacity=eo((t-3.4)/.3)}
-    if($('ring')){const c=Math.max(0,t-4.2), left=Math.max(0,20-c*1.6);$('ring').setAttribute('stroke-dashoffset',276.5*(1-left/20));$('num').textContent=Math.ceil(left)}
+    if($('ring')){const c=Math.max(0,t-4.2), left=Math.max(0,25-c*2);$('ring').setAttribute('stroke-dashoffset',276.5*(1-left/25));$('num').textContent=Math.ceil(left)}
     if($('map')){$('map').style.filter='drop-shadow(0 0 '+(20+18*Math.sin(t*4))+'px ${t.acc})'}
     document.querySelectorAll('.chip').forEach((c,i)=>{const a=8.7+i*.35;c.style.opacity=eo((t-a)/.25);c.style.transform='translateY('+(1-back((t-a)/.4))*60+'px)'});
     $('stat').style.opacity=eo((t-10)/.4);

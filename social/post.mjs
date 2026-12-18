@@ -86,8 +86,30 @@ function plan(acc, tracks) {
   const kindOf = id => /-(win|loss)$/.exec(id)?.[1] || 'daily';
   const list = (posts.order || posts.games.map(g => g.id)).filter(id => kinds.includes(kindOf(id))).map(id => all[id]).filter(Boolean)
     .slice(0, +(process.env.LIMIT || 99));
+  // REQUEUE: rebuild what cancel.mjs (CANCEL=all) deleted, on the same platform at the same time.
+  const rq = path.join(OUT, 'cancelled.json');
+  if (process.env.REQUEUE === '1' && fs.existsSync(rq)) {
+    const capOf = g => g.caption || `${g.line}\n\nThen keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain #SportsTrivia`;
+    const items = Object.values(all);
+    const first = s => String(s).trim().split('\n')[0];
+    JSON.parse(fs.readFileSync(rq, 'utf8')).forEach((c, i) => {
+      const g = items.find(g => capOf(g).trim() === String(c.content).trim()) || items.find(g => first(capOf(g)) === first(c.content));
+      if (!g) { console.log(`Requeue: no rebuilt post matches ${c.platform} ${c.scheduledFor}: ${first(c.content).slice(0, 80)}`); return; }
+      const t = Date.parse(c.scheduledFor);
+      const when = t > Date.now() + 120e3 ? { scheduledFor: new Date(t).toISOString() } : { publishNow: true };
+      const one = { [c.platform]: acc[c.platform] };
+      if (one[c.platform]) jobs.push(...build(g, i, when, one));
+    });
+    return jobs;
+  }
   list.forEach((g, i) => {
     const when = i === 0 ? { publishNow: true } : { scheduledFor: at(i * GAP) };
+    jobs.push(...build(g, i, when, acc));
+  });
+  return jobs;
+
+  function build(g, i, when, acc) {
+    const jobs = [];
     const caption = g.caption || `${g.line}\n\nThen keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain #SportsTrivia`;
     if (acc.instagram && g.reel) {
       const track = tracks[i % Math.max(1, tracks.length)];
@@ -140,8 +162,8 @@ function plan(acc, tracks) {
         ...when,
       },
     });
-  });
-  return jobs;
+    return jobs;
+  }
 }
 
 let acc;

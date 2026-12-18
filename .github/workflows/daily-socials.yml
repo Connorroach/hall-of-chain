@@ -74,6 +74,7 @@ jobs:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           CANCEL: ${{ inputs.cancel_all_scheduled && 'all' || 'tiktok-photos' }}
+          OUT: ${{ github.workspace }}/social/out
       - name: Post to Instagram, TikTok and X
         run: node post.mjs
         env:
@@ -83,3 +84,4 @@ jobs:
           PLATFORMS: ${{ inputs.platforms || 'twitter,instagram,tiktok' }}
           KINDS: ${{ inputs.kinds || 'daily,win,loss' }}
           LIMIT: ${{ inputs.limit || '15' }}
+          REQUEUE: ${{ inputs.cancel_all_scheduled && '1' || '0' }}
