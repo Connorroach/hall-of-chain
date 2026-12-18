@@ -1,0 +1,21 @@
+// Play counts for Hall of Chain and State Lines: logs each game started and finished, signed in or not.
+// Sends only an anonymous random id kept in this browser (no account, email or name), plus sport, difficulty and score.
+// Rows go to Supabase public.plays (insert-only; see plays.sql). Counts: Supabase > Table Editor > daily_players / daily_games.
+(() => {
+  const C = window.BK_CONFIG || {};
+  if (!(C.supabaseUrl && C.supabaseKey)) { window.bkTrack = () => {}; return; }
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+  let pid = null;
+  try { pid = localStorage.getItem('hoc-pid'); if (!pid) { pid = uid(); localStorage.setItem('hoc-pid', pid); } } catch (e) { pid = pid || uid(); }
+  const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const clip = (v, n) => v == null ? null : String(v).slice(0, n);
+  const num = v => Number.isFinite(+v) && v !== null && v !== '' ? Math.max(0, Math.min(1e7, Math.round(+v))) : null;
+  window.bkTrack = (event, f = {}) => {
+    try {
+      const row = { player: pid, event, day: f.day || day(), game: f.game || 'chain', sport: clip(f.sport, 20), level: clip(f.level, 20),
+        mode: clip(f.mode, 10), won: typeof f.won === 'boolean' ? f.won : null, moves: num(f.moves), points: num(f.points) };
+      fetch(C.supabaseUrl + '/rest/v1/plays', { method: 'POST', keepalive: true,
+        headers: { apikey: C.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).catch(() => {});
+    } catch (e) {}
+  };
+})();

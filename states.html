@@ -74,6 +74,7 @@ svg.map{width:100%;height:auto;display:block}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+<script src="track.js"></script>
 <script>
 // Members only: same Supabase account + profiles.paid flag as the $5 Unlimited unlock on the main game.
 window.SL_HOME = '/';
@@ -158,11 +159,11 @@ function home(){
  <li><span class="num">2</span><span>You get <b>${SECS} seconds</b> and <b>${TRIES} guesses</b> per state.</span></li>
  <li><span class="num">3</span><span>Right answers score <b>50 points</b>, plus up to <b>50 for speed</b> and up to <b>50 for a niche answer</b>. The deeper the cut, the more it’s worth. Ten states, new ones every day.</span></li></ul>
  <button class="btn" id="go">${S.started?'Keep playing':'Play today’s states'}</button>`;
- $('#go').onclick=()=>{S.started=true;save();ask()};
+ $('#go').onclick=()=>{if(!S.started&&window.bkTrack)window.bkTrack('start',{game:'states',mode:'daily'});S.started=true;save();ask()};
 }
 let timer=null,t0=0,tries=0,locked=false;
 function ask(){
- if(S.i>=Q){S.done=true;save();return end()}
+ if(S.i>=Q){if(!S.done&&window.bkTrack)window.bkTrack('finish',{game:'states',mode:'daily',moves:S.res.filter(r=>r.ok).length,points:S.pts});S.done=true;save();return end()}
  const q=P[S.i],T=TYPES[q.t];tries=0;locked=false;
  app.innerHTML=head()+`<div class="top"><span>State ${S.i+1} of ${Q}</span>${dots()}<span>${S.pts} pts</span></div>
  <div class="tag">Difficulty ${q.lv}/10 · ${T.tag}</div><div class="prompt">${T.p}</div>${T.note?`<div class="sub" style="margin:0;font-size:13px">${T.note}</div>`:''}

@@ -251,6 +251,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <main id="main"><div class="loading"><h1>Hall of Chain</h1><p>The daily sports trivia chain game for football, basketball, baseball and hockey fans. Name a player, Hall of Chain names something about them, and you name another player who fits. Stump Hall of Chain to win.</p>Loading…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+<script src="track.js"></script>
 <script src="account.js"></script>
 <script>
 {
@@ -705,6 +706,7 @@ function save(){ if (G && G.mode==='daily'){ if (G.over && !G.ans) G.ans = named
 function play(){
   stopClock();
   const D = DATA[G.sp]; S = derive(G);
+  if (!G.over && !G.lgS && window.bkTrack){ G.lgS = 1; window.bkTrack('start', {sport:G.sp, level:G.lv, mode:G.mode}); save(); }
   if (!G.ts || G.tsFor !== G.chain.length) { G.ts = Date.now(); G.tsFor = G.chain.length; save(); }
   const lg = SP[G.sp].lg;
   const prev = G.chain.length ? G.chain[G.chain.length-1] : null;
@@ -887,6 +889,7 @@ function results(){
   const D = DATA[G.sp], sp=G.sp, lg=SP[sp].lg; LV = lvFor(G); S = derive(G);
   const st = stats(sp, G.lv);
   { const p0 = pointsFor(G); if (G.pts !== p0){ G.pts = p0; G.score = scoreOf(G); save(); } }
+  if (G.lgS && !G.lgF && window.bkTrack){ G.lgF = 1; window.bkTrack('finish', {sport:G.sp, level:G.lv, mode:G.mode, won:!!G.won, moves:G.chain.length, points:G.pts}); save(); }
   const head = G.won ? `You beat Hall of Chain in ${movesTxt(G.chain.length)}!` : G.timeout ? 'Time\u2019s up. Hall of Chain survived.' : 'Hall of Chain survived.';
   const ap = answerPts(G), wb = winBonus(G);
   const sub = `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (500 minus 20 for each of your ${G.chain.length-G.par} move${G.chain.length-G.par===1?'':'s'} over the fastest win of ${movesTxt(G.par)}).`) : '.') : '. Stump Hall of Chain next time for up to 500 bonus points.');

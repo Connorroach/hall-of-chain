@@ -13,6 +13,7 @@ if site:
 <meta property="og:title" content="State Lines · Hall of Chain"><meta property="og:image" content="https://www.hallofchaingame.com/og.png">''')
     s = s.replace('<!--GATE-->', '''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+<script src="track.js"></script>
 <script>
 // Members only: same Supabase account + profiles.paid flag as the $5 Unlimited unlock on the main game.
 window.SL_HOME = '/';
