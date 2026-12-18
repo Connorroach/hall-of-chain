@@ -354,7 +354,7 @@ const KN = {};
 function known(D, p){
   const KD = D.KN || (D.KN = {}), key = LV.name+'|'+LV.cap+'|'+LV.min+'|'+LV.order+'|'+(LV.ks||0), k = KD[key] || (KD[key] = new Map());  // per sport, so two sports never share a cache
   let v = k.get(p); if (v) return v;
-  v = D.P[p][4].filter(c=>rankOf(TIER[D.type[c]])<99 && D.ncount[c]>=LV.min);
+  v = D.P[p][4].filter(c=>rankOf(TIER[D.type[c]])<99 && D.ncount[c]>=LV.min && !(HOME[D.type[c]] && LV.name!=='Hall of Fame'));
   // variety: categories about as common as each other (within a factor of ~4) are ordered by a per-game shuffle,
   // so the same player brings up different questions in different games without making the mode easier or harder
   const band = c => Math.floor(Math.log2(Math.max(1, D.ncount[c]))/2), mix = c => Math.imul((c+1) ^ (LV.ks||0), 2654435761) >>> 0;
@@ -368,10 +368,11 @@ function opts(D, p, usedC, rem, pUsed){
   return out;
 }
 const RICH = 6;
+const HOME = {hstate:1, bplace:1, bprov:1};  // hometown / birthplace questions: Hall of Fame mode only (Connor 2026-12-18)
 const ERA = 1970;  // Connor 2026-12-18: questions mostly about the 70s and later
 const rich = (D, p) => D.P[p][4].length >= RICH;
 function freshPick(D, usedC, rem, seed){
-  const ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!usedC.has(c)&&t&&rankOf(t)===0&&t<=3&&rem[c]>=15&&!D.old[c]) ok.push(c); }
+  const ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!usedC.has(c)&&t&&rankOf(t)===0&&t<=3&&rem[c]>=15&&!D.old[c]&&!(HOME[D.type[c]] && LV.name!=='Hall of Fame')) ok.push(c); }
   return ok.length ? ok[Math.floor(rng(seed)()*ok.length)] : null;
 }
 const minTier = (D, cs) => cs.reduce((m,c)=>Math.min(m,TIER[D.type[c]]),9);
@@ -505,7 +506,7 @@ function bindGate(){
   } catch(e){}
 })();
 const gated = sp => !isUnl() && !store.get('shared', false) && !!store.get('firstsport', null) && store.get('firstsport', null) !== sp;
-const inviteText = () => `I’ve been playing Hall of Chain, a daily sports chain game. Name a player, it fires back, and you have to keep the chain going. Think you can beat it?\n${SHARE_URL}`;
+const inviteText = () => `Hall of Chain 🏈🏀⚾🏒 Daily sports chain game. Think you can beat it?\n${SHARE_URL.replace(/^https:\/\//,'')}`;
 function sharePage(sp){
   const isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent), t = inviteText();
   $('main').innerHTML = `<div class="wrap"><div class="board intro locked-pg">
@@ -936,12 +937,15 @@ const CARD = {
   hockey:{a:'#0f1f2e',b:'#1f4e9e',stripe:'rgba(255,255,255,.07)',acc:'#d2232a',acc2:'#e9f3f9',ink:'#ffffff',font:"'Barlow Condensed'"}
 };
 const TILE_EMOJI = {win:'🏆',red:'🤯',orange:'👀',green:'🥱'};
+const TILE_SQ = {win:'🏆',red:'🟥',orange:'🟨',green:'🟩'};
 const tileOf = s => s.t===9 ? 'win' : (s.n||9)<=2 ? 'red' : (s.n||9)<=4 ? 'orange' : 'green';
 function shareText(){
-  const lg = SP[G.sp].lg, em = TILE_EMOJI;
-  const tiles = G.chain.map(s=>em[tileOf(s)]).join('');
-  return `${SP[G.sp].em} HALL OF CHAIN · ${lg} ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):''}\n`+
-    `${G.won?`🏆 ${(G.pts||0).toLocaleString()} pts · beat Hall of Chain in ${movesTxt(G.chain.length)}${G.par?` (fastest possible: ${G.par})`:''}`:`😤 ${(G.pts||0).toLocaleString()} pts · Hall of Chain survived my ${G.chain.length}-move chain`}\n${tiles}${G.timeout?' ⏱️':''}\n\n${TAGLINE}\n${SHARE_URL}`;
+  // short, Wordle-style (Connor 2026-12-18): title line, result line, emoji tiles, link
+  const tiles = G.chain.map(s=>TILE_SQ[tileOf(s)]), rows = [];
+  for (let i=0;i<tiles.length;i+=10) rows.push(tiles.slice(i,i+10).join(''));
+  const head = `Hall of Chain ${SP[G.sp].em} ${LV.name}${G.mode==='daily'?' #'+(G.day+1):''}`;
+  const res = G.won ? `Won in ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts` : `Lost after ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts`;
+  return `${head}\n${res}\n${rows.join('\n')}\n${SHARE_URL.replace(/^https:\/\//,'')}`;
 }
 async function drawCard(){
   const T = CARD[G.sp], W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
