@@ -270,7 +270,7 @@ basketball:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid
 baseball:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid slice"><rect width="300" height="320" fill="#2f8139"/><g fill="#28722f"><path d="M0 0h40L0 40zM0 80L80 0h40L0 120zM0 160L160 0h40L0 200zM0 240L240 0h40L0 280zM40 320L300 60v40L80 320zM120 320L300 140v40L160 320zM200 320L300 220v40L240 320z"/></g><path d="M150 330L40 220Q150 110 260 220z" fill="#c4693a"/><path d="M150 300L95 245L150 190L205 245z" fill="#2f8139"/><g fill="#f5f1e6"><rect x="144" y="294" width="12" height="12" transform="rotate(45 150 300)"/><rect x="89" y="239" width="12" height="12" transform="rotate(45 95 245)"/><rect x="199" y="239" width="12" height="12" transform="rotate(45 205 245)"/><rect x="144" y="184" width="12" height="12" transform="rotate(45 150 190)"/></g><rect width="300" height="320" fill="url(#bb)"/><defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></linearGradient></defs><circle cx="150" cy="100" r="64" fill="#f7f4ee"/><path d="M150 36a64 64 0 0 1 0 128z" fill="#e3ddd1"/><g fill="none" stroke="#d1322a" stroke-width="4"><path d="M108 52c18 20 18 76 0 96"/><path d="M192 52c-18 20-18 76 0 96"/><path d="M116 56l-7 5M120 70l-8 3M122 86l-8 1M122 102h-8M121 118l-8-2M118 134l-7-4M184 56l7 5M180 70l8 3M178 86l8 1M178 102h8M179 118l8-2M182 134l7-4"/></g></svg>`,
 hockey:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid slice"><rect width="300" height="320" fill="#eef6fb"/><path d="M0 160h300" stroke="#d2232a" stroke-width="8" opacity=".8"/><path d="M0 70h300M0 250h300" stroke="#1f4e9e" stroke-width="8" opacity=".7"/><circle cx="150" cy="160" r="60" fill="none" stroke="#1f4e9e" stroke-width="4" opacity=".6"/><g stroke="#cfe0ec" stroke-width="2" opacity=".9"><path d="M20 30l80 40M200 280l80-30M30 210l60 10"/></g><rect width="300" height="320" fill="url(#hk)"/><defs><linearGradient id="hk" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#0f1f2e" stop-opacity="0"/><stop offset="1" stop-color="#0f1f2e" stop-opacity=".8"/></linearGradient></defs><path d="M228 20L150 138h-52" stroke="#c48a4a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M154 132h-56" stroke="#1d1d1d" stroke-width="12" stroke-linecap="round"/><ellipse cx="150" cy="190" rx="50" ry="16" fill="#000"/><rect x="100" y="166" width="100" height="24" fill="#1b1d1c"/><ellipse cx="150" cy="166" rx="50" ry="16" fill="#3a3d3b"/><ellipse cx="138" cy="162" rx="22" ry="5" fill="#5a5f5c"/></svg>`
 };
-const TIER = {decade:1,both:3,posteam:2,colteam:4,team:1,pos:1,champ:1,num:2,col:2,dteam:2,award:2,allstar:2,pick1:2,honor:2,mile:2,hof:2,first:3,dyear:3,dround:3,bplace:3,bprov:3,journey:3,hand:3,bats:3,shoots:3,hs:3,intl:3,stat:3,heis:3,natty:3,coach:3,hstate:3,rival:3,age:3,career:3,oneteam:3,transfer:3,dad:3,pick:3,word:3,hyph:4,suffix:4,allit:3,size:4,letter:5,born:5};
+const TIER = {decade:1,both:3,posteam:2,colteam:4,team:1,pos:1,champ:1,num:2,col:2,dteam:2,award:2,allstar:2,pick1:2,honor:2,mile:2,hof:2,first:3,dyear:3,dround:3,bplace:3,bprov:3,journey:3,hand:3,bats:3,shoots:3,hs:3,intl:3,stat:3,heis:3,natty:3,coach:3,hstate:3,rival:3,age:3,career:3,oneteam:3,transfer:3,dad:3,pick:3,word:3,hyph:4,suffix:4,allit:3,size:4,letter:5};  // born (birth year) removed 2026-12-18 per Connor
 const TNAME = ['','Easy one','Getting harder','Deep cut','Digging deep','Last resort'];
 const TIME = 20; let tick = null;
 const stopClock = () => { clearInterval(tick); tick = null; };
@@ -307,7 +307,7 @@ const MODES = {
 };
 const rankOf = t => { const i = LV.order.findIndex(g=>g.includes(t)); return i<0 ? 99 : i; };
 let LV = MODES.veteran;
-const VARIETY_DAY = 3;  // 2026-12-19: first daily with the per-game question shuffle (earlier dailies stay as played)
+const VARIETY_DAY = 2;  // 2026-12-18 (Connor: make it live for today's puzzles): first daily with the per-game question shuffle (earlier dailies stay as played)
 // a game's mode settings; Hall of Fame tunes how much the computer knows per puzzle so every puzzle can be won
 const lvFor = g => { let m = MODES[g.lv] || MODES.hof; if (m.by && m.by[g.sp]) m = {...m, ...m.by[g.sp]}; m = {...m, ks: g.seed && !(g.mode==='daily' && g.day < VARIETY_DAY) ? hash('k'+g.seed) : 0}; return g.cap != null && g.cap !== m.cap ? {...m, cap: g.cap} : m; };  // by: per-sport tuning; ks: per-game variety seed (dailies before VARIETY_DAY keep their old questions)
 const setG = g => { G = g; LV = lvFor(g); return g; };
@@ -341,7 +341,10 @@ async function load(sp, onp){
   const pc = P.map(p=>new Set(p[4]));
   P.forEach((p,i)=>{for(const c of p[4]){members[c].push(i); if(p[3])ncount[c]++}});
   const nm = P.map(p=>norm(p[0]) + (p[5] ? ' ' + norm(p[5]) : ''));
-  return DATA[sp] = {P,pc,type,label,members,ncount,nm,C,C0:j.c0||C,op:j.op};
+  // era: a category is "old" when fewer than half of its known players were still playing in 1970 or later
+  const lastYr = P.map(p=>{ const m = String(p[1]).match(/\d{4}/g); return m ? +m[m.length-1] : 2026; });
+  const old = new Uint8Array(C); for (let c=0;c<C;c++){ let n=0, mod=0; for (const q of members[c]) if (P[q][3]){ n++; if (lastYr[q] >= ERA) mod++; } old[c] = n && mod*2 < n ? 1 : 0; }
+  return DATA[sp] = {P,pc,type,label,members,ncount,nm,C,C0:j.c0||C,op:j.op,old};
 }
 
 // ---------- engine ----------
@@ -354,7 +357,7 @@ function known(D, p){
   // variety: categories about as common as each other (within a factor of ~4) are ordered by a per-game shuffle,
   // so the same player brings up different questions in different games without making the mode easier or harder
   const band = c => Math.floor(Math.log2(Math.max(1, D.ncount[c]))/2), mix = c => Math.imul((c+1) ^ (LV.ks||0), 2654435761) >>> 0;
-  v.sort((a,b)=>rankOf(TIER[D.type[a]])-rankOf(TIER[D.type[b]]) || band(b)-band(a) || (LV.ks ? mix(a)-mix(b) : D.ncount[b]-D.ncount[a]) || a-b);
+  v.sort((a,b)=>rankOf(TIER[D.type[a]])-rankOf(TIER[D.type[b]]) || D.old[a]-D.old[b] || band(b)-band(a) || (LV.ks ? mix(a)-mix(b) : D.ncount[b]-D.ncount[a]) || a-b);
   if (LV.cap) v = v.slice(0, LV.cap);
   k.set(p, v); return v;
 }
@@ -364,9 +367,10 @@ function opts(D, p, usedC, rem, pUsed){
   return out;
 }
 const RICH = 6;
+const ERA = 1970;  // Connor 2026-12-18: questions mostly about the 70s and later
 const rich = (D, p) => D.P[p][4].length >= RICH;
 function freshPick(D, usedC, rem, seed){
-  const ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!usedC.has(c)&&t&&rankOf(t)===0&&t<=3&&rem[c]>=15) ok.push(c); }
+  const ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!usedC.has(c)&&t&&rankOf(t)===0&&t<=3&&rem[c]>=15&&!D.old[c]) ok.push(c); }
   return ok.length ? ok[Math.floor(rng(seed)()*ok.length)] : null;
 }
 const minTier = (D, cs) => cs.reduce((m,c)=>Math.min(m,TIER[D.type[c]]),9);
@@ -377,6 +381,7 @@ function prefGroup(D, cs){
 }
 function computerPick(D, cs, seed, rem){
   let pool = prefGroup(D, cs).sort((a,b)=>a-b);
+  if (pool.some(c=>!D.old[c])) pool = pool.filter(c=>!D.old[c]);  // prefer questions about the 70s and later
   if (LV.pick==='rare' && rem){ pool.sort((a,b)=>rem[a]-rem[b] || a-b); pool = pool.slice(0,3); }
   return pool[Math.floor(rng(seed)()*pool.length)];
 }
