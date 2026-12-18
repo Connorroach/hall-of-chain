@@ -1,3 +1,4 @@
+import html
 import sys, glob, re
 import pandas as pd
 from collections import defaultdict
@@ -233,12 +234,12 @@ for key, g in d.groupby('key'):
     if True:
         E0w = int(drec.season) if drec is not None else int(seasons[0])
         for col in g.college.dropna().unique():
-            for one in str(col).split(';'):
+            for one in html.unescape(str(col)).split(';'):
                 eids |= {e for e in BYNAME.get((_nn(name), _nn(one.strip())), set()) if E0w - 6 <= max(ASEAS[e]) <= E0w}
     nat = bool(eids & NATTY)
     if not nat:
         E0 = int(drec.season) if drec is not None else int(seasons[0])
-        mycols = {c for col in g.college.dropna().unique() for one in str(col).split(';') for c in colleges(one.strip())}
+        mycols = {c for col in g.college.dropna().unique() for one in html.unescape(str(col)).split(';') for c in colleges(one.strip())}
         for extra in (getattr(info, 'college_name', None) if info is not None else None, getattr(drec, 'college', None) if drec is not None else None):
             if isinstance(extra, str):
                 for one in extra.split(';'): mycols |= set(colleges(one.strip()))
@@ -250,7 +251,7 @@ for key, g in d.groupby('key'):
     if len(hs) == 1: cats.append(('hstate', hs[0], f'is from {STATES[hs[0]]} (hometown)'))  # skip when matching college records disagree
     for c in set().union(*[COACH.get(x, set()) for x in gids]) if gids else []: cats.append(('coach', c, f'played for coach {c}'))
     if name in FIN: FINIDX.append((len(b.players), name, ' '.join(str(c) for c in g.college.dropna().unique())))
-    raw = [c for c in g.college.dropna().unique()]
+    raw = [html.unescape(str(c)) for c in g.college.dropna().unique()]
     if any(len([x for x in c.split(';') if x.strip()]) >= 2 for c in raw): cats.append(('transfer', 't', 'played at more than one college (JUCO counts)'))
     teamset = set(n for t, y in set(zip(g.team, g.season)) if (n := nick(t, int(y))))
     cats += rival_cats('nfl', teamset)
