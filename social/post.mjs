@@ -1,8 +1,10 @@
 // Posts today's cards (from build.mjs) through Zernio (zernio.com), one API for X, Instagram and TikTok.
-// X: one post per game, spread through the day. Instagram + TikTok: one 5-image carousel.
-// Env: ZERNIO_API_KEY (required unless DRY_RUN=1), OUT, X_GAP_HOURS (default 2),
-//      PLATFORMS (default "twitter,instagram,tiktok"; only connected accounts are used),
-//      SPLIT=1 to also post each game separately on Instagram/TikTok instead of a carousel.
+// One post per game on each network, spread through the day (game i goes out at i*GAP hours):
+//   Instagram: the game's reel with a trending Instagram track (account must be connected with Facebook Login)
+//   TikTok:    the game's card as a photo post with TikTok's auto-added music (TikTok's API can't add sounds to videos)
+//   X:         the game's card (no URL in the text: X charges $0.20 for posts with links)
+// Env: ZERNIO_API_KEY (required unless DRY_RUN=1), OUT, GAP_HOURS (default 2),
+//      PLATFORMS (default "twitter,instagram,tiktok"; only connected accounts are used).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -10,9 +12,8 @@ const API = 'https://zernio.com/api/v1';
 const KEY = process.env.ZERNIO_API_KEY;
 const DRY = process.env.DRY_RUN === '1' || !KEY;
 const OUT = process.env.OUT || path.join(path.dirname(new URL(import.meta.url).pathname), 'out');
-const GAP = +(process.env.X_GAP_HOURS || 2);
+const GAP = +(process.env.GAP_HOURS || process.env.X_GAP_HOURS || 2);
 const WANT = (process.env.PLATFORMS || 'twitter,instagram,tiktok').split(',').map(s => s.trim()).filter(Boolean);
-const SPLIT = process.env.SPLIT === '1';
 const posts = JSON.parse(fs.readFileSync(path.join(OUT, 'posts.json'), 'utf8'));
 
 async function api(method, p, body) {
@@ -42,8 +43,9 @@ async function accounts() {
 async function upload(file) {
   const name = path.basename(file);
   const bytes = fs.readFileSync(file);
-  const { body } = await api('POST', '/media/presign', { filename: `hoc-${posts.date}-${name}`, contentType: 'image/jpeg', size: bytes.length });
-  const put = await fetch(body.uploadUrl, { method: 'PUT', headers: { 'Content-Type': 'image/jpeg' }, body: bytes });
+  const type = name.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg';
+  const { body } = await api('POST', '/media/presign', { filename: `hoc-${posts.date}-${name}`, contentType: type, size: bytes.length });
+  const put = await fetch(body.uploadUrl, { method: 'PUT', headers: { 'Content-Type': type }, body: bytes });
   if (!put.ok) throw new Error(`upload ${name} -> ${put.status}`);
   return body.publicUrl;
 }
@@ -59,39 +61,60 @@ const tiktokSettings = description => ({
   express_consent_given: true,
 });
 
-function plan(acc) {
+// Today's trending Instagram tracks (licensed for third-party apps), a different one per reel.
+async function trending(accountId) {
+  try {
+    const { body } = await api('GET', `/accounts/${accountId}/instagram/audio?audioType=music`);
+    const list = (body.audio || []).filter(a => a.audioId && (!a.durationInMs || a.durationInMs >= 14000));
+    const day = Math.floor(Date.now() / 864e5);
+    return list.map((_, i) => list[(i + day) % list.length]); // rotate so the same song doesn't always lead
+  } catch (e) {
+    console.log(`Trending audio unavailable (${e.message.slice(0, 200)}). Reels will post with no music.`);
+    return [];
+  }
+}
+
+function plan(acc, tracks) {
   const jobs = [];
   const at = h => new Date(Date.now() + h * 3600e3).toISOString();
-  if (acc.twitter) posts.games.forEach((g, i) => jobs.push({
-    label: `X: ${g.id}`,
-    body: {
-      content: g.x,
-      mediaItems: [{ type: 'image', file: g.file }],
-      platforms: [{ platform: 'twitter', accountId: acc.twitter.id }],
-      ...(i === 0 ? { publishNow: true } : { scheduledFor: at(i * GAP) }),
-    },
-  }));
-  const vis = ['instagram', 'tiktok'].filter(p => acc[p]);
-  const visual = (label, content, files, when) => {
-    const body = {
-      content,
-      mediaItems: files.map(file => ({ type: 'image', file })),
-      platforms: vis.map(p => ({ platform: p, accountId: acc[p].id })),
-      ...when,
-    };
-    if (acc.tiktok) {
-      body.tiktokSettings = tiktokSettings(content);
-      // TikTok uses `content` as a 90-char photo title; the full caption is tiktokSettings.description
-      body.platforms.find(p => p.platform === 'tiktok').customContent = content.split('\n')[0].slice(0, 90);
+  posts.games.forEach((g, i) => {
+    const when = i === 0 ? { publishNow: true } : { scheduledFor: at(i * GAP) };
+    const caption = `${g.line}\n\nThen keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain #SportsTrivia`;
+    if (acc.instagram && g.reel) {
+      const track = tracks[i % Math.max(1, tracks.length)];
+      jobs.push({
+        label: `Instagram reel: ${g.id}${track ? ` (${track.title || track.audioId}${track.displayArtist ? ' - ' + track.displayArtist : ''})` : ' (no music)'}`,
+        body: {
+          content: caption,
+          mediaItems: [{ type: 'video', file: g.reel }],
+          platforms: [{
+            platform: 'instagram', accountId: acc.instagram.id,
+            platformSpecificData: { shareToFeed: true, ...(track ? { audioConfiguration: { audioId: track.audioId, audioVolume: 100, videoVolume: 0 } } : {}) },
+          }],
+          ...when,
+        },
+      });
     }
-    jobs.push({ label, body });
-  };
-  if (vis.length) {
-    if (SPLIT) posts.games.forEach((g, i) => visual(`${vis.join('+')}: ${g.id}`,
-      `${g.line}\n\nPlay free at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain`, [g.file],
-      i === 0 ? { publishNow: true } : { scheduledFor: at(i * GAP) }));
-    else visual(`${vis.join('+')}: carousel`, posts.carousel, posts.games.map(g => g.file), { publishNow: true });
-  }
+    if (acc.tiktok) jobs.push({
+      label: `TikTok photo: ${g.id}`,
+      body: {
+        content: g.line.slice(0, 90),
+        mediaItems: [{ type: 'image', file: g.file }],
+        platforms: [{ platform: 'tiktok', accountId: acc.tiktok.id }],
+        tiktokSettings: tiktokSettings(caption),
+        ...when,
+      },
+    });
+    if (acc.twitter) jobs.push({
+      label: `X: ${g.id}`,
+      body: {
+        content: g.x,
+        mediaItems: [{ type: 'image', file: g.file }],
+        platforms: [{ platform: 'twitter', accountId: acc.twitter.id }],
+        ...when,
+      },
+    });
+  });
   return jobs;
 }
 
@@ -107,7 +130,9 @@ if (DRY) {
   if (missing.length) console.log('Not connected yet, skipping:', missing.join(', '));
 }
 
-const jobs = plan(acc);
+const tracks = !DRY && acc.instagram ? await trending(acc.instagram.id) : [];
+if (tracks.length) console.log('Trending tracks:', tracks.slice(0, posts.games.length).map(t => `${t.title} - ${t.displayArtist}`).join(' | '));
+const jobs = plan(acc, tracks);
 if (!jobs.length) { console.log('No connected accounts to post to.'); process.exit(0); }
 
 const urls = {};

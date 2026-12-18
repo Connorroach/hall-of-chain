@@ -1,10 +1,13 @@
-// Builds today's spoiler-free social cards for all 5 Hall of Chain dailies.
+// Builds today's spoiler-free social cards and reels for all 5 Hall of Chain dailies.
 // Reads each sport's public intro page on the live site (daily number, opener,
-// fastest win), renders 1080x1350 JPEG cards, and writes social/out/posts.json.
-// Usage: node social/build.mjs   (env: SITE, TZ_NAME, OUT)
+// fastest win), renders 1080x1350 JPEG cards and 14s 1080x1920 reels (reel.mjs), and writes social/out/posts.json.
+// Usage: node social/build.mjs   (env: SITE, TZ_NAME, OUT, REELS=0 to skip videos)
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
+import { makeReel } from './reel.mjs';
+const HERE = path.dirname(new URL(import.meta.url).pathname);
+const REELS = process.env.REELS !== '0';
 
 const SITE = (process.env.SITE || 'https://www.hallofchaingame.com').replace(/\/$/, '');
 const TZ = process.env.TZ_NAME || 'America/New_York';
@@ -12,10 +15,10 @@ const OUT = process.env.OUT || path.join(path.dirname(new URL(import.meta.url).p
 fs.mkdirSync(OUT, { recursive: true });
 
 const SPORTS = {
-  football:   { lg: 'NFL', name: 'Football',   em: '🏈', bg: '#1b5e2e', panel: '#0d2414', acc: '#ff6a13', acc2: '#ffd23f', ink: '#f3f6f2', font: "'Saira Condensed'", tags: '#NFL #NFLTrivia #FootballTrivia' },
-  basketball: { lg: 'NBA', name: 'Basketball', em: '🏀', bg: '#c98b4f', panel: '#1c130c', acc: '#ff7a1a', acc2: '#ffe08a', ink: '#f3f6f2', font: 'Bungee', h1: 76, tags: '#NBA #NBATrivia #BasketballTrivia' },
-  baseball:   { lg: 'MLB', name: 'Baseball',   em: '⚾', bg: '#2c7a35', panel: '#0f2a17', acc: '#e2231a', acc2: '#f5f1e6', ink: '#f3f6f2', font: "'Roboto Slab'", tags: '#MLB #MLBTrivia #BaseballTrivia' },
-  hockey:     { lg: 'NHL', name: 'Hockey',     em: '🏒', bg: '#e9f3f9', panel: '#ffffff', acc: '#d2232a', acc2: '#1f4e9e', ink: '#0f1f2e', font: "'Barlow Condensed'", tags: '#NHL #NHLTrivia #HockeyTrivia' },
+  football:   { lg: 'NFL', name: 'Football',   em: '🏈', bg: '#1b5e2e', panel: '#0d2414', acc: '#ff6a13', acc2: '#ffd23f', ink: '#f3f6f2', font: "'Saira Condensed'", tags: '#NFL #NFLTrivia #FootballTrivia', chips: ['Same college', 'Wore #12', 'Pro Bowler', 'Played QB'] },
+  basketball: { lg: 'NBA', name: 'Basketball', em: '🏀', bg: '#c98b4f', panel: '#1c130c', acc: '#ff7a1a', acc2: '#ffe08a', ink: '#f3f6f2', font: 'Bungee', h1: 76, tags: '#NBA #NBATrivia #BasketballTrivia', chips: ['Same college', 'All-Star', 'Wore #23', 'Lefty'] },
+  baseball:   { lg: 'MLB', name: 'Baseball',   em: '⚾', bg: '#2c7a35', panel: '#0f2a17', acc: '#e2231a', acc2: '#f5f1e6', ink: '#f3f6f2', font: "'Roboto Slab'", tags: '#MLB #MLBTrivia #BaseballTrivia', chips: ['Same team', 'All-Star', 'Bats left', 'Wore #42'] },
+  hockey:     { lg: 'NHL', name: 'Hockey',     em: '🏒', bg: '#e9f3f9', panel: '#ffffff', acc: '#d2232a', acc2: '#1f4e9e', ink: '#0f1f2e', font: "'Barlow Condensed'", tags: '#NHL #NHLTrivia #HockeyTrivia', chips: ['Same team', 'Born in Canada', 'Wore #99', 'Goalie'] },
 };
 const STATES_LAUNCH = Date.UTC(2026, 11, 17); // State Lines Daily #1 (states.html LAUNCH)
 
@@ -112,7 +115,14 @@ for (const [sp, t] of Object.entries(SPORTS)) {
     foot: g.par ? `Veteran fastest win today: <b>${g.par} moves</b><br>hallofchaingame.com` : `Free daily puzzle<br><b>hallofchaingame.com</b>`,
   }), file);
   const line = `${t.em} ${t.lg} Daily #${g.day}: name a player who ${g.lc}.`;
-  games.push({
+  const reel = REELS ? await makeReel(browser, {
+    t: { ...t, card: 'rgba(127,127,127,.14)' }, logo, pill: `${t.lg} · DAILY #${g.day}`,
+    hook: ['Can you stump', 'Hall of Chain?'], kicker: 'Today’s opener', headline: head.replace(/ style="[^"]*"/, ''),
+    chipsTitle: 'Then Hall of Chain fires back', chips: t.chips,
+    stat: g.par ? `Fastest Veteran win today:<br><b>${g.par} moves</b>` : 'Keep the chain alive.<br><b>20 seconds per answer</b>',
+    endTop: `${t.lg} Daily #${g.day} is live`, endUrl: 'hallofchaingame.com',
+  }, path.join(OUT, `${sp}.mp4`)) : null;
+  games.push({ reel,
     id: sp, file,
     x: `${line}\n\nThen keep the chain going until you stump Hall of Chain.${g.par ? ` Fastest Veteran win today: ${g.par} moves.` : ''} Free to play, link in bio.\n\n${t.tags.split(' ').slice(0, 2).join(' ')} #HallOfChain`,
     line,
@@ -131,7 +141,15 @@ for (const [sp, t] of Object.entries(SPORTS)) {
     foot: `Unlocked with Hall of Chain Unlimited<br><b>hallofchaingame.com/states</b>`,
   }), file);
   const line = `🗺️ State Lines Daily #${n}: 10 states, 20 seconds each, Difficulty 1 to 10.`;
-  games.push({
+  const map = fs.readFileSync(path.join(HERE, '..', 'scripts', 'us_mini.svg'), 'utf8');
+  const reel = REELS ? await makeReel(browser, {
+    t: { ...t, card: 'rgba(127,127,127,.14)' }, logo, pill: `STATE LINES · DAILY #${n}`,
+    hook: ['Know your', 'State Lines?'], kicker: 'One state lights up', headline: 'Name a team, school or player <em>that fits</em>', map,
+    chipsTitle: 'Every day', chips: ['10 states', '20 seconds', '3 guesses', 'Difficulty 1 → 10'],
+    stat: 'Niche answers <b>score more</b>',
+    endTop: `State Lines Daily #${n}`, endUrl: 'hallofchaingame.com/states',
+  }, path.join(OUT, 'states.mp4')) : null;
+  games.push({ reel,
     id: 'states', file,
     x: `${line}\n\nOne state lights up with a prompt and you name a team, school or player that fits. Niche answers score more. Members only, link in bio.\n\n#SportsTrivia #HallOfChain`,
     line, tags: '#SportsTrivia #MapGame',
@@ -139,8 +157,6 @@ for (const [sp, t] of Object.entries(SPORTS)) {
 }
 await browser.close();
 
-const lines = games.map(g => g.line).join('\n');
-const carousel = `Today’s Hall of Chain dailies are live 🔗 Swipe through all 5.\n\n${lines}\n\nName a player, then keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n#HallOfChain #SportsTrivia #NFL #NBA #MLB #NHL #DailyGame`;
-const out = { date: date.key, tz: TZ, games, carousel };
+const out = { date: date.key, tz: TZ, games };
 fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(out, null, 2));
 console.log(JSON.stringify({ date: date.key, games: games.map(g => ({ id: g.id, line: g.line })) }, null, 2));
