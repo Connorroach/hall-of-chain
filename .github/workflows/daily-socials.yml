@@ -38,7 +38,7 @@ on:
     paths: ['social/**', '.github/workflows/daily-socials.yml']
 
 concurrency:
-  group: daily-socials
+  group: daily-socials-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
   cancel-in-progress: false
 
 jobs:
