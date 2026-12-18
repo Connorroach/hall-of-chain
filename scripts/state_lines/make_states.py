@@ -5,7 +5,7 @@ gj, tpl, out = sys.argv[1:4]; site = len(sys.argv) > 4
 s = open(tpl, encoding='utf-8').read(); d = open(gj, encoding='utf-8').read()
 s = s.replace('/*DATA*/null', d)
 if site:
-    s = s.replace('<!--HEAD-->', '''<meta name="description" content="State Lines is the members-only daily map game from Hall of Chain. A state lights up, you name an MVP, champion, coach or team from it. Ten states a day.">
+    s = s.replace('<!--HEAD-->', '''<meta name="description" content="State Lines is the members-only daily map game from Hall of Chain. A state lights up, you name a team, champion, school or star from it. Ten states a day.">
 <link rel="canonical" href="https://www.hallofchaingame.com/states">
 <meta name="theme-color" content="#101611">
 <link rel="icon" href="/favicon.ico" sizes="any">

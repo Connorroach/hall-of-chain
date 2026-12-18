@@ -107,3 +107,72 @@ MVP = {
 "Mississippi":"Brett Favre|Walter Payton|Steve McNair","Kansas":"Barry Sanders","Utah":"Steve Young","Iowa":"Kurt Warner","Washington":"John Elway",
 "Minnesota":"","South Dakota":"Norm Van Brocklin",
 }
+
+# Colleges not in the D1 list above (small colleges, old names, JUCOs), for "played college in this state" questions
+COLLEGE_STATE = {
+"Angelo State":"Texas","Augustana (SD)":"South Dakota","Azusa Pacific":"California","Bishop":"Texas","Bloomsburg":"Pennsylvania","Butte":"California",
+"Central State University, Oh":"Ohio","Cerritos":"California","Citadel":"South Carolina","City College (SF)":"California","College of the Canyons":"California",
+"Colorado State-Pueblo":"Colorado","Dixie College (UT)":"Utah","Dixie State (UT)":"Utah","Emporia State":"Kansas","Ferrum":"Virginia","Fort Valley State":"Georgia",
+"Fresno City":"California","Fullerton":"California","Georgia Military":"Georgia","Grand Valley":"Michigan","Grand Valley State":"Michigan","Guilford":"North Carolina",
+"Hamline":"Minnesota","Hartnell":"California","Kilgore":"Texas","Kutztown":"Pennsylvania","Laney":"California","Langston":"Oklahoma","Lees-McRae":"North Carolina",
+"Long Beach City":"California","Long Island":"New York","Los Angeles Southwest":"California","Maryland Univ. (Eastern Shore)":"Maryland","Mesa State":"Colorado",
+"Middle Georgia":"Georgia","Middle Tennessee State":"Tennessee","Missouri Southern":"Missouri","Missouri Western":"Missouri","Moorpark":"California",
+"Mt. San Antonio":"California","NYU":"New York","Navarro":"Texas","New Mexico Military Institute":"New Mexico","Nicholls State":"Louisiana",
+"North Carolina A&amp":"North Carolina","Northeast Oklahoma":"Oklahoma","Northeastern University, Mass":"Massachusetts","Northwestern State (LA)":"Louisiana",
+"Odessa":"Texas","Pasadena":"California","Pearl River":"Mississippi","Pittsburg State (KS)":"Kansas","Pomona State":"California","Reedley":"California",
+"Santa Monica":"California","Seattle":"Washington","Sioux Falls":"South Dakota","Snow":"Utah","Southern Mississippi":"Mississippi",
+"Southern University and A&M":"Louisiana","Southern Utah State":"Utah","Stephen F. Austin State":"Texas","Tennessee-Chattanooga":"Tennessee",
+"Texas A&M University-Kingsville":"Texas","Texas A&M-Commerce":"Texas","Texas A&amp":"Texas","Towson State":"Maryland","U. of Pacific":"California",
+"Valley Forge Christian":"Pennsylvania","Vincennes":"Indiana","Virginia Union":"Virginia","Wayne State":"Michigan","West Alabama":"Alabama",
+"West Chester State":"Pennsylvania","West Los Angeles":"California","Winston Salem State":"North Carolina","Winston-Salem State":"North Carolina",
+"Wisconsin La Crosse":"Wisconsin","Wisconsin-Whitewater":"Wisconsin","Xavier University of Louisiana":"Louisiana",
+}
+# Power conferences, 2025-26 (SEC, Big Ten, ACC, Big 12; Notre Dame is ACC outside football)
+POWER = {
+"Alabama":"Alabama|Auburn","Arkansas":"Arkansas","Florida":"Florida|Florida State=FSU|Miami=Miami (FL)|UCF=Central Florida","Georgia":"Georgia|Georgia Tech",
+"Kentucky":"Kentucky|Louisville","Louisiana":"LSU=Louisiana State","Mississippi":"Ole Miss=Mississippi|Mississippi State","Missouri":"Missouri=Mizzou",
+"Oklahoma":"Oklahoma|Oklahoma State","South Carolina":"South Carolina|Clemson","Tennessee":"Tennessee|Vanderbilt",
+"Texas":"Texas|Texas A&M|Baylor|Houston|TCU=Texas Christian|Texas Tech|SMU=Southern Methodist","Illinois":"Illinois|Northwestern",
+"Indiana":"Indiana|Purdue|Notre Dame","Iowa":"Iowa|Iowa State","Maryland":"Maryland","Michigan":"Michigan|Michigan State","Minnesota":"Minnesota",
+"Nebraska":"Nebraska","New Jersey":"Rutgers","Ohio":"Ohio State|Cincinnati","Pennsylvania":"Penn State|Pitt=Pittsburgh","Wisconsin":"Wisconsin",
+"California":"UCLA|USC=Southern California|California=Cal=Berkeley|Stanford","Oregon":"Oregon","Washington":"Washington","Massachusetts":"Boston College",
+"North Carolina":"Duke|North Carolina=UNC|NC State=North Carolina State|Wake Forest","New York":"Syracuse","Virginia":"Virginia|Virginia Tech",
+"Arizona":"Arizona|Arizona State=ASU","Utah":"Utah|BYU=Brigham Young","Colorado":"Colorado","Kansas":"Kansas|Kansas State","West Virginia":"West Virginia",
+}
+# Teams by league (current home state); New York Giants/Jets count for NY and NJ, Commanders for Maryland
+LEAGUE = {
+"NFL":"Arizona Cardinals@Arizona|San Francisco 49ers@California|Los Angeles Rams@California|Los Angeles Chargers@California|Denver Broncos@Colorado|Miami Dolphins@Florida|Jacksonville Jaguars@Florida|Tampa Bay Buccaneers@Florida|Atlanta Falcons@Georgia|Chicago Bears@Illinois|Indianapolis Colts@Indiana|New Orleans Saints@Louisiana|Baltimore Ravens@Maryland|Washington Commanders@Maryland|New England Patriots@Massachusetts|Detroit Lions@Michigan|Minnesota Vikings@Minnesota|Kansas City Chiefs@Missouri|Las Vegas Raiders@Nevada|New York Giants@New Jersey|New York Jets@New Jersey|New York Giants@New York|New York Jets@New York|Buffalo Bills@New York|Carolina Panthers@North Carolina|Cincinnati Bengals@Ohio|Cleveland Browns@Ohio|Philadelphia Eagles@Pennsylvania|Pittsburgh Steelers@Pennsylvania|Tennessee Titans@Tennessee|Dallas Cowboys@Texas|Houston Texans@Texas|Seattle Seahawks@Washington|Green Bay Packers@Wisconsin",
+"NBA":"Phoenix Suns@Arizona|Los Angeles Lakers@California|LA Clippers@California|Golden State Warriors@California|Sacramento Kings@California|Denver Nuggets@Colorado|Miami Heat@Florida|Orlando Magic@Florida|Atlanta Hawks@Georgia|Chicago Bulls@Illinois|Indiana Pacers@Indiana|New Orleans Pelicans@Louisiana|Boston Celtics@Massachusetts|Detroit Pistons@Michigan|Minnesota Timberwolves@Minnesota|New York Knicks@New York|Brooklyn Nets@New York|Charlotte Hornets@North Carolina|Cleveland Cavaliers@Ohio|Oklahoma City Thunder@Oklahoma|Portland Trail Blazers@Oregon|Philadelphia 76ers@Pennsylvania|Memphis Grizzlies@Tennessee|Dallas Mavericks@Texas|Houston Rockets@Texas|San Antonio Spurs@Texas|Utah Jazz@Utah|Milwaukee Bucks@Wisconsin",
+"MLB":"Arizona Diamondbacks@Arizona|Los Angeles Dodgers@California|Los Angeles Angels@California|San Francisco Giants@California|San Diego Padres@California|Athletics@California|Colorado Rockies@Colorado|Miami Marlins@Florida|Tampa Bay Rays@Florida|Atlanta Braves@Georgia|Chicago Cubs@Illinois|Chicago White Sox@Illinois|Baltimore Orioles@Maryland|Boston Red Sox@Massachusetts|Detroit Tigers@Michigan|Minnesota Twins@Minnesota|St. Louis Cardinals@Missouri|Kansas City Royals@Missouri|New York Yankees@New York|New York Mets@New York|Cleveland Guardians@Ohio|Cincinnati Reds@Ohio|Philadelphia Phillies@Pennsylvania|Pittsburgh Pirates@Pennsylvania|Texas Rangers@Texas|Houston Astros@Texas|Seattle Mariners@Washington|Milwaukee Brewers@Wisconsin",
+"NHL":"Anaheim Ducks@California|Los Angeles Kings@California|San Jose Sharks@California|Colorado Avalanche@Colorado|Florida Panthers@Florida|Tampa Bay Lightning@Florida|Chicago Blackhawks@Illinois|Boston Bruins@Massachusetts|Detroit Red Wings@Michigan|Minnesota Wild@Minnesota|St. Louis Blues@Missouri|Vegas Golden Knights@Nevada|New Jersey Devils@New Jersey|New York Rangers@New York|New York Islanders@New York|Buffalo Sabres@New York|Carolina Hurricanes@North Carolina|Columbus Blue Jackets@Ohio|Philadelphia Flyers@Pennsylvania|Pittsburgh Penguins@Pennsylvania|Nashville Predators@Tennessee|Dallas Stars@Texas|Utah Mammoth@Utah|Seattle Kraken@Washington",
+}
+# Franchises that have won it all (any time, any former city), by current home state
+CHAMPS = {
+"Super Bowl":"Green Bay Packers|Kansas City Chiefs|New York Jets|Indianapolis Colts|Dallas Cowboys|Miami Dolphins|Pittsburgh Steelers|Las Vegas Raiders|San Francisco 49ers|Washington Commanders|New York Giants|Chicago Bears|Denver Broncos|Los Angeles Rams|Baltimore Ravens|Tampa Bay Buccaneers|New England Patriots|New Orleans Saints|Seattle Seahawks|Philadelphia Eagles",
+"NBA Finals":"Boston Celtics|Los Angeles Lakers|Golden State Warriors|Chicago Bulls|San Antonio Spurs|Miami Heat|Detroit Pistons|Philadelphia 76ers|New York Knicks|Houston Rockets|Milwaukee Bucks|Cleveland Cavaliers|Dallas Mavericks|Denver Nuggets|Oklahoma City Thunder|Sacramento Kings|Atlanta Hawks|Portland Trail Blazers",
+"World Series":"New York Yankees|St. Louis Cardinals|Athletics|Boston Red Sox|San Francisco Giants|Los Angeles Dodgers|Pittsburgh Pirates|Detroit Tigers|Cincinnati Reds|Baltimore Orioles|Minnesota Twins|Cleveland Guardians|Atlanta Braves|New York Mets|Chicago Cubs|Chicago White Sox|Philadelphia Phillies|Kansas City Royals|Miami Marlins|Los Angeles Angels|Arizona Diamondbacks|Houston Astros|Texas Rangers|Milwaukee Brewers",
+"Stanley Cup":"New York Rangers|Detroit Red Wings|Chicago Blackhawks|Boston Bruins|Philadelphia Flyers|New York Islanders|Pittsburgh Penguins|New Jersey Devils|Colorado Avalanche|Dallas Stars|Tampa Bay Lightning|Carolina Hurricanes|Anaheim Ducks|Los Angeles Kings|St. Louis Blues|Vegas Golden Knights|Florida Panthers",
+}
+# Bowl games by state (2025-26 season)
+BOWLS = {
+"California":"Rose Bowl|LA Bowl|Holiday Bowl","Louisiana":"Sugar Bowl|Independence Bowl|New Orleans Bowl",
+"Florida":"Orange Bowl|Citrus Bowl|Gator Bowl|Gasparilla Bowl|Cure Bowl|Pop-Tarts Bowl|Boca Raton Bowl",
+"Texas":"Cotton Bowl|Alamo Bowl|Texas Bowl|Sun Bowl|Armed Forces Bowl|First Responder Bowl","Arizona":"Fiesta Bowl|Arizona Bowl|Rate Bowl=Guaranteed Rate Bowl",
+"Georgia":"Peach Bowl","Alabama":"Birmingham Bowl|68 Ventures Bowl","Tennessee":"Liberty Bowl|Music City Bowl","Nevada":"Las Vegas Bowl",
+"Idaho":"Famous Idaho Potato Bowl=Potato Bowl","Hawaii":"Hawaii Bowl","North Carolina":"Duke's Mayo Bowl=Mayo Bowl","Maryland":"Military Bowl",
+"New York":"Pinstripe Bowl","Massachusetts":"Fenway Bowl","New Mexico":"New Mexico Bowl","South Carolina":"Myrtle Beach Bowl","Michigan":"GameAbove Sports Bowl",
+}
+# Heisman winners by the state(s) where they played college football (transfers count for both)
+HEIS = {
+"Illinois":"Jay Berwanger","Connecticut":"Larry Kelley|Clint Frank","Texas":"Davey O'Brien|Doak Walker|John David Crow|Earl Campbell|Andre Ware|Ricky Williams|Robert Griffin III|Johnny Manziel|Baker Mayfield|Kyler Murray|Cam Newton",
+"Iowa":"Nile Kinnick","Michigan":"Tom Harmon|Desmond Howard|Charles Woodson","Minnesota":"Bruce Smith","Georgia":"Frank Sinkwich|Herschel Walker",
+"Indiana":"Angelo Bertelli|Johnny Lujack|Leon Hart|John Lattner|Paul Hornung|John Huarte|Tim Brown|Fernando Mendoza",
+"Ohio":"Les Horvath|Vic Janowicz|Howard Cassady|Archie Griffin|Eddie George|Troy Smith|Joe Burrow","New York":"Doc Blanchard|Glenn Davis|Pete Dawkins|Ernie Davis",
+"New Jersey":"Dick Kazmaier","Oklahoma":"Billy Vessels|Steve Owens|Billy Sims|Barry Sanders|Jason White|Sam Bradford|Baker Mayfield|Kyler Murray|Caleb Williams",
+"Wisconsin":"Alan Ameche|Ron Dayne","Louisiana":"Billy Cannon|Joe Burrow|Jayden Daniels","Maryland":"Joe Bellino|Roger Staubach","Oregon":"Terry Baker|Marcus Mariota",
+"California":"Mike Garrett|Gary Beban|O.J. Simpson|Jim Plunkett|Charles White|Marcus Allen|Carson Palmer|Matt Leinart|Reggie Bush|Caleb Williams|Fernando Mendoza",
+"Florida":"Steve Spurrier|Vinny Testaverde|Gino Torretta|Charlie Ward|Danny Wuerffel|Chris Weinke|Tim Tebow|Jameis Winston|Cam Newton",
+"Alabama":"Pat Sullivan|Bo Jackson|Cam Newton|Mark Ingram|Derrick Henry|DeVonta Smith|Bryce Young","Nebraska":"Johnny Rodgers|Mike Rozier|Eric Crouch",
+"Pennsylvania":"John Cappelletti|Tony Dorsett","South Carolina":"George Rogers","Massachusetts":"Doug Flutie","Utah":"Ty Detmer","Colorado":"Rashaan Salaam|Travis Hunter",
+"Kentucky":"Lamar Jackson","Arizona":"Jayden Daniels","Mississippi":"Travis Hunter",
+}

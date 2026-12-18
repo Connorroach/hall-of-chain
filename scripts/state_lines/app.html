@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>State Lines · Hall of Chain</title>
-<meta name="claude:search" content="A daily sports trivia map game. A US state lights up with a prompt such as name an MVP born in this state, and the player has 20 seconds and three guesses to answer. Ten states a day, scored on speed, with a share card at the end. Similar to a geography quiz crossed with sports trivia.">
+<meta name="claude:search" content="A daily sports trivia map game. A US state lights up with a prompt such as name a team from this state that has won a Super Bowl, and the player has 20 seconds and three guesses to answer. Ten states a day, scored on speed, with a share card at the end. Similar to a geography quiz crossed with sports trivia.">
 <!--HEAD-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Saira+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -67,16 +67,25 @@ svg.map{width:100%;height:auto;display:block}
 <!--GATE-->
 <script>
 const G=/*DATA*/null;
-const LAUNCH=Date.UTC(2026,11,17), Q=10, SECS=20, TRIES=3, KEY='bk4sl2';
+const LAUNCH=Date.UTC(2026,11,17), Q=10, SECS=20, TRIES=3, KEY='bk4sl3';
 const TYPES={
- pro:{tag:'Pro teams',p:'Name a pro team (NFL, NBA, MLB or NHL) that plays in this state',tier:1},
- d1:{tag:'College',p:'Name a Division I school from this state',tier:1},
- allstar:{tag:'Baseball',p:'Name an MLB All-Star born in this state',tier:2,min:3},
- cfb:{tag:'College football',p:'Name a college football national champion from this state',tier:2,note:'AP, Coaches, BCS or CFP champion since 1936'},
- hoops:{tag:'College hoops',p:'Name an NCAA men’s basketball champion from this state',tier:2},
- coach:{tag:'NFL',p:'Name an NFL head coach born in this state',tier:3},
- mvp:{tag:'Any league',p:'Name an MVP (NFL, NBA, MLB or NHL) born in this state',tier:3},
- hof:{tag:'Baseball',p:'Name a Baseball Hall of Famer born in this state',tier:3},
+ pro:{g:'team',tag:'Pro teams',p:'Name a pro team (NFL, NBA, MLB or NHL) that plays in this state',b:1},
+ tm_NFL:{g:'team',tag:'NFL',p:'Name an NFL team that plays in this state',b:1.3},
+ tm_NBA:{g:'team',tag:'NBA',p:'Name an NBA team that plays in this state',b:1.6},
+ tm_MLB:{g:'team',tag:'MLB',p:'Name an MLB team that plays in this state',b:1.6},
+ tm_NHL:{g:'team',tag:'NHL',p:'Name an NHL team that plays in this state',b:2},
+ ch_NFL:{g:'champ',tag:'NFL',p:'Name a team from this state that has won a Super Bowl',b:3},
+ ch_NBA:{g:'champ',tag:'NBA',p:'Name a team from this state that has won an NBA title',b:3.4},
+ ch_MLB:{g:'champ',tag:'MLB',p:'Name a team from this state that has won a World Series',b:3.4},
+ ch_NHL:{g:'champ',tag:'NHL',p:'Name a team from this state that has won a Stanley Cup',b:3.8},
+ d1:{g:'d1',tag:'College',p:'Name a Division I school from this state',b:1.6},
+ power:{g:'power',tag:'College',p:'Name an SEC, Big Ten, ACC or Big 12 school from this state',b:2.6},
+ cfb:{g:'cfb',tag:'College football',p:'Name a college football national champion from this state',b:3.8,note:'AP, Coaches, BCS or CFP champion since 1936'},
+ hoops:{g:'hoops',tag:'College hoops',p:'Name an NCAA men’s basketball champion from this state',b:3.8},
+ bowl:{g:'bowl',tag:'College football',p:'Name a college bowl game played in this state',b:4.2},
+ nflcol:{g:'nflcol',tag:'NFL',p:'Name a Pro Bowler who played college football in this state',b:4.5},
+ nbacol:{g:'nbacol',tag:'NBA',p:'Name an NBA All-Star who played college ball in this state',b:5},
+ heis:{g:'heis',tag:'College football',p:'Name a Heisman winner who played college football in this state',b:6},
 };
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bsaint\b/g,'st').replace(/\bthe\b|\buniversity\b|\bof\b/g,'').replace(/[^a-z0-9]/g,'');
 // pools: school questions search every D1 school so the list doesn't give answers away
@@ -84,16 +93,19 @@ const POOL={};for(const t in TYPES){let p=G.pool[t];if(t==='cfb'||t==='hoops'){c
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function today(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-LAUNCH)/864e5)+1}
 // difficulty: question type + how many answers exist + how hard the state is to spot on a map
-const BASE={pro:1,d1:1.6,hoops:3.6,cfb:3.8,allstar:4.2,coach:6,mvp:6,hof:6.6};
 const TRICKY={Vermont:1,'New Hampshire':1,'Rhode Island':1,Connecticut:1,Delaware:1,Maryland:1,'West Virginia':1,Wyoming:1,Colorado:.8,'North Dakota':.6,'South Dakota':.6,Nebraska:.5,Kansas:.5,Iowa:.6,Missouri:.5,Arkansas:.6,Indiana:.6,Mississippi:.6,Alabama:.6,Utah:.5,Nevada:.4,'New Mexico':.5,Arizona:.4,Kentucky:.5,Tennessee:.4,'South Carolina':.5,'North Carolina':.3,Massachusetts:.6,'New Jersey':.7,Wisconsin:.4,Minnesota:.4,Illinois:.4,Ohio:.5,Georgia:.4,Oregon:.4,Washington:.3,Montana:.5,Idaho:.5,Pennsylvania:.4,Virginia:.6,Oklahoma:.2,Maine:.3,Louisiana:.1};
-const BUCKETS=(()=>{const c=[];for(const t in G.q)for(const s in G.q[t]){const n=G.q[t][s].length;c.push({t,s,d:BASE[t]+(TRICKY[s]||0)-0.45*Math.log2(n)})}
- c.sort((a,b)=>a.d-b.d||(a.t+a.s<b.t+b.s?-1:1));const z=c.length/Q;return Array.from({length:Q},(_,k)=>c.slice(Math.round(k*z),Math.round((k+1)*z)))})();
+const CANDS=(()=>{const c=[];for(const t in TYPES)for(const s in G.q[t]){const n=G.q[t][s].length;c.push({t,s,g:TYPES[t].g,d:TYPES[t].b+(TRICKY[s]||0)-0.45*Math.log2(n)})}
+ c.sort((a,b)=>a.d-b.d||(a.t+a.s<b.t+b.s?-1:1));c.forEach((x,i)=>x.p=(i+.5)/c.length);return c})();
+// one question from each of the 10 groups every day (no repeated prompts), ordered easiest to hardest
 function puzzle(n){
- const r=rng(n*7919+13),pick=a=>a[Math.floor(r()*a.length)];
+ const r=rng(n*7919+13),groups=[...new Set(CANDS.map(x=>x.g))];
+ const med=g=>{const v=CANDS.filter(x=>x.g===g);return v[v.length>>1].p};
+ const order=groups.map(g=>({g,k:med(g)+(r()-.5)*.25})).sort((a,b)=>a.k-b.k).map(x=>x.g);
  const used=new Set(),out=[];
- for(let k=0;k<Q;k++){let c=BUCKETS[k].filter(x=>!used.has(x.s));const prev=out[k-1]&&out[k-1].t;const v=c.filter(x=>x.t!==prev);if(v.length)c=v;
-  const q=pick(c);used.add(q.s);out.push({t:q.t,s:q.s,lv:k+1})}
- return out;
+ order.forEach((g,k)=>{const t=(k+.5)/order.length;const c=CANDS.filter(x=>x.g===g&&!used.has(x.s)).sort((a,b)=>Math.abs(a.p-t)-Math.abs(b.p-t)).slice(0,4);
+  const q=c[Math.floor(r()*c.length)];used.add(q.s);out.push(q)});
+ out.sort((a,b)=>a.d-b.d);
+ return out.map((q,k)=>({t:q.t,s:q.s,lv:k+1}));
 }
 const N=today(),P=puzzle(N),saveKey=KEY+'-'+N;
 let S=(()=>{try{return JSON.parse(localStorage.getItem(saveKey)||'null')}catch(e){return null}})()||{i:0,res:[],pts:0,done:false,started:false};
@@ -112,7 +124,7 @@ function dots(){return `<div class="dots">${P.map((_,i)=>`<i class="${S.res[i]?(
 function home(){
  app.innerHTML=head()+`<h1>State <span>Lines</span></h1><p class="sub">Daily #${N} · ${Q} states · one at a time</p>
  <div class="mapbox">${mapSVG(null)}</div>
- <ul class="rules"><li><span class="num">1</span><span>A state lights up with a prompt, like <b>“Name an MVP born in this state.”</b> They start at <b>1/10</b> difficulty and climb to <b>10/10</b>.</span></li>
+ <ul class="rules"><li><span class="num">1</span><span>A state lights up with a prompt, like <b>“Name a team from this state that has won a Super Bowl.”</b> They start at <b>1/10</b> difficulty and climb to <b>10/10</b>.</span></li>
  <li><span class="num">2</span><span>You get <b>${SECS} seconds</b> and <b>${TRIES} guesses</b> per state.</span></li>
  <li><span class="num">3</span><span>Right answers score <b>50 points plus a speed bonus</b> (up to 100). Ten states, new ones every day.</span></li></ul>
  <button class="btn" id="go">${S.started?'Keep playing':'Play today’s states'}</button>`;
@@ -177,7 +189,7 @@ function end(){
 function lockPage(a){
  app.innerHTML=head()+`<h1>State <span>Lines</span></h1><p class="sub">Daily #${N} · ${Q} states · one at a time</p>
  <div class="mapbox">${mapSVG(null)}</div>
- <div class="card lockp"><b>State Lines is for Hall of Chain members.</b><p>A state lights up with a prompt like “Name an MVP born in this state.” Ten new states every day. Unlock it, plus unlimited games in all four sports, with a one-time $5 payment.</p>
+ <div class="card lockp"><b>State Lines is for Hall of Chain members.</b><p>A state lights up with a prompt like “Name a Heisman winner who played college football in this state.” Ten new states every day. Unlock it, plus unlimited games in all four sports, with a one-time $5 payment.</p>
  <div class="row">${a.session?'<button class="btn" id="buy">Unlock for $5</button>':'<a class="btn" href="/#me" style="text-decoration:none">Sign in or create a free account</a>'}<a class="btn ghost" href="/" style="text-decoration:none">Back to Hall of Chain</a></div>
  <p class="msg" id="buymsg">${a.session?'Already paid? Use the same account you paid with.':'Already a member? Sign in, then come back here.'}</p></div>`;
  const b=$('#buy');if(b)b.onclick=()=>{if(!a.buy())$('#buymsg').textContent='Payments aren’t switched on yet. Check back soon.'};

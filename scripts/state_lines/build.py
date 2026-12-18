@@ -1,52 +1,54 @@
-import json,sys,re
-import os
-HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
+"""Build game.json for State Lines from curated.py + data/football.json + data/basketball.json.
+No birthplace questions (Connor, 2026-12-17)."""
+import json, sys, os, html
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from curated import *
-DATA=os.path.join(HERE,'..','..','data','')
-bb=json.load(open(DATA+'baseball.json'))
-cats=bb['cats']
-def ci(kind,label):
-  return next(i for i,c in enumerate(cats) if c[0]==kind and c[1]==label)
-STATES=json.load(open(os.path.join(HERE,'states.json')))
-names=[s for s in STATES if s!='District of Columbia']
-def parse(s):
-  out=[]
-  for item in s.split('|'):
-    if not item: continue
-    parts=item.split('=');out.append(parts)
-  return out
-qs={}  # type -> {state: [[name,alias...],...]}
-def add(t,dct):
-  qs[t]={k:parse(v) for k,v in dct.items() if v}
-add('pro',PRO);add('d1',D1);add('cfb',CFB);add('hoops',HOOPS);add('coach',COACH)
-# baseball derived
-def fame(p): return len(p[4])
-def bset(catidx,state):
-  b=ci('bplace','was born in '+state)
-  ps=[p for p in bb['players'] if catidx in p[4] and b in p[4]]
-  ps.sort(key=fame,reverse=True)
-  return [[p[0]] for p in ps]
-allstar=ci('allstar','was an All-Star');hof=ci('hof','is in the Hall of Fame');mvp=ci('award','won an MVP award')
-qs['allstar']={};qs['hof']={};mv=dict((k,parse(v)) for k,v in MVP.items() if v)
-for s in names:
-  try: ci('bplace','was born in '+s)
-  except StopIteration: continue
-  a=bset(allstar,s)
-  if a: qs['allstar'][s]=a
-  h=bset(hof,s)
-  if h: qs['hof'][s]=h
-  m=bset(mvp,s)
-  if m: mv[s]=mv.get(s,[])+m
-qs['mvp']=mv
-def allwith(ci_):
-  ps=[p for p in bb['players'] if ci_ in p[4]];ps.sort(key=fame,reverse=True);return [[p[0]] for p in ps]
-pools={}
-for t,d in qs.items():
-  seen={};[seen.setdefault(a[0],a) for v in d.values() for a in v];pools[t]=list(seen.values())
-for t,c_ in (('allstar',allstar),('hof',hof),('mvp',mvp)):
-  have={a[0] for a in pools[t]};pools[t]+= [a for a in allwith(c_) if a[0] not in have]
-for t,d in qs.items():
-  for s in d: assert s in STATES,(t,s)
-  print(t,len(d),'states',sum(len(v) for v in d.values()),'answers')
-json.dump({'states':STATES,'q':qs,'pool':pools},open(os.path.join(HERE,'game.json'),'w'),separators=(',',':'))
-import os;print(os.path.getsize(os.path.join(HERE,'game.json')))
+DATA = os.path.join(HERE, '..', '..', 'data', '')
+STATES = json.load(open(os.path.join(HERE, 'states.json')))
+def parse(s): return [it.split('=') for it in s.split('|') if it]
+qs, pools = {}, {}
+def add(t, dct): qs[t] = {k: parse(v) for k, v in dct.items() if v}
+add('pro', PRO); add('d1', D1); add('cfb', CFB); add('hoops', HOOPS); add('power', POWER); add('bowl', BOWLS)
+# teams by league + champions by league
+home = {}
+for lg, s in LEAGUE.items():
+    t = 'tm_' + lg; qs[t] = {}
+    for it in s.split('|'):
+        team, st = it.split('@'); qs[t].setdefault(st, []).append([team]); home.setdefault(team, set()).add(st)
+    pools[t] = sorted({[x for x in it.split('@')][0] for it in s.split('|')})
+for lg, key in (('Super Bowl', 'ch_NFL'), ('NBA Finals', 'ch_NBA'), ('World Series', 'ch_MLB'), ('Stanley Cup', 'ch_NHL')):
+    qs[key] = {}
+    for team in CHAMPS[lg].split('|'):
+        assert team in home, team
+        for st in home[team]: qs[key].setdefault(st, []).append([team])
+    pools[key] = pools['tm_' + key[3:]]
+# college -> state
+cstate = {}
+for st, v in D1.items():
+    for it in v.split('|'):
+        for a in it.split('='): cstate[a] = st
+cstate.update(COLLEGE_STATE)
+def by_college(sport, labels):
+    d = json.load(open(DATA + sport + '.json')); c = d['cats']
+    ids = {i for i, x in enumerate(c) if x[1] in labels}
+    out, pool = {}, []
+    ps = [p for p in d['players'] if ids & set(p[4])]
+    ps.sort(key=lambda p: -len(p[4]))
+    for p in ps:
+        pool.append(p[0])
+        sts = {cstate.get(c[j][1][8:]) for j in p[4] if c[j][0] == 'col'} - {None}
+        for st in sts: out.setdefault(st, []).append([p[0]])
+    return out, pool
+add('heis', HEIS)
+qs['nflcol'], pools['nflcol'] = by_college('football', {'made a Pro Bowl'})
+qs['nbacol'], pools['nbacol'] = by_college('basketball', {'was an All-Star'})
+for t in ('pro', 'd1', 'bowl', 'heis'):
+    seen = {}; [seen.setdefault(a[0], a) for v in qs[t].values() for a in v]; pools[t] = list(seen.values())
+for t in ('cfb', 'hoops', 'power'):  # school questions search every D1 school
+    seen = {}; [seen.setdefault(a[0], a) for d in (qs['d1'], qs[t]) for v in d.values() for a in v]; pools[t] = list(seen.values())
+for t, p in pools.items(): pools[t] = [a if isinstance(a, list) else [a] for a in p]
+for t, d in qs.items():
+    for s in d: assert s in STATES, (t, s)
+    print(t, len(d), 'states', sum(len(v) for v in d.values()), 'answers', len(pools[t]), 'pool')
+json.dump({'states': STATES, 'q': qs, 'pool': pools}, open(os.path.join(HERE, 'game.json'), 'w'), separators=(',', ':'))
+print(os.path.getsize(os.path.join(HERE, 'game.json')))
