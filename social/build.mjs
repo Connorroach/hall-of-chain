@@ -5,9 +5,11 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
-import { makeReel } from './reel.mjs';
+import { makeReel, makeEndCard } from './reel.mjs';
+import { serve, gameReel } from './play.mjs';
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const REELS = process.env.REELS !== '0';
+const PLAYS = REELS && process.env.PLAYS !== '0'; // full-game + loss gameplay reels
 
 const SITE = (process.env.SITE || 'https://www.hallofchaingame.com').replace(/\/$/, '');
 const TZ = process.env.TZ_NAME || 'America/New_York';
@@ -155,8 +157,37 @@ for (const [sp, t] of Object.entries(SPORTS)) {
     line, tags: '#SportsTrivia #MapGame',
   });
 }
+// Gameplay reels from practice prompts (never today's): a full winning game and a "we blanked" loss for each of the 5 games
+const plays = [];
+if (PLAYS) {
+  const { srv, url } = await serve();
+  const dayIdx = Math.floor((Date.UTC(date.y, date.m - 1, date.d) - STATES_LAUNCH) / 864e5);
+  const ids = ['football', 'basketball', 'baseball', 'hockey', 'states'];
+  for (const kind of ['win', 'loss']) for (const [k, id] of ids.entries()) {
+    const t = SPORTS[id] || { lg: 'State Lines', tags: '#SportsTrivia #MapGame' };
+    const out = path.join(OUT, `${id}-${kind}.mp4`), cover = out.replace(/\.mp4$/, '-cover.jpg');
+    const endSub = id === 'states' ? 'State Lines · new states daily · members' : `${t.lg} · new puzzle daily · free to play`;
+    const ec = await makeEndCard(browser, { logo, endTop: kind === 'win' ? (id === 'states' ? 'Think you can go 10 for 10?' : 'Think you can beat it?') : 'Who would you have said?',
+      endSub, endUrl: id === 'states' ? 'hallofchaingame.com/states' : 'hallofchaingame.com' }, cover, out.replace(/\.mp4$/, '-end.mp4'));
+    const seed = id === 'states' ? -(100 + dayIdx * 2 + (kind === 'loss' ? 1 : 0)) : (((dayIdx + 1) * 1000003 + k * 7777 + (kind === 'loss' ? 99991 : 0)) >>> 0);
+    try {
+      const r = await gameReel(browser, url, { kind, game: id, seed, out, endClip: ec.clipFile });
+      fs.rmSync(ec.clipFile, { force: true });
+      plays.push({ id: `${id}-${kind}`, kind, reel: out, cover, file: null, caption: `${r.caption}\n\n${t.tags} #HallOfChain`, line: r.caption.split('\n')[0] });
+    } catch (e) { console.log(`  skipped ${id} ${kind}: ${e.message}`); }
+  }
+  srv.close();
+}
 await browser.close();
 
-const out = { date: date.key, tz: TZ, games };
+// one post an hour: interleave today's dailies with full games and losses
+const order = [];
+const byId = Object.fromEntries([...games, ...plays].map(g => [g.id, g]));
+const ids = ['football', 'basketball', 'baseball', 'hockey', 'states'];
+for (let i = 0; i < 5; i++) for (const [j, kind] of ['daily', 'win', 'loss'].entries()) {
+  const id = ids[(i + j * 2) % 5], key = kind === 'daily' ? id : `${id}-${kind}`;
+  if (byId[key]) order.push(key);
+}
+const out = { date: date.key, tz: TZ, games, plays, order };
 fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(out, null, 2));
 console.log(JSON.stringify({ date: date.key, games: games.map(g => ({ id: g.id, line: g.line })) }, null, 2));

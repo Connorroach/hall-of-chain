@@ -14,7 +14,7 @@ const API = 'https://zernio.com/api/v1';
 const KEY = (process.env.ZERNIO_API_KEY || '').trim().replace(/^Bearer\s+/i, '').replace(/^["']|["']$/g, '');
 const DRY = process.env.DRY_RUN === '1' || !KEY;
 const OUT = process.env.OUT || path.join(path.dirname(new URL(import.meta.url).pathname), 'out');
-const GAP = +(process.env.GAP_HOURS || process.env.X_GAP_HOURS || 2);
+const GAP = +(process.env.GAP_HOURS || process.env.X_GAP_HOURS || 1);
 const TIKTOK_MODE = (process.env.TIKTOK_MODE || 'video').toLowerCase(); // draft | video | photo
 const WANT = (process.env.PLATFORMS || 'twitter,instagram,tiktok').split(',').map(s => s.trim()).filter(Boolean);
 const posts = JSON.parse(fs.readFileSync(path.join(OUT, 'posts.json'), 'utf8'));
@@ -80,9 +80,11 @@ async function trending(accountId) {
 function plan(acc, tracks) {
   const jobs = [];
   const at = h => new Date(Date.now() + h * 3600e3).toISOString();
-  posts.games.forEach((g, i) => {
+  const all = Object.fromEntries([...posts.games, ...(posts.plays || [])].map(g => [g.id, g]));
+  const list = (posts.order || posts.games.map(g => g.id)).map(id => all[id]).filter(Boolean);
+  list.forEach((g, i) => {
     const when = i === 0 ? { publishNow: true } : { scheduledFor: at(i * GAP) };
-    const caption = `${g.line}\n\nThen keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain #SportsTrivia`;
+    const caption = g.caption || `${g.line}\n\nThen keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain #SportsTrivia`;
     if (acc.instagram && g.reel) {
       const track = tracks[i % Math.max(1, tracks.length)];
       jobs.push({
@@ -99,7 +101,7 @@ function plan(acc, tracks) {
         },
       });
     }
-    if (acc.tiktok && TIKTOK_MODE === 'photo') jobs.push({
+    if (acc.tiktok && TIKTOK_MODE === 'photo' && g.file) jobs.push({
       label: `TikTok photo: ${g.id}`,
       body: {
         content: g.line.slice(0, 90),
@@ -125,7 +127,7 @@ function plan(acc, tracks) {
         ...when,
       },
     });
-    if (acc.twitter) jobs.push({
+    if (acc.twitter && g.file) jobs.push({
       label: `X: ${g.id}`,
       body: {
         content: g.x,
@@ -152,7 +154,7 @@ if (KEY) { // with a key, always check the setup (read-only), even in a dry run
 }
 
 const tracks = KEY && acc.instagram ? await trending(acc.instagram.id) : [];
-if (tracks.length) console.log('Trending tracks:', tracks.slice(0, posts.games.length).map(t => `${t.title} - ${t.displayArtist}`).join(' | '));
+if (tracks.length) console.log('Trending tracks:', tracks.slice(0, 15).map(t => `${t.title} - ${t.displayArtist}`).join(' | '));
 const jobs = plan(acc, tracks);
 if (!jobs.length) { console.log('No connected accounts to post to.'); process.exit(0); }
 
