@@ -1,0 +1,9 @@
+{
+  "name": "hall-of-chain-social",
+  "private": true,
+  "type": "module",
+  "description": "Daily social posts for the Hall of Chain dailies (see README.md)",
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}
