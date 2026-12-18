@@ -119,18 +119,19 @@ function plan(acc, tracks) {
 }
 
 let acc;
-if (DRY) {
-  acc = Object.fromEntries(WANT.map(p => [p, { id: `dry-${p}`, name: 'dry run' }]));
-  console.log(KEY ? 'DRY_RUN=1: nothing will be posted.' : 'No ZERNIO_API_KEY: dry run, nothing will be posted.');
-} else {
+if (KEY) { // with a key, always check the setup (read-only), even in a dry run
   const all = await accounts();
   acc = Object.fromEntries(Object.entries(all).filter(([p]) => WANT.includes(p)));
   console.log('Connected accounts:', Object.entries(acc).map(([p, a]) => `${p} (${a.name})`).join(', ') || 'none');
   const missing = WANT.filter(p => !acc[p]);
   if (missing.length) console.log('Not connected yet, skipping:', missing.join(', '));
+  if (DRY) console.log('DRY_RUN=1: nothing will be posted.');
+} else {
+  acc = Object.fromEntries(WANT.map(p => [p, { id: `dry-${p}`, name: 'dry run' }]));
+  console.log('No ZERNIO_API_KEY: dry run, nothing will be posted.');
 }
 
-const tracks = !DRY && acc.instagram ? await trending(acc.instagram.id) : [];
+const tracks = KEY && acc.instagram ? await trending(acc.instagram.id) : [];
 if (tracks.length) console.log('Trending tracks:', tracks.slice(0, posts.games.length).map(t => `${t.title} - ${t.displayArtist}`).join(' | '));
 const jobs = plan(acc, tracks);
 if (!jobs.length) { console.log('No connected accounts to post to.'); process.exit(0); }
