@@ -167,7 +167,7 @@ HEIS = {
 "Illinois":"Jay Berwanger","Connecticut":"Larry Kelley|Clint Frank","Texas":"Davey O'Brien|Doak Walker|John David Crow|Earl Campbell|Andre Ware|Ricky Williams|Robert Griffin III|Johnny Manziel|Baker Mayfield|Kyler Murray|Cam Newton",
 "Iowa":"Nile Kinnick","Michigan":"Tom Harmon|Desmond Howard|Charles Woodson","Minnesota":"Bruce Smith","Georgia":"Frank Sinkwich|Herschel Walker",
 "Indiana":"Angelo Bertelli|Johnny Lujack|Leon Hart|John Lattner|Paul Hornung|John Huarte|Tim Brown|Fernando Mendoza",
-"Ohio":"Les Horvath|Vic Janowicz|Howard Cassady|Archie Griffin|Eddie George|Troy Smith|Joe Burrow","New York":"Doc Blanchard|Glenn Davis|Pete Dawkins|Ernie Davis",
+"Ohio":"Les Horvath|Vic Janowicz|Howard Cassady|Archie Griffin|Eddie George|Troy Smith|Joe Burrow|Jeremiah Smith","New York":"Doc Blanchard|Glenn Davis|Pete Dawkins|Ernie Davis",
 "New Jersey":"Dick Kazmaier","Oklahoma":"Billy Vessels|Steve Owens|Billy Sims|Barry Sanders|Jason White|Sam Bradford|Baker Mayfield|Kyler Murray|Caleb Williams",
 "Wisconsin":"Alan Ameche|Ron Dayne","Louisiana":"Billy Cannon|Joe Burrow|Jayden Daniels","Maryland":"Joe Bellino|Roger Staubach","Oregon":"Terry Baker|Marcus Mariota",
 "California":"Mike Garrett|Gary Beban|O.J. Simpson|Jim Plunkett|Charles White|Marcus Allen|Carson Palmer|Matt Leinart|Reggie Bush|Caleb Williams|Fernando Mendoza",
