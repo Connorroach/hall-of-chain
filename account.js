@@ -55,6 +55,19 @@ body[data-s=hockey] .acct-b{color:#fff}
 .me .bdg b{display:block;font-size:14px;margin-top:4px}
 .me .bdg small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .me .bdg.off{opacity:.38;filter:grayscale(1)}
+.me .fav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.me .fav > div{border:2px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.me .fav i{display:block;font-style:normal;font:400 26px/1 var(--hfont);color:var(--acc)}
+.me .fav b{display:block;font-size:15px;margin-top:6px}
+.me .fav small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.me .fr-add{display:flex;gap:8px;margin-top:8px}
+.me .fr-add input{flex:1;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(127,127,127,.08);color:inherit;font-size:16px}
+.me .fr-add .btn{min-height:44px}
+.me .fr-msg{min-height:18px;font-size:13px;font-weight:600;margin-top:6px}
+.me .fr-msg.bad{color:var(--bad)}.me .fr-msg.good{color:var(--good)}
+.me .sm{border:2px solid var(--line);background:none;color:inherit;border-radius:999px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;margin-left:4px}
+.me .sm.go{background:var(--acc);border-color:var(--acc);color:#111}
+.me tr.you td{font-weight:800}
 @media(max-width:560px){.me .tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
   document.head.appendChild(css);
@@ -186,9 +199,69 @@ body[data-s=hockey] .acct-b{color:#fff}
     ['🧹', 'Clean Sweep', 'Win all 4 difficulties in one day', (rs) => { const by = {}; rs.forEach(r => { if (r.won) (by[r.day] = by[r.day] || new Set()).add(r.level); }); return Object.values(by).some(x => x.size >= 4); }],
     ['👑', 'Hall of Famer', 'Beat Hall of Fame mode', (rs) => rs.some(r => r.won && r.level === 'hof')],
     ['🔎', 'Deep Cut', 'Name a player deeper than 90% of those who fit', (rs, st, deep) => deep >= 90],
+    // more badges (Connor 2026-12-19)
+    ['🌱', 'Rookie Champ', 'Beat Rookie mode', (rs) => rs.some(r => r.won && r.level === 'rookie')],
+    ['⭐', 'Veteran Champ', 'Beat Veteran mode', (rs) => rs.some(r => r.won && r.level === 'veteran')],
+    ['🌟', 'All-Pro Champ', 'Beat All-Pro mode', (rs) => rs.some(r => r.won && r.level === 'allpro')],
+    ['⚡', 'Quick Draw', 'Win in 5 moves or fewer', (rs) => rs.some(r => r.won && r.moves <= 5)],
+    ['🏃', 'Marathon', 'Name 20+ players in one game', (rs) => rs.some(r => r.moves >= 20)],
+    ['🔁', 'Hat Trick', 'Win 3 games in a row', (rs) => { let run = 0; for (const r of [...rs].sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : LVO.indexOf(a.level) - LVO.indexOf(b.level))) { run = r.won ? run + 1 : 0; if (run >= 3) return true; } return false; }],
+    ['🥇', 'Ten Wins', 'Win 10 games', (rs) => rs.filter(r => r.won).length >= 10],
+    ['🏅', 'Fifty Wins', 'Win 50 games', (rs) => rs.filter(r => r.won).length >= 50],
+    ['🚀', 'Huge Game', 'Score 2,500+ in one game', (rs) => rs.some(r => r.points >= 2500)],
+    ['💰', 'Point Machine', 'Earn 10,000 total points', (rs) => rs.reduce((a, r) => a + (r.points || 0), 0) >= 10000],
+    ['📆', 'Two Weeks Strong', '14-day streak', (rs, st) => st.best >= 14],
+    ['🎳', 'Century', 'Play 100 dailies', (rs) => rs.length >= 100],
+    ['🕵️', 'Deepest Cut', 'Name a player deeper than 99% of those who fit', (rs, st, deep) => deep >= 99],
   ];
+  const LVO = ['rookie', 'veteran', 'allpro', 'hof'];
   const badgesHTML = (rs, st, deep) => { const got = BADGES.map(b => b[3](rs, st, deep)), n = got.filter(Boolean).length;
     return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${BADGES.length}</span></h3><div class="badges">${BADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`; };
+
+  // ---------- friends (Connor 2026-12-19): add by username, both need accounts; needs friends.sql ----------
+  async function loadFriends(sp) {
+    const box = $('friends'); if (!box || !session) return;
+    const me = session.user.id;
+    const { data: fr, error } = await sb.from('friends').select('requester,addressee,status');
+    if (error) { box.innerHTML = ''; return; }   // friends.sql not run yet: hide the section
+    const other = r => r.requester === me ? r.addressee : r.requester;
+    const ids = [...new Set((fr || []).map(other))];
+    const names = new Map();
+    if (ids.length) { const { data: ps } = await sb.from('profiles').select('id,username').in('id', ids); (ps || []).forEach(p => names.set(p.id, p.username)); }
+    const nm = id => esc(names.get(id) || 'Player');
+    const incoming = (fr || []).filter(r => r.status === 'pending' && r.addressee === me), sent = (fr || []).filter(r => r.status === 'pending' && r.requester === me);
+    const friends = (fr || []).filter(r => r.status === 'accepted');
+    let board = null;
+    if (friends.length) { const { data } = await sb.rpc('friends_board', { s: sp }); board = Array.isArray(data) ? data : null; }
+    if (!$('friends')) return;
+    const SPn = esc(A.SP[sp].name.toLowerCase());
+    box.innerHTML = `<h3>Friends</h3>
+      ${incoming.length ? `<p class="small" style="margin:0 0 6px">Friend requests</p><table>${incoming.map(r => `<tr><td class="notc"><b>${nm(r.requester)}</b></td><td class="n"><button class="sm go" data-acc="${r.requester}">Accept</button><button class="sm" data-del="${r.requester}">Decline</button></td></tr>`).join('')}</table>` : ''}
+      ${friends.length ? `<p class="small" style="margin:10px 0 6px">You and your friends in ${SPn}: wins first, then total points</p><table><tr><th>#</th><th>Player</th><th class="n">Played</th><th class="n">Wins</th><th class="n">Points</th><th></th></tr>${(board || []).map((r, i) => `<tr class="${r.me ? 'you' : ''}"><td>${i + 1}</td><td class="notc">${esc(r.username)}${r.me ? ' (you)' : ''}</td><td class="n">${r.played}</td><td class="n">${r.wins}</td><td class="n">${Number(r.points).toLocaleString()}</td><td class="n">${r.me ? '' : `<button class="sm" data-rm="${r.id}" title="Remove friend">✕</button>`}</td></tr>`).join('')}</table>` : '<p class="small" style="margin:0">Add friends to see how you stack up against them in every sport.</p>'}
+      ${sent.length ? `<p class="small" style="margin:10px 0 0">Waiting on: ${sent.map(r => `<span class="notc">${nm(r.addressee)}</span> <button class="sm" data-del="${r.addressee}">Cancel</button>`).join(' ')}</p>` : ''}
+      <div class="fr-add"><input id="fr-u" placeholder="Friend’s username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20"><button class="btn" id="fr-go">Add friend</button></div>
+      <div class="fr-msg" id="fr-m"></div>`;
+    const msg = (t, ok) => { const m = $('fr-m'); if (m) { m.textContent = t; m.className = 'fr-msg ' + (ok ? 'good' : 'bad'); } };
+    const pair = id => `and(requester.eq.${me},addressee.eq.${id}),and(requester.eq.${id},addressee.eq.${me})`;
+    box.querySelectorAll('[data-acc]').forEach(b => b.onclick = async () => { await sb.from('friends').update({ status: 'accepted' }).eq('requester', b.dataset.acc).eq('addressee', me); loadFriends(sp); });
+    box.querySelectorAll('[data-del],[data-rm]').forEach(b => b.onclick = async () => { const id = b.dataset.del || b.dataset.rm; await sb.from('friends').delete().or(pair(id)); loadFriends(sp); });
+    const add = async () => {
+      const u = ($('fr-u').value || '').trim().replace(/^@/, '');
+      if (!/^[A-Za-z0-9_]{3,20}$/.test(u)) { msg('Type their username (3 to 20 letters, numbers or _).'); return; }
+      const { data: ps } = await sb.from('profiles').select('id,username').ilike('username', u.replace(/_/g, '\\_'));
+      const p = (ps || []).find(x => x.username.toLowerCase() === u.toLowerCase());
+      if (!p) { msg('No player with that username. They need a free account first.'); return; }
+      if (p.id === me) { msg('That’s you!'); return; }
+      const ex = (fr || []).find(r => other(r) === p.id);
+      if (ex && ex.status === 'accepted') { msg(`You’re already friends with ${p.username}.`); return; }
+      if (ex && ex.requester === p.id) { await sb.from('friends').update({ status: 'accepted' }).eq('requester', p.id).eq('addressee', me); await loadFriends(sp); msg(`You and ${p.username} are now friends.`, true); return; }
+      if (ex) { msg(`Request already sent to ${p.username}.`); return; }
+      const { error: e2 } = await sb.from('friends').insert({ requester: me, addressee: p.id });
+      if (e2) { msg('Couldn’t send that request. Try again.'); return; }
+      await loadFriends(sp); msg(`Request sent. Once ${p.username} accepts, you’ll see each other here.`, true);
+    };
+    $('fr-go').onclick = add; $('fr-u').onkeydown = e => { if (e.key === 'Enter') add(); };
+  }
 
   // ---------- my scores page ----------
   async function page(main) {
@@ -214,6 +287,7 @@ body[data-s=hockey] .acct-b{color:#fff}
       <div class="mhd"><div><span class="pill">Profile</span><h2 class="notc" style="margin-top:8px">${esc(profile && profile.username || 'Player')}</h2></div><button class="btn ghost" id="me-out">Sign out</button></div>
       ${error ? '<p>Couldn’t load your profile right now. Refresh to try again.</p>' : ''}
       <div class="sptabs" role="tablist">${SPORTS.map(sp => `<button role="tab" data-sp="${sp}">${esc(SP[sp].name)}</button>`).join('')}</div>
+      <div id="friends"></div>
       <div id="prof"></div>
       <p class="small" style="margin-top:18px">Daily games only. Unlimited games aren’t saved.</p>
     </div></div>`;
@@ -227,6 +301,7 @@ body[data-s=hockey] .acct-b{color:#fff}
       el.innerHTML = `<div class="rank" id="rank"><span>Finding where you rank in ${esc(SP[sp].name.toLowerCase())}…</span></div><div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${best.toLocaleString()}</b><span>Best score</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
         <h3>Best scores</h3><table><tr><th>Difficulty</th><th class="n">Played</th><th class="n">Wins</th><th class="n">Best</th></tr>${Object.keys(M).map(l => { const x = rs.filter(r => r.level === l); return `<tr><td>${esc(M[l].name)}</td><td class="n">${x.length}</td><td class="n">${x.filter(r => r.won).length}</td><td class="n">${x.length ? Math.max(...x.map(r => r.points)).toLocaleString() : '—'}</td></tr>`; }).join('')}</table>
         <p class="small" style="margin:6px 0 0">${wins} win${wins === 1 ? '' : 's'} in ${rs.length} game${rs.length === 1 ? '' : 's'}</p>
+        <h3>Favorite players</h3><p class="small" style="margin:-4px 0 8px">The 3 players you name the most.</p><div id="favs"><p class="small">Loading…</p></div>
         <div id="badges">${badgesHTML(rs, st, 0)}</div>
         <h3>Nichest answers</h3><p class="small" style="margin:-4px 0 8px">Your deepest cuts: the least-known players you named, compared with everyone who fit that category.</p><div id="bestans"><p class="small">Loading…</p></div>
         <h3>Recent games</h3><table><tr><th>Date</th><th>Difficulty</th><th>Result</th><th class="n">Points</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${esc(M[r.level] ? M[r.level].name : r.level)}</td><td>${r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`;
@@ -235,9 +310,12 @@ body[data-s=hockey] .acct-b{color:#fff}
         if (error || !r) { box.remove(); return; }
         const top = Math.max(1, Math.round(r.rank / r.players * 100));
         box.innerHTML = `<b>#${Number(r.rank).toLocaleString()}</b><span>of ${Number(r.players).toLocaleString()} ${esc(SP[sp].name.toLowerCase())} players${r.players > 1 ? ` · top ${top}%` : ''}<br>${Number(r.wins).toLocaleString()} win${r.wins == 1 ? '' : 's'} · ${Number(r.points).toLocaleString()} total points</span>`; }).catch(() => { const box = $('rank'); if (box) box.remove(); });
-      const all = [];
-      for (const r of rs) { if (!r.game) continue; let a = null; try { a = await A.answersOf(r.game); } catch (e) {} (a || []).forEach(x => { if (x[4] >= 5) all.push({ n: x[0], c: x[1], p: x[2], q: x[3], m: x[4], day: r.day, lv: r.level }); }); }
+      loadFriends(sp);
+      const all = [], used = new Map();
+      for (const r of rs) { if (!r.game) continue; let a = null; try { a = await A.answersOf(r.game); } catch (e) {} (a || []).forEach(x => { used.set(x[0], (used.get(x[0]) || 0) + 1); if (x[4] >= 5) all.push({ n: x[0], c: x[1], p: x[2], q: x[3], m: x[4], day: r.day, lv: r.level }); }); }
       if (cur !== sp || !$('bestans')) return;
+      const favs = [...used].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 3);
+      if ($('favs')) $('favs').innerHTML = favs.length ? `<div class="fav">${favs.map(([n, k], i) => `<div><i>#${i + 1}</i><b class="notc">${esc(n)}</b><small>Named ${k} time${k === 1 ? '' : 's'}</small></div>`).join('')}</div>` : '<p class="small">Your most-named players will show up here.</p>';
       if (all.length && $('badges')) $('badges').innerHTML = badgesHTML(rs, st, Math.max(...all.map(x => x.q)));
       const seen = new Set(), top = all.sort((a, b) => b.q - a.q || b.m - a.m || (a.day < b.day ? 1 : -1)).filter(x => { const k = x.n + '|' + x.c; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
       $('bestans').innerHTML = top.length ? `<table>${top.map(x => `<tr><td><b>${esc(x.n)}</b><div class="small">Name a player who ${esc(x.c)}</div></td><td class="n"><span class="w">Deeper than ${x.q}%</span><div class="small">of ${x.m.toLocaleString()} who fit · ${fmt(x.day)}</div></td></tr>`).join('')}</table>` : '<p class="small">Your deepest cuts will show up here.</p>';
