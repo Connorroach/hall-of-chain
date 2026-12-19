@@ -84,7 +84,8 @@ function plan(acc, tracks) {
   const all = Object.fromEntries([...posts.games, ...(posts.plays || [])].map(g => [g.id, g]));
   const kinds = (process.env.KINDS || 'daily,win,loss').split(',').map(k => k.trim());
   const kindOf = id => /-(win|loss)$/.exec(id)?.[1] || 'daily';
-  const list = (posts.order || posts.games.map(g => g.id)).filter(id => kinds.includes(kindOf(id))).map(id => all[id]).filter(Boolean)
+  const pick = process.env.PICK === 'top5' && posts.top5 ? posts.top5 : (posts.order || posts.games.map(g => g.id));
+  const list = pick.filter(id => kinds.includes(kindOf(id))).map(id => all[id]).filter(Boolean)
     .slice(0, +(process.env.LIMIT || 99));
   // REQUEUE: rebuild what cancel.mjs (CANCEL=all) deleted, on the same platform at the same time.
   const rq = path.join(OUT, 'cancelled.json');

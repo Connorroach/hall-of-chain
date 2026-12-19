@@ -188,6 +188,14 @@ for (let i = 0; i < 5; i++) for (const [j, kind] of ['daily', 'win', 'loss'].ent
   const id = ids[(i + j * 2) % 5], key = kind === 'daily' ? id : `${id}-${kind}`;
   if (byId[key]) order.push(key);
 }
-const out = { date: date.key, tz: TZ, games, plays, order };
+// ~5 a day, each a different game (rotating daily): the morning teaser, then the reels that get people
+// commenting (losses: "who would YOU have said?") and one full win.
+const day = Math.floor(Date.parse(date.key) / 864e5);
+const top5 = ['daily', 'loss', 'win', 'loss', 'loss'].map((kind, k) => {
+  const id = ids[(k + day) % 5];
+  return kind === 'daily' ? id : `${id}-${kind}`;
+}).filter(k => byId[k]);
+for (const k of order) if (top5.length < 5 && !top5.includes(k)) top5.push(k);
+const out = { date: date.key, tz: TZ, games, plays, order, top5 };
 fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(out, null, 2));
 console.log(JSON.stringify({ date: date.key, games: games.map(g => ({ id: g.id, line: g.line })) }, null, 2));

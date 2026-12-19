@@ -1,7 +1,7 @@
 # Daily social posts
 
-Every morning a GitHub Action (`.github/workflows/daily-socials.yml`, ~7:45 AM Central) builds 15 reels
-and posts **one an hour** from about 8 AM to 10 PM Central:
+Every morning a GitHub Action (`.github/workflows/daily-socials.yml`, ~7:45 AM Central) builds the reels
+and posts the **5 strongest, one per game** (rotating daily: morning teaser, 3 "who would you have said?" losses, 1 full win), every 3 hours from about 8 AM Central (`pick: all` + `gap_hours: 1` restores hourly). Reels built:
 
 - **5 daily reels** (`build.mjs` + `reel.mjs`): today's daily number and opener for each sport plus State Lines.
   Nothing past the opener is shown, so no answers are spoiled.

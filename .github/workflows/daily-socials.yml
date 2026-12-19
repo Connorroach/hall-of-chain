@@ -2,7 +2,7 @@ name: Daily social posts
 
 on:
   schedule:
-    # 13:43 UTC = 7:43 AM Central in winter: ~15 min to build, first post ~8 AM, then one an hour
+    # 13:43 UTC = 7:43 AM Central in winter: ~15 min to build, first post ~8 AM, then every 3 hours (5 a day)
     - cron: '43 13 * * *'
   workflow_dispatch:
     inputs:
@@ -17,7 +17,11 @@ on:
       limit:
         description: 'Most posts this run (one an hour)'
         type: string
-        default: '15'
+        default: '5'
+      pick:
+        description: 'top5 = 5 strongest, one per game; all = every reel in hourly order'
+        type: string
+        default: 'top5'
       platforms:
         description: 'Networks to post to (instagram, tiktok, twitter)'
         type: string
@@ -25,9 +29,13 @@ on:
       gap_hours:
         description: 'Hours between posts'
         type: string
-        default: '1'
+        default: '3'
       cancel_tiktok_photos:
         description: 'First delete still-scheduled TikTok photo posts'
+        type: boolean
+        default: false
+      report:
+        description: 'Only print recent post status (nothing is built or posted)'
         type: boolean
         default: false
       cancel_all_scheduled:
@@ -54,15 +62,24 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Post status report
+        if: github.event_name == 'workflow_dispatch' && inputs.report
+        run: node status.mjs
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+      - if: ${{ !inputs.report }}
+        run: npx playwright install --with-deps chromium
+      - if: ${{ !inputs.report }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Build today's cards and reels
+        if: ${{ !inputs.report }}
         run: node build.mjs
         env:
           SITE: https://www.hallofchaingame.com
           TZ_NAME: America/New_York
           PLAYS: ${{ inputs.kinds == 'daily' && '0' || '1' }}
-      - uses: actions/upload-artifact@v4
+      - if: ${{ !inputs.report }}
+        uses: actions/upload-artifact@v4
         with:
           name: cards
           path: social/out/
@@ -76,12 +93,14 @@ jobs:
           CANCEL: ${{ inputs.cancel_all_scheduled && 'all' || 'tiktok-photos' }}
           OUT: ${{ github.workspace }}/social/out
       - name: Post to Instagram, TikTok and X
+        if: ${{ !inputs.report }}
         run: node post.mjs
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           DRY_RUN: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) && '0' || '1' }}
-          GAP_HOURS: ${{ inputs.gap_hours || '1' }}
+          GAP_HOURS: ${{ inputs.gap_hours || '3' }}
+          PICK: ${{ inputs.pick || 'top5' }}
           PLATFORMS: ${{ inputs.platforms || 'twitter,instagram,tiktok' }}
           KINDS: ${{ inputs.kinds || 'daily,win,loss' }}
-          LIMIT: ${{ inputs.limit || '15' }}
+          LIMIT: ${{ inputs.limit || '5' }}
           REQUEUE: ${{ inputs.cancel_all_scheduled && '1' || '0' }}
