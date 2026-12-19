@@ -60,9 +60,12 @@ grant execute on function public.day_results(date, text, text) to anon, authenti
 
 -- your community rank in one sport (profile page): wins first, then total points, over every daily you've saved
 create or replace function public.sport_rank(s text) returns table(rank bigint, players bigint, wins bigint, points bigint)
-language sql stable security definer set search_path = public as $$
-  with t as (select user_id, count(*) filter (where won) as w, coalesce(sum(points), 0) as p from public.scores where sport = s group by user_id),
-       r as (select user_id, w, p, rank() over (order by w desc, p desc) as rk, count(*) over () as n from t)
-  select rk, n, w, p from r where user_id = auth.uid()
+language plpgsql stable security definer set search_path = public as $$
+begin
+  return query
+  with t as (select sc.user_id, count(*) filter (where sc.won) as w, coalesce(sum(sc.points), 0)::bigint as p from public.scores sc where sc.sport = s group by sc.user_id),
+       r as (select t.user_id, t.w, t.p, rank() over (order by t.w desc, t.p desc) as rk, count(*) over () as n from t)
+  select r.rk, r.n, r.w, r.p from r where r.user_id = auth.uid();
+end
 $$;
 grant execute on function public.sport_rank(text) to authenticated;
