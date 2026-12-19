@@ -57,3 +57,12 @@ language sql stable security definer set search_path = public as $$
   order by player, created_at desc
 $$;
 grant execute on function public.day_results(date, text, text) to anon, authenticated;
+
+-- your community rank in one sport (profile page): wins first, then total points, over every daily you've saved
+create or replace function public.sport_rank(s text) returns table(rank bigint, players bigint, wins bigint, points bigint)
+language sql stable security definer set search_path = public as $$
+  with t as (select user_id, count(*) filter (where won) as w, coalesce(sum(points), 0) as p from public.scores where sport = s group by user_id),
+       r as (select user_id, w, p, rank() over (order by w desc, p desc) as rk, count(*) over () as n from t)
+  select rk, n, w, p from r where user_id = auth.uid()
+$$;
+grant execute on function public.sport_rank(text) to authenticated;

@@ -46,6 +46,15 @@ body[data-s=hockey] .acct-b{color:#fff}
 .me .sptabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
 .me .sptabs button{border:2px solid var(--line);background:none;color:inherit;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
 .me .sptabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.me .rank{margin-top:14px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;display:flex;gap:12px;align-items:center}
+.me .rank b{font:400 30px/1 var(--hfont);color:var(--acc)}
+.me .rank span{font-size:14px;color:var(--mute)}
+.me .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.me .bdg{border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.me .bdg i{display:block;font-style:normal;font-size:28px;line-height:1.2}
+.me .bdg b{display:block;font-size:14px;margin-top:4px}
+.me .bdg small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.me .bdg.off{opacity:.38;filter:grayscale(1)}
 @media(max-width:560px){.me .tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
   document.head.appendChild(css);
@@ -163,6 +172,24 @@ body[data-s=hockey] .acct-b{color:#fff}
     if (!h || h === 'me' || document.querySelector('.board.intro')) A.route();
   }
 
+  // ---------- badges (per sport, from this account's daily games) ----------
+  const BADGES = [
+    ['🎟️', 'First Game', 'Play a daily puzzle', (rs) => rs.length >= 1],
+    ['🏆', 'First Win', 'Beat Hall of Chain', (rs) => rs.some(r => r.won)],
+    ['📅', 'Regular', 'Play 10 dailies', (rs) => rs.length >= 10],
+    ['🎖️', 'Veteran', 'Play 50 dailies', (rs) => rs.length >= 50],
+    ['🔥', 'On a Roll', '3-day streak', (rs, st) => st.best >= 3],
+    ['💪', 'Iron Man', '7-day streak', (rs, st) => st.best >= 7],
+    ['🗓️', 'Every Day', '30-day streak', (rs, st) => st.best >= 30],
+    ['🎯', 'Perfect Chain', 'Win in the fewest possible moves', (rs) => rs.some(r => r.won && r.par && r.moves <= r.par)],
+    ['💯', 'Big Game', 'Score 1,000+ in one game', (rs) => rs.some(r => r.points >= 1000)],
+    ['🧹', 'Clean Sweep', 'Win all 4 difficulties in one day', (rs) => { const by = {}; rs.forEach(r => { if (r.won) (by[r.day] = by[r.day] || new Set()).add(r.level); }); return Object.values(by).some(x => x.size >= 4); }],
+    ['👑', 'Hall of Famer', 'Beat Hall of Fame mode', (rs) => rs.some(r => r.won && r.level === 'hof')],
+    ['🔎', 'Deep Cut', 'Name a player deeper than 90% of those who fit', (rs, st, deep) => deep >= 90],
+  ];
+  const badgesHTML = (rs, st, deep) => { const got = BADGES.map(b => b[3](rs, st, deep)), n = got.filter(Boolean).length;
+    return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${BADGES.length}</span></h3><div class="badges">${BADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`; };
+
   // ---------- my scores page ----------
   async function page(main) {
     if (!on) { main.innerHTML = `<div class="wrap"><div class="board me"><h2>Profiles are coming soon</h2></div></div>`; return; }
@@ -197,14 +224,21 @@ body[data-s=hockey] .acct-b{color:#fff}
       const rs = rows.filter(r => r.sport === sp), el = $('prof');
       if (!rs.length) { el.innerHTML = `<p style="margin-top:18px">No ${esc(SP[sp].name.toLowerCase())} games yet.</p><a class="btn" href="#${sp}">Play today’s ${esc(SP[sp].name.toLowerCase())} puzzle</a>`; return; }
       const st = streaks(rs), wins = rs.filter(r => r.won).length, best = Math.max(...rs.map(r => r.points));
-      el.innerHTML = `<div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${best.toLocaleString()}</b><span>Best score</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
+      el.innerHTML = `<div class="rank" id="rank"><span>Finding where you rank in ${esc(SP[sp].name.toLowerCase())}…</span></div><div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${best.toLocaleString()}</b><span>Best score</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
         <h3>Best scores</h3><table><tr><th>Difficulty</th><th class="n">Played</th><th class="n">Wins</th><th class="n">Best</th></tr>${Object.keys(M).map(l => { const x = rs.filter(r => r.level === l); return `<tr><td>${esc(M[l].name)}</td><td class="n">${x.length}</td><td class="n">${x.filter(r => r.won).length}</td><td class="n">${x.length ? Math.max(...x.map(r => r.points)).toLocaleString() : '—'}</td></tr>`; }).join('')}</table>
         <p class="small" style="margin:6px 0 0">${wins} win${wins === 1 ? '' : 's'} in ${rs.length} game${rs.length === 1 ? '' : 's'}</p>
+        <div id="badges">${badgesHTML(rs, st, 0)}</div>
         <h3>Nichest answers</h3><p class="small" style="margin:-4px 0 8px">Your deepest cuts: the least-known players you named, compared with everyone who fit that category.</p><div id="bestans"><p class="small">Loading…</p></div>
         <h3>Recent games</h3><table><tr><th>Date</th><th>Difficulty</th><th>Result</th><th class="n">Points</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${esc(M[r.level] ? M[r.level].name : r.level)}</td><td>${r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`;
+      // community rank in this sport: wins first, then total points (needs rankings.sql)
+      sb.rpc('sport_rank', { s: sp }).then(({ data, error }) => { const r = Array.isArray(data) ? data[0] : data, box = $('rank'); if (cur !== sp || !box) return;
+        if (error || !r) { box.remove(); return; }
+        const top = Math.max(1, Math.round(r.rank / r.players * 100));
+        box.innerHTML = `<b>#${Number(r.rank).toLocaleString()}</b><span>of ${Number(r.players).toLocaleString()} ${esc(SP[sp].name.toLowerCase())} players${r.players > 1 ? ` · top ${top}%` : ''}<br>${Number(r.wins).toLocaleString()} win${r.wins == 1 ? '' : 's'} · ${Number(r.points).toLocaleString()} total points</span>`; }).catch(() => { const box = $('rank'); if (box) box.remove(); });
       const all = [];
       for (const r of rs) { if (!r.game) continue; let a = null; try { a = await A.answersOf(r.game); } catch (e) {} (a || []).forEach(x => { if (x[4] >= 5) all.push({ n: x[0], c: x[1], p: x[2], q: x[3], m: x[4], day: r.day, lv: r.level }); }); }
       if (cur !== sp || !$('bestans')) return;
+      if (all.length && $('badges')) $('badges').innerHTML = badgesHTML(rs, st, Math.max(...all.map(x => x.q)));
       const seen = new Set(), top = all.sort((a, b) => b.q - a.q || b.m - a.m || (a.day < b.day ? 1 : -1)).filter(x => { const k = x.n + '|' + x.c; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
       $('bestans').innerHTML = top.length ? `<table>${top.map(x => `<tr><td><b>${esc(x.n)}</b><div class="small">Name a player who ${esc(x.c)}</div></td><td class="n"><span class="w">Deeper than ${x.q}%</span><div class="small">of ${x.m.toLocaleString()} who fit · ${fmt(x.day)}</div></td></tr>`).join('')}</table>` : '<p class="small">Your deepest cuts will show up here.</p>';
     };
