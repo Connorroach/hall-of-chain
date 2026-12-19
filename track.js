@@ -7,6 +7,7 @@
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
   let pid = null;
   try { pid = localStorage.getItem('hoc-pid'); if (!pid) { pid = uid(); localStorage.setItem('hoc-pid', pid); } } catch (e) { pid = pid || uid(); }
+  window.bkPid = pid; // also tags feedback reports, so replies find their way back to this browser
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const clip = (v, n) => v == null ? null : String(v).slice(0, n);
   const num = v => Number.isFinite(+v) && v !== null && v !== '' ? Math.max(0, Math.min(1e7, Math.round(+v))) : null;

@@ -7,6 +7,7 @@ Daily sports chain trivia for football, basketball, baseball and hockey. Name a 
 - `data/*.json`: player and category data for each sport
 - `account.js`, `config.js`: player accounts (sign up, sign in, saved scores, "My scores" page, percentile ranking) using Supabase
 - `supabase.sql`: database tables and security rules for accounts
+- `feedback.sql`, `admin.html`: player reports and your replies. Answer reports at `/admin` (signed in as an admin); a reply pops up for the player the next time they open the site on that browser, and on their profile if they were signed in.
 - `track.js`, `plays.sql`: play counts. Every game started and finished (Hall of Chain and State Lines, signed in or not) is logged with an anonymous per-browser id. See them in Supabase > Table Editor > `daily_players` and `daily_games`.
 
 It's a static site: any static host (Vercel, Netlify, GitHub Pages) can serve it as is. No build step.

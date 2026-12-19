@@ -692,18 +692,21 @@ function openFeedback(){
     <label for="fbk">What's it about?</label><select id="fbk"><option value="answer">An answer that should count</option><option value="bug">Something broken</option><option value="idea">An idea</option><option value="other">Something else</option></select>
     <div id="fbans"><label for="fbp">Player you named</label><input id="fbp" maxlength="80" autocomplete="off"><label for="fbc">Category (what Hall of Chain asked)</label><input id="fbc" maxlength="120" autocomplete="off" placeholder="e.g. went to Davidson"></div>
     <label for="fbt">Details</label><textarea id="fbt" maxlength="1000" rows="4" placeholder="Tell us what happened"></textarea>
+    <label for="fbe">Email <span style="font-weight:400;opacity:.7">(optional)</span></label><input id="fbe" type="email" maxlength="120" autocomplete="email" placeholder="If you'd like our reply by email too">
+    <p class="small" style="margin:6px 0 0;opacity:.75">We reply to every report. Our reply pops up the next time you open Hall of Chain on this device.</p>
     <button class="btn" id="fbgo">Send</button><p class="small" id="fbmsg" role="status"></p></div>`;
   document.body.appendChild(bg);
   const close = () => bg.remove(); bg.querySelector('.x').onclick = close; bg.onclick = e => { if (e.target === bg) close(); };
   const k = bg.querySelector('#fbk'), sync = () => { bg.querySelector('#fbans').hidden = k.value !== 'answer'; }; k.onchange = sync; sync();
   bg.querySelector('#fbgo').onclick = async () => {
-    const v = id => bg.querySelector(id).value.trim(), row = { kind: k.value, sport: sp || null, message: v('#fbt') || null };
+    const v = id => bg.querySelector(id).value.trim(), row = { kind: k.value, sport: sp || null, message: v('#fbt') || null, email: v('#fbe') || null };
     if (k.value === 'answer'){ row.player = v('#fbp') || null; row.category = v('#fbc') || null; }
     const msg = bg.querySelector('#fbmsg');
     if (!row.message && !row.player){ msg.textContent = 'Add a few details first.'; return; }
+    if (row.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.email)){ msg.textContent = 'That email doesn’t look right. Fix it or leave it blank.'; return; }
     bg.querySelector('#fbgo').disabled = true; msg.textContent = 'Sending…';
     const ok = await sendFeedback(row);
-    if (ok){ msg.textContent = 'Thanks! We read every one.'; setTimeout(close, 1400); } else { msg.textContent = 'Couldn’t send that. Try again in a moment.'; bg.querySelector('#fbgo').disabled = false; }
+    if (ok){ msg.textContent = 'Thanks! We’ll reply soon.'; setTimeout(close, 1400); } else { msg.textContent = 'Couldn’t send that. Try again in a moment.'; bg.querySelector('#fbgo').disabled = false; }
   };
   bg.querySelector(k.value==='answer'?'#fbp':'#fbt').focus();
 }
@@ -838,7 +841,7 @@ function answer(p){
 function miss(text, rep){
   G.misses.push(1); save();
   const m=$('msg'); m.className='msg bad'; m.textContent = text;
-  if (rep && canFeedback()){ const b=document.createElement('button'); b.className='repb notc'; b.textContent='Think it should count? Tell us'; b.onclick=()=>{ sendFeedback(Object.assign({sport:G.sp, level:G.lv, day:todayKey()}, rep)); b.replaceWith(Object.assign(document.createElement('span'),{className:'repok',textContent:'Thanks! We’ll check it.'})); const q=$('q'); q&&q.focus(); }; m.append(' ', b); }
+  if (rep && canFeedback()){ const b=document.createElement('button'); b.className='repb notc'; b.textContent='Think it should count? Tell us'; b.onclick=()=>{ sendFeedback(Object.assign({sport:G.sp, level:G.lv, day:todayKey()}, rep)); b.replaceWith(Object.assign(document.createElement('span'),{className:'repok',textContent:'Thanks! We’ll check it and reply.'})); const q=$('q'); q&&q.focus(); }; m.append(' ', b); }
   const q=$('q'); q.value=''; q.focus();
 }
 
