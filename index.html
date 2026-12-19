@@ -226,16 +226,12 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .result h2{font:400 clamp(26px,4vw,40px)/1.05 var(--hfont);margin:0}
 .result .pct{font-size:18px;font-weight:800;margin-top:6px}
 .result h3{font:400 22px/1.1 var(--hfont);margin:28px 0 10px}
-.hist{margin:14px 0 4px}
-.hist .hb{display:flex;align-items:flex-end;gap:4px;height:110px}
-.hist .hc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
-.hist .hc i{display:block;width:100%;background:rgba(255,255,255,.18);border-radius:4px 4px 0 0}
-.hist .hc.me i{background:var(--acc)}
-.hist .hn{font-size:11px;color:var(--mute);margin-bottom:2px}
-.hist .hc b{position:absolute;top:-18px;font-size:11px;color:var(--acc)}
-.hist .hx{display:flex;gap:4px;margin-top:4px}
-.hist .hx span{flex:1;text-align:center;font-size:10px;color:var(--mute)}
-.hist .ht{text-align:center;font-size:12px;color:var(--mute);margin-top:4px}
+.swarm{margin:16px 0 6px;text-align:center}
+.swarm .sh{font:800 26px/1.1 var(--hfont);margin:0}.swarm .sh b{color:var(--acc)}
+.swarm .ss{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.swarm svg{display:block;width:100%;height:auto;overflow:visible}
+.swarm .sk{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
+.swarm .sk i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
 .missed{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04)}
 .missed .mq{font-size:15px;margin-bottom:8px}
 .missed .ma{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
@@ -997,12 +993,32 @@ function stats(sp, lv){
   return {played,wins,best,streak};
 }
 
-// today's scores as a bar chart (like Krillion), your bar highlighted
-function histHTML(pts, me){
-  const max = Math.max(...pts, me, 1), raw = max/8, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1,2,2.5,5,10].map(m=>m*mag).find(x=>x>=raw);
-  const n = Math.floor(max/step)+1, cnt = new Array(n).fill(0); for (const p of pts) cnt[Math.min(n-1, Math.floor(p/step))]++;
-  const mi = Math.min(n-1, Math.floor(me/step)), top = Math.max(...cnt);
-  return `<div class="hist"><div class="hb">${cnt.map((c,i)=>`<div class="hc${i===mi?' me':''}"><span class="hn">${c||''}</span><i style="height:${Math.max(c?6:2, Math.round(c/top*100))}%"></i>${i===mi?'<b>You</b>':''}</div>`).join('')}</div><div class="hx">${cnt.map((c,i)=>`<span>${(i*step).toLocaleString()}</span>`).join('')}</div><div class="ht">Points scored today</div></div>`;
+// today's results as a player swarm (Connor picked option D, 2026-12-19): one dot per player, stacked by points, you = big --acc dot
+function swarmHTML(all, mine, below, lvName){
+  const W = 340, maxH = 150, n = all.length, top = Math.max(...all.map(x=>x.points), mine.points, 1);
+  const step = [100,200,250,500,1000,2000,2500,5000].find(x=>top/x<=5) || 10000, max = Math.ceil(top/step)*step || step;
+  let rad = 4, cols, stack;
+  for (;;){ cols = Math.floor(W/(rad*2)); const bin = max/cols; stack = {}; for (const x of all){ const k = Math.min(cols-1, Math.floor(x.points/bin)); stack[k] = (stack[k]||0)+1; }
+    if (Math.max(...Object.values(stack))*rad*2 <= maxH || rad <= 1.2) break; rad -= .2; }
+  const bin = max/cols, H = Math.min(maxH, Math.max(...Object.values(stack))*rad*2) + 64, base = H - 20, seen = {}, X = k => (k+.5)*rad*2;
+  let meDone = false, mx = 0, my = 0;
+  const dots = [...all].sort((a,b)=>(a.points-b.points)||(a.won-b.won)).map(x=>{
+    const k = Math.min(cols-1, Math.floor(x.points/bin)), j = (seen[k] = (seen[k]||0)+1), cy = base - (j-.5)*rad*2;
+    if (!meDone && x.won===mine.won && x.points===mine.points){ meDone = true; seen[k]--; mx = X(k); return ''; }
+    return `<circle cx="${X(k).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(rad*.85).toFixed(2)}" style="fill:${x.won?'var(--acc2)':'color-mix(in srgb,var(--cardink) 42%,transparent)'}"><title>${x.points.toLocaleString()} pts · ${x.won?'won':'lost'}</title></circle>`;
+  }).join('');
+  { const k = Math.min(cols-1, Math.floor(mine.points/bin)); my = base - (seen[k]||0)*rad*2 - Math.max(7, rad*2) - 2; }
+  const tick = v => `<text x="${(v/max*W).toFixed(1)}" y="${H-4}" text-anchor="${v===0?'start':v===max?'end':'middle'}" style="fill:var(--mute);font:600 11px Inter,sans-serif">${v.toLocaleString()}</text>`;
+  const ticks = []; for (let v=0; v<=max; v+=step) ticks.push(tick(v));
+  return `<div class="swarm"><p class="sh">You beat <b>${below.toLocaleString()}/${n.toLocaleString()}</b> players</p>
+    <p class="ss">Each dot is one ${esc(lvName)} player today. Winners rank first, then points.</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="You beat ${below} of ${n} ${esc(lvName)} players today">${dots}
+      <line x1="0" x2="${W}" y1="${base+1}" y2="${base+1}" style="stroke:var(--line)"/>
+      <circle cx="${mx}" cy="${my}" r="${Math.max(7, rad*2)}" style="fill:var(--acc);stroke:var(--panel)" stroke-width="2.5"><title>You · ${mine.points.toLocaleString()} pts</title></circle>
+      <text x="${Math.min(W-16, Math.max(16, mx))}" y="${my - Math.max(7, rad*2) - 5}" text-anchor="middle" style="fill:var(--acc);font:800 13px Inter,sans-serif">You</text>
+      ${ticks.join('')}</svg>
+    <div class="sk"><span><i style="background:var(--acc2)"></i>Beat Hall of Chain</span><span><i style="background:color-mix(in srgb,var(--cardink) 42%,transparent)"></i>Lost</span><span><i style="background:var(--acc)"></i>You</span></div>
+    <p class="ss" style="margin-top:4px">Points scored today</p></div>`;
 }
 // on a loss: the question you were stuck on and players who would have worked (Connor 2026-12-18)
 function missedHTML(D){
@@ -1047,7 +1063,7 @@ function results(){
     });
   }, 30);
   if (G.mode==='daily'){
-    // everyone's results today (site: play log for all players; else signed-in scores), for "better than X%" and the histogram
+    // everyone's results today (site: play log for all players; else signed-in scores), for "better than X%" and the player swarm
     const acct = window.bkAccount ? window.bkAccount.gameDone(G) : postScore();
     const day = window.bkDay ? new Promise(r=>setTimeout(r,1500)).then(()=>window.bkDay(G.sp, G.lv)) : Promise.resolve(null);
     Promise.all([acct, day]).then(([vals, rows])=>{
@@ -1057,10 +1073,9 @@ function results(){
       if (!all){ if (window.bkAccount) window.bkAccount.noRank(el); else el.textContent='Sign in on claude.ai to see how you rank against other players.'; return; }
       if (!all.some(x=>x.won===mine.won && x.points===mine.points)) all.push(mine);   // your own result may not have landed yet
       const others = all.length-1;
-      if (others<=0){ el.innerHTML='You’re the first to finish today’s '+lg+' '+LV.name+' puzzle. <span style="display:block;font-size:14px;font-weight:600;color:var(--mute)">Your “Better than X% of players” shows here once others finish. Open today’s result again later to see it.</span>'; const h=$('hist'); if (h) h.innerHTML = histHTML([mine.points], mine.points); return; }
+      if (others<=0){ el.innerHTML='You’re the first to finish today’s '+lg+' '+LV.name+' puzzle. <span style="display:block;font-size:14px;font-weight:600;color:var(--mute)">Your “Better than X% of players” shows here once others finish. Open today’s result again later to see it.</span>'; return; }
       const below = all.filter(x=>rank(x)<rank(mine)).length;
-      el.innerHTML = `Better than <b>${Math.round(below/others*100)}%</b> of ${all.length.toLocaleString()} ${LV.name} players today`;
-      const h=$('hist'); if (h) h.innerHTML = histHTML(all.map(x=>x.points), mine.points);
+      const h=$('hist'); if (h){ el.remove(); h.innerHTML = swarmHTML(all, mine, below, LV.name); }
     });
   }
 }
