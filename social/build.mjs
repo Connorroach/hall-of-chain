@@ -111,15 +111,15 @@ for (const [sp, t] of Object.entries(SPORTS)) {
   const file = path.join(OUT, `${sp}.jpg`);
   const head = `Name a player who <em style="${t.h1 ? '' : fitClass(g.opener)}">${esc(g.opener)}</em>`;
   await render(browser, cardHTML({
-    logo, t, pill: `${t.lg} · DAILY #${g.day}`, kicker: 'Today’s opener',
+    logo, t, pill: `${t.lg} · DAILY #${g.day}`, kicker: 'Today’s Veteran opener',
     headline: head,
     sub: 'Then Hall of Chain picks something about your player and you name someone else who fits. Stump it in as few moves as you can.',
     foot: g.par ? `Veteran fastest win today: <b>${g.par} moves</b><br>hallofchaingame.com` : `Free daily puzzle<br><b>hallofchaingame.com</b>`,
   }), file);
-  const line = `${t.em} ${t.lg} Daily #${g.day}: name a player who ${g.lc}.`;
+  const line = `${t.em} ${t.lg} Daily #${g.day}, Veteran: name a player who ${g.lc}.`;
   const reel = REELS ? await makeReel(browser, {
     t: { ...t, card: 'rgba(127,127,127,.14)' }, logo, pill: `${t.lg} · DAILY #${g.day}`,
-    hook: ['Can you stump', 'Hall of Chain?'], kicker: 'Today’s opener', headline: head.replace(/ style="[^"]*"/, ''),
+    hook: ['Can you stump', 'Hall of Chain?'], kicker: 'Today’s Veteran opener', headline: head.replace(/ style="[^"]*"/, ''),
     chipsTitle: 'Then Hall of Chain fires back', chips: t.chips,
     stat: g.par ? `Fastest Veteran win today:<br><b>${g.par} moves</b>` : 'Keep the chain alive.<br><b>25 seconds per answer</b>',
     endTop: t.tagline, endSub: `${t.lg} Daily #${g.day} is live · new puzzle daily`, endUrl: 'hallofchaingame.com',
