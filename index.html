@@ -1060,6 +1060,15 @@ function stats(sp, lv){
 }
 
 // today's results as a player swarm (Connor picked option D, 2026-12-19): one dot per player, stacked by points, you = big --acc dot
+function rankHTML(all, mine){
+  const n = all.length, rank = 1 + all.filter(x=>x.points>mine.points).length, beat = all.filter(x=>x.points<mine.points).length, pct = n > 1 ? Math.round(beat/(n-1)*100) : 100;
+  return `<div style="text-align:center;padding:18px 12px 14px;margin:14px 0;border:1px solid var(--line);border-radius:16px">
+    <div style="font:800 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)">Your rank today</div>
+    <div style="font:400 72px/1 'Bebas Neue',Impact,sans-serif;color:var(--acc);margin:6px 0 2px">#${rank.toLocaleString()}</div>
+    <div style="font:700 16px Inter,sans-serif">of ${n.toLocaleString()} player${n===1?'':'s'}</div>
+    <div style="height:10px;border-radius:99px;background:color-mix(in srgb,var(--cardink) 18%,transparent);margin:14px auto 8px;max-width:320px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--acc);border-radius:99px"></i></div>
+    <div style="font:700 18px Inter,sans-serif">You beat <b style="color:var(--acc)">${pct}%</b> of players</div></div>`;
+}
 function swarmHTML(all, mine, below, lvName){
   const W = 340, maxH = 150, n = all.length, top = Math.max(...all.map(x=>x.points), mine.points, 1);
   const step = [5,10,20,25,50,100,200,250,500,1000,2000,2500,5000].find(x=>top/x<=5) || 10000, max = Math.ceil(top/step)*step || step;
@@ -1141,7 +1150,7 @@ function results(){
       const others = all.length-1;
       if (others<=0){ el.innerHTML='You’re the first to finish today’s '+lg+' '+LV.name+' puzzle. <span style="display:block;font-size:14px;font-weight:600;color:var(--mute)">Your “Better than X% of players” shows here once others finish. Open today’s result again later to see it.</span>'; return; }
       const below = all.filter(x=>rank(x)<rank(mine)).length;
-      const h=$('hist'); if (h){ el.remove(); h.innerHTML = swarmHTML(all, mine, below, LV.name); }
+      const h=$('hist'); if (h){ el.remove(); h.innerHTML = LV.endless ? rankHTML(all, mine) : swarmHTML(all, mine, below, LV.name); }
     });
   }
 }
