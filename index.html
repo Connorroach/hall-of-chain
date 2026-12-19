@@ -307,7 +307,7 @@ const SP = {
     blurb:'Every MLB player since 1871, through the 2026 rookies: teams, managers, awards, stats, birthplaces.'},
   hockey:{name:'Hockey',lg:'NHL',file:'data/hockey.json',size:940317,em:'\u{1F3D2}',ball:'puck',
     blurb:'Every NHL roster since 1917: teams, sweater numbers, birthplaces, Cups.'},
-  golf:{name:'Golf',lg:'PGA Tour',file:'data/golf.json',size:124344,em:'\u26F3',ball:'golf ball',noun:'golfer',nouns:'golfers',art:'a',who:'who',ph:'Start typing a golfer’s name',
+  golf:{name:'Golf',lg:'PGA Tour',file:'data/golf.json',size:124376,em:'\u26F3',ball:'golf ball',noun:'golfer',nouns:'golfers',art:'a',who:'who',ph:'Start typing a golfer’s name',
     blurb:'Every major champion since 1860, Ryder and Presidents Cups, LIV, PGA Tour winners, colleges and countries.'},
   heroes:{name:'Superheroes',lg:'Superheroes',grp:'pop',file:'data/heroes.json',size:49251,em:'\u{1F9B8}',noun:'character',nouns:'characters',art:'a',who:'who',all:'hero and villain',ph:'Start typing a hero or villain',
     blurb:'Marvel, DC and more: teams, creators, debuts, powers and the actors who played them.'},
@@ -925,7 +925,7 @@ const endTag = () => `Question ${G.chain.length+1}`;
 function chainHTML(){
   const D = DATA[G.sp];
   if (!G.chain.length) return `<p class="empty">${LV.endless?'Your answers show up here. Every answer makes the next question a little harder.':'Your answers show up here. Every answer earns points, and harder categories are worth more.'}</p>`;
-  return `<ol class="chain">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="who">${esc(D.P[s.p][0])}</div><div class="why">${esc(D.label[s.c])}</div></div><span class="pts">${LV.endless?TILE_SQ[endTile(s)]:`+${ansPts(D,s.c)}${s.t===9?' 🏆':''}`}</span></li>`).join('')}</ol>`;
+  return `<ol class="chain">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="who">${esc(D.P[s.p][0])}</div><div class="why">${esc(D.label[s.c])}</div></div><span class="pts">${LV.endless?`+${(i+1)*10}`:`+${ansPts(D,s.c)}${s.t===9?' 🏆':''}`}</span></li>`).join('')}</ol>`;
 }
 
 function answer(p){
@@ -1135,6 +1135,7 @@ function results(){
     <div class="head"><div class="big">${(LV.endless?chainPts(G.chain.length):(G.pts||0)).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div>${LV.endless?'':`<span class="pill">${LV.name}</span>`}<h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
     <div id="hist"></div>
     ${missedHTML(D)}
+    ${LV.endless&&G.chain.length?`<h3>All your answers</h3><ol class="chain allans">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="why">${esc(ASK())} ${esc(D.label[s.c])}</div><div class="who">${esc(D.P[s.p][0])}</div></div><span class="pts">+${(i+1)*10}</span></li>`).join('')}</ol>`:''}
     ${G.mode==='daily'?nextHTML(sp, G.lv):''}
     ${gateNote(sp, true)}${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">${sq(sp).grp?'Other subjects':'Other sports'}</a></div>
     ${G.mode==='daily'?`<div class="stats"><div><b>${st.played}</b><span>Played</span></div>${LV.endless?'':`<div><b>${st.wins}</b><span>Wins</span></div>`}<div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.best==null?'—':st.best.toLocaleString()}</b><span>${LV.endless?'Best chain':'Best score'}</span></div></div>`:''}
