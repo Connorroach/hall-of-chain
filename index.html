@@ -271,7 +271,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <script>
 {
 const SP = {
-  football:{name:'Football',lg:'NFL',file:'data/football.json',size:4681290,em:'\u{1F3C8}',ball:'football',
+  football:{name:'Football',lg:'NFL',file:'data/football.json',size:4697461,em:'\u{1F3C8}',ball:'football',
     blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
   basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:731672,em:'\u{1F3C0}',ball:'basketball',
     blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
@@ -409,8 +409,8 @@ const HOME = {hstate:1, bplace:1, bprov:1};  // hometown / birthplace questions:
 const ERA = 1970;  // Connor 2026-12-18: questions mostly about the 70s and later
 // a win needs a player with enough facts Hall of Chain could ask about (birth dates and first names aren't asked),
 // so obscure players with almost nothing on file don't end the game (keeps difficulty the same after first names went, 2026-12-19)
-const RICH_ASK = 4;
-const rich = (D, p) => { const R = D.RICH || (D.RICH = new Int8Array(D.P.length).fill(-1)); if (R[p] < 0) R[p] = D.P[p][4].reduce((a,c)=>a+(TIER[D.type[c]]?1:0),0) >= RICH_ASK ? 1 : 0; return R[p] === 1; };
+const RICH_ASK = 4, RICH_BY = {nfl:5};  // football: 5 (older players got colleges 2026-12-19, which made obscure-player wins too easy)
+const rich = (D, p) => { const R = D.RICH || (D.RICH = new Int8Array(D.P.length).fill(-1)); if (R[p] < 0) R[p] = D.P[p][4].reduce((a,c)=>a+(TIER[D.type[c]]?1:0),0) >= (D === DATA.football ? RICH_BY.nfl : RICH_ASK) ? 1 : 0; return R[p] === 1; };
 function freshPick(D, usedC, rem, seed){
   const ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!usedC.has(c)&&t&&rankOf(t)===0&&t<=3&&rem[c]>=15&&!D.old[c]&&!(HOME[D.type[c]] && LV.name!=='Hall of Fame')&&!nearUsed(D, c, usedC)) ok.push(c); }
   return ok.length ? ok[Math.floor(rng(seed)()*ok.length)] : null;
