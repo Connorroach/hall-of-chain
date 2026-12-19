@@ -152,7 +152,8 @@ body[data-s=hockey] .top{background:#0f1f2e}
 .subj::-webkit-scrollbar{display:none}
 .subj a{flex:0 1 auto;min-width:0;white-space:nowrap;text-align:center;padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px;color:#dfe6e0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
 .subj a.on{background:var(--acc);color:#111;border-color:var(--acc)}
-@media(min-width:900px){.top{flex-wrap:nowrap}.subj{flex-basis:auto;margin:0 0 0 auto}.homeb+nav{display:none}}
+@media(min-width:900px){.homeb+nav{display:none}}
+@media(min-width:1240px){.top{flex-wrap:nowrap}.subj{flex-basis:auto;margin:0 0 0 auto}}  /* below this the subject tabs get their own row so all of them fit (Connor 2026-12-19) */
 @media(max-width:480px){.subj{gap:4px}.subj a{flex:1 1 0;padding:7px 2px;font-size:12.5px}.subj a i{display:none}}
 .testbadge{display:inline-block;margin:0 auto 14px;padding:4px 10px;border-radius:999px;background:#ffd23f;color:#111;font:800 12px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 body[data-s=heroes]{--bg:#1a1446;--panel:#100c2e;--acc:#ffcc00;--acc2:#e23636;--hfont:Bangers,Impact,sans-serif;--card:#1b1650}
