@@ -143,3 +143,12 @@ select day, game, sport, level, mode,
 from public.plays group by day, game, sport, level, mode order by day desc, game, sport, level, mode;
 
 revoke all on public.daily_players, public.daily_games from anon, authenticated;
+
+-- every player's finished daily result for one sport + difficulty + day (no ids, just won/points), for "better than X%" and the histogram
+create or replace function public.day_results(d date, s text, l text) returns table(won boolean, points int)
+language sql stable security definer set search_path = public as $$
+  select distinct on (player) coalesce(won, false), points from public.plays
+  where day = d and game = 'chain' and sport = s and level = l and mode = 'daily' and event = 'finish' and points is not null
+  order by player, created_at desc
+$$;
+grant execute on function public.day_results(date, text, text) to anon, authenticated;

@@ -201,6 +201,21 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .result h2{font:400 clamp(26px,4vw,40px)/1.05 var(--hfont);margin:0}
 .result .pct{font-size:18px;font-weight:800;margin-top:6px}
 .result h3{font:400 22px/1.1 var(--hfont);margin:28px 0 10px}
+.hist{margin:14px 0 4px}
+.hist .hb{display:flex;align-items:flex-end;gap:4px;height:110px}
+.hist .hc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.hist .hc i{display:block;width:100%;background:rgba(255,255,255,.18);border-radius:4px 4px 0 0}
+.hist .hc.me i{background:var(--acc)}
+.hist .hn{font-size:11px;color:var(--mute);margin-bottom:2px}
+.hist .hc b{position:absolute;top:-18px;font-size:11px;color:var(--acc)}
+.hist .hx{display:flex;gap:4px;margin-top:4px}
+.hist .hx span{flex:1;text-align:center;font-size:10px;color:var(--mute)}
+.hist .ht{text-align:center;font-size:12px;color:var(--mute);margin-top:4px}
+.missed{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04)}
+.missed .mq{font-size:15px;margin-bottom:8px}
+.missed .ma{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.missed .ma span{background:rgba(255,255,255,.08);color:inherit;font-weight:700;padding:4px 9px;border-radius:999px}
+.missed .ma em{font-style:normal}
 .best{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .best li{padding:10px 0;border-top:1px solid var(--line)}
 .best .q{color:var(--mute);font-size:14px}
@@ -912,6 +927,21 @@ function stats(sp, lv){
   return {played,wins,best,streak};
 }
 
+// today's scores as a bar chart (like Krillion), your bar highlighted
+function histHTML(pts, me){
+  const max = Math.max(...pts, me, 1), raw = max/8, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1,2,2.5,5,10].map(m=>m*mag).find(x=>x>=raw);
+  const n = Math.floor(max/step)+1, cnt = new Array(n).fill(0); for (const p of pts) cnt[Math.min(n-1, Math.floor(p/step))]++;
+  const mi = Math.min(n-1, Math.floor(me/step)), top = Math.max(...cnt);
+  return `<div class="hist"><div class="hb">${cnt.map((c,i)=>`<div class="hc${i===mi?' me':''}"><span class="hn">${c||''}</span><i style="height:${Math.max(c?6:2, Math.round(c/top*100))}%"></i>${i===mi?'<b>You</b>':''}</div>`).join('')}</div><div class="hx">${cnt.map((c,i)=>`<span>${(i*step).toLocaleString()}</span>`).join('')}</div><div class="ht">Points scored today</div></div>`;
+}
+// on a loss: the question you were stuck on and players who would have worked (Connor 2026-12-18)
+function missedHTML(D){
+  if (G.won || S.ask == null || S.ask < 0) return '';
+  const F = fameOf(D), ok = D.members[S.ask].filter(q=>!S.usedP.has(q)).sort((a,b)=>F[b]-F[a]);
+  if (!ok.length) return '';
+  const show = ok.slice(0, 8), more = ok.length - show.length;
+  return `<div class="missed"><div class="mq">You got stuck on: <b>Name a player who ${esc(D.label[S.ask])}</b></div><div class="ma">You could have said ${show.map(q=>`<span>${esc(D.P[q][0])}</span>`).join('')}${more>0?`<em>and ${more.toLocaleString()} more</em>`:''}</div></div>`;
+}
 function results(){
   stopClock();
   const D = DATA[G.sp], sp=G.sp, lg=SP[sp].lg; LV = lvFor(G); S = derive(G);
@@ -923,6 +953,8 @@ function results(){
   const sub = `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (500 minus 20 for each of your ${G.chain.length-G.par} move${G.chain.length-G.par===1?'':'s'} over the fastest win of ${movesTxt(G.par)}).`) : '.') : '. Stump Hall of Chain next time for up to 500 bonus points.');
   $('main').innerHTML = `<div class="wrap"><div class="board result">
     <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div><span class="pill">${LV.name}</span><h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
+    <div id="hist"></div>
+    ${missedHTML(D)}
     ${G.mode==='daily'?nextHTML(sp, G.lv):''}
     ${gateNote(sp, true)}${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">Other sports</a></div>
     ${G.mode==='daily'?`<div class="stats"><div><b>${st.played}</b><span>Played</span></div><div><b>${st.wins}</b><span>Wins</span></div><div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.best==null?'—':st.best.toLocaleString()}</b><span>Best score</span></div></div>`:''}
@@ -944,14 +976,23 @@ function results(){
       el.innerHTML = r.path.map(([a,q],i)=>`<div><b>${i+1}</b><span>Name a player who ${esc(D.label[a])}: <strong>${esc(D.P[q][0])}</strong>${i===r.path.length-1?'. Hall of Chain has nothing left to ask. Win.':''}</span></div>`).join('');
     });
   }, 30);
-  if (G.mode==='daily') (window.bkAccount ? window.bkAccount.gameDone(G) : postScore()).then(vals=>{
-    const el=$('pct'); if(!el) return;
-    if (!vals){ if (window.bkAccount) window.bkAccount.noRank(el); else el.textContent='Sign in on claude.ai to see how you rank against other players.'; return; }
-    const others = vals.length-1;
-    if (others<=0){ el.textContent='You’re the first to finish today’s '+lg+' '+LV.name+' puzzle.'; return; }
-    const below = vals.filter(v=>v<G.score).length;
-    el.textContent = `You did better than ${Math.round(below/others*100)}% of ${others} other ${LV.name} player${others===1?'':'s'} today.`;
-  });
+  if (G.mode==='daily'){
+    // everyone's results today (site: play log for all players; else signed-in scores), for "better than X%" and the histogram
+    const acct = window.bkAccount ? window.bkAccount.gameDone(G) : postScore();
+    const day = window.bkDay ? new Promise(r=>setTimeout(r,1500)).then(()=>window.bkDay(G.sp, G.lv)) : Promise.resolve(null);
+    Promise.all([acct, day]).then(([vals, rows])=>{
+      const el=$('pct'); if(!el) return;
+      const mine = {won:!!G.won, points:G.pts||0}, rank = x => (x.won?100000:0) + x.points;
+      let all = rows && rows.length ? rows.map(x=>({won:!!x.won, points:+x.points||0})) : vals ? vals.map(v=>({won:v>=100000, points:v%100000})) : null;
+      if (!all){ if (window.bkAccount) window.bkAccount.noRank(el); else el.textContent='Sign in on claude.ai to see how you rank against other players.'; return; }
+      if (!all.some(x=>x.won===mine.won && x.points===mine.points)) all.push(mine);   // your own result may not have landed yet
+      const others = all.length-1;
+      if (others<=0){ el.textContent='You’re the first to finish today’s '+lg+' '+LV.name+' puzzle.'; return; }
+      const below = all.filter(x=>rank(x)<rank(mine)).length;
+      el.innerHTML = `Better than <b>${Math.round(below/others*100)}%</b> of ${all.length.toLocaleString()} ${LV.name} players today`;
+      const h=$('hist'); if (h) h.innerHTML = histHTML(all.map(x=>x.points), mine.points);
+    });
+  }
 }
 // ---------- share card ----------
 const SHARE_URL = /claude\.ai|claudeusercontent/.test(location.host) ? 'https://claude.ai/artifact/9iJyH5UrwG1aUEiWGdj2Pp' : location.origin + '/';

@@ -10,6 +10,14 @@
   const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const clip = (v, n) => v == null ? null : String(v).slice(0, n);
   const num = v => Number.isFinite(+v) && v !== null && v !== '' ? Math.max(0, Math.min(1e7, Math.round(+v))) : null;
+  // everyone's finished daily results for a sport + difficulty today (needs rankings.sql): [{won, points}, ...] or null
+  window.bkDay = async (sport, level) => {
+    try {
+      const r = await fetch(C.supabaseUrl + '/rest/v1/rpc/day_results', { method: 'POST',
+        headers: { apikey: C.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ d: day(), s: sport, l: level }) });
+      if (!r.ok) return null; const j = await r.json(); return Array.isArray(j) ? j : null;
+    } catch (e) { return null; }
+  };
   window.bkTrack = (event, f = {}) => {
     try {
       const row = { player: pid, event, day: f.day || day(), game: f.game || 'chain', sport: clip(f.sport, 20), level: clip(f.level, 20),
