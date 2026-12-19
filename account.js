@@ -219,6 +219,46 @@ body[data-s=hockey] .acct-b{color:#fff}
     ['🕵️', 'Deepest Cut', 'Name a player deeper than 99% of those who fit', (rs, st, deep) => deep >= 99],
   ];
   const LVO = ['rookie', 'veteran', 'allpro', 'hof'];
+  // endless mode badges (Connor 2026-12-19): es = endless games (points = chain length), fin = daily finishes [{rank, n}]
+  const EBADGES = [
+    ['🎟️', 'First Run', 'Play an Endless daily', (es) => es.length >= 1],
+    ['🟨', 'Warmed Up', 'Chain 5 answers in one run', (es) => es.some(r => r.points >= 5)],
+    ['🟧', 'Getting Serious', 'Chain 10 answers in one run', (es) => es.some(r => r.points >= 10)],
+    ['🟥', 'Deep Diver', 'Chain 15 answers in one run', (es) => es.some(r => r.points >= 15)],
+    ['🏃', 'Twenty Deep', 'Chain 20 answers in one run', (es) => es.some(r => r.points >= 20)],
+    ['🚀', 'Thirty Deep', 'Chain 30 answers in one run', (es) => es.some(r => r.points >= 30)],
+    ['🌌', 'Fifty Deep', 'Chain 50 answers in one run', (es) => es.some(r => r.points >= 50)],
+    ['📈', 'Personal Best', 'Beat your own longest run', (es) => { let b = -1, k = 0; for (const r of [...es].sort((a, c) => a.day < c.day ? -1 : 1)) { if (b >= 0 && r.points > b) k++; b = Math.max(b, r.points); } return k >= 1; }],
+    ['🎯', 'Consistent', 'Average 10+ over your last 5 runs', (es) => es.length >= 5 && es.slice(0, 5).reduce((a, r) => a + r.points, 0) >= 50],
+    ['🧱', 'No Fluke', 'Chain 15+ answers in 5 different runs', (es) => es.filter(r => r.points >= 15).length >= 5],
+    ['💯', 'Hundred Answers', 'Chain 100 answers in total', (es) => es.reduce((a, r) => a + r.points, 0) >= 100],
+    ['💰', 'Thousand Answers', 'Chain 1,000 answers in total', (es) => es.reduce((a, r) => a + r.points, 0) >= 1000],
+    ['📅', 'Regular', 'Play 10 dailies', (es) => es.length >= 10],
+    ['🎖️', 'Veteran', 'Play 50 dailies', (es) => es.length >= 50],
+    ['🎳', 'Century', 'Play 100 dailies', (es) => es.length >= 100],
+    ['🔥', 'On a Roll', '3-day streak', (es, st) => st.best >= 3],
+    ['💪', 'Iron Man', '7-day streak', (es, st) => st.best >= 7],
+    ['📆', 'Two Weeks Strong', '14-day streak', (es, st) => st.best >= 14],
+    ['🗓️', 'Every Day', '30-day streak', (es, st) => st.best >= 30],
+    ['📊', 'Top Half', 'Finish a daily in the top half', (es, st, d, fin) => fin.some(f => f.n >= 2 && f.rank <= f.n / 2)],
+    ['🔝', 'Top 10%', 'Finish a daily in the top 10%', (es, st, d, fin) => fin.some(f => f.n >= 10 && f.rank <= f.n / 10)],
+    ['🥉', 'Podium', 'Finish a daily in the top 3', (es, st, d, fin) => fin.some(f => f.n >= 3 && f.rank <= 3)],
+    ['👑', 'Daily Champ', 'Finish #1 in a daily', (es, st, d, fin) => fin.some(f => f.n >= 2 && f.rank === 1)],
+    ['🔎', 'Deep Cut', 'Name a player deeper than 90% of those who fit', (es, st, deep) => deep >= 90],
+    ['🕵️', 'Deepest Cut', 'Name a player deeper than 99% of those who fit', (es, st, deep) => deep >= 99],
+  ];
+  const ebadgesHTML = (es, cl, st, deep, fin) => { const got = EBADGES.map(b => b[3](es, st, deep, fin || [])), n = got.filter(Boolean).length;
+    const old = cl.length ? BADGES.filter(b => b[3](cl, st, deep)) : [];
+    return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${EBADGES.length}</span></h3><div class="badges">${EBADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`
+      + (old.length ? `<p class="small" style="margin:12px 0 6px">Classic badges you earned before Endless mode</p><div class="badges">${old.map(b => `<div class="bdg" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>` : ''); };
+  // where you finished in each Endless daily (everyone who played that day, signed in or not; needs rankings.sql)
+  const finishes = async (sp, es) => { const out = [];
+    await Promise.all(es.slice(0, 30).map(async r => { try {
+      const res = await fetch(C.supabaseUrl + '/rest/v1/rpc/day_results', { method: 'POST', headers: { apikey: C.supabaseKey, Authorization: 'Bearer ' + C.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ d: r.day, s: sp, l: 'endless' }) });
+      if (!res.ok) return; const rows = await res.json(); if (!Array.isArray(rows) || !rows.length) return;
+      const pts = rows.map(x => +x.points || 0); if (!pts.includes(r.points)) pts.push(r.points);
+      out.push({ day: r.day, points: r.points, rank: 1 + pts.filter(p => p > r.points).length, n: pts.length }); } catch (e) {} }));
+    return out.sort((a, b) => a.rank / a.n - b.rank / b.n || a.rank - b.rank || (a.day < b.day ? 1 : -1)); };
   const badgesHTML = (rs, st, deep) => { const got = BADGES.map(b => b[3](rs, st, deep)), n = got.filter(Boolean).length;
     return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${BADGES.length}</span></h3><div class="badges">${BADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`; };
 
@@ -285,12 +325,12 @@ body[data-s=hockey] .acct-b{color:#fff}
       let best = 0, run = 0, prev = null; for (const day of [...days].sort()) { const t = new Date(day + 'T12:00:00'); run = prev && (t - prev) / 864e5 < 1.5 ? run + 1 : 1; best = Math.max(best, run); prev = t; }
       return { cur, best }; };
     const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    const first = (rows[0] && SPORTS.includes(rows[0].sport)) ? rows[0].sport : 'football';
+    const first = (rows[0] && SP[rows[0].sport]) ? rows[0].sport : 'football';
     let cur = A.store.get('profsp', first);
     main.innerHTML = `<div class="wrap"><div class="board me">
       <div class="mhd"><div><span class="pill">Profile</span><h2 class="notc" style="margin-top:8px">${esc(profile && profile.username || 'Player')}</h2></div><button class="btn ghost" id="me-out">Sign out</button></div>
       ${error ? '<p>Couldn’t load your profile right now. Refresh to try again.</p>' : ''}
-      <div class="sptabs" role="tablist">${SPORTS.map(sp => `<button role="tab" data-sp="${sp}">${esc(SP[sp].name)}</button>`).join('')}</div>
+      <div class="sptabs" role="tablist">${Object.keys(SP).map(sp => `<button role="tab" data-sp="${sp}">${esc(SP[sp].name)}</button>`).join('')}</div>
       <div id="friends"></div>
       <div id="prof"></div>
       <p class="small" style="margin-top:18px">Daily games only. Unlimited games aren’t saved.</p>
@@ -300,12 +340,43 @@ body[data-s=hockey] .acct-b{color:#fff}
       el.innerHTML = `<h3>Your reports</h3><p class="small" style="margin:-4px 0 8px">Problems and ideas you sent us, and our replies.</p>${fs.slice(0, 10).map(fbCard).join('')}`;
       const unseen = fs.filter(f => f.reply && !f.seen).map(f => f.id); if (unseen.length) sb.rpc('seen_feedback', { dev: window.bkPid || null, ids: unseen }).then(() => {}, () => {}); });
     $('me-out').onclick = async () => { await sb.auth.signOut(); location.hash = ''; };
+    const showEndless = async (sp, rs, es, cl, st, el) => {
+      const longest = Math.max(...es.map(r => r.points)), runs = [...es].sort((a, b) => b.points - a.points || (a.day < b.day ? 1 : -1)).slice(0, 5);
+      el.innerHTML = `<div class="rank" id="rank"><span>Finding where you rank in ${esc(SP[sp].name.toLowerCase())}…</span></div><div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${longest}</b><span>Longest run</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
+        <h3>Longest runs</h3><table><tr><th>Date</th><th class="n">Chain</th></tr>${runs.map((r, i) => `<tr><td>${i === 0 ? '🏆 ' : ''}${fmt(r.day)}</td><td class="n"><b>${r.points}</b></td></tr>`).join('')}</table>
+        <h3>Top ranked finishes</h3><p class="small" style="margin:-4px 0 8px">Your best daily finishes against everyone who played that day.</p><div id="fins"><p class="small">Loading…</p></div>
+        ${cl.length ? `<h3>Classic modes</h3><table><tr><th>Difficulty</th><th class="n">Played</th><th class="n">Wins</th><th class="n">Best</th></tr>${LVO.map(l => { const x = cl.filter(r => r.level === l); return x.length ? `<tr><td>${esc(A.LVN ? A.LVN(sp, l) : M[l].name)}</td><td class="n">${x.length}</td><td class="n">${x.filter(r => r.won).length}</td><td class="n">${Math.max(...x.map(r => r.points)).toLocaleString()}</td></tr>` : ''; }).join('')}</table>` : ''}
+        <h3>Favorite players</h3><p class="small" style="margin:-4px 0 8px">The 3 players you name the most.</p><div id="favs"><p class="small">Loading…</p></div>
+        <div id="badges">${ebadgesHTML(es, cl, st, 0, [])}</div>
+        <h3>Nichest answers</h3><p class="small" style="margin:-4px 0 8px">Your deepest cuts: the least-known players you named, compared with everyone who fit that category.</p><div id="bestans"><p class="small">Loading…</p></div>
+        <h3>Recent games</h3><table><tr><th>Date</th><th>Mode</th><th>Result</th><th class="n">Score</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${r.level === 'endless' ? 'Endless' : esc(M[r.level] ? (A.LVN ? A.LVN(sp, r.level) : M[r.level].name) : r.level)}</td><td>${r.level === 'endless' ? `Chain of ${r.points}` : r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`;
+      // rank by longest run (needs endless.sql); falls back to the classic rank, else hides
+      sb.rpc('endless_rank', { s: sp }).then(({ data, error }) => { const r = Array.isArray(data) ? data[0] : data, box = $('rank'); if (cur !== sp || !box) return;
+        if (error || !r) { box.remove(); return; }
+        const top = Math.max(1, Math.round(r.rank / r.players * 100));
+        box.innerHTML = `<b>#${Number(r.rank).toLocaleString()}</b><span>of ${Number(r.players).toLocaleString()} ${esc(SP[sp].name.toLowerCase())} players${r.players > 1 ? ` · top ${top}%` : ''}<br>Ranked by longest run · yours is ${Number(r.best)}</span>`; }).catch(() => { const box = $('rank'); if (box) box.remove(); });
+      loadFriends(sp);
+      let fin = [], deep = 0;
+      finishes(sp, es).then(f => { fin = f; if (cur !== sp || !$('fins')) return;
+        $('fins').innerHTML = f.length ? `<table><tr><th>Date</th><th class="n">Chain</th><th class="n">Finish</th></tr>${f.slice(0, 5).map(x => `<tr><td>${x.rank === 1 ? '👑 ' : x.rank === 2 ? '🥈 ' : x.rank === 3 ? '🥉 ' : ''}${fmt(x.day)}</td><td class="n">${x.points}</td><td class="n"><b>#${x.rank}</b> of ${x.n.toLocaleString()}${x.n > 1 ? ` · top ${Math.max(1, Math.round(x.rank / x.n * 100))}%` : ''}</td></tr>`).join('')}</table>` : '<p class="small">Your best daily finishes will show up here.</p>';
+        if ($('badges')) $('badges').innerHTML = ebadgesHTML(es, cl, st, deep, fin); });
+      const all = [], used = new Map();
+      for (const r of rs) { if (!r.game) continue; let a = null; try { a = await A.answersOf(r.game); } catch (e) {} (a || []).forEach(x => { used.set(x[0], (used.get(x[0]) || 0) + 1); if (x[4] >= 5) all.push({ n: x[0], c: x[1], p: x[2], q: x[3], m: x[4], day: r.day, lv: r.level }); }); }
+      if (cur !== sp || !$('bestans')) return;
+      const favs = [...used].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 3);
+      if ($('favs')) $('favs').innerHTML = favs.length ? `<div class="fav">${favs.map(([n, k], i) => `<div><i>#${i + 1}</i><b class="notc">${esc(n)}</b><small>Named ${k} time${k === 1 ? '' : 's'}</small></div>`).join('')}</div>` : '<p class="small">Your most-named players will show up here.</p>';
+      if (all.length){ deep = Math.max(...all.map(x => x.q)); if ($('badges')) $('badges').innerHTML = ebadgesHTML(es, cl, st, deep, fin); }
+      const seen = new Set(), top = all.sort((a, b) => b.q - a.q || b.m - a.m || (a.day < b.day ? 1 : -1)).filter(x => { const k = x.n + '|' + x.c; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+      $('bestans').innerHTML = top.length ? `<table>${top.map(x => `<tr><td><b>${esc(x.n)}</b><div class="small">${esc(A.ASK ? A.ASK(sp) : 'Name a player who')} ${esc(x.c)}</div></td><td class="n"><span class="w">Deeper than ${x.q}%</span><div class="small">of ${x.m.toLocaleString()} who fit · ${fmt(x.day)}</div></td></tr>`).join('')}</table>` : '<p class="small">Your deepest cuts will show up here.</p>';
+    };
     const show = async sp => {
       cur = sp; A.store.set('profsp', sp);
       main.querySelectorAll('.sptabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sp === sp));
       const rs = rows.filter(r => r.sport === sp), el = $('prof');
       if (!rs.length) { el.innerHTML = `<p style="margin-top:18px">No ${esc(SP[sp].name.toLowerCase())} games yet.</p><a class="btn" href="#${sp}">Play today’s ${esc(SP[sp].name.toLowerCase())} puzzle</a>`; return; }
       const st = streaks(rs), wins = rs.filter(r => r.won).length, best = Math.max(...rs.map(r => r.points));
+      const es = rs.filter(r => r.level === 'endless'), cl = rs.filter(r => r.level !== 'endless');
+      if (es.length) return showEndless(sp, rs, es, cl, st, el);
       el.innerHTML = `<div class="rank" id="rank"><span>Finding where you rank in ${esc(SP[sp].name.toLowerCase())}…</span></div><div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${best.toLocaleString()}</b><span>Best score</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
         <h3>Best scores</h3><table><tr><th>Difficulty</th><th class="n">Played</th><th class="n">Wins</th><th class="n">Best</th></tr>${Object.keys(M).map(l => { const x = rs.filter(r => r.level === l); return `<tr><td>${esc(A.LVN ? A.LVN(sp, l) : M[l].name)}</td><td class="n">${x.length}</td><td class="n">${x.filter(r => r.won).length}</td><td class="n">${x.length ? Math.max(...x.map(r => r.points)).toLocaleString() : '—'}</td></tr>`; }).join('')}</table>
         <p class="small" style="margin:6px 0 0">${wins} win${wins === 1 ? '' : 's'} in ${rs.length} game${rs.length === 1 ? '' : 's'}</p>
