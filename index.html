@@ -992,7 +992,7 @@ function results(){
       if (!all){ if (window.bkAccount) window.bkAccount.noRank(el); else el.textContent='Sign in on claude.ai to see how you rank against other players.'; return; }
       if (!all.some(x=>x.won===mine.won && x.points===mine.points)) all.push(mine);   // your own result may not have landed yet
       const others = all.length-1;
-      if (others<=0){ el.textContent='You’re the first to finish today’s '+lg+' '+LV.name+' puzzle.'; return; }
+      if (others<=0){ el.innerHTML='You’re the first to finish today’s '+lg+' '+LV.name+' puzzle. <span style="display:block;font-size:14px;font-weight:600;color:var(--mute)">Your “Better than X% of players” shows here once others finish. Open today’s result again later to see it.</span>'; const h=$('hist'); if (h) h.innerHTML = histHTML([mine.points], mine.points); return; }
       const below = all.filter(x=>rank(x)<rank(mine)).length;
       el.innerHTML = `Better than <b>${Math.round(below/others*100)}%</b> of ${all.length.toLocaleString()} ${LV.name} players today`;
       const h=$('hist'); if (h) h.innerHTML = histHTML(all.map(x=>x.points), mine.points);
