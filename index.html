@@ -1067,7 +1067,19 @@ function rankHTML(all, mine){
     <div style="font:400 72px/1 'Bebas Neue',Impact,sans-serif;color:var(--acc);margin:6px 0 2px">#${rank.toLocaleString()}</div>
     <div style="font:700 16px Inter,sans-serif">of ${n.toLocaleString()} player${n===1?'':'s'}</div>
     <div style="height:10px;border-radius:99px;background:color-mix(in srgb,var(--cardink) 18%,transparent);margin:14px auto 8px;max-width:320px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--acc);border-radius:99px"></i></div>
-    <div style="font:700 18px Inter,sans-serif">You beat <b style="color:var(--acc)">${pct}%</b> of players</div></div>`;
+    <div style="font:700 18px Inter,sans-serif">You beat <b style="color:var(--acc)">${pct}%</b> of players</div>${chainChart(all, mine)}</div>`;
+}
+// everyone's chain lengths today, one bar per length, yours highlighted (Connor 2026-12-19 20:41)
+function chainChart(all, mine){
+  const W = 320, H = 120, top = Math.max(10, ...all.map(x=>x.points), mine.points), cnt = Array(top+1).fill(0); all.forEach(x=>cnt[Math.min(top, x.points)]++);
+  const hi = Math.max(1, ...cnt), bw = W/(top+1), me = mine.points, step = [1,2,5,10,20,25,50].find(v=>top/v<=8) || 100;
+  const bars = cnt.map((c,k)=>c ? `<rect x="${(k*bw+.6).toFixed(1)}" y="${(H-c/hi*(H-22)).toFixed(1)}" width="${Math.max(1,bw-1.2).toFixed(1)}" height="${(c/hi*(H-22)).toFixed(1)}" rx="2" style="fill:${k===me?'var(--acc)':'color-mix(in srgb,var(--cardink) 38%,transparent)'}"><title>${c} player${c===1?'':'s'} with a chain of ${k}</title></rect>` : '').join('');
+  const ticks = []; for (let v=0; v<=top; v+=step) ticks.push(`<text x="${(v*bw+bw/2).toFixed(1)}" y="${H+15}" text-anchor="middle" style="fill:var(--mute);font:600 11px Inter,sans-serif">${v}</text>`);
+  const yMe = H - cnt[me]/hi*(H-22);
+  return `<div style="margin-top:16px"><svg viewBox="0 0 ${W} ${H+20}" style="display:block;width:100%;max-width:420px;margin:0 auto;overflow:visible" role="img" aria-label="Chain lengths of everyone who played today">${bars}
+    <line x1="0" x2="${W}" y1="${H+.5}" y2="${H+.5}" style="stroke:var(--line)"/>
+    <text x="${Math.min(W-14, Math.max(14, me*bw+bw/2)).toFixed(1)}" y="${(yMe-6).toFixed(1)}" text-anchor="middle" style="fill:var(--acc);font:800 13px Inter,sans-serif">You</text>${ticks.join('')}</svg>
+    <div style="font:600 12px Inter,sans-serif;color:var(--mute);margin-top:4px">Everyone’s chain length today</div></div>`;
 }
 function swarmHTML(all, mine, below, lvName){
   const W = 340, maxH = 150, n = all.length, top = Math.max(...all.map(x=>x.points), mine.points, 1);
