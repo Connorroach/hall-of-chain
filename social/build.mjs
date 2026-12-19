@@ -111,22 +111,22 @@ for (const [sp, t] of Object.entries(SPORTS)) {
   const file = path.join(OUT, `${sp}.jpg`);
   const head = `Name a player who <em style="${t.h1 ? '' : fitClass(g.opener)}">${esc(g.opener)}</em>`;
   await render(browser, cardHTML({
-    logo, t, pill: `${t.lg} · DAILY #${g.day}`, kicker: 'Today’s Veteran opener',
+    logo, t, pill: `${t.lg} · DAILY #${g.day}`, kicker: 'Today’s opener',
     headline: head,
-    sub: 'Then Hall of Chain picks something about your player and you name someone else who fits. Stump it in as few moves as you can.',
-    foot: g.par ? `Veteran fastest win today: <b>${g.par} moves</b><br>hallofchaingame.com` : `Free daily puzzle<br><b>hallofchaingame.com</b>`,
+    sub: 'Then Hall of Chain picks something about your player and you name someone else who fits. Every answer makes the next question harder. How far can you go?',
+    foot: `Free daily puzzle<br><b>hallofchaingame.com</b>`,
   }), file);
-  const line = `${t.em} ${t.lg} Daily #${g.day}, Veteran: name a player who ${g.lc}.`;
+  const line = `${t.em} ${t.lg} Daily #${g.day}: name a player who ${g.lc}.`;
   const reel = REELS ? await makeReel(browser, {
     t: { ...t, card: 'rgba(127,127,127,.14)' }, logo, pill: `${t.lg} · DAILY #${g.day}`,
-    hook: ['Can you stump', 'Hall of Chain?'], kicker: 'Today’s Veteran opener', headline: head.replace(/ style="[^"]*"/, ''),
+    hook: ['How far', 'can you go?'], kicker: 'Today’s opener', headline: head.replace(/ style="[^"]*"/, ''),
     chipsTitle: 'Then Hall of Chain fires back', chips: t.chips,
-    stat: g.par ? `Fastest Veteran win today:<br><b>${g.par} moves</b>` : 'Keep the chain alive.<br><b>25 seconds per answer</b>',
+    stat: 'Keep the chain alive.<br><b>25 seconds per answer</b>',
     endTop: t.tagline, endSub: `${t.lg} Daily #${g.day} is live · new puzzle daily`, endUrl: 'hallofchaingame.com',
   }, path.join(OUT, `${sp}.mp4`)) : null;
   games.push({ reel, cover: reel && reel.replace(/\.mp4$/, '-cover.jpg'),
     id: sp, file,
-    x: `${line}\n\nThen keep the chain going until you stump Hall of Chain.${g.par ? ` Fastest Veteran win today: ${g.par} moves.` : ''} Free to play, link in bio.\n\n${t.tags.split(' ').slice(0, 2).join(' ')} #HallOfChain`,
+    x: `${line}\n\nThen keep the chain going as long as you can. Every answer makes the next question harder. Free to play, link in bio.\n\n${t.tags.split(' ').slice(0, 2).join(' ')} #HallOfChain`,
     line,
     tags: t.tags,
   });
@@ -167,7 +167,7 @@ if (PLAYS) {
     const t = SPORTS[id] || { lg: 'State Lines', tags: '#SportsTrivia #MapGame' };
     const out = path.join(OUT, `${id}-${kind}.mp4`), cover = out.replace(/\.mp4$/, '-cover.jpg');
     const endSub = id === 'states' ? 'State Lines · new states daily · members' : `${t.lg} · new puzzle daily · free to play`;
-    const ec = await makeEndCard(browser, { logo, endTop: kind === 'win' ? (id === 'states' ? 'Think you can go 10 for 10?' : 'Think you can beat it?') : 'Who would you have said?',
+    const ec = await makeEndCard(browser, { logo, endTop: kind === 'win' ? (id === 'states' ? 'Think you can go 10 for 10?' : 'How far can you go?') : 'Who would you have said?',
       endSub, endUrl: id === 'states' ? 'hallofchaingame.com/states' : 'hallofchaingame.com' }, cover, out.replace(/\.mp4$/, '-end.mp4'));
     const seed = id === 'states' ? -(100 + dayIdx * 2 + (kind === 'loss' ? 1 : 0)) : (((dayIdx + 1) * 1000003 + k * 7777 + (kind === 'loss' ? 99991 : 0)) >>> 0);
     try {

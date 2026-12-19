@@ -879,7 +879,7 @@ function play(){
   const prev = G.chain.length ? G.chain[G.chain.length-1] : null;
   $('main').innerHTML = `<div class="wrap"><div class="game">
     <div class="board">
-      <div class="meta"><span class="mode">${G.mode==='daily'?`${lg} Daily #${G.day+1}`:`${lg} Unlimited`} · ${LV.name}</span>
+      <div class="meta"><span class="mode">${G.mode==='daily'?`${lg} Daily #${G.day+1}`:`${lg} Unlimited`}${LV.endless?'':' · '+LV.name}</span>
         <div class="score">${LV.endless?`<div><b>${G.chain.length}</b><small>Chain</small></div>`:`<div><b>${pointsFor(G).toLocaleString()}</b><small>Points</small></div><div><b>${G.chain.length}</b><small>Moves</small></div>`}${G.par?`<div><b>${G.par}</b><small>Fastest win</small></div>`:''}</div></div>
       <p class="ask">${prev?`Hall of Chain looked at ${esc(D.P[prev.p][0])} and says:`:'Your opener:'}</p>
       <h2 class="cat">${ASK()} <em>${esc(D.label[S.ask])}</em></h2>
@@ -1129,7 +1129,7 @@ function results(){
   const ap = answerPts(G), wb = winBonus(G);
   const sub = LV.endless ? `${G.chain.length >= 20 ? 'That’s serious knowledge.' : G.chain.length >= 10 ? 'Nice run.' : 'Every answer makes the next question harder.'} Come back tomorrow and go further.` : `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (500 minus 20 for each of your ${G.chain.length-G.par} move${G.chain.length-G.par===1?'':'s'} over the fastest win of ${movesTxt(G.par)}).`) : '.') : '. Stump Hall of Chain next time for up to 500 bonus points.');
   $('main').innerHTML = `<div class="wrap"><div class="board result">
-    <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">${LV.endless?(G.chain.length===1?'answer':'answers'):'points'}</small></div><div><span class="pill">${LV.name}</span><h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
+    <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">${LV.endless?(G.chain.length===1?'answer':'answers'):'points'}</small></div><div>${LV.endless?'':`<span class="pill">${LV.name}</span>`}<h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
     <div id="hist"></div>
     ${missedHTML(D)}
     ${G.mode==='daily'?nextHTML(sp, G.lv):''}
@@ -1164,7 +1164,7 @@ function results(){
       if (!all){ if (window.bkAccount) window.bkAccount.noRank(el); else el.textContent='Sign in on claude.ai to see how you rank against other players.'; return; }
       if (!all.some(x=>x.won===mine.won && x.points===mine.points)) all.push(mine);   // your own result may not have landed yet
       const others = all.length-1;
-      if (others<=0){ el.innerHTML='You’re the first to finish today’s '+lg+' '+LV.name+' puzzle. <span style="display:block;font-size:14px;font-weight:600;color:var(--mute)">Your “Better than X% of players” shows here once others finish. Open today’s result again later to see it.</span>'; return; }
+      if (others<=0){ el.innerHTML='You’re the first to finish today’s '+lg+(LV.endless?'':' '+LV.name)+' puzzle. <span style="display:block;font-size:14px;font-weight:600;color:var(--mute)">Your “Better than X% of players” shows here once others finish. Open today’s result again later to see it.</span>'; return; }
       const below = all.filter(x=>rank(x)<rank(mine)).length;
       const h=$('hist'); if (h){ el.remove(); h.innerHTML = LV.endless ? rankHTML(all, mine) : swarmHTML(all, mine, below, LV.name); }
     });
@@ -1192,7 +1192,7 @@ function shareText(){
   // short, Wordle-style (Connor 2026-12-18): title line, result line, emoji tiles, link
   const tiles = G.chain.map(s=>TILE_SQ[tileOf(s)]), rows = [];
   for (let i=0;i<tiles.length;i+=10) rows.push(tiles.slice(i,i+10).join(''));
-  const head = `Hall of Chain ${SP[G.sp].em} ${LV.name}${G.mode==='daily'?' #'+(G.day+1):''}`;
+  const head = `Hall of Chain ${SP[G.sp].em} ${LV.endless?SP[G.sp].name:LV.name}${G.mode==='daily'?' #'+(G.day+1):''}`;
   const res = LV.endless ? `Chain of ${G.chain.length}` : G.won ? `Won in ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts` : `Lost after ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts`;
   return `${head}\n${res}\n${rows.join('\n')}\n${SHARE_URL.replace(/^https:\/\//,'')}`;
 }
@@ -1206,7 +1206,7 @@ async function drawCard(){
   x.textAlign = 'left'; try { const m = new Image(); m.src = MARK_URI; await m.decode(); x.drawImage(m, 66, 66, 104, 104); } catch(e){}
   x.fillStyle = T.ink; x.font = F(64); x.fillText('HALL OF CHAIN', 190, 130);
   x.font = '600 34px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)';
-  x.fillText(`${SP[G.sp].lg} · ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):' · Unlimited'}`, 192, 178);
+  x.fillText(`${SP[G.sp].lg}${LV.endless?'':' · '+LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):' · Unlimited'}`, 192, 178);
   // score
   x.textAlign = 'center'; x.fillStyle = T.acc2; x.font = F(300); x.fillText((G.pts||0).toLocaleString(), W/2, 560);
   x.font = '800 40px Inter, sans-serif'; x.fillStyle = T.ink; x.fillText(LV.endless ? (G.chain.length===1?'ANSWER':'ANSWERS') : 'POINTS', W/2, 625);
