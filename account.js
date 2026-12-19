@@ -43,11 +43,25 @@ body[data-s=hockey] .acct-b{color:#fff}
 .me .tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin-top:16px}
 .me .tot b{display:block;font:400 28px/1.1 var(--hfont);color:var(--acc)}
 .me .tot span{font-size:12px;color:var(--mute)}
-.me .sptabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
-.me .sptabs button{border:2px solid var(--line);background:none;color:inherit;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
-.me .sptabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.me .rank{margin-top:14px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;display:flex;gap:12px;align-items:center}
-.me .rank b{font:400 30px/1 var(--hfont);color:var(--acc)}
+.me .sptabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.me .sptabs button{--tb:#222;--tp:#111;--ta:#ff6a13;--ti:#fff;--tf:Inter,sans-serif;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:78px;padding:10px 4px 8px;border-radius:16px;border:2px solid color-mix(in srgb,var(--ta) 45%,transparent);background:linear-gradient(160deg,var(--tb),var(--tp));color:var(--ti);cursor:pointer;opacity:.78;transition:transform .15s,opacity .15s,box-shadow .15s}
+.me .sptabs button i{font-style:normal;font-size:26px;line-height:1}
+.me .sptabs button span{font:400 var(--ts,14px)/1.05 var(--tf);letter-spacing:.01em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.me .sptabs button:hover{opacity:1;transform:translateY(-2px)}
+.me .sptabs button[aria-selected=true]{opacity:1;border-color:var(--ta);box-shadow:0 0 0 3px color-mix(in srgb,var(--ta) 35%,transparent),0 8px 22px rgba(0,0,0,.35);transform:translateY(-2px)}
+.me .sptabs button[aria-selected=true]::after{content:'';position:absolute;left:28%;right:28%;bottom:5px;height:3px;border-radius:3px;background:var(--ta)}
+.me .sptabs [data-sp=football]{--tb:#1b5e2e;--tp:#0d2414;--ta:#ff6a13;--tf:'Saira Condensed',Impact,sans-serif}
+.me .sptabs [data-sp=basketball]{--tb:#c98b4f;--tp:#5a3a1c;--ta:#ff7a1a;--tf:Bungee,Impact,sans-serif;--ts:11px}
+.me .sptabs [data-sp=baseball]{--tb:#2c7a35;--tp:#0f2a17;--ta:#e2231a;--tf:'Roboto Slab',Georgia,serif}
+.me .sptabs [data-sp=hockey]{--tb:#ffffff;--tp:#cfe3f0;--ta:#d2232a;--ti:#0f1f2e;--tf:'Barlow Condensed','Arial Narrow',sans-serif}
+.me .sptabs [data-sp=golf]{--tb:#145c3c;--tp:#0a2e21;--ta:#f2c230;--tf:'Playfair Display',Georgia,serif}
+.me .sptabs [data-sp=heroes]{--tb:#2a1f7a;--tp:#100c2e;--ta:#ffcc00;--tf:Bangers,Impact,sans-serif}
+.me .sptabs [data-sp=movies]{--tb:#5a0b0f;--tp:#140606;--ta:#e50914;--ti:#f5c518;--tf:Limelight,Georgia,serif}
+.me .sptabs [data-sp=music]{--tb:#2a1846;--tp:#0b0b1a;--ta:#1ed760;--tf:Righteous,Impact,sans-serif}
+.me .sptabs [data-sp=geo]{--tb:#0d3359;--tp:#08203a;--ta:#ffb703;--tf:'Lilita One',Impact,sans-serif}
+.me .tot > div{background:color-mix(in srgb,var(--cardink,#fff) 6%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px 6px}
+.me .rank{margin-top:14px;padding:14px 16px;border:2px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:16px;display:flex;gap:14px;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 16%,transparent),transparent)}
+.me .rank b{flex:none;font:400 40px/1 var(--hfont);color:var(--acc)}
 .me .rank span{font-size:14px;color:var(--mute)}
 .me .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .me .bdg{border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center}
@@ -72,6 +86,7 @@ body[data-s=hockey] .acct-b{color:#fff}
 .fbr-q{margin-top:6px;font-style:italic;color:var(--mute);font-size:14px;white-space:pre-wrap}
 .fbr-a{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(127,127,127,.1);border-left:4px solid var(--acc)}
 .fbr-a b{font-size:13px}.fbr-a p{margin:4px 0 0;color:var(--cardink);font-size:15px;white-space:pre-wrap}
+@media(max-width:760px){.me .sptabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.me .sptabs button{min-height:62px;padding:8px 2px 9px;border-radius:13px;gap:3px}.me .sptabs button i{font-size:22px}.me .sptabs button span{font-size:calc(var(--ts,14px) * .78)}.me .sptabs [data-sp=basketball]{--tf:'Barlow Condensed','Arial Narrow',sans-serif;--ts:15px}.me .sptabs [data-sp=basketball] span{text-transform:uppercase;font-weight:700}}
 @media(max-width:560px){.me .tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
   document.head.appendChild(css);
@@ -339,9 +354,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     main.innerHTML = `<div class="wrap"><div class="board me">
       <div class="mhd"><div><span class="pill">Profile</span><h2 class="notc" style="margin-top:8px">${esc(profile && profile.username || 'Player')}</h2></div><button class="btn ghost" id="me-out">Sign out</button></div>
       ${error ? '<p>Couldn’t load your profile right now. Refresh to try again.</p>' : ''}
-      <div class="sptabs" role="tablist">${Object.keys(SP).map(sp => `<button role="tab" data-sp="${sp}">${esc(SP[sp].name)}</button>`).join('')}</div>
-      <div id="friends"></div>
-      <div id="world"></div>
+      <div class="sptabs" role="tablist">${Object.keys(SP).map(sp => `<button role="tab" data-sp="${sp}" title="${esc(SP[sp].name)}"><i aria-hidden="true">${SP[sp].em || ''}</i><span>${esc(SP[sp].name)}</span></button>`).join('')}</div>
       <div id="prof"></div>
       <p class="small" style="margin-top:18px">Daily games only. Unlimited games aren’t saved.</p>
       <div id="myfb"></div>
@@ -353,6 +366,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     const showEndless = async (sp, rs, es, cl, st, el) => {
       const longest = es.length ? Math.max(...es.map(r => r.points)) : 0, runs = [...es].sort((a, b) => b.points - a.points || (a.day < b.day ? 1 : -1)).slice(0, 5);
       el.innerHTML = `<div class="rank" id="rank"><span>Finding where you rank in ${esc(SP[sp].name.toLowerCase())}…</span></div><div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${es.length ? longest : '—'}</b><span>Longest run${es.length ? `<br>${chainPts(longest).toLocaleString()} pts` : ''}</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
+        <div id="world"></div><div id="friends"></div>
         <h3>Longest runs</h3>${runs.length ? '' : `<p class="small">Play today’s ${esc(SP[sp].name.toLowerCase())} daily to start your longest runs.</p>`}<table${runs.length ? '' : ' hidden'}><tr><th>Date</th><th class="n">Chain</th><th class="n">Points</th></tr>${runs.map((r, i) => `<tr><td>${i === 0 ? '🏆 ' : ''}${fmt(r.day)}</td><td class="n"><b>${r.points}</b></td><td class="n">${chainPts(r.points).toLocaleString()}</td></tr>`).join('')}</table>
         <h3>Top ranked finishes</h3><p class="small" style="margin:-4px 0 8px">Your best daily finishes against everyone who played that day.</p><div id="fins"><p class="small">Loading…</p></div>
         <h3>Favorite players</h3><p class="small" style="margin:-4px 0 8px">The 3 players you name the most.</p><div id="favs"><p class="small">Loading…</p></div>
@@ -381,6 +395,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     const show = async sp => {
       cur = sp; A.store.set('profsp', sp);
       main.querySelectorAll('.sptabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sp === sp));
+      if (location.hash === '#me') document.body.dataset.s = sp;  // the page takes on the picked subject's theme (Connor 2026-12-19)
       const rs = rows.filter(r => r.sport === sp && r.level === 'endless'), el = $('prof');  // only the current game (Connor 2026-12-19: no classic modes anywhere)
       if (!rs.length) { el.innerHTML = `<p style="margin-top:18px">No ${esc(SP[sp].name.toLowerCase())} games yet.</p><a class="btn" href="#${sp}">Play today’s ${esc(SP[sp].name.toLowerCase())} puzzle</a>`; return; }
       const st = streaks(rs), wins = rs.filter(r => r.won).length, best = Math.max(...rs.map(r => r.points));
