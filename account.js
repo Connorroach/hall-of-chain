@@ -221,7 +221,7 @@ body[data-s=hockey] .acct-b{color:#fff}
   const LVO = ['rookie', 'veteran', 'allpro', 'hof'];
   // endless mode badges (Connor 2026-12-19): es = endless games (points = chain length), fin = daily finishes [{rank, n}]
   const EBADGES = [
-    ['🎟️', 'First Run', 'Play an Endless daily', (es) => es.length >= 1],
+    ['🎟️', 'First Run', 'Play a daily', (es) => es.length >= 1],
     ['🟨', 'Warmed Up', 'Chain 5 answers in one run', (es) => es.some(r => r.points >= 5)],
     ['🟧', 'Getting Serious', 'Chain 10 answers in one run', (es) => es.some(r => r.points >= 10)],
     ['🟥', 'Deep Diver', 'Chain 15 answers in one run', (es) => es.some(r => r.points >= 15)],
@@ -250,7 +250,7 @@ body[data-s=hockey] .acct-b{color:#fff}
   const ebadgesHTML = (es, cl, st, deep, fin) => { const got = EBADGES.map(b => b[3](es, st, deep, fin || [])), n = got.filter(Boolean).length;
     const old = cl.length ? BADGES.filter(b => b[3](cl, st, deep)) : [];
     return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${EBADGES.length}</span></h3><div class="badges">${EBADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`
-      + (old.length ? `<p class="small" style="margin:12px 0 6px">Classic badges you earned before Endless mode</p><div class="badges">${old.map(b => `<div class="bdg" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>` : ''); };
+      + (old.length ? `<p class="small" style="margin:12px 0 6px">Badges you earned in the old difficulty modes</p><div class="badges">${old.map(b => `<div class="bdg" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>` : ''); };
   // where you finished in each Endless daily (everyone who played that day, signed in or not; needs rankings.sql)
   const finishes = async (sp, es) => { const out = [];
     await Promise.all(es.slice(0, 30).map(async r => { try {
@@ -349,7 +349,7 @@ body[data-s=hockey] .acct-b{color:#fff}
         <h3>Favorite players</h3><p class="small" style="margin:-4px 0 8px">The 3 players you name the most.</p><div id="favs"><p class="small">Loading…</p></div>
         <div id="badges">${ebadgesHTML(es, cl, st, 0, [])}</div>
         <h3>Nichest answers</h3><p class="small" style="margin:-4px 0 8px">Your deepest cuts: the least-known players you named, compared with everyone who fit that category.</p><div id="bestans"><p class="small">Loading…</p></div>
-        <h3>Recent games</h3><table><tr><th>Date</th><th>Mode</th><th>Result</th><th class="n">Score</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${r.level === 'endless' ? 'Endless' : esc(M[r.level] ? (A.LVN ? A.LVN(sp, r.level) : M[r.level].name) : r.level)}</td><td>${r.level === 'endless' ? `Chain of ${r.points}` : r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`;
+        <h3>Recent games</h3><table><tr><th>Date</th><th>Mode</th><th>Result</th><th class="n">Score</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${r.level === 'endless' ? 'Daily' : esc(M[r.level] ? (A.LVN ? A.LVN(sp, r.level) : M[r.level].name) : r.level)}</td><td>${r.level === 'endless' ? `Chain of ${r.points}` : r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`;
       // rank by longest run (needs endless.sql); falls back to the classic rank, else hides
       sb.rpc('endless_rank', { s: sp }).then(({ data, error }) => { const r = Array.isArray(data) ? data[0] : data, box = $('rank'); if (cur !== sp || !box) return;
         if (error || !r) { box.remove(); return; }

@@ -321,7 +321,7 @@ SP.geo = {name:'Geography',lg:'Geography',grp:'pop',file:'data/geo.json',size:26
 const LVNAMES = {football:['Benchwarmer','Starter','Pro Bowler','Gold Jacket'], basketball:['Pickup Player','Sixth Man','All-Star','GOAT'],
   baseball:['Little Leaguer','Minor Leaguer','All-Star','Cooperstown'], hockey:['Beer Leaguer','Grinder','Sniper','Cup Champion'], golf:['Weekend Hacker','Club Champion','Tour Pro','Major Champion'], heroes:['Sidekick','Hero','Superhero','Legend'],
   movies:['Moviegoer','Film Buff','Critic','Oscar Winner'], music:['Casual Listener','Superfan','Headliner','Icon'], geo:['Tourist','Backpacker','World Traveler','Explorer']};
-const LVN = (sp, l) => { if (l === 'endless') return 'Endless'; const n = LVNAMES[sp], i = Object.keys(MODES).indexOf(l); return n && n[i] || (MODES[l]||MODES.hof).name; };
+const LVN = (sp, l) => { if (l === 'endless') return 'Daily'; const n = LVNAMES[sp], i = Object.keys(MODES).indexOf(l); return n && n[i] || (MODES[l]||MODES.hof).name; };
 const LVS = sp => ['endless'];  // Connor 2026-12-19: one endless mode for every subject
 const SPORTS = Object.keys(SP).filter(k=>!SP[k].grp), POP = Object.keys(SP).filter(k=>SP[k].grp);
 const sq = sp => SP[sp] || SP.football;
@@ -681,7 +681,7 @@ function sharePage(sp){
 const allDone = sp => LVS(sp).every(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over);
 const LOCKSVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v4H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9zm3 4a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14z"/></svg>`;
 // update notice on the home page (Connor 2026-12-19): announces the per-difficulty openers the day before and the day they start
-const newsHTML = () => `<div style="max-width:640px;margin:0 auto 18px;padding:14px 18px;border:1px solid var(--acc);border-radius:14px;background:rgba(255,210,63,.08);text-align:center;font-size:15px;line-height:1.45"><b style="display:block;color:var(--acc);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">New: Endless Mode</b>No more difficulty levels and no more beating Hall of Chain. Now it’s all about how far you can go. It starts easy, and every question is a little harder than the last, until the clock gets you. Longest chain wins the day.</div>`;
+const newsHTML = () => `<div style="max-width:640px;margin:0 auto 18px;padding:14px 18px;border:1px solid var(--acc);border-radius:14px;background:rgba(255,210,63,.08);text-align:center;font-size:15px;line-height:1.45"><b style="display:block;color:var(--acc);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">Big Update: How Far Can You Go?</b>No more difficulty levels and no more beating Hall of Chain. Now it’s all about how far you can go. It starts easy, and every question is a little harder than the last, until the clock gets you. Longest chain wins the day.</div>`;
 function home(){
   document.body.dataset.s = 'home';
   const res = SPORTS.map(sp=>{const L=LVS(sp),done=L.filter(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over);if (L.length===1){ const r=store.get(`daily:${sp}:${L[0]}:${todayKey()}`,null)||{}; return r.over?`Played today · chain of ${r.pts||0}`:'Today’s puzzle is live'; }return done.length===L.length?(isUnl()?'All 4 played today':'All 4 played today · come back at midnight'):done.length?`Played today: ${done.map(l=>LVN(sp,l)).join(', ')}`:'Today’s puzzle is live'});
