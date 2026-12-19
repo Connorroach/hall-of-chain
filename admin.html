@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hall of Chain · Reports</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{--bg:#101611;--panel:#18221b;--line:#2c3a33;--ink:#f3f6f2;--mute:#97a39a;--acc:#ff6a13;--good:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:20px;margin:0 auto 0 0}
+main{max-width:860px;margin:0 auto;padding:16px}
+button,.b{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.go{background:var(--acc);border-color:var(--acc);color:#111}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+input,textarea{width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(127,127,127,.08);color:var(--ink);font:15px Inter,sans-serif}
+input:focus,textarea:focus{border-color:var(--acc);outline:none}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.card.done{opacity:.7}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.tag{padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:12px;color:var(--ink)}
+.tag.k-answer{border-color:#60a5fa;color:#93c5fd}.tag.k-bug{border-color:var(--bad);color:var(--bad)}.tag.k-idea{border-color:var(--good);color:var(--good)}
+.tag.st-new{background:var(--acc);border-color:var(--acc);color:#111}
+.ans{margin-top:8px;font-weight:700}
+.msg{margin-top:6px;white-space:pre-wrap}
+.who{margin-top:8px;font-size:13px;color:var(--mute)}
+.who a{color:var(--acc)}
+.rep{margin-top:10px}
+.rep textarea{min-height:74px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.quick button{min-height:30px;font-size:12px;padding:0 10px}
+.sent{margin-top:10px;padding:10px 12px;border-left:4px solid var(--acc);background:rgba(127,127,127,.1);border-radius:10px;white-space:pre-wrap}
+.small{font-size:13px;color:var(--mute)}
+.ok{color:var(--good)}.err{color:var(--bad)}
+code{background:rgba(127,127,127,.15);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+.login{max-width:380px;margin:40px auto}.login label{display:block;font-weight:700;margin:12px 0 4px}.login button{width:100%;justify-content:center;margin-top:16px}
+</style>
+</head>
+<body>
+<header><h1>Player reports</h1><span id="tabs"></span><button id="out" hidden>Sign out</button></header>
+<main id="main"><p class="small">Loading…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(() => {
+  const C = window.BK_CONFIG || {}, $ = id => document.getElementById(id), main = $('main');
+  const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const KIND = { answer: 'Answer that should count', bug: 'Something broken', idea: 'Idea', other: 'Other' };
+  const LV = { rookie: 'Rookie', veteran: 'Veteran', allpro: 'All-Pro', hof: 'Hall of Fame' };
+  const QUICK = [
+    ['Fixed', f => f.kind === 'answer' && f.player ? `Good catch! ${f.player} counts now. Thanks for the report.` : 'Good catch! That’s fixed now. Thanks for letting us know.'],
+    ['Checked, it’s right', f => f.kind === 'answer' && f.player ? `Thanks for checking! We looked into it, and ${f.player} doesn’t fit that one by our records.` : 'Thanks! We looked into it and it’s working as intended.'],
+    ['Working on it', () => 'Thanks! We’re working on this and will have it fixed soon.'],
+    ['Great idea', () => 'Love this idea, thanks! We’ve added it to our list.'],
+  ];
+  let rows = [], view = 'open';
+  const when = d => new Date(d).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+  function login(msg) {
+    $('out').hidden = true; $('tabs').innerHTML = '';
+    main.innerHTML = `<div class="login card"><h2 style="margin:0">Sign in</h2><p class="small">Use your Hall of Chain account.</p>
+      <label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+      <button class="go" id="go">Sign in</button><p class="small err" id="lm">${esc(msg || '')}</p></div>`;
+    const go = async () => { $('go').disabled = true; const { error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+      if (error) { $('lm').textContent = error.message; $('go').disabled = false; } else start(); };
+    $('go').onclick = go; $('pw').onkeydown = e => { if (e.key === 'Enter') go(); }; $('em').focus();
+  }
+  async function start() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return login();
+    $('out').hidden = false;
+    const { data: ok, error } = await sb.rpc('is_admin');
+    if (error) { main.innerHTML = `<div class="card"><b>Couldn’t reach the database.</b><p class="small">If you haven’t yet, run the latest <code>feedback.sql</code> in Supabase &gt; SQL Editor. (${esc(error.message)})</p></div>`; return; }
+    if (!ok) { main.innerHTML = `<div class="card"><b>This account isn’t an admin yet.</b><p class="small">Signed in as ${esc(session.user.email)}. To make it one, paste this into Supabase &gt; SQL Editor and click Run, then refresh:</p>
+      <p><code>insert into public.admins (user_id) values ('${esc(session.user.id)}') on conflict do nothing;</code></p></div>`; return; }
+    load();
+  }
+  async function load() {
+    const { data, error } = await sb.rpc('admin_feedback');
+    if (error) { main.innerHTML = `<div class="card err">${esc(error.message)}</div>`; return; }
+    rows = data || []; render();
+  }
+  function tabs() {
+    const n = { open: rows.filter(r => r.status === 'new').length, replied: rows.filter(r => r.reply).length, all: rows.length };
+    $('tabs').innerHTML = [['open', 'Needs reply'], ['replied', 'Replied'], ['all', 'All']].map(([k, t]) => `<button data-v="${k}" aria-pressed="${view === k}">${t} (${n[k]})</button>`).join(' ');
+    $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { view = b.dataset.v; render(); });
+  }
+  function card(f) {
+    const where = [f.sport, LV[f.level] || f.level, f.day].filter(Boolean).map(esc).join(' · ');
+    const who = f.signed_in ? `Signed in as <b>${esc(f.username || 'a player')}</b>` : 'Not signed in';
+    const reach = f.can_reply ? (f.reply ? (f.seen ? '<span class="ok">They’ve seen your reply.</span>' : 'Your reply shows next time they open the site.') : 'Your reply will pop up next time they open the site.')
+      : '<span class="err">Sent before replies existed, so the site can’t show them a reply' + (f.email ? ' (email them instead)' : '') + '.</span>';
+    const mail = f.email ? ` · <a href="mailto:${esc(f.email)}?subject=${encodeURIComponent('Hall of Chain: your report')}&body=${encodeURIComponent(f.reply || '')}" data-mail="${f.id}">Email ${esc(f.email)}</a>` : '';
+    return `<div class="card${f.status === 'done' ? ' done' : ''}" data-id="${f.id}">
+      <div class="meta"><span class="tag k-${esc(f.kind)}">${esc(KIND[f.kind] || f.kind)}</span>${f.status === 'new' ? '<span class="tag st-new">New</span>' : ''}<span>${when(f.created_at)}</span>${where ? `<span>· ${where}</span>` : ''}${f.page && f.page !== '/' ? `<span>· ${esc(f.page)}</span>` : ''}</div>
+      ${f.player || f.category ? `<div class="ans">${esc(f.player || '?')}${f.category ? ` <span class="small">for</span> “${esc(f.category)}”` : ''}</div>` : ''}
+      ${f.message ? `<div class="msg">${esc(f.message)}</div>` : ''}
+      <div class="who">${who}${mail}<br>${reach}</div>
+      ${f.reply ? `<div class="sent"><span class="small">You replied ${f.replied_at ? when(f.replied_at) : ''}</span>\n${esc(f.reply)}</div>` : ''}
+      <div class="rep"><div class="row quick">${QUICK.map((q, i) => `<button data-q="${i}">${esc(q[0])}</button>`).join('')}</div>
+        <div class="row"><textarea maxlength="2000" placeholder="${f.reply ? 'Edit your reply…' : 'Write a reply…'}">${esc(f.reply || '')}</textarea></div>
+        <div class="row"><button class="go" data-a="send">${f.reply ? 'Update reply' : 'Send reply'}</button>${f.status !== 'done' ? '<button data-a="done">Done, no reply</button>' : '<button data-a="reopen">Move back to Needs reply</button>'}<span class="small" data-m></span></div></div>
+    </div>`;
+  }
+  function render() {
+    tabs();
+    const list = rows.filter(r => view === 'all' || (view === 'open' ? r.status === 'new' : !!r.reply));
+    main.innerHTML = list.length ? list.map(card).join('') : `<p class="small">${view === 'open' ? 'All caught up. No reports waiting for a reply.' : 'Nothing here yet.'}</p>`;
+    main.querySelectorAll('.card').forEach(el => {
+      const f = rows.find(r => r.id == el.dataset.id), ta = el.querySelector('textarea'), m = el.querySelector('[data-m]');
+      el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { ta.value = QUICK[b.dataset.q][1](f); ta.focus(); });
+      el.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
+        const a = b.dataset.a, text = a === 'send' ? ta.value.trim() : (f.reply || '');
+        if (a === 'send' && !text) { m.textContent = 'Write something first.'; return; }
+        el.querySelectorAll('button').forEach(x => x.disabled = true); m.textContent = 'Saving…';
+        const st = a === 'send' ? 'replied' : a === 'done' ? 'done' : 'new';
+        const { error } = await sb.rpc('admin_reply', { fid: f.id, r: text, st });
+        if (error) { m.textContent = error.message; m.className = 'small err'; el.querySelectorAll('button').forEach(x => x.disabled = false); return; }
+        if (a === 'send' && f.email && !f.can_reply) setTimeout(() => { const l = document.querySelector(`[data-mail="${f.id}"]`); if (l) l.focus(); }, 50);
+        await load();
+      });
+    });
+  }
+  $('out').onclick = async () => { await sb.auth.signOut(); login(); };
+  start();
+})();
+</script>
+</body>
+</html>

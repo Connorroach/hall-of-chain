@@ -68,6 +68,10 @@ body[data-s=hockey] .acct-b{color:#fff}
 .me .sm{border:2px solid var(--line);background:none;color:inherit;border-radius:999px;padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;margin-left:4px}
 .me .sm.go{background:var(--acc);border-color:var(--acc);color:#111}
 .me tr.you td{font-weight:800}
+.fbr{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;text-align:left}
+.fbr-q{margin-top:6px;font-style:italic;color:var(--mute);font-size:14px;white-space:pre-wrap}
+.fbr-a{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(127,127,127,.1);border-left:4px solid var(--acc)}
+.fbr-a b{font-size:13px}.fbr-a p{margin:4px 0 0;color:var(--cardink);font-size:15px;white-space:pre-wrap}
 @media(max-width:560px){.me .tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
   document.head.appendChild(css);
@@ -290,7 +294,11 @@ body[data-s=hockey] .acct-b{color:#fff}
       <div id="friends"></div>
       <div id="prof"></div>
       <p class="small" style="margin-top:18px">Daily games only. Unlimited games aren’t saved.</p>
+      <div id="myfb"></div>
     </div></div>`;
+    myFeedback().then(fs => { const el = $('myfb'); if (!el || !fs.length) return;
+      el.innerHTML = `<h3>Your reports</h3><p class="small" style="margin:-4px 0 8px">Problems and ideas you sent us, and our replies.</p>${fs.slice(0, 10).map(fbCard).join('')}`;
+      const unseen = fs.filter(f => f.reply && !f.seen).map(f => f.id); if (unseen.length) sb.rpc('seen_feedback', { dev: window.bkPid || null, ids: unseen }).then(() => {}, () => {}); });
     $('me-out').onclick = async () => { await sb.auth.signOut(); location.hash = ''; };
     const show = async sp => {
       cur = sp; A.store.set('profsp', sp);
@@ -347,9 +355,9 @@ body[data-s=hockey] .acct-b{color:#fff}
     sb.auth.onAuthStateChange((ev, s) => {
       const was = session && session.user.id; session = s;
       if (ev === 'PASSWORD_RECOVERY') { recovering = true; setTimeout(() => modal('newpw'), 0); }
-      if (!s) { profile = null; header(); if (was) refresh(); else if (ev === 'INITIAL_SESSION') afterCheckout(); return; }
+      if (!s) { profile = null; header(); if (was) refresh(); else if (ev === 'INITIAL_SESSION') { afterCheckout(); setTimeout(checkReplies, 1200); } return; }
       if (was === s.user.id && ev !== 'USER_UPDATED') return;
-      setTimeout(async () => { await loadProfile(); header(); await sync(); if (!recovering) refresh(); afterCheckout(); }, 0);
+      setTimeout(async () => { await loadProfile(); header(); await sync(); if (!recovering) refresh(); afterCheckout(); setTimeout(checkReplies, 1200); }, 0);
     });
   }
   // ---------- multiplayer rooms over Supabase Realtime presence (same calls as the claude.ai room) ----------
@@ -410,9 +418,37 @@ body[data-s=hockey] .acct-b{color:#fff}
     const clip = (v, n) => v == null ? null : String(v).slice(0, n);
     const r = { kind: clip(row.kind, 20) || 'other', sport: clip(row.sport, 20), level: clip(row.level, 20), day: row.day || null,
       player: clip(row.player, 80), category: clip(row.category, 120), message: clip(row.message, 1000), page: clip(location.hash || '/', 60),
-      user_id: session ? session.user.id : null };
-    const { error } = await sb.from('feedback').insert(r);
+      user_id: session ? session.user.id : null, device: clip(window.bkPid, 40), email: clip((row.email || '').trim(), 120) || null };
+    let { error } = await sb.from('feedback').insert(r);
+    if (error && /device|email/.test(error.message || '')) { delete r.device; delete r.email; ({ error } = await sb.from('feedback').insert(r)); } // before feedback.sql's reply columns exist
     return !error;
+  }
+  // ---------- replies to feedback (written by Connor at /admin) ----------
+  const fbWhen = d => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  const fbWhat = f => f.kind === 'answer' ? `${f.player ? esc(f.player) : 'An answer'}${f.category ? ` for “${esc(f.category)}”` : ''}` : { bug: 'Something broken', idea: 'An idea', other: 'Your message' }[f.kind] || 'Your message';
+  const fbCard = f => `<div class="fbr"><div class="small">You sent this ${fbWhen(f.created_at)} · ${fbWhat(f)}</div>${f.message ? `<div class="fbr-q">${esc(f.message)}</div>` : ''}
+    ${f.reply ? `<div class="fbr-a"><b>Hall of Chain replied${f.replied_at ? ' ' + fbWhen(f.replied_at) : ''}</b><p>${esc(f.reply)}</p></div>` : '<div class="small" style="margin-top:6px">We read it. No reply yet.</div>'}</div>`;
+  async function myFeedback() {
+    if (!sb) return [];
+    try { const { data, error } = await sb.rpc('my_feedback', { dev: window.bkPid || null }); return error || !Array.isArray(data) ? [] : data; } catch (e) { return []; }
+  }
+  let fbChecked = '';
+  async function checkReplies() {
+    const who = (session ? session.user.id : '') + '|' + (window.bkPid || '');
+    if (!on || fbChecked === who) return; fbChecked = who;
+    const fresh = (await myFeedback()).filter(f => f.reply && !f.seen);
+    if (!fresh.length) return;
+    const showIt = () => {
+      if ($('am') || document.querySelector('.fb-bg')) return setTimeout(showIt, 4000); // wait for other popups to close
+      const d = document.createElement('div'); d.className = 'am-bg'; d.id = 'am';
+      d.innerHTML = `<div class="am" role="dialog" aria-modal="true" aria-labelledby="fbrh" style="max-height:90vh;overflow:auto"><button type="button" class="x" aria-label="Close">×</button>
+        <h2 id="fbrh">We replied to you</h2><p>Thanks for helping make Hall of Chain better.</p>${fresh.slice(0, 5).map(fbCard).join('')}
+        ${session ? '<p class="small" style="margin-top:10px">You can find these on your profile too.</p>' : ''}<button class="btn" type="button">Got it</button></div>`;
+      document.body.appendChild(d);
+      const done = () => { close(); sb.rpc('seen_feedback', { dev: window.bkPid || null, ids: fresh.map(f => f.id) }).then(() => {}, () => {}); };
+      d.querySelectorAll('button').forEach(b => b.onclick = done);
+    };
+    showIt();
   }
   window.bkAccount = { init, page, gameDone, noRank, room, paid, buy, feedback };
 })();
