@@ -150,6 +150,7 @@ body[data-s=hockey] .acct-b{color:#fff}
 
   // ---------- syncing ----------
   const dayOf = k => k.split(':')[3];
+  const chainPts = n => 5 * n * (n + 1);  // same as index.html: answer n is worth 10×n (scores.points keeps the chain length)
   const rowFor = (g, day) => ({
     user_id: session.user.id, day, sport: g.sp, level: g.lv, won: !!g.won,
     points: g.pts || 0, moves: (g.chain || []).length, par: g.par || null,
@@ -262,6 +263,14 @@ body[data-s=hockey] .acct-b{color:#fff}
     return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${BADGES.length}</span></h3><div class="badges">${BADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`; };
 
   // ---------- friends (Connor 2026-12-19): add by username, both need accounts; needs friends.sql ----------
+  // world leaderboard (Connor 2026-12-19: "you should be ranked by the world"): top 10 by longest run + your row; needs world.sql, hides until run
+  async function loadWorld(sp) {
+    const box = $('world'); if (!box) return;
+    let r; try { r = await sb.rpc('world_endless', { s: sp }); } catch (e) { return; }
+    if (!$('world') || r.error || !Array.isArray(r.data) || !r.data.length) { box.innerHTML = ''; return; }
+    const top = r.data.filter(x => x.rank <= 10 || x.me).slice(0, 11);
+    box.innerHTML = `<h3>World leaderboard</h3><p class="small" style="margin:-4px 0 8px">Everyone who plays ${esc(A.SP[sp].name.toLowerCase())}, ranked by longest run.</p><table><tr><th>#</th><th>Player</th><th class="n">Longest run</th><th class="n">Points</th></tr>${top.map((x, i) => `${x.me && x.rank > 11 && i ? '<tr><td colspan="4" class="small">…</td></tr>' : ''}<tr class="${x.me ? 'you' : ''}"><td>${x.rank === 1 ? '👑' : x.rank}</td><td class="notc">${esc(x.username || 'Player')}${x.me ? ' (you)' : ''}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
+  }
   async function loadFriends(sp) {
     const box = $('friends'); if (!box || !session) return;
     const me = session.user.id;
@@ -281,7 +290,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     const SPn = esc(A.SP[sp].name.toLowerCase());
     box.innerHTML = `<h3>Friends</h3>
       ${incoming.length ? `<p class="small" style="margin:0 0 6px">Friend requests</p><table>${incoming.map(r => `<tr><td class="notc"><b>${nm(r.requester)}</b></td><td class="n"><button class="sm go" data-acc="${r.requester}">Accept</button><button class="sm" data-del="${r.requester}">Decline</button></td></tr>`).join('')}</table>` : ''}
-      ${friends.length ? `<p class="small" style="margin:10px 0 6px">You and your friends in ${SPn}: ${byRun ? 'longest run first' : 'wins first, then total points'}</p><table><tr><th>#</th><th>Player</th><th class="n">Played</th>${byRun ? '<th class="n">Longest run</th>' : '<th class="n">Wins</th><th class="n">Points</th>'}<th></th></tr>${(board || []).map((r, i) => `<tr class="${r.me ? 'you' : ''}"><td>${i + 1}</td><td class="notc">${esc(r.username)}${r.me ? ' (you)' : ''}</td><td class="n">${r.played}</td>${byRun ? `<td class="n">${r.best || '—'}</td>` : `<td class="n">${r.wins}</td><td class="n">${Number(r.points).toLocaleString()}</td>`}<td class="n">${r.me ? '' : `<button class="sm" data-rm="${r.id}" title="Remove friend">✕</button>`}</td></tr>`).join('')}</table>` : '<p class="small" style="margin:0">Add friends to see how you stack up against them in every sport.</p>'}
+      ${friends.length ? `<p class="small" style="margin:10px 0 6px">You and your friends in ${SPn}: ${byRun ? 'longest run first' : 'wins first, then total points'}</p><table><tr><th>#</th><th>Player</th><th class="n">Played</th>${byRun ? '<th class="n">Longest run</th><th class="n">Points</th>' : '<th class="n">Wins</th><th class="n">Points</th>'}<th></th></tr>${(board || []).map((r, i) => `<tr class="${r.me ? 'you' : ''}"><td>${i + 1}</td><td class="notc">${esc(r.username)}${r.me ? ' (you)' : ''}</td><td class="n">${r.played}</td>${byRun ? `<td class="n">${r.best || '—'}</td><td class="n">${r.best ? chainPts(r.best).toLocaleString() : '—'}</td>` : `<td class="n">${r.wins}</td><td class="n">${Number(r.points).toLocaleString()}</td>`}<td class="n">${r.me ? '' : `<button class="sm" data-rm="${r.id}" title="Remove friend">✕</button>`}</td></tr>`).join('')}</table>` : '<p class="small" style="margin:0">Add friends to see how you stack up against them in every sport.</p>'}
       ${sent.length ? `<p class="small" style="margin:10px 0 0">Waiting on: ${sent.map(r => `<span class="notc">${nm(r.addressee)}</span> <button class="sm" data-del="${r.addressee}">Cancel</button>`).join(' ')}</p>` : ''}
       <div class="fr-add"><input id="fr-u" placeholder="Friend’s username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20"><button class="btn" id="fr-go">Add friend</button></div>
       <div class="fr-msg" id="fr-m"></div>`;
@@ -332,6 +341,7 @@ body[data-s=hockey] .acct-b{color:#fff}
       ${error ? '<p>Couldn’t load your profile right now. Refresh to try again.</p>' : ''}
       <div class="sptabs" role="tablist">${Object.keys(SP).map(sp => `<button role="tab" data-sp="${sp}">${esc(SP[sp].name)}</button>`).join('')}</div>
       <div id="friends"></div>
+      <div id="world"></div>
       <div id="prof"></div>
       <p class="small" style="margin-top:18px">Daily games only. Unlimited games aren’t saved.</p>
       <div id="myfb"></div>
@@ -342,19 +352,19 @@ body[data-s=hockey] .acct-b{color:#fff}
     $('me-out').onclick = async () => { await sb.auth.signOut(); location.hash = ''; };
     const showEndless = async (sp, rs, es, cl, st, el) => {
       const longest = es.length ? Math.max(...es.map(r => r.points)) : 0, runs = [...es].sort((a, b) => b.points - a.points || (a.day < b.day ? 1 : -1)).slice(0, 5);
-      el.innerHTML = `<div class="rank" id="rank"><span>Finding where you rank in ${esc(SP[sp].name.toLowerCase())}…</span></div><div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${es.length ? longest : '—'}</b><span>Longest run</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
-        <h3>Longest runs</h3>${runs.length ? '' : `<p class="small">Play today’s ${esc(SP[sp].name.toLowerCase())} daily to start your longest runs.</p>`}<table${runs.length ? '' : ' hidden'}><tr><th>Date</th><th class="n">Chain</th></tr>${runs.map((r, i) => `<tr><td>${i === 0 ? '🏆 ' : ''}${fmt(r.day)}</td><td class="n"><b>${r.points}</b></td></tr>`).join('')}</table>
+      el.innerHTML = `<div class="rank" id="rank"><span>Finding where you rank in ${esc(SP[sp].name.toLowerCase())}…</span></div><div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${es.length ? longest : '—'}</b><span>Longest run${es.length ? `<br>${chainPts(longest).toLocaleString()} pts` : ''}</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
+        <h3>Longest runs</h3>${runs.length ? '' : `<p class="small">Play today’s ${esc(SP[sp].name.toLowerCase())} daily to start your longest runs.</p>`}<table${runs.length ? '' : ' hidden'}><tr><th>Date</th><th class="n">Chain</th><th class="n">Points</th></tr>${runs.map((r, i) => `<tr><td>${i === 0 ? '🏆 ' : ''}${fmt(r.day)}</td><td class="n"><b>${r.points}</b></td><td class="n">${chainPts(r.points).toLocaleString()}</td></tr>`).join('')}</table>
         <h3>Top ranked finishes</h3><p class="small" style="margin:-4px 0 8px">Your best daily finishes against everyone who played that day.</p><div id="fins"><p class="small">Loading…</p></div>
         <h3>Favorite players</h3><p class="small" style="margin:-4px 0 8px">The 3 players you name the most.</p><div id="favs"><p class="small">Loading…</p></div>
         <div id="badges">${ebadgesHTML(es, cl, st, 0, [])}</div>
         <h3>Nichest answers</h3><p class="small" style="margin:-4px 0 8px">Your deepest cuts: the least-known players you named, compared with everyone who fit that category.</p><div id="bestans"><p class="small">Loading…</p></div>
-        <h3>Recent games</h3><table><tr><th>Date</th><th>Mode</th><th>Result</th><th class="n">Score</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${r.level === 'endless' ? 'Daily' : esc(M[r.level] ? (A.LVN ? A.LVN(sp, r.level) : M[r.level].name) : r.level)}</td><td>${r.level === 'endless' ? `Chain of ${r.points}` : r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`;
+        <h3>Recent games</h3><table><tr><th>Date</th><th>Mode</th><th>Result</th><th class="n">Score</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${r.level === 'endless' ? 'Daily' : esc(M[r.level] ? (A.LVN ? A.LVN(sp, r.level) : M[r.level].name) : r.level)}</td><td>${r.level === 'endless' ? `Chain of ${r.points}` : r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${(r.level === 'endless' ? chainPts(r.points) : r.points).toLocaleString()}</td></tr>`).join('')}</table>`;
       // rank by longest run (needs endless.sql), else hides
       sb.rpc('endless_rank', { s: sp }).then(({ data, error }) => { const r = Array.isArray(data) ? data[0] : data, box = $('rank'); if (cur !== sp || !box) return;
         if (error || !r) { box.remove(); return; }
         const top = Math.max(1, Math.round(r.rank / r.players * 100));
-        box.innerHTML = `<b>#${Number(r.rank).toLocaleString()}</b><span>of ${Number(r.players).toLocaleString()} ${esc(SP[sp].name.toLowerCase())} players${r.players > 1 ? ` · top ${top}%` : ''}<br>Ranked by longest run · yours is ${Number(r.best)}</span>`; }).catch(() => { const box = $('rank'); if (box) box.remove(); });
-      loadFriends(sp);
+        box.innerHTML = `<b>#${Number(r.rank).toLocaleString()}</b><span>of ${Number(r.players).toLocaleString()} ${esc(SP[sp].name.toLowerCase())} players${r.players > 1 ? ` · top ${top}%` : ''}<br>Ranked against everyone in the world by longest run · yours is ${Number(r.best)} (${chainPts(Number(r.best)).toLocaleString()} pts)</span>`; }).catch(() => { const box = $('rank'); if (box) box.remove(); });
+      loadFriends(sp); loadWorld(sp);
       let fin = [], deep = 0;
       finishes(sp, es).then(f => { fin = f; if (cur !== sp || !$('fins')) return;
         $('fins').innerHTML = f.length ? `<table><tr><th>Date</th><th class="n">Chain</th><th class="n">Finish</th></tr>${f.slice(0, 5).map(x => `<tr><td>${x.rank === 1 ? '👑 ' : x.rank === 2 ? '🥈 ' : x.rank === 3 ? '🥉 ' : ''}${fmt(x.day)}</td><td class="n">${x.points}</td><td class="n"><b>#${x.rank}</b> of ${x.n.toLocaleString()}${x.n > 1 ? ` · top ${Math.max(1, Math.round(x.rank / x.n * 100))}%` : ''}</td></tr>`).join('')}</table>` : '<p class="small">Your best daily finishes will show up here.</p>';
