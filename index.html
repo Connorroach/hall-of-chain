@@ -447,10 +447,16 @@ function openers(D, type){
   const r = rng(hash(type+(D.C0||D.C))); for (let i=ok.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ok[i],ok[j]]=[ok[j],ok[i]]}
   return ok;
 }
+const SPLIT_DAY = 4, LVKEYS = ['rookie','veteran','allpro','hof'];  // 2026-12-20: first daily with a different opener per difficulty
 function startCat(D, seed, day, lv){
   const T = openers(D,'team'), C = openers(D,'col');
-  // every difficulty gets the same opener on a given day
   if (day == null){ const all=T.concat(C); return all[Math.floor(rng(seed)()*all.length)]; }
+  // Connor 2026-12-19: each difficulty gets its own opener (people reused one name for all four).
+  // Rookie + Veteran open with a team, All-Pro + Hall of Fame with a college (hockey: four different teams). Same for everyone.
+  if (day >= SPLIT_DAY){ const li = Math.max(0, LVKEYS.indexOf(lv));
+    if (!C.length) return T[(day*4 + li) % T.length];
+    return li < 2 ? T[(day*2 + li) % T.length] : C[(day*2 + li - 2) % C.length]; }
+  // before then every difficulty got the same opener on a given day
   if (!C.length || day%2===0) return T[Math.floor(day/(C.length?2:1)) % T.length];
   return C[Math.floor(day/2) % C.length];
 }
