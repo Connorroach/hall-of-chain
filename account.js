@@ -248,9 +248,8 @@ body[data-s=hockey] .acct-b{color:#fff}
     ['🕵️', 'Deepest Cut', 'Name a player deeper than 99% of those who fit', (es, st, deep) => deep >= 99],
   ];
   const ebadgesHTML = (es, cl, st, deep, fin) => { const got = EBADGES.map(b => b[3](es, st, deep, fin || [])), n = got.filter(Boolean).length;
-    const old = cl.length ? BADGES.filter(b => b[3](cl, st, deep)) : [];
     return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${EBADGES.length}</span></h3><div class="badges">${EBADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`
-      + (old.length ? `<p class="small" style="margin:12px 0 6px">Badges you earned in the old difficulty modes</p><div class="badges">${old.map(b => `<div class="bdg" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>` : ''); };
+; };
   // where you finished in each Endless daily (everyone who played that day, signed in or not; needs rankings.sql)
   const finishes = async (sp, es) => { const out = [];
     await Promise.all(es.slice(0, 30).map(async r => { try {
@@ -346,12 +345,11 @@ body[data-s=hockey] .acct-b{color:#fff}
       el.innerHTML = `<div class="rank" id="rank"><span>Finding where you rank in ${esc(SP[sp].name.toLowerCase())}…</span></div><div class="tot"><div><b>${rs.length}</b><span>Times played</span></div><div><b>${es.length ? longest : '—'}</b><span>Longest run</span></div><div><b>${st.cur}</b><span>Day streak</span></div><div><b>${st.best}</b><span>Longest streak</span></div></div>
         <h3>Longest runs</h3>${runs.length ? '' : `<p class="small">Play today’s ${esc(SP[sp].name.toLowerCase())} daily to start your longest runs.</p>`}<table${runs.length ? '' : ' hidden'}><tr><th>Date</th><th class="n">Chain</th></tr>${runs.map((r, i) => `<tr><td>${i === 0 ? '🏆 ' : ''}${fmt(r.day)}</td><td class="n"><b>${r.points}</b></td></tr>`).join('')}</table>
         <h3>Top ranked finishes</h3><p class="small" style="margin:-4px 0 8px">Your best daily finishes against everyone who played that day.</p><div id="fins"><p class="small">Loading…</p></div>
-        ${cl.length ? `<h3>Classic modes</h3><table><tr><th>Difficulty</th><th class="n">Played</th><th class="n">Wins</th><th class="n">Best</th></tr>${LVO.map(l => { const x = cl.filter(r => r.level === l); return x.length ? `<tr><td>${esc(A.LVN ? A.LVN(sp, l) : M[l].name)}</td><td class="n">${x.length}</td><td class="n">${x.filter(r => r.won).length}</td><td class="n">${Math.max(...x.map(r => r.points)).toLocaleString()}</td></tr>` : ''; }).join('')}</table>` : ''}
         <h3>Favorite players</h3><p class="small" style="margin:-4px 0 8px">The 3 players you name the most.</p><div id="favs"><p class="small">Loading…</p></div>
         <div id="badges">${ebadgesHTML(es, cl, st, 0, [])}</div>
         <h3>Nichest answers</h3><p class="small" style="margin:-4px 0 8px">Your deepest cuts: the least-known players you named, compared with everyone who fit that category.</p><div id="bestans"><p class="small">Loading…</p></div>
         <h3>Recent games</h3><table><tr><th>Date</th><th>Mode</th><th>Result</th><th class="n">Score</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${r.level === 'endless' ? 'Daily' : esc(M[r.level] ? (A.LVN ? A.LVN(sp, r.level) : M[r.level].name) : r.level)}</td><td>${r.level === 'endless' ? `Chain of ${r.points}` : r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`;
-      // rank by longest run (needs endless.sql); falls back to the classic rank, else hides
+      // rank by longest run (needs endless.sql), else hides
       sb.rpc('endless_rank', { s: sp }).then(({ data, error }) => { const r = Array.isArray(data) ? data[0] : data, box = $('rank'); if (cur !== sp || !box) return;
         if (error || !r) { box.remove(); return; }
         const top = Math.max(1, Math.round(r.rank / r.players * 100));
@@ -373,7 +371,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     const show = async sp => {
       cur = sp; A.store.set('profsp', sp);
       main.querySelectorAll('.sptabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sp === sp));
-      const rs = rows.filter(r => r.sport === sp), el = $('prof');
+      const rs = rows.filter(r => r.sport === sp && r.level === 'endless'), el = $('prof');  // only the current game (Connor 2026-12-19: no classic modes anywhere)
       if (!rs.length) { el.innerHTML = `<p style="margin-top:18px">No ${esc(SP[sp].name.toLowerCase())} games yet.</p><a class="btn" href="#${sp}">Play today’s ${esc(SP[sp].name.toLowerCase())} puzzle</a>`; return; }
       const st = streaks(rs), wins = rs.filter(r => r.won).length, best = Math.max(...rs.map(r => r.points));
       const es = rs.filter(r => r.level === 'endless'), cl = rs.filter(r => r.level !== 'endless');
