@@ -10,7 +10,7 @@ create unique index if not exists profiles_username_lower on public.profiles (lo
 create table if not exists public.scores (
   user_id uuid not null references auth.users on delete cascade,
   day date not null,
-  sport text not null check (sport in ('football','basketball','baseball','hockey','golf','heroes','movies','music')),
+  sport text not null check (sport in ('football','basketball','baseball','hockey','golf','heroes','movies','music','geo')),
   level text not null check (level in ('rookie','veteran','allpro','hof')),
   won boolean not null,
   points int not null check (points between 0 and 100000),
