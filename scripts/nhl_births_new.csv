@@ -1,0 +1,416 @@
+player_id,first_name,last_name,birth_date,birth_city,birth_country,birth_state_province,birth_year,birth_month
+8477035,Matt,Tomkins,1994-06-19,Edmonton,CAN,Alberta,1994,6
+8484325,Waltteri,Merela,1998-07-06,Ylojarvi,FIN,,1998,7
+8483489,Fraser,Minten,2004-07-05,Vancouver,CAN,British Columbia,2004,7
+8482713,Mackie,Samoskevich,2002-11-15,Newtown,USA,Connecticut,2002,11
+8484304,Uvis,Balinskis,1996-08-01,Ventspils,LVA,,1996,8
+8483532,Clay,Stevenson,1999-03-03,Drayton Valley,CAN,Alberta,1999,3
+8482126,Emil,Andrae,2002-02-23,Vastervik,SWE,,2002,2
+8482088,Justin,Sourdif,2002-03-24,Richmond,CAN,British Columbia,2002,3
+8483482,Tristan,Luneau,2004-01-12,Victoriaville,CAN,Quebec,2004,1
+8479522,Hardy,Haman Aktell,1998-07-04,Kage,SWE,,1998,7
+8482470,Ilya,Solovyov,2000-07-20,Mogilev,BLR,,2000,7
+8484321,Nikolas,Matinpalo,1998-10-05,Espoo,FIN,,1998,10
+8482445,Devin,Cooley,1997-05-25,Los Gatos,USA,California,1997,5
+8481534,Raphael,Lavoie,2000-09-25,Chambly,CAN,Quebec,2000,9
+8481743,Marc,Del Gaizo,1999-10-11,Basking Ridge,USA,New Jersey,1999,10
+8482162,Roby,Jarventie,2002-08-08,Tampere,FIN,,2002,8
+8480992,Magnus,Chrona,2000-08-28,Stockholm,SWE,,2000,8
+8484259,Ondrej,Pavel,2000-08-29,Praha,CZE,,2000,8
+8482193,Dylan,Garand,2002-06-07,Victoria,CAN,British Columbia,2002,6
+8482751,Ryan,Winterton,2003-09-04,Markham,CAN,Ontario,2003,9
+8482446,Joel,Blomqvist,2002-01-10,Uusikaarlepyy,FIN,,2002,1
+8483512,Matt,Savoie,2004-01-01,St. Albert,CAN,Alberta,2004,1
+8484258,Sam,Malinski,1998-07-27,Lakeville,USA,Minnesota,1998,7
+8482765,Isak,Rosen,2003-03-15,Solna,SWE,,2003,3
+8483468,Jiri,Kulich,2004-04-14,Kadan,CZE,,2004,4
+8481326,Dustin,Nickel,1991-01-06,Calgary,CAN,Alberta,1991,1
+8478956,Samuel,Laberge,1997-04-10,Chateauguay,CAN,Quebec,1997,4
+8482858,Ryker,Evans,2001-12-13,Calgary,CAN,Alberta,2001,12
+8483401,Marc,Johnstone,1996-06-19,Cranford,USA,New Jersey,1996,6
+8481726,Adam,Edstrom,2000-10-12,Karlstad,SWE,,2000,10
+8483181,Joseph,O'Brien,1995-02-14,Clayton,USA,Missouri,1995,2
+8484293,Yaniv,Perets,2000-03-04,Dollard-des-Ormeaux,CAN,Quebec,2000,3
+8482477,Calle,Clang,2002-05-20,Olofstrom,SWE,,2002,5
+8483491,Ivan,Miroshnichenko,2004-02-04,Ussuriysk,RUS,,2004,2
+8481520,Isaiah,Saville,2000-09-21,Anchorage,USA,Alaska,2000,9
+8483398,Declan,Carlile,2000-05-18,Hartland,USA,Michigan,2000,5
+8482102,Vasily,Ponomarev,2002-03-13,Moscow,RUS,,2002,3
+8482661,Jesper,Wallstedt,2002-11-14,Vasteras,SWE,,2002,11
+8484255,Jason,Polin,1999-06-17,Holt,USA,Michigan,1999,6
+8482201,Gage,Goncalves,2001-01-16,Mission,CAN,British Columbia,2001,1
+8480274,Philip,Kemp,1999-02-12,Greenwich,USA,Connecticut,1999,2
+8482749,Joshua,Roy,2003-08-06,Saint-Georges-De-Beauce,CAN,Quebec,2003,8
+8481719,Maxwell,Crozier,2000-04-19,Calgary,CAN,Alberta,2000,4
+8482153,Brendan,Brisson,2001-10-22,Los Angeles,USA,California,2001,10
+8481237,Kyle,MacLean,1999-04-29,Verona,USA,New Jersey,1999,4
+8483609,Adam,Klapka,2000-09-14,Praha,CZE,,2000,9
+8482803,Olen,Zellweger,2003-09-10,Calgary,CAN,Alberta,2003,9
+8482166,Shakir,Mukhamadullin,2002-01-10,Ufa,RUS,,2002,1
+8480191,Matt,Villalta,1999-06-03,Kingston,CAN,Ontario,1999,6
+8482460,Matt,Rempe,2002-06-29,Calgary,CAN,Alberta,2002,6
+8479638,Justin,Brazeau,1998-02-02,New Liskeard,CAN,Ontario,1998,2
+8483546,Marshall,Rifai,1998-03-16,Beaconsfield,CAN,Quebec,1998,3
+8481462,Mason,Morelli,1996-02-01,Minot,USA,North Dakota,1996,2
+8483395,Arshdeep,Bains,2001-01-09,Surrey,CAN,British Columbia,2001,1
+8483659,Isaac,Poulter,2001-09-12,Winnipeg,CAN,Manitoba,2001,9
+8482737,Zachary,Bolduc,2003-02-24,Trois-Rivières,CAN,Quebec,2003,2
+8483920,Pierrick,Dube,2001-01-07,Lyon,FRA,,2001,1
+8482702,Logan,Stankoven,2003-02-26,Kamloops,CAN,British Columbia,2003,2
+8483531,Brian,Halonen,1999-01-11,Delano,USA,Minnesota,1999,1
+8484326,Patrik,Koch,1996-12-08,Malacky,SVK,,1996,12
+8482859,Zack,Ostapchuk,2003-05-29,St. Albert,CAN,Alberta,2003,5
+8482177,Marat,Khusnutdinov,2002-07-17,Moscow,RUS,,2002,7
+8482172,Landon,Slaggert,2002-06-25,South Bend,USA,Indiana,2002,6
+8479331,Evan,Cormier,1997-11-06,Bowmanville,CAN,Ontario,1997,11
+8482784,Zach,Dean,2003-01-04,Grande Prairie,CAN,Alberta,2003,1
+8481030,Jack,St. Ivany,1999-07-22,Manhattan Beach,USA,California,1999,7
+8480075,Cameron,Crotty,1999-05-05,Ottawa,CAN,Ontario,1999,5
+8483407,Brandon,Scanlin,1999-06-02,Hamilton,CAN,Ontario,1999,6
+8482659,Josh,Doan,2002-02-01,Scottsdale,USA,Arizona,2002,2
+8482744,James,Malatesta,2003-05-31,Montréal,CAN,Quebec,2003,5
+8483012,Logan,Morrison,2002-07-09,Guelph,CAN,Ontario,2002,7
+8483045,Cameron,Butler,2002-06-09,Ottawa,CAN,Ontario,2002,6
+8478905,Ivan,Fedotov,1996-11-28,Lappeenranta,FIN,,1996,11
+8483182,Kyle,Konin,1998-01-09,West Kingston,USA,Rhode Island,1998,1
+8480851,Akil,Thomas,2000-01-02,Toronto,CAN,Ontario,2000,1
+8482145,Mavrik,Bourque,2002-01-08,Plessisville,CAN,Quebec,2002,1
+8484911,Collin,Graf,2002-09-21,Lincoln,USA,Massachusetts,2002,9
+8483763,Maksymilian,Szuber,2002-08-25,Opole,POL,,2002,8
+8482666,Scott,Morrow,2002-11-01,Darien,USA,Connecticut,2002,11
+8482807,Ethan,Del Mastro,2003-01-15,Burlington,CAN,Ontario,2003,1
+8482118,Sam,Colangelo,2001-12-26,Stoneham,USA,Massachusetts,2001,12
+8483499,Liam,Ohgren,2004-01-28,Stockholm,SWE,,2004,1
+8483493,Frank,Nazar,2004-01-14,Detroit,USA,Michigan,2004,1
+8483457,Lane,Hutson,2004-02-14,Holland,USA,Michigan,2004,2
+8484312,Georgi,Romanov,1999-12-15,Yekaterinburg,RUS,,1999,12
+8482809,Jackson,Blake,2003-08-03,Fargo,USA,North Dakota,2003,8
+8483432,Luca,Del Bel Belluz,2003-11-10,Woodbridge,CAN,Ontario,2003,11
+8484149,Gavin,Brindley,2004-10-05,Fort Myers,USA,Florida,2004,10
+8484203,Bradly,Nadeau,2005-05-05,St-Francois de Madaw,CAN,New Brunswick,2005,5
+8482733,Logan,Mailloux,2003-04-15,Belle River,CAN,Ontario,2003,4
+8481016,Ruslan,Iskhakov,2000-07-22,Moscow,RUS,,2000,7
+8481699,Aku,Raty,2001-07-05,Oulu,FIN,,2001,7
+8482787,Nikita,Chibrikov,2003-02-16,Moscow,RUS,,2003,2
+8483471,Brad,Lambert,2003-12-19,Lahti,FIN,,2003,12
+8483445,Cutter,Gauthier,2004-01-19,Skelleftea,SWE,,2004,1
+8480244,Arvid,Holm,1998-11-03,Ljungby,SWE,,1998,11
+8481042,Nikolai,Kovalenko,1999-10-17,Raleigh,USA,North Carolina,1999,10
+8484268,Nikita,Tolopilo,2000-04-06,Minsk,BLR,,2000,4
+8483429,Seamus,Casey,2004-01-08,Miami,USA,Florida,2004,1
+8482700,Nolan,Allan,2003-04-28,Saskatoon,CAN,Saskatchewan,2003,4
+8483487,Rutger,McGroarty,2004-03-30,Lincoln,USA,Nebraska,2004,3
+8483768,Victor,Mancini,2002-05-26,Hancock,USA,Michigan,2002,5
+8484180,Samuel,Honzek,2004-11-12,Trencin,SVK,,2004,11
+8483930,Ivan,Ivan,2002-08-20,Ostrava,CZE,,2002,8
+8484221,Calum,Ritchie,2005-01-21,Oakville,CAN,Ontario,2005,1
+8482775,Oliver,Kapanen,2003-07-29,Timra,SWE,,2003,7
+8481732,Andre,Lee,2000-07-26,Karlstad,SWE,,2000,7
+8484958,Maxim,Tsyplakov,1998-09-19,Moscow,RUS,,1998,9
+8480840,Oskar,Back,2000-03-12,Karlstad,SWE,,2000,3
+8484227,Will,Smith,2005-03-17,Boston,USA,Massachusetts,2005,3
+8484801,Macklin,Celebrini,2006-06-13,North Vancouver,CAN,British Columbia,2006,6
+8483447,Conor,Geekie,2004-05-05,Strathclair,CAN,Manitoba,2004,5
+8484387,Matvei,Michkov,2004-12-09,Perm,RUS,,2004,12
+8484779,Jett,Luchanko,2006-08-21,London,CAN,Ontario,2006,8
+8480825,Patrick,Giles,2000-01-03,Chevy Chase,USA,Maryland,2000,1
+8481607,Albert,Johansson,2001-01-04,Karlstad,SWE,,2001,1
+8484929,Juha,Jaaska,1998-02-09,Helsinki,FIN,,1998,2
+8481737,Matt,Stienburg,2000-10-07,Halifax,CAN,Nova Scotia,2000,10
+8481536,Daniil,Misyul,2000-10-20,Minsk,BLR,,2000,10
+8482742,Zachary,L'Heureux,2003-05-15,Montréal,CAN,Quebec,2003,5
+8483472,Maveric,Lamoureux,2004-01-13,Laval,CAN,Quebec,2004,1
+8482123,Drew,Commesso,2002-07-19,Norwell,USA,Massachusetts,2002,7
+8482783,Aleksei,Kolosov,2002-01-04,Minsk,BLR,,2002,1
+8482206,Ethan,Cardwell,2002-08-30,Oshawa,CAN,Ontario,2002,8
+8481491,Noah,Philp,1998-08-31,Canmore,CAN,Alberta,1998,8
+8485105,Nikita,Prishchepov,2004-02-20,Orenburg,RUS,,2004,2
+8483448,Isaiah,George,2004-02-15,Oakville,CAN,Ontario,2004,2
+8478848,Ales,Stezka,1997-01-06,Liberec,CZE,,1997,1
+8482726,Samuel,Helenius,2002-11-26,Dallas,USA,Texas,2002,11
+8483476,Jonathan,Lekkerimäki,2004-07-24,Tullinge,SWE,,2004,7
+8481529,Trent,Miner,2001-02-05,Brandon,CAN,Manitoba,2001,2
+8483503,Owen,Pickering,2004-01-27,St. Adolphe,CAN,Manitoba,2004,1
+8482829,Michael,Milne,2002-09-21,Abbotsford,CAN,British Columbia,2002,9
+8481707,Erik,Portillo,2000-09-03,Gothenburg,SWE,,2000,9
+8482169,Helge,Grans,2002-05-10,Ljungby,SWE,,2002,5
+8483733,Nikita,Grebenkin,2003-05-02,Serov,RUS,,2003,5
+8484136,Max,Sasson,2000-09-05,Birmingham,USA,Michigan,2000,9
+8482768,Fedor,Svechkov,2003-04-05,Togliatti,RUS,,2003,4
+8482132,Brett,Berard,2002-09-09,Providence,USA,Rhode Island,2002,9
+8482482,Adam,Wilsby,2000-08-07,Stockholm,SWE,,2000,8
+8482507,Chase,Bradley,2002-01-09,St. Louis,USA,Missouri,2002,1
+8481594,Nathan,Légaré,2001-01-11,Montréal,CAN,Quebec,2001,1
+8482657,Sebastian,Cossa,2002-11-21,Hamilton,CAN,Ontario,2002,11
+8482896,Tyson,Kozak,2002-12-29,Souris,CAN,Manitoba,2002,12
+8481320,Michael,Matyas,1992-06-11,Calgary,CAN,Alberta,1992,6
+8483425,Lian,Bichsel,2004-05-18,Olten,CHE,,2004,5
+8479746,Tye,Felhaber,1998-08-05,Pembroke,CAN,Ontario,1998,8
+8484976,Jere,Innala,1998-03-17,Hauho,FIN,,1998,3
+8483485,Denton,Mateychuk,2004-07-12,Winnipeg,CAN,Manitoba,2004,7
+8482487,Jakub,Dobes,2001-05-27,Ostrava,CZE,,2001,5
+8482763,Fabian,Lysell,2003-01-19,Gothenburg,SWE,,2003,1
+8484829,Justin,Hryckowian,2001-02-23,L'Ile-Bizard,CAN,Quebec,2001,2
+8479594,Nathan,Clurman,1998-05-08,Boulder,USA,Colorado,1998,5
+8484938,Arttu,Hyry,2001-04-06,Oulu,FIN,,2001,4
+8482703,Colton,Dach,2003-01-04,Fort Saskatchewan,CAN,Alberta,2003,1
+8482103,Ozzy,Wiesblatt,2002-03-09,Calgary,CAN,Alberta,2002,3
+8483406,Taylor,Ward,1998-03-31,Kelowna,CAN,British Columbia,1998,3
+8484150,Hunter,Brzustewicz,2004-11-29,Washington,USA,Michigan,2004,11
+8484234,Aydar,Suniev,2004-11-16,Kazan,RUS,,2004,11
+8484768,Zayne,Parekh,2006-02-15,Markham,CAN,Ontario,2006,2
+8484821,Sam,Morton,1999-07-28,Lafayette,USA,Colorado,1999,7
+8483538,Owen,Sillinger,1997-09-23,Regina,CAN,Saskatchewan,1997,9
+8483573,Ethen,Frank,1998-02-05,Aurora,USA,Colorado,1998,2
+8480819,Jakub,Skarek,1999-11-10,Jihlava,CZE,,1999,11
+8482209,Rory,Kerins,2002-04-12,Caledon,CAN,Ontario,2002,4
+8480828,Michael,Callahan,1999-09-23,Franklin,USA,Massachusetts,1999,9
+8482090,Jack,Finley,2002-09-02,St. Louis,USA,Missouri,2002,9
+8483553,Marc,Gatcomb,1999-07-22,Woburn,USA,Massachusetts,1999,7
+8482131,Donovan,Sebrango,2002-01-12,Ottawa,CAN,Ontario,2002,1
+8479022,Rodrigo,Abols,1996-01-05,Riga,LVA,,1996,1
+8484901,Jacob,Quillan,2002-02-02,Dartmouth,CAN,Nova Scotia,2002,2
+8483678,Elias,Pettersson,2004-02-16,Vasteras,SWE,,2004,2
+8479942,Dominik,Shine,1993-04-18,Pinckney,USA,Michigan,1993,4
+8484620,Tyler,Palmer,2003-06-27,Fernie,CAN,British Columbia,2003,6
+8484135,Parker,Ford,2000-07-20,Wakefield,USA,Rhode Island,2000,7
+8481576,Ryan,Suzuki,2001-05-28,London,CAN,Ontario,2001,5
+8481848,Jacob,Gaucher,2001-03-09,Longueuil,CAN,Quebec,2001,3
+8483465,Joakim,Kemell,2004-04-27,Jyvaskyla,FIN,,2004,4
+8482663,Dylan,Duke,2003-03-04,Strongsville,USA,Ohio,2003,3
+8483668,Nikke,Kokko,2004-03-14,Oulu,FIN,,2004,3
+8482802,Carter,Mazur,2002-03-28,Jackson,USA,Michigan,2002,3
+8482874,Jacob,Melanson,2003-04-22,Halifax,CAN,Nova Scotia,2003,4
+8484783,Artyom,Levshunov,2005-10-28,Zhlobin,BLR,,2005,10
+8483497,Jani,Nyman,2004-07-30,Valkeakoski,FIN,,2004,7
+8484152,Luca,Cagnoni,2004-12-21,Burnaby,CAN,British Columbia,2004,12
+8484164,Dalibor,Dvorsky,2005-06-15,Zvolen,SVK,,2005,6
+8480885,Olivier,Rodrigue,2000-07-06,Chicoutimi,CAN,Quebec,2000,7
+8483481,Cam,Lund,2004-06-07,Bridgewater,USA,Massachusetts,2004,6
+8483506,Sam,Rinzel,2004-06-25,Chanhassen,USA,Minnesota,2004,6
+8484197,Oliver,Moore,2005-01-22,Mounds View,USA,Minnesota,2005,1
+8482758,Ville,Koivunen,2003-06-13,Oulu,FIN,,2003,6
+8484186,Ryan,Leonard,2005-01-21,Northampton,USA,Massachusetts,2005,1
+8483516,Jimmy,Snuggerud,2004-06-01,Minneapolis,USA,Minnesota,2004,6
+8484210,Gabe,Perreault,2005-05-07,Sherbrooke,CAN,Quebec,2005,5
+8484887,Gabriel,Carriere,2000-11-05,Ottawa,CAN,Ontario,2000,11
+8482785,Justin,Robidas,2003-03-13,Plano,USA,Texas,2003,3
+8483500,Noah,Ostlund,2004-03-11,Stockholm,SWE,,2004,3
+8485483,Karsen,Dorwart,2002-09-17,Sherwood,USA,Oregon,2002,9
+8484241,Matthew,Wood,2005-02-06,Nanaimo,CAN,British Columbia,2005,2
+8484910,Victor,Ostman,2000-10-03,Danderyd,SWE,,2000,10
+8482213,Riley,Duran,2002-01-25,Boston,USA,Massachusetts,2002,1
+8482668,Tristan,Lennox,2002-10-21,Ottawa,CAN,Ontario,2002,10
+8483569,Wyatt,Aamodt,1997-11-22,Hermantown,USA,Minnesota,1997,11
+8484406,Ty,Mueller,2003-02-26,Edmonton,CAN,Alberta,2003,2
+8482178,Ian,Moore,2002-01-04,Salt Lake City,USA,Utah,2002,1
+8483450,Ryan,Greene,2003-10-21,St. John's,CAN,Newfoundland and Labrador,2003,10
+8484984,Ivan,Demidov,2005-12-10,Sergiyev Posad,RUS,,2005,12
+8481525,Matthew,Robertson,2001-03-09,Edmonton,CAN,Alberta,2001,3
+8482715,Ryan,Ufko,2003-05-07,Smithtown,USA,New York,2003,5
+8485511,Quinn,Hutson,2002-01-01,North Barrington,USA,Illinois,2002,1
+8483467,Kirill,Kudryavtsev,2004-02-05,Yaroslavl,RUS,,2004,2
+8481558,John,Farinacci,2001-02-14,Red Bank,USA,New Jersey,2001,2
+8483017,Frederic,Brunet,2003-08-21,Gatineau,CAN,Quebec,2003,8
+8485512,Tim,Washe,2001-08-25,Detroit,USA,Michigan,2001,8
+8482866,Ville,Ottavainen,2002-08-12,Oulu,FIN,,2002,8
+8480291,Skyler,Brind'Amour,1999-07-27,Raleigh,USA,North Carolina,1999,7
+8481562,Domenick,Fensore,2001-09-07,Thornwood,USA,New York,2001,9
+8483461,Devin,Kaplan,2004-01-10,Bridgewater,USA,New Jersey,2004,1
+8485469,Jack,Williams,2002-03-02,Biddeford,USA,Maine,2002,3
+8484798,Zeev,Buium,2005-12-07,San Diego,USA,California,2005,12
+8481064,Mitchell,Gibson,1999-06-25,Phoenixville,USA,Pennsylvania,1999,6
+8482100,Alexander,Nikishin,2001-10-02,Orel,RUS,,2001,10
+8483690,Noah,Laba,2003-08-04,Northville,USA,Michigan,2003,8
+8484839,Harrison,Brunicke,2006-05-08,Johannesburg,ZAF,,2006,5
+8485414,Ben,Kindel,2007-04-19,Coquitlam,CAN,British Columbia,2007,4
+8483455,Isaac,Howard,2004-03-30,Hudson,USA,Wisconsin,2004,3
+8484860,Matvei,Gridin,2006-03-01,Kurgan,RUS,,2006,3
+8485493,David,Tomasek,1996-02-10,Praha,CZE,,1996,2
+8481551,Colten,Ellis,2000-10-05,Whycocomagh,CAN,Nova Scotia,2000,10
+8484223,Axel,Sandin-Pellikka,2005-03-11,Gallivare,SWE,,2005,3
+8484471,Emmitt,Finnie,2005-06-27,Lethbridge,CAN,Alberta,2005,6
+8484794,Michael,Brandsegg-Nygård,2005-10-05,Oslo,NOR,,2005,10
+8480876,Curtis,Douglas,2000-03-06,Oakville,CAN,Ontario,2000,3
+8485366,Matthew,Schaefer,2007-09-05,Stoney Creek,CAN,Ontario,2007,9
+8485702,Max,Shabanov,2000-10-07,Chelyabinsk,RUS,,2000,10
+8481721,Arseny,Gritsyuk,2001-03-15,Krasnoyarsk,RUS,,2001,3
+8483452,Hunter,Haight,2004-04-04,Strathroy,CAN,Ontario,2004,4
+8485405,Brady,Martin,2007-03-16,Kitchener,CAN,Ontario,2007,3
+8484386,Dmitri,Simashev,2005-02-04,Kostroma,RUS,,2005,2
+8485385,Braeden,Cootes,2007-02-09,Sherwood Park,CAN,Alberta,2007,2
+8484762,Beckett,Sennecke,2006-01-28,Toronto,CAN,Ontario,2006,1
+8484806,Sam,Dickinson,2006-06-07,Toronto,CAN,Ontario,2006,6
+8484158,Easton,Cowan,2005-05-20,Mount Brydges,CAN,Ontario,2005,5
+8483525,Danila,Yurov,2003-12-22,Chelyabinsk,RUS,,2003,12
+8485402,Michael,Misa,2007-02-16,Oakville,CAN,Ontario,2007,2
+8482947,Zakhar,Bardakov,2001-02-24,Berdsk,RUS,,2001,2
+8484800,Berkly,Catton,2006-01-14,Saskatoon,CAN,Saskatchewan,2006,1
+8484305,Zach,Metsa,1998-10-19,Delafield,USA,Wisconsin,1998,10
+8484428,Charles Alexis,Legault,2003-09-05,Montréal,CAN,Quebec,2003,9
+8483752,Dominic,James,2002-07-03,Plymouth,USA,Michigan,2002,7
+8482911,Joel,Nystrom,2002-05-14,Karlstad,SWE,,2002,5
+8481569,Marshall,Warren,2001-04-20,Laurel Hollow,USA,New York,2001,4
+8480426,Charle-Edouard,D'Astous,1998-04-21,Rimouski,CAN,Quebec,1998,4
+8482761,Carl,Lindbom,2003-05-20,Stockholm,SWE,,2003,5
+8481219,Jonathan,Aspirot,1999-05-16,Mascouche,CAN,Quebec,1999,5
+8484240,Tom,Willander,2005-02-09,Stockholm,SWE,,2005,2
+8482953,Taylor,Makar,2001-03-13,Calgary,CAN,Alberta,2001,3
+8483039,Tristen,Nielsen,2000-02-23,Fort St. John,CAN,British Columbia,2000,2
+8483703,Sergei,Murashov,2004-04-01,Yaroslavl,RUS,,2004,4
+8482877,Jaroslav,Chmelar,2003-07-20,Nove Mesto nad Metuji,CZE,,2003,7
+8484160,Nate,Danielson,2004-09-27,Red Deer,CAN,Alberta,2004,9
+8482515,Artur,Akhtyamov,2001-10-31,Kazan,RUS,,2001,10
+8483890,Braeden,Bowman,2003-06-26,Kitchener,CAN,Ontario,2003,6
+8481715,Hunter,Skinner,2001-04-29,Wyandotte,USA,Michigan,2001,4
+8483728,Jared,Davidson,2002-07-07,Edmonton,CAN,Alberta,2002,7
+8482941,Shane,Lachance,2003-08-30,Andover,USA,Massachusetts,2003,8
+8483433,Jack,Devine,2003-10-01,Glencoe,USA,Illinois,2003,10
+8484168,Oscar,Fisker Molgaard,2005-02-18,Hjørring,DNK,,2005,2
+8483676,Stephen,Halliday,2002-07-02,Ajax,CAN,Ontario,2002,7
+8483114,Thomas,Milic,2003-04-14,New Westminster,CAN,British Columbia,2003,4
+8484403,Florian,Xhekaj,2004-06-27,Hamilton,CAN,Ontario,2004,6
+8484529,Connor,Clattenburg,2005-05-02,Ottawa,CAN,Ontario,2005,5
+8482698,Tristan,Broz,2002-10-10,River Falls,USA,Wisconsin,2002,10
+8483510,Elias,Salomonsson,2004-08-31,Skelleftea,SWE,,2004,8
+8484214,Luca,Pinelli,2005-04-05,Stoney Creek,CAN,Ontario,2005,4
+8483686,Adam,Engstrom,2003-11-17,Jarna,SWE,,2003,11
+8484262,Travis,Mitchell,1999-11-25,South Lyon,USA,Michigan,1999,11
+8483513,Reid,Schaefer,2003-09-21,Edmonton,CAN,Alberta,2003,9
+8483746,Vyacheslav,Buteyets,2002-05-29,Moscow,RUS,,2002,5
+8484388,Daniil,But,2005-02-15,Yaroslavl,RUS,,2005,2
+8483463,Aleksanteri,Kaskimaki,2004-02-06,Espoo,FIN,,2004,2
+8482484,Jesper,Vikman,2002-03-11,Danderyd,SWE,,2002,3
+8477574,Parker,Milner,1990-09-06,Pittsburgh,USA,Pennsylvania,1990,9
+8480528,Justin,Kowalkoski,1986-03-16,Young America,USA,Minnesota,1986,3
+8482804,Ty,Murchison,2003-02-02,Corona,USA,California,2003,2
+8483711,Domenic,DiVincentiis,2004-03-04,Toronto,CAN,Ontario,2004,3
+8483841,Xavier,Parent,2001-03-23,Laval,CAN,Quebec,2001,3
+8484170,Jacob,Fowler,2004-11-24,Melbourne,USA,Florida,2004,11
+8482188,Garin,Bjorklund,2002-05-28,Grande Prairie,CAN,Alberta,2002,5
+8482479,Trevor,Kuntar,2001-06-20,Buffalo,USA,New York,2001,6
+8482167,Bogdan,Trineyev,2002-03-04,Voronezh,RUS,,2002,3
+8484185,Nick,Lardis,2005-07-08,Oakville,CAN,Ontario,2005,7
+8484994,Igor,Chernyshov,2005-11-30,Penza,RUS,,2005,11
+8484230,Otto,Stenberg,2005-05-29,Stenungsund,SWE,,2005,5
+8482781,Carson,Lambos,2003-01-14,Winnipeg,CAN,Manitoba,2003,1
+8484142,Denver,Barkey,2005-04-27,Newmarket,CAN,Ontario,2005,4
+8485907,Colten,McIntyre,2004-03-26,Park City,USA,Utah,2004,3
+8482673,Xavier,Bourgault,2002-10-22,L'Islet,CAN,Quebec,2002,10
+8482168,Maxim,Groshev,2001-12-14,Agryz,RUS,,2001,12
+8482465,Rémi,Poirier,2001-10-06,Farnham,CAN,Quebec,2001,10
+8485465,Owen,Say,2001-06-05,London,CAN,Ontario,2001,6
+8482766,William,Stromgren,2003-06-07,Ornskoldsvik,SWE,,2003,6
+8483526,Danil,Zhilkin,2003-12-19,Moscow,RUS,,2003,12
+8483203,Dave,Nozzolillo,1980-06-16,,CAN,,1980,6
+8483771,Sandis,Vilmanis,2004-01-23,Riga,LVA,,2004,1
+8485729,Stanislav,Berezhnoy,2003-06-07,Novokuznetsk,RUS,,2003,6
+8483766,David,Spacek,2003-02-18,Columbus,USA,Ohio,2003,2
+8484797,Konsta,Helenius,2006-05-11,Ylojarvi,FIN,,2006,5
+8484177,Lenni,Hameenaho,2004-11-07,Kajaani,FIN,,2004,11
+8481547,Simon,Lundmark,2000-10-08,Stockholm,SWE,,2000,10
+8485473,Isak,Posch,2002-01-31,Umea,SWE,,2002,1
+8483756,Jared,Wright,2002-11-22,Burnsville,USA,Minnesota,2002,11
+8484509,Josh,Samanski,2002-03-22,Erding,DEU,,2002,3
+8485251,Kai,Uchacz,2003-06-24,Calgary,CAN,Alberta,2003,6
+8482993,Avery,Hayes,2002-10-10,Westland,USA,Michigan,2002,10
+8484933,Mikulas,Hovorka,2001-07-01,Praha,CZE,,2001,7
+8483675,Kenny,Connors,2003-03-10,Glen Mills,USA,Pennsylvania,2003,3
+8483699,Angus,Booth,2004-04-27,Montréal,CAN,Quebec,2004,4
+8483258,Caydon,Edwards,1991-06-10,Bridgenorth,CAN,Ontario,1991,6
+8483731,Alex,Bump,2003-11-20,Burnsville,USA,Minnesota,2003,11
+8484188,Theo,Lindstein,2005-01-05,Gavle,SWE,,2005,1
+8486095,Kyle,Chauvette,2001-10-05,Goffstown,USA,New Hampshire,2001,10
+8482107,Mike,Benning,2002-01-05,Edmonton,CAN,Alberta,2002,1
+8484873,Cole,Hutson,2006-06-28,St. Louis,USA,Missouri,2006,6
+8486056,Tyson,Gross,2002-09-23,Calgary,CAN,Alberta,2002,9
+8483435,Jorian,Donovan,2004-04-05,Calgary,CAN,Alberta,2004,4
+8484759,Carter,Yakemchuk,2005-09-29,Fort McMurray,CAN,Alberta,2005,9
+8485391,Anton,Frondell,2007-05-07,Trangsund,SWE,,2007,5
+8483669,Adam,Sykora,2004-09-07,Piestany,SVK,,2004,9
+8484793,Sacha,Boisvert,2006-03-17,Trois-Rivières,CAN,Quebec,2006,3
+8485545,Michal,Postava,2002-02-28,Valašské Meziříčí,CZE,,2002,2
+8484169,Drew,Fortescue,2005-04-28,Pearl River,USA,New York,2005,4
+8485406,Porter,Martone,2006-10-26,Peterborough,CAN,Ontario,2006,10
+8483444,Nathan,Gaucher,2003-11-06,Chambly,CAN,Quebec,2003,11
+8482731,Tyson,Hinds,2003-03-12,Gatineau,CAN,Quebec,2003,3
+8481526,Taylor,Gauthier,2001-02-15,Calgary,CAN,Alberta,2001,2
+8484999,Ilya,Protas,2006-07-18,Vitebsk,BLR,,2006,7
+8483687,Marek,Alscher,2004-04-07,Slany,CZE,,2004,4
+8483712,Ludvig,Jansson,2003-12-27,Stockholm,SWE,,2003,12
+8485467,Luke,Haymes,2003-07-28,Ottawa,CAN,Ontario,2003,7
+8482174,William,Villeneuve,2002-03-20,Sherbrooke,CAN,Quebec,2002,3
+8484380,Wilmer,Skoog,1999-07-17,Stockholm,SWE,,1999,7
+8483709,Abram,Wiebe,2003-08-28,Mission,CAN,British Columbia,2003,8
+8484220,David,Reinbacher,2004-10-25,Hohenems,AUT,,2004,10
+8485395,James,Hagens,2006-11-03,Hauppauge,USA,New York,2006,11
+8482873,Topias,Vilen,2003-04-01,Lahti,FIN,,2003,4
+8482525,Ryan,Tverberg,2002-01-30,Richmond Hill,CAN,Ontario,2002,1
+8486166,Viking,Gustafsson-Nyberg,2003-09-21,Stockholm,SWE,,2003,9
+8484242,Brayden,Yager,2005-01-03,Saskatoon,CAN,Saskatchewan,2005,1
+8482187,Ronan,Seeley,2002-08-02,Yellowknife,CAN,Northwest Territories,2002,8
+8484392,Felix,Unger Sorum,2005-09-14,Trondheim,NOR,,2005,9
+8485388,Victor,Eklund,2006-10-03,Stockholm,SWE,,2006,10
+8483760,Hunter,McDonald,2002-05-11,Fairport,USA,New York,2002,5
+8484148,Oliver,Bonk,2005-01-09,Ottawa,CAN,Ontario,2005,1
+8486169,Jake,Livanavage,2004-05-06,Gilbert,USA,Arizona,2004,5
+8483696,Cole,O'Hara,2002-06-20,Richmond Hill,CAN,Ontario,2002,6
+8482949,Arsenii,Sergeev,2002-12-16,Yaroslavl,RUS,,2002,12
+8486067,Gavin,McKenna,2007-12-20,Whitehorse,CAN,Yukon Territory,2007,12
+8485957,Alberts,Smits,2007-12-02,Valmiera,LVA,,2007,12
+8486161,Owen,Michaels,2002-05-01,Detroit,USA,Michigan,2002,5
+8484390,Roman,Kantserov,2004-09-20,Magnitogorsk,RUS,,2004,9
+8484803,Trevor,Connelly,2006-02-28,Tustin,USA,California,2006,2
+8486171,T.J.,Hughes,2001-11-09,Hamilton,CAN,Ontario,2001,11
+8483695,Amadeus,Lombardi,2003-06-05,Newmarket,CAN,Ontario,2003,6
+8486103,Ivar,Stenberg,2007-09-30,Gothenburg,SWE,,2007,9
+8483679,Anton,Johansson,2004-06-10,Stockholm,SWE,,2004,6
+8482459,Tyrel,Bauer,2002-03-23,Calgary,CAN,Alberta,2002,3
+8486025,Viggo,Björck,2008-03-12,Stockholm,SWE,,2008,3
+8484790,Adam,Jiricek,2006-06-28,Klatovy,CZE,,2006,6
+8481538,Judd,Caulfield,2001-03-19,Grand Forks,USA,North Dakota,2001,3
+8483521,Noah,Warren,2004-07-15,Montréal,CAN,Quebec,2004,7
+8482806,William,Trudeau,2002-10-11,Varennes,CAN,Quebec,2002,10
+8482171,William,Wallinder,2002-07-28,Solleftea,SWE,,2002,7
+8484786,Cole,Beaudoin,2006-04-24,Ottawa,CAN,Ontario,2006,4
+8486052,Nikita,Klepov,2008-06-27,Deerfield Beach,USA,Florida,2008,6
+8484409,Hoyt,Stanley,2005-02-04,West Vancouver,CAN,British Columbia,2005,2
+8484154,Jonathan,Castagna,2005-04-20,Toronto,CAN,Ontario,2005,4
+8483478,Rieger,Lorenz,2004-03-30,Calgary,CAN,Alberta,2004,3
+8486189,Vitali,Pinchuk,2002-01-11,Zhlobin,BLR,,2002,1
+8484900,Cooper,Black,2001-06-14,Alpena,USA,Michigan,2001,6
+8482121,Dylan,Peterson,2002-01-08,Roseville,USA,California,2002,1
+8485400,Roger,McQueen,2006-10-02,Saskatoon,CAN,Saskatchewan,2006,10
+8483787,Cole,Knuble,2004-07-01,Grand Rapids,USA,Michigan,2004,7
+8483514,Matthew,Seminoff,2003-12-27,Leesburg,USA,Virginia,2003,12
+8486130,Dylan,Hryckowian,2004-05-19,Montreal,CAN,Quebec,2004,5
+8483523,Cameron,Whitehead,2003-06-13,Orleans,CAN,Ontario,2003,6
+8483436,Artem,Duda,2004-04-08,Moscow,RUS,,2004,4
+8485468,Trey,Taylor,2002-02-04,Richmond,CAN,British Columbia,2002,2
+8483428,Filip,Bystedt,2004-02-04,Norrkoping,SWE,,2004,2
+8482160,Martin,Chromiak,2002-08-20,Ilava,SVK,,2002,8
+8484201,Nico,Myatovic,2004-12-01,Prince George,CAN,British Columbia,2004,12
+8485554,Dillon,Boucher,1997-04-16,Head of Chezzetcook,CAN,Nova Scotia,1997,4
+8484421,Eric,Pohlkamp,2004-03-23,Baxter,USA,Minnesota,2004,3
+8486540,Brett,Epp,1997-10-29,EDMONTON,CAN,Alberta,1997,10
+8485142,Jackson,Parsons,2004-11-23,Ottawa,CAN,Ontario,2004,11
+8484770,Sam,O'Reilly,2006-03-30,Toronto,CAN,Ontario,2006,3
+8482942,Alex,Gagne,2002-08-12,Bedford,USA,New Hampshire,2002,8
+8484987,Anton,Silaev,2006-04-11,Sarov,RUS,,2006,4
+8483442,Jagger,Firkus,2004-04-29,Irma,CAN,Alberta,2004,4
+8482674,Tyler,Boucher,2003-01-16,Scottsdale,USA,Arizona,2003,1
+8484859,Stian,Solberg,2005-12-29,Oslo,NOR,,2005,12
+8485010,Gregor,Biber,2006-08-09,Krems,AUT,,2006,8
+8483833,Atley,Calvert,2003-09-17,Moose Jaw,CAN,Saskatchewan,2003,9
+8482518,Lucas,Mercuri,2002-03-07,Montréal,CAN,Quebec,2002,3
+8485594,Yegor,Borikov,2005-08-28,Zhlobin,BLR,,2005,8
+8481163,Chase,Wouters,2000-02-08,North Battleford,CAN,Saskatchewan,2000,2
+8484880,Tomas,Lavoie,2006-03-31,Repentigny,CAN,Quebec,2006,3
+8484996,Ilya,Nabokov,2003-03-27,Kasli,RUS,,2003,3
+8482759,Viljami,Marjala,2003-01-29,Oulu,FIN,,2003,1
+8484310,Tristan,Allard,2002-06-23,Ottawa,CAN,Ontario,2002,6
+8484834,Ben,Steeves,2002-05-10,Bedford,USA,New Hampshire,2002,5
+8484238,Anton,Wahlberg,2005-07-04,Malmo,SWE,,2005,7
+8483441,Quinn,Finley,2004-08-08,Valparaiso,USA,Indiana,2004,8
+8484497,Maros,Jedlicka,2002-10-23,Trnava,SVK,,2002,10
+8484805,Ben,Danford,2006-02-06,Belleville,CAN,Ontario,2006,2

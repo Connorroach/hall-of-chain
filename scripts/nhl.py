@@ -29,6 +29,9 @@ t['full_name'] = t.first_name + ' ' + t.last_name
 new = pd.concat([pd.read_csv(f'/root/data/nhl/r_{y}.csv', low_memory=False) for y in (2024, 2025, 2026, 2027)])
 new = new.rename(columns={'team_abbr': 'team_code'})
 new['y'] = new.season
+# birth data for players who debuted 2024+ (NHL api-web player landing pages, fetched 2026-12-19; rosters files have none)
+_bn = pd.read_csv(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'nhl_births_new.csv'))
+new = new.merge(_bn[['player_id', 'birth_date', 'birth_country', 'birth_state_province']], on='player_id', how='left')
 P = defaultdict(lambda: {'name': None, 'y': set(), 'teams': set(), 'nums': set(), 'pos': [], 'cup': False, 'born': None, 'ctry': None, 'prov': None, 'month': None, 'ht': None, 'wt': None, 'shoots': []})
 for df in (t, new):
     for r in df[['player_id', 'full_name', 'team_code', 'y', 'sweater_number', 'position_code'] + [c for c in ('birth_date', 'birth_country', 'birth_state_province', 'shoots_catches', 'height_in_inches', 'weight_in_pounds') if c in df.columns]].itertuples():
