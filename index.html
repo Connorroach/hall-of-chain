@@ -318,7 +318,8 @@ const SP = {
 };
 SP.geo = {name:'Geography',lg:'Geography',grp:'pop',file:'data/geo.json',size:26787,em:'\u{1F30D}',noun:'country',nouns:'countries',art:'a',who:'that',all:'country',ph:'Start typing a country',
   blurb:'Every country in the world: continents, borders, languages, seas, rivers, Olympic hosts and more.'};
-const LVNAMES = {golf:['Weekend Hacker','Club Champion','Tour Pro','Major Champion'], heroes:['Sidekick','Hero','Superhero','Legend'],
+const LVNAMES = {football:['Benchwarmer','Starter','Pro Bowler','Gold Jacket'], basketball:['Pickup Player','Sixth Man','All-Star','GOAT'],
+  baseball:['Little Leaguer','Minor Leaguer','All-Star','Cooperstown'], hockey:['Beer Leaguer','Grinder','Sniper','Cup Champion'], golf:['Weekend Hacker','Club Champion','Tour Pro','Major Champion'], heroes:['Sidekick','Hero','Superhero','Legend'],
   movies:['Moviegoer','Film Buff','Critic','Oscar Winner'], music:['Casual Listener','Superfan','Headliner','Icon'], geo:['Tourist','Backpacker','World Traveler','Explorer']};
 const LVN = (sp, l) => { const n = LVNAMES[sp], i = Object.keys(MODES).indexOf(l); return n && n[i] || (MODES[l]||MODES.hof).name; };
 const LVS = sp => (SP[sp] && SP[sp].lvs) || Object.keys(MODES);
@@ -1466,7 +1467,7 @@ function remAt(g, i){
   for (let k=0;k<i;k++){ const p=g.chain[k].p; if(D.P[p][3]) for(const c of D.P[p][4]) rem[c]--; }
   return rem;
 }
-if (window.bkAccount) window.bkAccount.init({store, todayKey, SP, MODES, movesTxt, esc, route, answersOf: async g => (await load(g.sp), nicheAnswers(g))});
+if (window.bkAccount) window.bkAccount.init({store, todayKey, SP, MODES, LVN, movesTxt, esc, route, answersOf: async g => (await load(g.sp), nicheAnswers(g))});
 route();
 }
 </script>
