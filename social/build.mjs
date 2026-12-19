@@ -111,17 +111,17 @@ for (const [sp, t] of Object.entries(SPORTS)) {
   const file = path.join(OUT, `${sp}.jpg`);
   const head = `Name a player who <em style="${t.h1 ? '' : fitClass(g.opener)}">${esc(g.opener)}</em>`;
   await render(browser, cardHTML({
-    logo, t, pill: `${t.lg} · DAILY #${g.day}`, kicker: 'Today’s opener',
+    logo, t, pill: `${t.lg} · DAILY #${g.day}`, kicker: 'Today’s Veteran opener',
     headline: head,
     sub: 'Then Hall of Chain picks something about your player and you name someone else who fits. Stump it in as few moves as you can.',
     foot: g.par ? `Veteran fastest win today: <b>${g.par} moves</b><br>hallofchaingame.com` : `Free daily puzzle<br><b>hallofchaingame.com</b>`,
   }), file);
-  const line = `${t.em} ${t.lg} Daily #${g.day}: name a player who ${g.lc}.`;
+  const line = `${t.em} ${t.lg} Daily #${g.day}, Veteran: name a player who ${g.lc}.`;
   const reel = REELS ? await makeReel(browser, {
     t: { ...t, card: 'rgba(127,127,127,.14)' }, logo, pill: `${t.lg} · DAILY #${g.day}`,
-    hook: ['Can you stump', 'Hall of Chain?'], kicker: 'Today’s opener', headline: head.replace(/ style="[^"]*"/, ''),
+    hook: ['Can you stump', 'Hall of Chain?'], kicker: 'Today’s Veteran opener', headline: head.replace(/ style="[^"]*"/, ''),
     chipsTitle: 'Then Hall of Chain fires back', chips: t.chips,
-    stat: g.par ? `Fastest Veteran win today:<br><b>${g.par} moves</b>` : 'Keep the chain alive.<br><b>20 seconds per answer</b>',
+    stat: g.par ? `Fastest Veteran win today:<br><b>${g.par} moves</b>` : 'Keep the chain alive.<br><b>25 seconds per answer</b>',
     endTop: t.tagline, endSub: `${t.lg} Daily #${g.day} is live · new puzzle daily`, endUrl: 'hallofchaingame.com',
   }, path.join(OUT, `${sp}.mp4`)) : null;
   games.push({ reel, cover: reel && reel.replace(/\.mp4$/, '-cover.jpg'),
@@ -188,6 +188,14 @@ for (let i = 0; i < 5; i++) for (const [j, kind] of ['daily', 'win', 'loss'].ent
   const id = ids[(i + j * 2) % 5], key = kind === 'daily' ? id : `${id}-${kind}`;
   if (byId[key]) order.push(key);
 }
-const out = { date: date.key, tz: TZ, games, plays, order };
+// ~5 a day, each a different game (rotating daily): the morning teaser, then the reels that get people
+// commenting (losses: "who would YOU have said?") and one full win.
+const day = Math.floor(Date.parse(date.key) / 864e5);
+const top5 = ['daily', 'loss', 'win', 'loss', 'loss'].map((kind, k) => {
+  const id = ids[(k + day) % 5];
+  return kind === 'daily' ? id : `${id}-${kind}`;
+}).filter(k => byId[k]);
+for (const k of order) if (top5.length < 5 && !top5.includes(k)) top5.push(k);
+const out = { date: date.key, tz: TZ, games, plays, order, top5 };
 fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(out, null, 2));
 console.log(JSON.stringify({ date: date.key, games: games.map(g => ({ id: g.id, line: g.line })) }, null, 2));
