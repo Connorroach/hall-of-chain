@@ -1,5 +1,5 @@
 // Records gameplay reels from past/practice prompts (never today's daily):
-//   kind 'win'  : plays a famous-player chain until Hall of Chain is stumped
+//   kind 'win'  : a run of famous answers (endless mode has no winner; the reel shows a long chain)
 //   kind 'loss' : plays a few answers, then misses a medium-hard question (e.g. a mid-size college) and runs out the clock
 // Works for the 4 sports (Unlimited games) and State Lines (practice puzzles that are never a daily).
 // The site is served from the repo checkout; an engine hook is injected so moves can be planned in-page.
@@ -69,13 +69,23 @@ const PLAN = () => {
       }
       return null;
     },
+    // endless mode (2026-12-19): a run of the most famous fitting answers
+    run(sp, seed, n) {
+      const g = this.setup(sp, 'endless', seed), D = H.DATA[sp], F = this.fame(sp), T = this.famous(sp), moves = [];
+      for (let i = 0; i < n; i++) {
+        const st = H.derive(g); if (st.ask === -1 || st.ask == null) return null;
+        const q = this.best(sp, g, st.ask, st.usedP); if (q == null || F[q] < T * 0.4) return null;
+        moves.push({ q, name: D.P[q][0], ask: D.label[st.ask] }); g.chain.push({ p: q, c: st.ask });
+      }
+      return { seed, lv: 'endless', start: g.start, moves };
+    },
     // find a mid-ranked question of a good type with several famous answers, reached after 1-4 famous answers
     loss(sp, lv, seed, types) {
       const g = this.setup(sp, lv, seed), D = H.DATA[sp], F = this.fame(sp), T = this.famous(sp), moves = [];
       const rankOf = c => { if (D._R) return D._R[c]; D._R = new Int32Array(D.C).fill(9999);
         const by = {}; for (let k = 0; k < D.C; k++) (by[D.type[k]] = by[D.type[k]] || []).push(k);
         for (const t in by) by[t].sort((a, b) => D.ncount[b] - D.ncount[a]).forEach((k, r) => D._R[k] = r); return D._R[c]; };
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < 10; i++) {
         const st = H.derive(g); if (st.ask === -1 || st.ask == null) return null; const c = st.ask;
         if ((i >= 1 || sp === 'basketball') && types.includes(D.type[c]) && rankOf(c) >= 5 && rankOf(c) <= 45) {
           const stars = D.members[c].filter(q => D.P[q][3] && !st.usedP.has(q) && F[q] >= T * (sp === 'basketball' ? 0.7 : 1)).sort((a, b) => F[b] - F[a]);
@@ -172,20 +182,17 @@ async function sportReel(browser, base, kind, sp, seedBase, dir) {
   const plan = await a.p.evaluate(async ([kind, sp, seedBase, types]) => {
     for (let k = 0; k < 400; k++) {
       const seed = (seedBase + k * 7919) >>> 0;
-      for (const lv of kind === 'win' ? ['rookie', 'veteran'] : ['veteran', 'allpro']) {
-        const r = kind === 'win' ? PLAN.win(sp, lv, seed, lv === 'rookie' ? 8 : 10) : PLAN.loss(sp, lv, seed, types);
-        if (r && (kind === 'loss' || r.moves.length >= 4)) return r;
-      }
+      const r = kind === 'win' ? PLAN.run(sp, seed, 10) : PLAN.loss(sp, 'endless', seed, types);
+      if (r) return r;
     }
     return null;
   }, [kind, sp, seedBase, LOSS_TYPES[sp]]);
   if (!plan) throw new Error(`no ${kind} plan for ${sp}`);
-  const M = { rookie: 'Rookie', veteran: 'Veteran', allpro: 'All-Pro', hof: 'Hall of Fame' }[plan.lv];
   console.log(`  ${sp} ${kind}: ${plan.lv} seed ${plan.seed}, ${plan.moves.map(m => m.name).join(' → ')}${plan.miss ? ` | miss: ${plan.miss.ask} (stars: ${plan.miss.stars.join(', ')}; wrong: ${plan.miss.wrong.map(w => w.name).join(', ')})` : ''}`);
   // set up the planned game and record it
   await a.p.evaluate(async ([sp, lv, seed]) => { const g = PLAN.setup(sp, lv, seed); await H.ensurePar(g); H.setG(g); H.play(); }, [sp, plan.lv, plan.seed]);
   await a.p.waitForFunction(() => document.querySelector('#q'), null, { timeout: 30000 });
-  await a.cap(`${LG[sp]} · ${M} mode`, kind === 'win' ? 'Can we stump Hall of Chain?' : 'How far can we get?');
+  await a.cap(`${LG[sp]} · Hall of Chain`, 'How far can we get?');
   await a.start(dir); a.mark('open'); await sleep(1800);
   const answer = async (q, name, o = {}) => {
     await a.p.evaluate(() => document.querySelector('#q')?.focus()); await a.type(o.typed || name, o.speed || 60); await sleep(o.pause || 400);
@@ -195,18 +202,16 @@ async function sportReel(browser, base, kind, sp, seedBase, dir) {
   };
   for (let i = 0; i < plan.moves.length; i++) {
     const m = plan.moves[i];
-    if (i === 1) await a.cap(`${LG[sp]} · ${M} mode`, 'Every answer has to fit what it asks');
-    if (kind === 'win' && i === plan.moves.length - 1) await a.cap('One more…', m.name + '?');
+    if (i === 1) await a.cap(`${LG[sp]} · Hall of Chain`, 'Every answer makes it harder');
     const fast = kind === 'win' && i >= 2 && i < plan.moves.length - 1;
     if (!(await answer(m.q, m.name, { speed: fast ? 35 : 60, pause: fast ? 220 : 400 }))) throw new Error('answer failed');
     await sleep(fast ? 700 : 1400);
   }
   let caption;
   if (kind === 'win') {
-    await a.p.waitForFunction(() => /You Beat|stumped/i.test(document.querySelector('#main')?.textContent || ''), null, { timeout: 12000 }).catch(() => {});
-    await a.cap('Hall of Chain is out of questions', `Stumped in ${plan.moves.length} moves`);
+    await a.cap(`${plan.moves.length} in a row`, 'And it only gets harder…');
     a.mark('win'); await sleep(3200); await a.p.mouse.wheel(0, 450); await sleep(2200);
-    caption = `${EM[sp]} ${LG[sp]} ${M} mode: stumped Hall of Chain in ${plan.moves.length} moves.\n\n${plan.moves.map(m => m.name).join(' → ')}\n\nCould you do it faster? Free daily puzzles at hallofchaingame.com (link in bio).`;
+    caption = `${EM[sp]} ${LG[sp]}: ${plan.moves.length} in a row, and every question gets harder.\n\n${plan.moves.map(m => m.name).join(' → ')}\n\nHow far can you go? Free daily puzzles at hallofchaingame.com (link in bio).`;
   } else {
     const ms = plan.miss;
     await a.cap('Uh oh…', 'Name a player who ' + ms.ask); a.mark('miss'); await sleep(2200);
@@ -215,8 +220,8 @@ async function sportReel(browser, base, kind, sp, seedBase, dir) {
     await a.type(ms.wrong[0].name.slice(0, 2), 150); await sleep(900); await a.p.keyboard.press('Backspace'); await a.p.keyboard.press('Backspace');
     a.mark('stall');
     await a.p.waitForFunction(() => !document.querySelector('#q'), null, { timeout: 30000 }).catch(() => {});
-    a.mark('timeout'); await a.cap('Time’s up. Hall of Chain wins.', 'Who would YOU have said? 👇'); await sleep(3400);
-    caption = `${EM[sp]} Name a player who ${ms.ask}.\n\nWe blanked and Hall of Chain won 😩 Who would you have said? Drop it below 👇\n\nFree daily puzzles at hallofchaingame.com (link in bio).`;
+    a.mark('timeout'); await a.cap(`Time’s up. Chain over at ${plan.moves.length}.`, 'Who would YOU have said? 👇'); await sleep(3400);
+    caption = `${EM[sp]} Name a player who ${ms.ask}.\n\nWe blanked and the chain ended 😩 Who would you have said? Drop it below 👇\n\nFree daily puzzles at hallofchaingame.com (link in bio).`;
   }
   const { frames, marks } = await a.stop();
   return { frames, marks, caption, fast: [['stall', 'timeout', 3]], meta: plan };
