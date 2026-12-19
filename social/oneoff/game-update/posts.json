@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-19-game-update",
+ "games": [
+  {
+   "id": "game-update",
+   "reel": "oneoff/game-update/reel.mp4",
+   "cover": "oneoff/game-update/cover.jpg",
+   "caption": "Big update: a whole new way to play Hall of Chain ♾️\n\nNo more difficulty levels and no more beating Hall of Chain. Now it's all about how far you can go.\n\nIt starts easy, and every answer makes the next question harder, until the clock gets you. Your score is your chain. Longest chain wins the day.\n\nIn all 9 games: football, basketball, baseball, hockey, golf, superheroes, movies, music and geography. Free at hallofchaingame.com (link in bio).\n\nHow far did you get? Drop your chain 👇\n\n#trivia #dailygame #sportstrivia #nba #nfl #moviequiz #musictrivia #geography #hallofchain",
+   "line": "Hall of Chain: a whole new way to play. How far can you go?",
+   "x": "Hall of Chain: a whole new way to play. How far can you go?"
+  }
+ ],
+ "order": [
+  "game-update"
+ ]
+}
