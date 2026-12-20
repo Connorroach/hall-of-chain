@@ -202,6 +202,9 @@ body[data-s=animals] .top{background:#0c2215}
 body[data-s=animals] .cat{letter-spacing:.02em}
 @media(min-width:641px){.sports.ptiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:640px){.sports.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.sports.ptiles>a:last-child:nth-child(odd){grid-column:1/-1}}
+/* home tiles (Connor 2026-12-20): no lone tile on its own row. 901px+: 5 across. 641-900: 5 across, smaller. Phones: one swipeable row per section */
+@media(max-width:900px){.sports,.sports.ptiles{grid-template-columns:repeat(5,minmax(0,1fr))}.sports>a,.sports.ptiles>a{grid-column:auto!important}.sports .tile svg.art{height:120px}.sports .tile h2{font-size:clamp(15px,2.4vw,22px)!important;padding:10px 10px 0;white-space:nowrap}.sports .tile[href="#basketball"] h2{font-size:clamp(11px,1.7vw,16px)!important}.sports .tile .st{margin:8px 10px 0;font-size:11px}}
+@media(max-width:640px){.sports,.sports.ptiles{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-left:-16px;margin-right:-16px;padding:0 16px 6px;scroll-padding:0 16px;scrollbar-width:none}.sports::-webkit-scrollbar{display:none}.sports>a{scroll-snap-align:start}.sports .tile h2{font-size:20px!important}.sports .tile[href="#basketball"] h2{font-size:15px!important}}
 /* ---------- game ---------- */
 .game{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
 @media(max-width:860px){.game{grid-template-columns:1fr}}
