@@ -1,0 +1,50 @@
+# subject | +/- | name | category | why
+geo | + | El Salvador | has a capital named after the country (like Mexico City) | San Salvador
+geo | - | Cambodia | uses a currency called the dollar | official currency is the riel
+geo | - | Israel | has Arabic as an official language | Arabic lost official status in 2018 (special status now)
+geo | - | Lebanon | has French as an official language | Arabic is the only official language
+geo | - | Namibia | has German as an official language | English is the only official language
+geo | - | Belize | has Spanish as an official language | English is the only official language
+geo | + | Moldova | has the Danube flowing through it | Moldova has a short Danube bank at Giurgiulești
+heroes | + | Captain Planet | has had their own animated TV series | Captain Planet and the Planeteers (1990)
+heroes | + | Spawn | has had their own animated TV series | Todd McFarlane's Spawn (HBO, 1997)
+heroes | + | Aquaman | has had their own animated TV series | Aquaman: King of Atlantis (2021)
+heroes | + | Krypto | has had their own animated TV series | Krypto the Superdog (2005)
+heroes | + | Swamp Thing | has had their own animated TV series | Swamp Thing (1991)
+heroes | + | Professor X | is a telepath (reads minds) | the best-known telepath
+heroes | - | Solomon Grundy | was co-created by Bill Finger | created by Alfred Bester and Paul Reinman
+heroes | - | X-23 | is an alien (not from Earth) | human mutant clone of Wolverine
+heroes | + | Harley Quinn | has been on the Suicide Squad | core Squad member (comics + films)
+heroes | + | Deadshot | has been on the Suicide Squad | core Squad member
+heroes | + | King Shark | has been on the Suicide Squad | Squad member (comics + 2021 film)
+heroes | + | Killer Croc | has been on the Suicide Squad | Squad member (comics + 2016 film)
+heroes | + | Peacemaker | has been on the Suicide Squad | Squad member (comics + 2021 film)
+heroes | - | Sentry | is a mutant | powers come from a serum, not a mutant
+heroes | - | Green Goblin | has no superpowers (just skills, gadgets or money) | the Goblin formula gives super strength
+heroes | - | Captain Cold | first appeared in the 2010s | debuted in Showcase #8 (1957)
+heroes | + | Captain Cold | first appeared in the 1950s | debuted in Showcase #8 (1957)
+heroes | - | Black Knight (Dane Whitman) | has been a member of the Masters of Evil | Dane Whitman is the hero Black Knight (Nathan Garrett was the villain)
+heroes | + | Firestar | has been a member of the New Warriors | founding New Warriors member
+heroes | - | Static | has had their own live-action TV series | no live-action Static series has aired
+heroes | + | Wonder Man | has had their own live-action TV series | Wonder Man (Disney+, 2026)
+heroes | - | Thunderbird | controls electricity or lightning | John Proudstar has strength and speed, no lightning
+heroes | + | Krypto | is an animal | Superman's dog
+golf | - | Johnny Revolta | won 20 or more PGA Tour events | 18 PGA Tour wins
+football | + | Emmitt Smith | ran for 15 touchdowns in a season | 18 (1992), 21 (1994), 25 (1995)
+football | + | John Riggins | ran for 15 touchdowns in a season | 24 (1983)
+football | + | Terrell Davis | ran for 15 touchdowns in a season | 15 (1997), 21 (1998)
+football | + | Terry Allen | ran for 15 touchdowns in a season | 21 (1996)
+football | + | Eric Dickerson | ran for 15 touchdowns in a season | 18 (1983)
+football | + | Earl Campbell | ran for 15 touchdowns in a season | 19 (1979)
+football | + | Jim Taylor | ran for 15 touchdowns in a season | 19 (1962)
+football | + | Chuck Muncie | ran for 15 touchdowns in a season | 19 (1981)
+football | + | Barry Sanders | ran for 15 touchdowns in a season | 16 (1991)
+football | + | Jim Brown | ran for 15 touchdowns in a season | 17 (1958, 1965)
+football | + | Joe Morris | ran for 15 touchdowns in a season | 21 (1985)
+football | + | George Rogers | ran for 15 touchdowns in a season | 18 (1986)
+football | + | O.J. Simpson | ran for 15 touchdowns in a season | 16 (1975)
+football | + | Joe Namath | threw 20 interceptions in a season | 28 (1967, 1975)
+football | + | George Blanda | threw 20 interceptions in a season | 42 (1962), the NFL/AFL record
+football | + | Ken Stabler | threw 20 interceptions in a season | 30 (1978)
+football | + | Terry Bradshaw | threw 20 interceptions in a season | 24 (1970)
+football | + | Dan Marino | threw 20 interceptions in a season | 23 (1988)
