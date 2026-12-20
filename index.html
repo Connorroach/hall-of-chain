@@ -81,6 +81,7 @@ main{min-height:calc(100vh - 60px)}
 .gatebox .gl{flex:none;width:26px;height:26px;color:#f2b705}.gatebox .gl svg{width:100%;height:100%}
 .gatebox b{display:block;font-size:16px;line-height:1.3}.gatebox span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
 .gatebox .gbtns{margin-top:10px;gap:8px}.gatebox .gbtns .btn{min-height:40px;padding:0 16px;font-size:14px}
+.gatebox.gbig{margin:18px 0 6px;padding:16px 18px;box-shadow:0 0 0 4px rgba(242,183,5,.15)}.gatebox.gbig b{font-size:18px}
 .gatebox.ok{border-color:var(--good);background:rgba(40,180,90,.12)}
 .hero.howto{padding:clamp(20px,4vw,40px) 16px 8px}
 .hero h1{font:800 clamp(44px,9vw,96px)/.95 'Saira Condensed',Impact,sans-serif;margin:0;text-transform:none}
@@ -660,16 +661,16 @@ new MutationObserver(ms=>{ for (const m of ms) for (const nd of m.addedNodes) if
 document.addEventListener('click', e=>{ const a=e.target.closest&&e.target.closest('.top a[href^="#"]'); if(a && a.getAttribute('href')===(location.hash||'#')){ e.preventDefault(); route(); } });
 
 // first-time players get one sport; sharing the game with a friend unlocks the rest
-const markShared = () => { if (!store.get('shared', false)) { store.set('shared', true); } const gb=$('gatebox'); if (gb){ gb.classList.add('ok'); gb.innerHTML='<b>Thanks for sharing! Every sport is unlocked.</b>'; } };
+const markShared = () => { if (!store.get('shared', false)) { store.set('shared', true); } const gb=$('gatebox'); if (gb){ gb.classList.add('ok'); gb.innerHTML='<b>Thanks for sharing! Every game is unlocked.</b>'; } };
 // first-time players: say up front that sending results to a friend unlocks the other sports
 const gateOpen = () => !isUnl() && !store.get('shared', false);
 const otherSports = sp => { const n = SPORTS.filter(k=>k!==sp).map(k=>SP[k].name); return n.slice(0,-1).join(', ')+' and '+n[n.length-1]; };
 const POPDESC = {rookie:'Starts with friendly questions, then plays to win with tougher ones. Hall of Chain only knows a few things about each answer, so you can stump it. You also see how many answers fit.', veteran:'Mixes in deeper cuts: teams, creators, co-stars, collaborators and more. Hard to stump, but doable.', allpro:'Goes straight to hard, rare questions. It knows a lot, but not everything, so a sharp chain can stump it.', hof:'The hardest, rarest questions first, and Hall of Chain knows everything we know. Stumping it takes real knowledge.'};
-const gateNote = (sp, after) => (SP[sp] && SP[sp].grp) ? '' : gateOpen() ? `<div class="gatebox" id="gatebox"><span class="gl">${LOCKSVG}</span><div><b>${after?'Send your results to a friend to unlock':'Send Hall of Chain to a friend to unlock'} ${otherSports(sp)}</b><span>New players start with one sport. ${after?'Tap Share, Text it or Copy below and every sport opens up for good.':'You can do it now, no need to finish a game first. Every sport opens up for good.'}</span>${after?'':`<div class="row gbtns"><button class="btn" id="gShare">Share</button><a class="btn ghost" id="gSms">Text a friend</a><button class="btn ghost" id="gCopy">Copy link</button></div>`}</div></div>` : '';
+const gateNote = (sp, after) => gateOpen() ? `<div class="gatebox${after?' gbig':''}" id="gatebox"><span class="gl">${LOCKSVG}</span><div><b>${after?'Send your score to a friend to unlock the rest of the games':'Send Hall of Chain to a friend to unlock the rest of the games'}</b><span>New players start with one game. ${after?'Share your score with a friend and every category (sports, superheroes, movies, music and geography) opens up for good.':'You can do it now, no need to finish a game first. Every category opens up for good.'}</span><div class="row gbtns"><button class="btn" id="gShare">${after?'Share my score':'Share'}</button><a class="btn ghost" id="gSms">Text a friend</a><button class="btn ghost" id="gCopy">Copy${after?'':' link'}</button></div></div></div>` : '';
 // the share buttons in the gate note on a sport's page (before playing): sharing the game unlocks every sport
 function bindGate(){
   const sh = $('gShare'); if (!sh) return;
-  const t = inviteText(), isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+  const t = ($('gatebox') && $('gatebox').classList.contains('gbig') && G && G.over) ? shareText() : inviteText(), isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
   if (!navigator.share) sh.hidden = true;
   sh.onclick = async()=>{ try{ await navigator.share({text:t}); markShared(); }catch(e){} };
   $('gSms').href = `sms:${isApple?'&':'?'}body=${encodeURIComponent(t)}`; $('gSms').onclick = ()=> setTimeout(markShared, 400);
@@ -681,19 +682,19 @@ function bindGate(){
     if (old || sp.size > 1) markShared(); else if (sp.size === 1 && !store.get('firstsport', null)) store.set('firstsport', [...sp][0]);
   } catch(e){}
 })();
-const gated = sp => !(SP[sp] && SP[sp].grp) && !isUnl() && !store.get('shared', false) && !!store.get('firstsport', null) && store.get('firstsport', null) !== sp;
+const gated = sp => !!SP[sp] && !isUnl() && !store.get('shared', false) && !!store.get('firstsport', null) && store.get('firstsport', null) !== sp;
 const inviteText = () => `Hall of Chain 🏈🏀⚾🏒 Daily sports chain game. Think you can beat it?\n${SHARE_URL.replace(/^https:\/\//,'')}`;
 function sharePage(sp){
   const isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent), t = inviteText();
   $('main').innerHTML = `<div class="wrap"><div class="board intro locked-pg">
     <div class="biglock">${LOCKSVG}</div>
-    <span class="pill">${SP[sp].lg} · Locked</span>
+    <span class="pill">${SP[sp].grp?SP[sp].name:SP[sp].lg} · Locked</span>
     <h2 style="margin-top:12px">Share Hall of Chain with a friend to unlock ${SP[sp].name.toLowerCase()}</h2>
-    <p>New players start with one sport. Send the game to a friend and every sport opens up for good.</p>
+    <p>New players start with one game. Send the game to a friend and every category opens up for good.</p>
     <div class="row"><button class="btn big" id="invNative">Share</button><a class="btn ghost" id="invSms" href="sms:${isApple?'&':'?'}body=${encodeURIComponent(t)}">Text a friend</a><a class="btn ghost" id="invWa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">WhatsApp</a><button class="btn ghost" id="invCopy">Copy link</button></div>
     <p class="small" id="invmsg"></p>
   </div></div>`;
-  const done = ()=>{ markShared(); $('invmsg').textContent = 'Thanks for sharing! Every sport is unlocked.'; setTimeout(()=>{ if (location.hash.slice(1)===sp) sportPage(sp); }, 1200); };
+  const done = ()=>{ markShared(); $('invmsg').textContent = 'Thanks for sharing! Every game is unlocked.'; setTimeout(()=>{ if (location.hash.slice(1)===sp) sportPage(sp); }, 1200); };
   const nat = $('invNative'); if (!navigator.share) nat.hidden = true;
   nat.onclick = async()=>{ try{ await navigator.share({text:t}); done(); }catch(e){ if (e && e.name!=='AbortError') $('invmsg').textContent='Your browser blocked the share sheet. Use Text a friend or Copy link.'; } };
   $('invSms').onclick = ()=> setTimeout(done, 400);
@@ -710,9 +711,9 @@ const SLPROMO = `<a class="slpromo" href="/states"><svg class="usmap" viewBox="0
 function welcome(){
   document.body.dataset.s = 'home';
   const played = k => (store.get(`daily:${k}:${LVS(k)[0]}:${todayKey()}`, null) || {}).over;
-  const stat = k => played(k) ? 'Played today' : `<em class="stl">Today’s puzzle is live</em><em class="sts">Live today</em>`;
-  const sp = SPORTS.filter(played).length;
-  const cats = [['sports','Sports','#0d2414','#ff6a13',"'Saira Condensed'", `<div class="wcol">${SPORTS.map(k=>`<div>${ART[k]}</div>`).join('')}</div>`, sp ? `Played ${sp} of ${SPORTS.length} today` : `${SPORTS.length} sports to play`]]
+  const stat = k => gated(k) ? `<em class="stl">Share to unlock</em><em class="sts">🔒 Share to unlock</em>`.replace('🔒 Share to unlock','Locked') : played(k) ? 'Played today' : `<em class="stl">Today’s puzzle is live</em><em class="sts">Live today</em>`;
+  const sp = SPORTS.filter(played).length, spLock = SPORTS.every(gated);
+  const cats = [['sports','Sports','#0d2414','#ff6a13',"'Saira Condensed'", `<div class="wcol">${SPORTS.map(k=>`<div>${ART[k]}</div>`).join('')}</div>`, spLock ? 'Share to unlock' : sp ? `Played ${sp} of ${SPORTS.length} today` : `${SPORTS.length} sports to play`]]
     .concat(POP.map(k => { const t = WTH[k] || ['#111','#ff6a13','Inter']; return [k, SP[k].name, t[0], t[1], t[2], ART[k], stat(k)]; }));
   $('main').innerHTML = `<div class="home welcome"><div class="wrap">
     <div class="whero"><svg class="wmark" aria-hidden="true"><use href="#hocmark"/></svg><div><p class="wkick">Welcome to</p><h1 class="wm"><span>Hall</span><i>of</i><span class="gold">Chain</span></h1></div></div>
@@ -754,7 +755,7 @@ async function sportPage(sp){
   catch(e){ $('main').innerHTML = `<div class="wrap"><div class="board"><p>Couldn’t load the list. Refresh to try again.</p></div></div>`; return; }
   if (document.body.dataset.s !== sp) return;
   if (gated(sp)) return sharePage(sp);
-  if (!SP[sp].grp && !store.get('firstsport', null)) store.set('firstsport', sp);
+  if (!store.get('firstsport', null)) store.set('firstsport', sp);  // first category of any kind is free; sharing unlocks the rest
   if (allDone(sp) && !isUnl()) return lockedPage(sp);
   intro(sp, store.get('lastlv','veteran'));
 }
@@ -1176,11 +1177,12 @@ function results(){
   const sub = LV.endless ? `${G.chain.length >= 20 ? 'That’s serious knowledge.' : G.chain.length >= 10 ? 'Nice run.' : 'Every answer makes the next question harder.'} Come back tomorrow and go further.` : `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (500 minus 20 for each of your ${G.chain.length-G.par} move${G.chain.length-G.par===1?'':'s'} over the fastest win of ${movesTxt(G.par)}).`) : '.') : '. Stump Hall of Chain next time for up to 500 bonus points.');
   $('main').innerHTML = `<div class="wrap"><div class="board result">
     <div class="head"><div class="big">${(LV.endless?chainPts(G.chain.length):(G.pts||0)).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div>${LV.endless?'':`<span class="pill">${LV.name}</span>`}<h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
+    ${G.mode==='daily'||G.mode==='free'?gateNote(sp, true):''}
     <div id="hist"></div>
     ${missedHTML(D)}
     ${LV.endless&&G.chain.length?`<h3>All your answers</h3><ol class="chain allans">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="why">${esc(ASK())} ${esc(D.label[s.c])}</div><div class="who">${esc(D.P[s.p][0])}</div></div><span class="pts">+${(i+1)*10}</span></li>`).join('')}</ol>`:''}
     ${G.mode==='daily'?nextHTML(sp, G.lv):''}
-    ${gateNote(sp, true)}${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">${sq(sp).grp?'Other subjects':'Other sports'}</a></div>
+    ${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">${sq(sp).grp?'Other subjects':'Other sports'}</a></div>
     ${G.mode==='daily'?`<div class="stats"><div><b>${st.played}</b><span>Played</span></div>${LV.endless?'':`<div><b>${st.wins}</b><span>Wins</span></div>`}<div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.best==null?'—':st.best.toLocaleString()}</b><span>${LV.endless?'Best chain':'Best score'}</span></div></div>`:''}
     ${LV.endless?'':`<h3>Fastest win</h3><div class="route" id="route"><p class="small">Working it out…</p></div>
     <h3>Best answers at each step</h3><ul class="best">${S.steps.map((s,i)=>{
@@ -1189,7 +1191,7 @@ function results(){
     ${G.mode==='daily'?lockHTML():''}
     ${fbLink()?`<p style="text-align:center;margin-top:18px">${fbLink()}</p>`:''}
   </div></div>`;
-  bindShare(); bindNext();
+  bindShare(); bindNext(); bindGate();
   if ($('again')) $('again').onclick = ()=>{ isUnl() ? startFree(sp, G.lv) : null; };
   if ($('free')) $('free').onclick = ()=>{ if(isUnl()){ startFree(sp, G.lv); } else { const l=$('lock'); l&&l.scrollIntoView({behavior:'smooth',block:'center'}); } };
   bindLock();
