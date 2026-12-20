@@ -1,0 +1,29 @@
+# Answer checks
+
+Tools for checking that every accepted answer is right, and a daily check run before each new daily puzzle.
+
+**Rule from Connor (2026-12-20):** a relocated or renamed franchise counts as the same team. SuperSonics players count for
+"played for the Thunder", Nordiques for the Avalanche, Expos for the Nationals, and so on. The old-name categories stay too.
+
+| Script | What it does |
+| --- | --- |
+| `in_play.js <repo> <date> <out.json>` | Runs the real game (index.html, headless Chromium) for a date and lists what the daily can ask: the opener, the next question after the 40 best-known answers, and 12 sample 30-answer chains. `LEVELS=1` adds the old difficulty levels. |
+| `daily.py <repo> [date] [report.md]` | The daily check. Runs `in_play.js` for tomorrow (New York time), auto-checks the sports team/college questions in play, writes a report listing every question in play with its answers (full list up to 40). |
+| `check_nhl_teams.py` | Hockey teams vs NHL.com (api-web.nhle.com season rosters + each player's page). |
+| `check_nba_teams.py`, `check_nba_colleges.py` | Basketball teams/colleges vs Basketball Reference (one request per 3.5 s). College pages only list a player's last school, so "not on list" there is usually a transfer, not an error. |
+| `check_mlb_teams.py` | Baseball teams vs MLB.com (statsapi). Noisy for pre-1901 and Negro-league nicknames and same-name players; read before applying. |
+| `fix_teams.py <repo> <sport> <report.json>` | Applies a team report (drops wrong answers and the "both"/"position for"/"N or more teams" answers built on them, adds missing ones). |
+| `lineage.py <repo>` | Adds the current team to everyone who played for an earlier name of the franchise (Connor's rule). |
+| `merge_dupes.py <repo> <sport>` | Merges a player listed twice under the same name (same position + college, touching years). |
+| `apply_fixes.py <repo> fixes/<date>.txt` | Applies hand-checked fixes, one per line: `subject | +/- | name | category | why`. |
+
+After any data edit, update the `size:` values in index.html's `SP` table (they must match the JSON byte sizes),
+and never change `op` or `c0` in a data file (they freeze the daily openers). Sources cache in `$CACHE` (default /tmp/hoc-verify).
+pro-football-reference blocks the cloud, so football has no auto check: review it by eye.
+
+## 2026-12-20 full pass
+- Hockey: 16 goalies listed for teams they never played a game for (NHL.com), 1 missing; Thrashers/Arenas/St. Pats/Cougars/Falcons players added to the franchise they became.
+- Basketball: 115 players from the 1947-54 Baltimore Bullets (a different, folded franchise) removed from "played for the Wizards"; 9 current-season trades added; Chicago Packers/Zephyrs added to the Wizards. Colleges matched Basketball Reference.
+- Baseball: 578 Negro-league players filed under an MLB nickname ("Black Yankees" as Yankees, "Elite Giants" as Giants, ...) and 1943-44 Phillies ("Blue Jays") filed as Toronto Blue Jays fixed; 2,162 earlier-name players added to the current franchise (e.g. Senators 1901-60 to Twins, Beaneaters/Bees to Braves).
+- Football: 220 players listed twice merged (e.g. Alex Smith 2005-2015 + 2016); pre-1999 15-rushing-TD and 20-INT seasons added for well-known players.
+- Geography, Superheroes, Movies, Golf: hand fixes in `fixes/2026-12-20.txt` and `fixes/2026-12-20-movies.py`.
