@@ -43,7 +43,7 @@ body[data-s=hockey] .acct-b{color:#fff}
 .me .tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin-top:16px}
 .me .tot b{display:block;font:400 28px/1.1 var(--hfont);color:var(--acc)}
 .me .tot span{font-size:12px;color:var(--mute)}
-.me .sptabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.me .sptabs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:18px 0 6px}
 .me .sptabs button{--tb:#222;--tp:#111;--ta:#ff6a13;--ti:#fff;--tf:Inter,sans-serif;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:78px;padding:10px 4px 8px;border-radius:16px;border:2px solid color-mix(in srgb,var(--ta) 45%,transparent);background:linear-gradient(160deg,var(--tb),var(--tp));color:var(--ti);cursor:pointer;opacity:.78;transition:transform .15s,opacity .15s,box-shadow .15s}
 .me .sptabs button i{font-style:normal;font-size:26px;line-height:1}
 .me .sptabs button span{font:400 var(--ts,14px)/1.05 var(--tf);letter-spacing:.01em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -59,6 +59,7 @@ body[data-s=hockey] .acct-b{color:#fff}
 .me .sptabs [data-sp=movies]{--tb:#5a0b0f;--tp:#140606;--ta:#e50914;--ti:#f5c518;--tf:Limelight,Georgia,serif}
 .me .sptabs [data-sp=music]{--tb:#2a1846;--tp:#0b0b1a;--ta:#1ed760;--tf:Righteous,Impact,sans-serif}
 .me .sptabs [data-sp=geo]{--tb:#0d3359;--tp:#08203a;--ta:#ffb703;--tf:'Lilita One',Impact,sans-serif}
+.me .sptabs [data-sp=animals]{--tb:#1f5a33;--tp:#0f2a1a;--ta:#f4a261;--tf:'Luckiest Guy',Impact,sans-serif;--ts:12px}
 .me .tot > div{background:color-mix(in srgb,var(--cardink,#fff) 6%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px 6px}
 .me .rank{margin-top:14px;padding:14px 16px;border:2px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:16px;display:flex;gap:14px;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 16%,transparent),transparent)}
 .me .rank b{flex:none;font:400 40px/1 var(--hfont);color:var(--acc)}
