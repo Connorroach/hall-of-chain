@@ -116,7 +116,7 @@ main{min-height:calc(100vh - 60px)}
 .wcat .st em{font-style:normal}.wcat .sts{display:none}
 .welcome .wact{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px}.welcome .wact .btn{min-width:200px}
 .welcome .wh{text-align:center;margin:34px 0 0;font:400 28px/1.1 'Bebas Neue',Impact,sans-serif;letter-spacing:.06em;color:#fff}
-.welcome .socials{text-align:center;margin-top:24px}
+.welcome .socials{text-align:center;margin-top:16px}
 @media(max-width:760px){.wcats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.wcat.wsp{grid-column:span 2}.wcat:not(.wsp){flex-direction:row;align-items:center}.wcat:not(.wsp) .wart{flex:none;width:62px;height:62px;margin:7px 0 7px 7px;border-radius:12px}.wcat.wsp .wart{height:84px}.wcat .wtx{padding:8px 10px;min-width:0}.wcat h2{font-size:19px}.wcat.wsp h2{font-size:22px}.wcat .st{font-size:11px;margin-top:5px;padding:2px 8px}.wcat .stl{display:none}.wcat .sts{display:inline}.wcat.wsp .wtx{display:flex;align-items:center;gap:10px;padding:9px 12px}.wcat.wsp .st{margin-top:0}
  .welcome .whero{padding-top:6px;gap:10px}.welcome .wmark{width:42px;height:42px}.welcome .whero .wm{font-size:34px}.welcome .wkick{font-size:10px;margin-bottom:2px}.welcome .wsub{font-size:13.5px;margin-top:6px}.welcome .wact{margin-top:12px}.welcome .wact .btn{min-height:44px}}
 .tile.locked svg.art{filter:grayscale(.85) brightness(.55)}
@@ -719,9 +719,9 @@ function welcome(){
     <p class="wsub">Name one, then keep naming someone who fits. Every answer gets harder. How far can you go?</p>
     <div class="wcats">${cats.map(([k,n,pn,ac,fn,art,st])=>`<a class="wcat${k==='sports'?' wsp':''}" href="#${k}" style="--wp:${pn};--wa:${ac}"><div class="wart">${art}</div><div class="wtx"><h2 style="font-family:${fn},sans-serif">${n}</h2><span class="st">${st}</span></div></a>`).join('')}</div>
     <div class="wact"><button class="btn" id="wsign" hidden>Sign In</button><span class="small" id="wsignt" hidden>Save your streaks and see your rank</span></div>
+    ${socialsHTML()}
     <h2 class="wh">More Games</h2>
     <div style="margin-top:12px">${SLPROMO}</div>
-    ${socialsHTML()}
   </div><footer>${fbLink()?`<div>${fbLink()}</div>`:''}<div style="margin-top:8px"><a href="#credits">Credits</a></div></footer></div>`;
   // sign-in button: opens the account sign-in when signed out, the profile when signed in (site only)
   const sb = $('wsign'), sync = () => { if (!$('wsign')) return; const a = document.getElementById('acct'); if (!window.bkAccount || !a || !a.children.length) return; const out = !!document.getElementById('acctin'); sb.hidden = false; sb.textContent = out ? 'Sign In' : 'My Profile'; $('wsignt').hidden = !out; };
@@ -733,7 +733,6 @@ function home(){
   const res = SPORTS.map(sp=>{const L=LVS(sp),done=L.filter(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over);if (L.length===1){ const r=store.get(`daily:${sp}:${L[0]}:${todayKey()}`,null)||{}; return r.over?`Played today · chain of ${r.pts||0}`:'Today’s puzzle is live'; }return done.length===L.length?(isUnl()?'All 4 played today':'All 4 played today · come back at midnight'):done.length?`Played today: ${done.map(l=>LVN(sp,l)).join(', ')}`:'Today’s puzzle is live'});
   $('main').innerHTML = `<div class="home"><div class="wrap">
     <div class="hero"><svg class="mark" aria-hidden="true"><use href="#hocmark"/></svg><h1 class="wm" style="justify-content:center"><span>Hall</span><i>of</i><span class="gold">Chain</span></h1>
-    ${socialsHTML()}
     </div>
 
     ${SLPROMO}
