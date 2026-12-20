@@ -950,7 +950,7 @@ function play(){
     <aside class="side"><div class="sart">${ART[G.sp]}</div><h3>Your chain</h3>${chainHTML()}</aside>
   </div></div>`;
   const q=$('q'), sug=$('sug'); let hits=[], hl=0;
-  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals?` <small>(${esc(D.P[i][5])})</small>`:''}<small>${D===DATA.animals?esc(D.P[i][1]):esc(D.P[i][2])+' · '+esc(D.P[i][1])}</small></button>`).join(''); sug.classList.toggle('on', hits.length>0);
+  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${esc(D.P[i][2])} · ${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0);
     sug.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault(); answer(+b.dataset.i)}); };
   q.oninput=()=>{
     const t=norm(q.value); hl=0;
@@ -1561,7 +1561,7 @@ function mpRender(){
 function mpMsg(t){ const m=$('msg'); if(m){ m.className='msg bad'; m.textContent=t; } const q=$('q'); if(q){ q.value=''; q.focus(); } }
 function searchBox(q, sug, D, pick){
   let hits=[], hl=0;
-  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals?` <small>(${esc(D.P[i][5])})</small>`:''}<small>${D===DATA.animals?esc(D.P[i][1]):esc(D.P[i][2])+' · '+esc(D.P[i][1])}</small></button>`).join(''); sug.classList.toggle('on', hits.length>0);
+  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${esc(D.P[i][2])} · ${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0);
     sug.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault(); pick(+b.dataset.i)}); };
   q.oninput=()=>{ const t=norm(q.value); hl=0; if(t.length<2){hits=[];return draw()}
     hits=findPlayers(D, t); draw(); };
