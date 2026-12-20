@@ -666,7 +666,7 @@ const markShared = () => { if (!store.get('shared', false)) { store.set('shared'
 const gateOpen = () => !isUnl() && !store.get('shared', false);
 const otherSports = sp => { const n = SPORTS.filter(k=>k!==sp).map(k=>SP[k].name); return n.slice(0,-1).join(', ')+' and '+n[n.length-1]; };
 const POPDESC = {rookie:'Starts with friendly questions, then plays to win with tougher ones. Hall of Chain only knows a few things about each answer, so you can stump it. You also see how many answers fit.', veteran:'Mixes in deeper cuts: teams, creators, co-stars, collaborators and more. Hard to stump, but doable.', allpro:'Goes straight to hard, rare questions. It knows a lot, but not everything, so a sharp chain can stump it.', hof:'The hardest, rarest questions first, and Hall of Chain knows everything we know. Stumping it takes real knowledge.'};
-const gateNote = (sp, after) => gateOpen() ? `<div class="gatebox${after?' gbig':''}" id="gatebox"><span class="gl">${LOCKSVG}</span><div><b>${after?'Send your score to a friend to unlock the rest of the games':'Send Hall of Chain to a friend to unlock the rest of the games'}</b><span>New players start with one game. ${after?'Share your score with a friend and every category (sports, superheroes, movies, music and geography) opens up for good.':'You can do it now, no need to finish a game first. Every category opens up for good.'}</span><div class="row gbtns"><button class="btn" id="gShare">${after?'Share my score':'Share'}</button><a class="btn ghost" id="gSms">Text a friend</a><button class="btn ghost" id="gCopy">Copy${after?'':' link'}</button></div></div></div>` : '';
+const gateNote = (sp, after) => (SP[sp] && SP[sp].grp) ? '' : gateOpen() ? `<div class="gatebox${after?' gbig':''}" id="gatebox"><span class="gl">${LOCKSVG}</span><div><b>${after?'Send your score to a friend to unlock every sport':'Send Hall of Chain to a friend to unlock every sport'}</b><span>New players start with one sport. ${after?'Share your score with a friend and football, basketball, baseball, hockey and golf all open up for good.':'You can do it now, no need to finish a game first. Every sport opens up for good.'}</span><div class="row gbtns"><button class="btn" id="gShare">${after?'Share my score':'Share'}</button><a class="btn ghost" id="gSms">Text a friend</a><button class="btn ghost" id="gCopy">Copy${after?'':' link'}</button></div></div></div>` : '';
 // the share buttons in the gate note on a sport's page (before playing): sharing the game unlocks every sport
 function bindGate(){
   const sh = $('gShare'); if (!sh) return;
@@ -682,7 +682,7 @@ function bindGate(){
     if (old || sp.size > 1) markShared(); else if (sp.size === 1 && !store.get('firstsport', null)) store.set('firstsport', [...sp][0]);
   } catch(e){}
 })();
-const gated = sp => !!SP[sp] && !isUnl() && !store.get('shared', false) && !!store.get('firstsport', null) && store.get('firstsport', null) !== sp;
+const gated = sp => !!SP[sp] && !SP[sp].grp && !isUnl() && !store.get('shared', false) && !!store.get('firstsport', null) && store.get('firstsport', null) !== sp;
 const inviteText = () => `Hall of Chain 🏈🏀⚾🏒 Daily sports chain game. Think you can beat it?\n${SHARE_URL.replace(/^https:\/\//,'')}`;
 function sharePage(sp){
   const isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent), t = inviteText();
@@ -690,7 +690,7 @@ function sharePage(sp){
     <div class="biglock">${LOCKSVG}</div>
     <span class="pill">${SP[sp].grp?SP[sp].name:SP[sp].lg} · Locked</span>
     <h2 style="margin-top:12px">Share Hall of Chain with a friend to unlock ${SP[sp].name.toLowerCase()}</h2>
-    <p>New players start with one game. Send the game to a friend and every category opens up for good.</p>
+    <p>New players start with one sport. Send the game to a friend and every sport opens up for good.</p>
     <div class="row"><button class="btn big" id="invNative">Share</button><a class="btn ghost" id="invSms" href="sms:${isApple?'&':'?'}body=${encodeURIComponent(t)}">Text a friend</a><a class="btn ghost" id="invWa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">WhatsApp</a><button class="btn ghost" id="invCopy">Copy link</button></div>
     <p class="small" id="invmsg"></p>
   </div></div>`;
@@ -755,7 +755,7 @@ async function sportPage(sp){
   catch(e){ $('main').innerHTML = `<div class="wrap"><div class="board"><p>Couldn’t load the list. Refresh to try again.</p></div></div>`; return; }
   if (document.body.dataset.s !== sp) return;
   if (gated(sp)) return sharePage(sp);
-  if (!store.get('firstsport', null)) store.set('firstsport', sp);  // first category of any kind is free; sharing unlocks the rest
+  if (!SP[sp].grp && !store.get('firstsport', null)) store.set('firstsport', sp);  // sports only: Superheroes/Movies/Music/Geography stay open (Connor 2026-12-20)
   if (allDone(sp) && !isUnl()) return lockedPage(sp);
   intro(sp, store.get('lastlv','veteran'));
 }
