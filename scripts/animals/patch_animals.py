@@ -17,7 +17,7 @@ ART = ('<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid sli
   '<ellipse cx="202" cy="118" rx="17" ry="23" transform="rotate(20 202 118)"/></g>'
   '<rect width="300" height="320" fill="url(#agr)"/><defs><linearGradient id="agr" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/>'
   '<stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient></defs></svg>')
-TIERS = 'zcls:1,zdiet:1,zfly:1,zhome:1,zcont:1,zhab:2,zgrp:2,zlook:2,zteam:2,zus:2,zname:3,zbeh:3,zsub:3,zmov:3,zzod:3,zins:3,zcomb:3,zboth:4,zstb:4,zthr:4,zbaby:4,zisl:4'
+TIERS = 'zcls:1,zdiet:1,zfly:1,zhome:1,zcont:1,zhab:2,zgrp:2,zlook:2,zteam:2,zus:2,zname:3,zbeh:3,zsub:3,zmov:3,zzod:3,zins:3,zcomb:3,zboth:4,zstb:4,zthr:4,zbaby:4,zisl:4,znat:3'
 patch('index.html', [
   ("&family=Lilita+One&", "&family=Lilita+One&family=Luckiest+Guy&"),
   ('<a href="#geo"><i>\U0001F30D </i>Geography</a></div>', '<a href="#geo"><i>\U0001F30D </i><u>Geography</u><s>Geo</s></a><a href="#animals"><i>\U0001F43E </i>Animals</a></div>'),
