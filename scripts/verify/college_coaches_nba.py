@@ -32,6 +32,15 @@ for p in P:
         if a <= y0 - back and y0 <= b:
             ci = cat(coach)
             if ci not in p[4]: p[4].append(ci); p[4].sort(); adds[coach] += 1; log.append(f'{p[0]} ({p[1]}) | {cols[0]} | {coach}')
+names = collections.defaultdict(list)
+for p in P:
+    if p[3] == 1 and not str(p[1]).startswith('College'): names[p[0]].append(p)
+for l in open(os.path.join(os.path.dirname(__file__), 'coaches/college_basketball_hand.txt'), encoding='utf-8'):
+    if l.startswith('#') or not l.strip(): continue
+    nm, coach = [x.strip() for x in l.split('|')]
+    assert len(names[nm]) == 1, (nm, len(names[nm]))   # one well-known player with that name
+    p = names[nm][0]; ci = cat(coach)
+    if ci not in p[4]: p[4].append(ci); p[4].sort(); adds[coach] += 1; log.append(f'{p[0]} ({p[1]}) | hand | {coach}')
 print(sum(adds.values()), 'answers added for', len(adds), 'coaches'); print(adds.most_common(12))
 open('/tmp/college_coaches_nba.log', 'w').write('\n'.join(log))
 if not dry: open(f'{repo}/data/basketball.json', 'w').write(json.dumps(d, separators=(',', ':'), ensure_ascii=False))

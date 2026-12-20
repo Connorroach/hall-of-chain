@@ -1,0 +1,256 @@
+# subject | +/- | name | category | why  (promo-day famous-answer pass)
+animals | + | Hippopotamus | lives on the African savanna | famous savanna animal
+animals | + | Hippopotamus | is a mammal that lives on the African savanna | famous savanna animal
+animals | + | Hippopotamus | is a hoofed mammal that lives on the African savanna | famous savanna animal
+animals | + | Meerkat | lives on the African savanna | famous savanna animal
+animals | + | Meerkat | is a mammal that lives on the African savanna | famous savanna animal
+animals | + | Vulture | lives on the African savanna | famous savanna animal
+animals | + | Mongoose | lives on the African savanna | famous savanna animal
+animals | + | Mongoose | is a mammal that lives on the African savanna | famous savanna animal
+animals | + | Kudu | lives on the African savanna | famous savanna animal
+animals | + | Kudu | is a mammal that lives on the African savanna | famous savanna animal
+animals | + | Kudu | is a hoofed mammal that lives on the African savanna | famous savanna animal
+animals | + | Springbok | lives on the African savanna | famous savanna animal
+animals | + | Springbok | is a mammal that lives on the African savanna | famous savanna animal
+animals | + | Springbok | is a hoofed mammal that lives on the African savanna | famous savanna animal
+animals | + | Honey badger | lives on the African savanna | famous savanna animal
+animals | + | Honey badger | is a mammal that lives on the African savanna | famous savanna animal
+animals | + | Dung beetle | lives on the African savanna | famous savanna animal
+animals | + | Caracal | lives on the African savanna | famous savanna animal
+animals | + | Caracal | is a mammal that lives on the African savanna | famous savanna animal
+animals | + | Caracal | is a member of the cat family that lives on the African savanna | famous savanna animal
+animals | + | Goose | is Po or one of his friends or teachers in Kung Fu Panda | Mr. Ping, Po's dad, is a goose
+animals | + | Polar bear | is native to the United States | Alaska / US coasts
+animals | + | Walrus | is native to the United States | Alaska / US coasts
+animals | + | Harbor seal | is native to the United States | Alaska / US coasts
+animals | + | Sea lion | is native to the United States | Alaska / US coasts
+animals | + | Orca | is native to the United States | Alaska / US coasts
+animals | + | Humpback whale | is native to the United States | Alaska / US coasts
+animals | + | Leopard gecko | has spots | spotted
+animals | + | Gorilla | lives in mountains | mountain gorilla / lynx
+animals | + | Lynx | lives in mountains | mountain gorilla / lynx
+animals | + | Chameleon | lives in rainforests | rainforest species
+animals | + | Hornbill | lives in rainforests | rainforest species
+animals | + | African elephant | is a national animal or national symbol of a country | Ivory Coast
+animals | + | Harpy eagle | is a national animal or national symbol of a country | Panama
+animals | + | Leopard | is a national animal or national symbol of a country | DR Congo
+animals | + | Okapi | is a national animal or national symbol of a country | DR Congo
+animals | + | Cow | is a national animal or national symbol of a country | Nepal
+animals | + | Gray wolf | is a national animal or national symbol of a country | Italy
+animals | + | Water buffalo | is a national animal or national symbol of a country | Philippines (carabao)
+geo | + | Brazil | borders France | French Guiana border
+geo | + | Suriname | borders France | French Guiana border
+geo | + | Palestine | has a Mediterranean Sea coast | Gaza coast
+heroes | + | Angel | is a mutant | Marvel mutant
+heroes | + | Ariel | is a mutant | Marvel mutant
+heroes | + | Armor | is a mutant | Marvel mutant
+heroes | + | Banshee | is a mutant | Marvel mutant
+heroes | + | Cannonball | is a mutant | Marvel mutant
+heroes | + | Changeling | is a mutant | Marvel mutant
+heroes | + | Domino | is a mutant | Marvel mutant
+heroes | + | Emma Frost | is a mutant | Marvel mutant
+heroes | + | Forge | is a mutant | Marvel mutant
+heroes | + | Hope Summers | is a mutant | Marvel mutant
+heroes | + | Marvel Girl | is a mutant | Marvel mutant
+heroes | + | Namor | is a mutant | Marvel mutant
+heroes | + | Nightcrawler | is a mutant | Marvel mutant
+heroes | + | Northstar | is a mutant | Marvel mutant
+heroes | + | Rogue | is a mutant | Marvel mutant
+heroes | + | Sage | is a mutant | Marvel mutant
+heroes | + | Thunderbird | is a mutant | Marvel mutant
+heroes | + | X-Man | is a mutant | Marvel mutant
+heroes | + | Pyro | is a mutant | Marvel mutant
+heroes | + | Blob | is a mutant | Marvel mutant
+heroes | + | Captain Marvel (Billy Batson) | has been a member of the Justice League | Justice League International (1987), JL 2011
+heroes | + | Steel | has been a member of the Justice League | JLA 1990s
+heroes | + | Venom | has appeared in the Marvel Cinematic Universe | Spider-Man: No Way Home end-credits
+heroes | + | Klaw | is a villain of the Avengers | Masters of Evil member
+heroes | + | Doctor Doom | is a villain of the Avengers | Secret Wars, Avengers: Doomsday
+heroes | + | Enchantress | has been a member of the Masters of Evil | original 1964 Masters of Evil
+heroes | + | Klaw | has been a member of the Masters of Evil | Avengers #54-55
+heroes | + | Blackout | has been a member of the Masters of Evil | Zemo's Masters of Evil (1986)
+football | - | Clint Longley | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Al Hunter | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Johnnie Dirden | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Matthew Teague | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Dave Wilson | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Charles Crawford | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Brian Bosworth | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Steve Walsh | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Rob Moore | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Dave Brown | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Tito Wooten | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Darren Benson | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Mike Wahle | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Milford Brown | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Tony Hollings | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Manuel Wright | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Ahmad Brooks | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Jared Gaither | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Paul Oliver | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Bernie Kosar | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | - | Steve Young | was a No. 1 overall pick | supplemental draft pick, not the No. 1 pick of the regular draft
+football | + | Jay Berwanger | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Sam Francis | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Corbett Davis | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Ki Aldrich | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | George Cafego | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Tom Harmon | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Bill Dudley | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Frankie Sinkwich | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Angelo Bertelli | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Charlie Trippi | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Frank Dancewicz | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Bob Fenimore | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Harry Gilmer | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Chuck Bednarik | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Leon Hart | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Kyle Rote | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Billy Wade | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Harry Babcock | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Bobby Garrett | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | George Shaw | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Gary Glick | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Paul Hornung | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | King Hill | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Randy Duncan | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Billy Cannon | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Tommy Mason | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Terry Baker | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Dave Parks | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Tucker Frederickson | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Tommy Nobis | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Bubba Smith | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Ron Yary | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | O.J. Simpson | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Terry Bradshaw | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Jim Plunkett | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Walt Patulski | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | John Matuszak | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Bo Jackson | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Cam Ward | was a No. 1 overall pick | NFL draft No. 1 overall pick
+football | + | Justin Tucker | was a first-team All-Pro | AP first-team All-Pro
+football | + | Johnny Hekker | was a first-team All-Pro | AP first-team All-Pro
+football | + | Joshua Cribbs | was a first-team All-Pro | AP first-team All-Pro
+football | + | Chris Lindstrom | was a first-team All-Pro | AP first-team All-Pro
+football | + | Ricky Williams (1999–2011) | won the Heisman Trophy | 1998 Heisman
+football | + | Ricky Williams (1999–2011) | was a Heisman finalist | 1998 Heisman
+football | + | Paul Hornung | won the Heisman Trophy | 1956 Heisman
+football | + | Paul Hornung | was a Heisman finalist | 1956 Heisman
+football | + | Doak Walker | won the Heisman Trophy | 1948 Heisman
+football | + | Doak Walker | was a Heisman finalist | 1948 Heisman
+football | + | Aaron Lynch | went to Notre Dame | Notre Dame 2011 before USF
+football | - | Lamar Jackson (2020–2024) | won the Heisman Trophy | the DB from Nebraska; the Heisman belongs to the QB
+football | + | Reggie White | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Lawrence Taylor | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Deacon Jones | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Derrick Thomas | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Richard Dent | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Mark Gastineau | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Chris Doleman | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Jack Youngblood | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Charles Haley | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Neil Smith | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Leslie O'Neal | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Clyde Simmons | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Jim Jeffcoat | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Pat Swilling | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Rickey Jackson | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Andre Tippett | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Howie Long | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Dexter Manley | had a 10-sack season | pre-1999 10+ sack season (Deacon Jones/Youngblood unofficial pre-1982 counts)
+football | + | Night Train Lane | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Paul Krause | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Mel Blount | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Lester Hayes | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Everson Walls | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Ronnie Lott | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Deion Sanders | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Aeneas Williams | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Emmitt Thomas | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Willie Brown | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Lem Barney | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Emlen Tunnell | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Jack Christiansen | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Mike Haynes | had 6+ interceptions in a season | pre-1999 6+ INT season
+football | + | Jim Brown | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Gale Sayers | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Leroy Kelly | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Joe Perry | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Steve Van Buren | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Jim Nance | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Cookie Gilchrist | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Paul Lowe | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | John Henry Johnson | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Dick Bass | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Rick Casares | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Tony Canadeo | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Clem Daniels | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Jim Taylor | ran for 1,000 yards in a season | pre-1970 1,000-yard rushing season
+football | + | Jim Brown | ran for 15 touchdowns in a season | 17 rushing TDs in 1958 and 1965
+football | + | Joe Namath | threw for 4,000 yards in a season | 4,007 yards in 1967
+football | + | Johnny Unitas | threw 30 touchdown passes in a season | pre-1970 30-TD season
+football | + | Y.A. Tittle | threw 30 touchdown passes in a season | pre-1970 30-TD season
+football | + | George Blanda | threw 30 touchdown passes in a season | pre-1970 30-TD season
+football | + | Sonny Jurgensen | threw 30 touchdown passes in a season | pre-1970 30-TD season
+football | + | Daryle Lamonica | threw 30 touchdown passes in a season | pre-1970 30-TD season
+football | + | Babe Parilli | threw 30 touchdown passes in a season | pre-1970 30-TD season
+football | + | Len Dawson | threw 30 touchdown passes in a season | pre-1970 30-TD season
+football | + | Lionel Taylor | caught 100 passes in a season | 100+ catches (1961, 1964)
+football | + | Charley Hennigan | caught 100 passes in a season | 100+ catches (1961, 1964)
+football | + | Don Hutson | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Bill Groman | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Art Powell | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Lance Alworth | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Charley Hennigan | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Sonny Randle | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Tommy McDonald | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Paul Warfield | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Don Maynard | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Bob Hayes | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Frank Clarke | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Homer Jones | caught 12 touchdowns in a season | pre-1970 12+ receiving TD season
+football | + | Lance Alworth | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Don Maynard | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Raymond Berry | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Don Hutson | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Bob Hayes | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Paul Warfield | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Charley Taylor | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Bobby Mitchell | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Tommy McDonald | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Del Shofner | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Art Powell | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Lionel Taylor | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Charley Hennigan | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Fred Biletnikoff | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Otis Taylor | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Sonny Randle | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Homer Jones | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Bill Groman | had a 1,000-yard receiving season | pre-1970 1,000-yard receiving season
+football | + | Mel Hein | played for the Giants | Giants 1931-45
+football | + | Dan Fouts | was drafted by the Chargers | 1973 / 1962 AFL draft
+football | + | Lance Alworth | was drafted by the Chargers | 1973 / 1962 AFL draft
+football | + | Lem Barney | was drafted by the Lions | Lions draft picks 1967 / 1953 / 1968
+football | + | Joe Schmidt | was drafted by the Lions | Lions draft picks 1967 / 1953 / 1968
+football | + | Charlie Sanders | was drafted by the Lions | Lions draft picks 1967 / 1953 / 1968
+football | + | John Hannah | was drafted by the Patriots | 1973 first-round pick
+football | + | Willie Anderson (1996–2008) | is in the Hall of Fame | Class of 2025
+football | + | Willie Anderson | is in the Hall of Fame | Class of 2025
+football | + | Reggie White (1985–2000) | had a 10-sack season | 21 sacks in 1987
+football | + | Willie Brown (1963–1978) | had 6+ interceptions in a season | 9 INTs in 1964
+football | + | Jim Taylor (1958–1967) | ran for 1,000 yards in a season | 1,474 yards in 1962
+football | + | Chris Lindstrom (2019–2026) | was a first-team All-Pro | 2023 first-team guard
+baseball | = | Rich Gossage | Goose Gossage | nickname everyone uses
+baseball | = | Ivan Rodriguez | Pudge Rodriguez | nickname
+baseball | = | Alex Rodriguez | A-Rod | nickname
+baseball | = | David Ortiz | Big Papi | nickname
+baseball | = | Dwight Gooden | Doc Gooden | nickname
+baseball | = | Mordecai Brown | Three Finger Brown | nickname
+baseball | = | Shoeless Joe Jackson | Joe Jackson | real name
+baseball | = | Mike King | Michael King | full name
+football | = | Raghib Ismail | Rocket Ismail | nickname
+football | = | Abdul-Karim al-Jabbar | Karim Abdul-Jabbar | name he played under at first
+basketball | = | Morris Peterson | Mo Peterson | nickname
+basketball | = | Muggsy Bogues | Mugsy Bogues | common misspelling
+hockey | = | Daniel Brière | Danny Briere | common spelling
