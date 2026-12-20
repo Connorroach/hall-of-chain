@@ -120,6 +120,10 @@ main{min-height:calc(100vh - 60px)}
 .welcome .socials{text-align:center;margin-top:16px}
 @media(max-width:760px){.wcats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.wcat.wsp{grid-column:span 2}.wcat:not(.wsp){flex-direction:row;align-items:center}.wcat:not(.wsp) .wart{flex:none;width:62px;height:62px;margin:7px 0 7px 7px;border-radius:12px}.wcat.wsp .wart{height:84px}.wcat .wtx{padding:8px 10px;min-width:0}.wcat h2{font-size:19px}.wcat.wsp h2{font-size:22px}.wcat .st{font-size:11px;margin-top:5px;padding:2px 8px}.wcat .stl{display:none}.wcat .sts{display:inline}.wcat.wsp .wtx{display:flex;align-items:center;gap:10px;padding:9px 12px}.wcat.wsp .st{margin-top:0}
  .welcome .whero{padding-top:6px;gap:10px}.welcome .wmark{width:42px;height:42px}.welcome .whero .wm{font-size:34px}.welcome .wkick{font-size:10px;margin-bottom:2px}.welcome .wsub{font-size:13.5px;margin-top:6px}.welcome .wact{margin-top:12px}.welcome .wact .btn{min-height:44px}}
+/* hub (Connor 2026-12-20): six subjects, no lone tile. 980px+: one row of six. 761-979: two rows of three. Phones: three rows of two */
+@media(min-width:761px){.wcats{grid-template-columns:1.4fr repeat(5,minmax(0,1fr))}.wcat h2{font-size:clamp(17px,1.7vw,26px);white-space:nowrap}.wcat .wtx{padding:12px 12px 14px}.wcat .st{font-size:11px}.wcat .stl{display:none}.wcat .sts{display:inline}}
+@media(min-width:761px) and (max-width:979px){.wcats{grid-template-columns:repeat(3,minmax(0,1fr))}.wcat .wart{height:190px}.wcat h2{font-size:24px}}
+@media(max-width:760px){.wcat.wsp{grid-column:auto;flex-direction:row;align-items:center}.wcat.wsp .wart{flex:none;width:62px;height:62px;margin:7px 0 7px 7px;border-radius:12px}.wcat.wsp h2{font-size:19px}.wcat.wsp .wtx{display:block;padding:8px 10px}.wcat.wsp .st{margin-top:5px}.wcat.wsp .st{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
 .tile.locked svg.art{filter:grayscale(.85) brightness(.55)}
 .tile .tlock{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid #d4a73a;color:#f2c94c;display:grid;place-items:center}
 .tile .tlock svg{width:24px;height:24px}
