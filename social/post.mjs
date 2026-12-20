@@ -113,7 +113,7 @@ function plan(acc, tracks) {
     const jobs = [];
     const caption = g.caption || `${g.line}\n\nThen keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain #SportsTrivia`;
     if (acc.instagram && g.reel) {
-      const track = tracks[i % Math.max(1, tracks.length)];
+      const track = g.music === false ? null : tracks[i % Math.max(1, tracks.length)]; // music:false keeps the reel's own sound (e.g. a voiceover)
       jobs.push({
         label: `Instagram reel: ${g.id}${track ? ` (${track.title || track.audioId}${track.displayArtist ? ' - ' + track.displayArtist : ''})` : ' (no music)'}`,
         cover: g.cover,

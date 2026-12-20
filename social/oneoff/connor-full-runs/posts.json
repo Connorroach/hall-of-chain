@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-20-connor-full-runs",
+ "games": [
+  {
+   "id": "superheroes-run",
+   "reel": "oneoff/connor-full-runs/reel-superheroes.mp4",
+   "cover": "oneoff/connor-full-runs/cover-superheroes.jpg",
+   "music": false,
+   "caption": "Superheroes full run: chain of 9, 450 points 🦸\n\n9 deep, then Hall of Chain asked for a character with an alliterative real name (like Peter Parker or Bruce Banner) and the clock ran out.\n\nWho would you have said? 👇\n\nThink you can beat 9? Free at hallofchaingame.com (link in bio).\n\n#trivia #superheroes #marvel #dccomics #comicbooks #dailygame #hallofchain",
+   "line": "Superheroes full run: chain of 9. Can you beat it?",
+   "x": "Superheroes full run: chain of 9. Can you beat it?"
+  },
+  {
+   "id": "mlb-run",
+   "reel": "oneoff/connor-full-runs/reel-mlb.mp4",
+   "cover": "oneoff/connor-full-runs/cover-mlb.jpg",
+   "music": false,
+   "caption": "MLB full run: chain of 4, 100 points ⚾\n\n4 deep, then Hall of Chain asked for a player who went to Ole Miss and the clock won.\n\nWho would you have said? 👇\n\nThink you can go further? Free at hallofchaingame.com (link in bio).\n\n#mlb #baseball #baseballtrivia #sportstrivia #olemiss #dailygame #hallofchain",
+   "line": "MLB full run: chain of 4. Who would you have said for Ole Miss?",
+   "x": "MLB full run: chain of 4. Who would you have said for Ole Miss?"
+  }
+ ],
+ "order": [
+  "superheroes-run",
+  "mlb-run"
+ ]
+}
