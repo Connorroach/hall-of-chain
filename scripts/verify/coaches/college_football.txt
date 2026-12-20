@@ -1,0 +1,244 @@
+# College head coaches: coach | school (as in the game's "went to X") | first season-last season. One line per stint.
+# Counted only where he was the head coach for most of that season. Used by college_coaches.py.
+Nick Saban | Alabama | 2007-2023
+Nick Saban | LSU | 2000-2004
+Nick Saban | Michigan State | 1995-1999
+Kalen DeBoer | Alabama | 2024-2026
+Kalen DeBoer | Washington | 2022-2023
+Mike Shula | Alabama | 2003-2006
+Bear Bryant | Alabama | 1958-1982
+Bear Bryant | Kentucky | 1946-1953
+Bear Bryant | Texas A&M | 1954-1957
+Gene Stallings | Alabama | 1990-1996
+Urban Meyer | Ohio State | 2012-2018
+Urban Meyer | Florida | 2005-2010
+Urban Meyer | Utah | 2003-2004
+Urban Meyer | Bowling Green | 2001-2002
+Jim Tressel | Ohio State | 2001-2010
+Ryan Day | Ohio State | 2019-2026
+Woody Hayes | Ohio State | 1951-1978
+Earle Bruce | Ohio State | 1979-1987
+John Cooper | Ohio State | 1988-2000
+Ron Zook | Florida | 2002-2004
+Will Muschamp | Florida | 2011-2014
+Jim McElwain | Florida | 2015-2017
+Dan Mullen | Florida | 2018-2021
+Dan Mullen | Mississippi State | 2009-2017
+Billy Napier | Florida | 2022-2025
+Steve Spurrier | Florida | 1990-2001
+Steve Spurrier | South Carolina | 2005-2014
+Kyle Whittingham | Utah | 2005-2025
+Dabo Swinney | Clemson | 2009-2026
+Tommy Bowden | Clemson | 1999-2007
+Danny Ford | Clemson | 1979-1989
+Les Miles | LSU | 2005-2016
+Ed Orgeron | LSU | 2017-2021
+Brian Kelly | LSU | 2022-2025
+Brian Kelly | Notre Dame | 2010-2021
+Brian Kelly | Cincinnati | 2007-2009
+Charles McClendon | LSU | 1962-1979
+Mark Dantonio | Michigan State | 2007-2019
+Mel Tucker | Michigan State | 2020-2022
+Duffy Daugherty | Michigan State | 1954-1972
+Mark Richt | Georgia | 2001-2015
+Mark Richt | Miami | 2016-2018
+Kirby Smart | Georgia | 2016-2026
+Vince Dooley | Georgia | 1964-1988
+Larry Coker | Miami | 2001-2006
+Randy Shannon | Miami | 2007-2010
+Al Golden | Miami | 2011-2015
+Al Golden | Temple | 2006-2010
+Manny Diaz | Miami | 2019-2021
+Mario Cristobal | Miami | 2022-2026
+Mario Cristobal | Oregon | 2018-2021
+Jimmy Johnson | Miami | 1984-1988
+Dennis Erickson | Miami | 1989-1994
+Dennis Erickson | Arizona State | 2007-2011
+Butch Davis | Miami | 1995-2000
+Butch Davis | North Carolina | 2007-2010
+Howard Schnellenberger | Miami | 1979-1983
+Mike Bellotti | Oregon | 1995-2008
+Chip Kelly | Oregon | 2009-2012
+Chip Kelly | UCLA | 2018-2023
+Mark Helfrich | Oregon | 2013-2016
+Dan Lanning | Oregon | 2022-2026
+Rick Neuheisel | UCLA | 2008-2011
+Jim Mora | UCLA | 2012-2017
+Terry Donahue | UCLA | 1976-1995
+Pete Carroll | USC | 2001-2009
+Lane Kiffin | USC | 2010-2013
+Lane Kiffin | Ole Miss | 2020-2025
+Lane Kiffin | Tennessee | 2009-2009
+Lane Kiffin | LSU | 2026-2026
+Steve Sarkisian | USC | 2014-2015
+Steve Sarkisian | Washington | 2009-2013
+Steve Sarkisian | Texas | 2021-2026
+Clay Helton | USC | 2016-2021
+Lincoln Riley | USC | 2022-2026
+Lincoln Riley | Oklahoma | 2017-2021
+John McKay | USC | 1960-1975
+John Robinson | USC | 1976-1982
+John Robinson | USC | 1993-1997
+Mack Brown | Texas | 1998-2013
+Mack Brown | North Carolina | 1988-1997
+Mack Brown | North Carolina | 2019-2024
+Charlie Strong | Texas | 2014-2016
+Charlie Strong | Louisville | 2010-2013
+Tom Herman | Texas | 2017-2020
+Tom Herman | Houston | 2015-2016
+Darrell Royal | Texas | 1957-1976
+Chris Petersen | Washington | 2014-2019
+Chris Petersen | Boise State | 2006-2013
+Don James | Washington | 1975-1992
+Jedd Fisch | Washington | 2024-2026
+Jedd Fisch | Arizona | 2021-2023
+Bryan Harsin | Boise State | 2014-2020
+Bryan Harsin | Auburn | 2021-2022
+Bob Stoops | Oklahoma | 1999-2016
+Brent Venables | Oklahoma | 2022-2026
+Barry Switzer | Oklahoma | 1973-1988
+Bud Wilkinson | Oklahoma | 1947-1963
+Charlie Weis | Notre Dame | 2005-2009
+Marcus Freeman | Notre Dame | 2022-2026
+Lou Holtz | Notre Dame | 1986-1996
+Lou Holtz | South Carolina | 1999-2004
+Lou Holtz | Arkansas | 1977-1983
+Ara Parseghian | Notre Dame | 1964-1974
+Dan Devine | Notre Dame | 1975-1980
+Dan Devine | Missouri | 1958-1970
+Luke Fickell | Cincinnati | 2017-2022
+Luke Fickell | Wisconsin | 2023-2026
+Barry Alvarez | Wisconsin | 1990-2005
+Bret Bielema | Wisconsin | 2006-2012
+Bret Bielema | Arkansas | 2013-2017
+Bret Bielema | Illinois | 2021-2026
+Paul Chryst | Wisconsin | 2015-2022
+Joe Paterno | Penn State | 1966-2011
+Bill O'Brien | Penn State | 2012-2013
+James Franklin | Penn State | 2014-2025
+James Franklin | Vanderbilt | 2011-2013
+Jim Harbaugh | Stanford | 2007-2010
+Jim Harbaugh | Michigan | 2015-2023
+David Shaw | Stanford | 2011-2022
+Bill Walsh | Stanford | 1977-1978
+Bill Walsh | Stanford | 1992-1994
+Lloyd Carr | Michigan | 1995-2007
+Rich Rodriguez | Michigan | 2008-2010
+Rich Rodriguez | West Virginia | 2001-2007
+Rich Rodriguez | Arizona | 2012-2017
+Brady Hoke | Michigan | 2011-2014
+Sherrone Moore | Michigan | 2024-2025
+Bo Schembechler | Michigan | 1969-1989
+Dana Holgorsen | West Virginia | 2011-2018
+Dana Holgorsen | Houston | 2019-2022
+Neal Brown | West Virginia | 2019-2024
+Kevin Sumlin | Texas A&M | 2012-2017
+Kevin Sumlin | Houston | 2008-2011
+Jimbo Fisher | Texas A&M | 2018-2023
+Jimbo Fisher | Florida State | 2010-2017
+Mike Elko | Texas A&M | 2024-2026
+R.C. Slocum | Texas A&M | 1989-2002
+Jackie Sherrill | Texas A&M | 1982-1988
+Bobby Bowden | Florida State | 1976-2009
+Mike Norvell | Florida State | 2020-2026
+Mike Norvell | Memphis | 2016-2019
+Tommy Tuberville | Auburn | 1999-2008
+Tommy Tuberville | Texas Tech | 2010-2012
+Gene Chizik | Auburn | 2009-2012
+Gus Malzahn | Auburn | 2013-2020
+Gus Malzahn | UCF | 2021-2025
+Hugh Freeze | Auburn | 2023-2025
+Hugh Freeze | Ole Miss | 2012-2016
+Pat Dye | Auburn | 1981-1992
+Houston Nutt | Ole Miss | 2008-2011
+Houston Nutt | Arkansas | 1998-2007
+Phillip Fulmer | Tennessee | 1993-2008
+Josh Heupel | Tennessee | 2021-2026
+Josh Heupel | UCF | 2018-2020
+Butch Jones | Tennessee | 2013-2017
+Butch Jones | Cincinnati | 2010-2012
+Johnny Majors | Tennessee | 1977-1992
+Bobby Petrino | Arkansas | 2008-2011
+Bobby Petrino | Louisville | 2003-2006
+Bobby Petrino | Louisville | 2014-2018
+Sam Pittman | Arkansas | 2020-2024
+Jeff Brohm | Purdue | 2017-2022
+Jeff Brohm | Louisville | 2023-2026
+Joe Tiller | Purdue | 1997-2008
+Kirk Ferentz | Iowa | 1999-2026
+Hayden Fry | Iowa | 1979-1998
+Tom Osborne | Nebraska | 1973-1997
+Bob Devaney | Nebraska | 1962-1972
+Frank Solich | Nebraska | 1998-2003
+Bo Pelini | Nebraska | 2008-2014
+Scott Frost | Nebraska | 2018-2022
+Scott Frost | UCF | 2016-2017
+Matt Rhule | Nebraska | 2023-2026
+Matt Rhule | Baylor | 2017-2019
+Matt Rhule | Temple | 2013-2016
+Art Briles | Baylor | 2008-2015
+Grant Teaff | Baylor | 1972-1992
+George O'Leary | UCF | 2004-2015
+Bill Snyder | Kansas State | 1989-2005
+Bill Snyder | Kansas State | 2009-2018
+Gary Patterson | TCU | 2001-2021
+Sonny Dykes | TCU | 2022-2026
+Frank Beamer | Virginia Tech | 1987-2015
+Justin Fuente | Virginia Tech | 2016-2021
+Justin Fuente | Memphis | 2012-2015
+Mike Leach | Texas Tech | 2000-2009
+Mike Leach | Washington State | 2012-2019
+Mike Leach | Mississippi State | 2020-2022
+Kliff Kingsbury | Texas Tech | 2013-2018
+Mike Gundy | Oklahoma State | 2005-2024
+Gary Pinkel | Missouri | 2001-2015
+Eli Drinkwitz | Missouri | 2020-2026
+Shane Beamer | South Carolina | 2021-2026
+Mark Stoops | Kentucky | 2013-2025
+Pat Narduzzi | Pitt | 2015-2026
+Dave Wannstedt | Pitt | 2005-2010
+David Cutcliffe | Duke | 2008-2021
+Larry Fedora | North Carolina | 2012-2017
+P.J. Fleck | Minnesota | 2017-2026
+P.J. Fleck | Western Michigan | 2013-2016
+Pat Fitzgerald | Northwestern | 2006-2022
+Ralph Friedgen | Maryland | 2001-2010
+Mike Locksley | Maryland | 2019-2026
+Tom O'Brien | Boston College | 1997-2006
+Tom O'Brien | NC State | 2007-2012
+Dave Doeren | NC State | 2013-2026
+Greg Schiano | Rutgers | 2001-2011
+Greg Schiano | Rutgers | 2020-2026
+Deion Sanders | Colorado | 2023-2026
+Deion Sanders | Jackson State | 2020-2022
+Paul Johnson | Georgia Tech | 2008-2018
+Paul Johnson | Navy | 2002-2007
+Ken Niumatalolo | Navy | 2008-2022
+Curt Cignetti | Indiana | 2024-2026
+Curt Cignetti | James Madison | 2019-2023
+Matt Campbell | Iowa State | 2016-2025
+Mark Mangino | Kansas | 2002-2009
+Lance Leipold | Kansas | 2021-2026
+LaVell Edwards | BYU | 1972-2000
+Bronco Mendenhall | BYU | 2005-2015
+Kalani Sitake | BYU | 2016-2026
+June Jones | Hawaii | 1999-2007
+Todd Graham | Arizona State | 2012-2017
+Herm Edwards | Arizona State | 2018-2022
+Kenny Dillingham | Arizona State | 2023-2026
+Mike Riley | Oregon State | 2003-2014
+Jonathan Smith | Oregon State | 2018-2023
+Jeff Tedford | California | 2002-2012
+Justin Wilcox | California | 2017-2025
+Dick Tomey | Arizona | 1987-2000
+Mike Price | Washington State | 1989-2002
+George Welsh | Virginia | 1982-2000
+Bobby Ross | Georgia Tech | 1987-1991
+Bobby Ross | Maryland | 1982-1986
+Bobby Dodd | Georgia Tech | 1945-1966
+Frank Kush | Arizona State | 1958-1979
+Eddie Robinson | Grambling State | 1941-1997
+Johnny Vaught | Ole Miss | 1947-1970
+Shug Jordan | Auburn | 1951-1975
+Bill Yeoman | Houston | 1962-1986
+Frank Leahy | Notre Dame | 1946-1953

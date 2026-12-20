@@ -1,0 +1,101 @@
+# coach | school (game label) | first-last season, by the year the season ENDS (2018-19 = 2019). Full seasons only.
+Mike Krzyzewski | Duke | 1981-2022
+Jon Scheyer | Duke | 2023-2026
+Dean Smith | UNC | 1962-1997
+Bill Guthridge | UNC | 1998-2000
+Matt Doherty | UNC | 2001-2003
+Roy Williams | UNC | 2004-2021
+Hubert Davis | UNC | 2022-2026
+Larry Brown | Kansas | 1984-1988
+Roy Williams | Kansas | 1989-2003
+Bill Self | Kansas | 2004-2026
+Adolph Rupp | Kentucky | 1931-1972
+Joe B. Hall | Kentucky | 1973-1985
+Eddie Sutton | Kentucky | 1986-1989
+Rick Pitino | Kentucky | 1990-1997
+Tubby Smith | Kentucky | 1998-2007
+John Calipari | Kentucky | 2010-2024
+John Calipari | Memphis | 2001-2009
+John Calipari | UMass | 1989-1996
+Penny Hardaway | Memphis | 2019-2026
+Denny Crum | Louisville | 1972-2001
+Rick Pitino | Louisville | 2002-2017
+Rick Pitino | Providence | 1986-1987
+Jud Heathcote | Michigan State | 1977-1995
+Tom Izzo | Michigan State | 1996-2026
+Jim Boeheim | Syracuse | 1977-2023
+Jim Calhoun | UConn | 1987-2012
+Kevin Ollie | UConn | 2013-2018
+Dan Hurley | UConn | 2019-2026
+Bob Knight | Indiana | 1972-2000
+Bob Knight | Texas Tech | 2002-2007
+John Wooden | UCLA | 1949-1975
+Ben Howland | UCLA | 2004-2013
+Mick Cronin | UCLA | 2020-2026
+Ben Howland | Pitt | 2000-2003
+Jamie Dixon | Pitt | 2004-2016
+Lute Olson | Arizona | 1984-2007
+Sean Miller | Arizona | 2010-2021
+Tommy Lloyd | Arizona | 2022-2026
+Sean Miller | Xavier | 2005-2009
+Jay Wright | Villanova | 2002-2022
+John Thompson | Georgetown | 1973-1998
+John Thompson III | Georgetown | 2005-2017
+Patrick Ewing | Georgetown | 2018-2023
+Mark Few | Gonzaga | 2000-2026
+Billy Donovan | Florida | 1997-2015
+Scott Drew | Baylor | 2004-2026
+Tony Bennett | Virginia | 2010-2024
+Bo Ryan | Wisconsin | 2002-2015
+Thad Matta | Ohio State | 2005-2017
+Rick Barnes | Texas | 1999-2015
+Rick Barnes | Tennessee | 2016-2026
+Gene Keady | Purdue | 1981-2005
+Matt Painter | Purdue | 2006-2026
+Gary Williams | Maryland | 1990-2011
+Eddie Sutton | Oklahoma State | 1991-2005
+Nolan Richardson | Arkansas | 1986-2001
+Jerry Tarkanian | UNLV | 1974-1992
+Guy Lewis | Houston | 1957-1986
+Kelvin Sampson | Houston | 2015-2026
+Kelvin Sampson | Oklahoma | 1995-2006
+John Beilein | Michigan | 2008-2019
+John Beilein | West Virginia | 2003-2007
+Juwan Howard | Michigan | 2020-2024
+Nate Oats | Alabama | 2020-2026
+Bruce Pearl | Auburn | 2015-2025
+Fred Hoiberg | Iowa State | 2011-2015
+Tom Crean | Marquette | 2000-2008
+Buzz Williams | Marquette | 2009-2014
+Shaka Smart | VCU | 2010-2015
+Shaka Smart | Texas | 2016-2021
+Shaka Smart | Marquette | 2022-2026
+Mike Brey | Notre Dame | 2001-2023
+Lorenzo Romar | Washington | 2003-2017
+Andy Enfield | USC | 2014-2024
+Dana Altman | Oregon | 2011-2026
+Bob Huggins | Cincinnati | 1990-2005
+Bob Huggins | West Virginia | 2008-2023
+Bobby Cremins | Georgia Tech | 1982-2000
+Paul Hewitt | Georgia Tech | 2001-2011
+Dale Brown | LSU | 1973-1997
+Lou Carnesecca | St. John's | 1974-1992
+John Chaney | Temple | 1983-2006
+Mike Montgomery | Stanford | 1987-2004
+Lou Henson | Illinois | 1976-1996
+Bruce Weber | Illinois | 2004-2012
+Brad Underwood | Illinois | 2018-2026
+Jim Larrañaga | Miami | 2012-2024
+Bob McKillop | Davidson | 1990-2022
+Steve Fisher | San Diego State | 2000-2017
+Brad Stevens | Butler | 2008-2013
+Greg McDermott | Creighton | 2011-2026
+Jim Valvano | NC State | 1981-1990
+Dave Odom | Wake Forest | 1990-2001
+Norm Stewart | Missouri | 1968-1999
+Billy Tubbs | Oklahoma | 1981-1994
+Tubby Smith | Minnesota | 2008-2013
+Leonard Hamilton | Florida State | 2003-2026
+Gregg Marshall | Wichita State | 2008-2020
+Mark Gottfried | Alabama | 1999-2008
+Steve Alford | UCLA | 2014-2018
