@@ -946,7 +946,7 @@ function play(){
       <h2 class="cat">${ASK()} <em>${esc(D.label[S.ask])}</em></h2>
       ${prev?(prev.t===0?`<span class="tier">Fresh category</span><p class="because">${LV.endless?`Hall of Chain has nothing left to ask about ${esc(D.P[prev.p][0])}, so here’s a fresh one.`:`We don’t know enough about ${esc(D.P[prev.p][0])} to count that as a stump, so Hall of Chain gets a fresh category.`}</p>`:`<span class="tier">${LV.endless?endTag():`${TNAME[TIER[D.type[S.ask]]]} · ${ansPts(D,S.ask)} pts`}</span>`):`<span class="tier">${LV.endless?endTag():`${ansPts(D,S.ask)} pts`}</span>`}
       ${G.lv==='rookie'?`<p class="because">${D.members[S.ask].filter(x=>D.P[x][3]&&!S.usedP.has(x)).length} well-known ${NOUNS()} in our records fit.</p>`:''}
-      <div class="field"><input id="q" placeholder="${NAMEQ[D.type[S.ask]]?'Type their last name':(sq(curSp()).ph||'Start typing a player’s name')}" autocomplete="off" spellcheck="false" aria-label="Player name" aria-autocomplete="list" aria-controls="sug"><div class="sug" id="sug" role="listbox"></div></div>
+      <div class="field"><input id="q" placeholder="${NAMEQ[D.type[S.ask]]?'Type their last name':(sq(curSp()).ph||'Start typing a player’s name')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Player name" aria-autocomplete="list" aria-controls="sug"><div class="sug" id="sug" role="listbox"></div></div>
       <div class="clock" id="clock"><b id="cbar"></b></div><div class="secs" id="secs" aria-live="off"></div>
       <div class="msg" id="msg" role="status"></div>
       <div class="row"><button class="btn ghost" id="quit">I’m stuck, end game</button></div>
@@ -955,7 +955,8 @@ function play(){
   </div></div>`;
   const q=$('q'), sug=$('sug'); let hits=[], hl=0;
   const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${esc(D.P[i][2])} · ${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0);
-    sug.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault(); answer(+b.dataset.i)}); };
+ };
+  tapSug(sug, answer);
   q.oninput=()=>{
     const t=norm(q.value); hl=0;
     if (t.length<2){hits=[];return draw()}
@@ -1533,7 +1534,7 @@ function mpRender(){
       body = `<div class="chips">${chips}</div>
         <p class="ask">${st.ch.length?`${esc((st.pl[st.ch[st.ch.length-1][0]]||['',''])[1])} picked:`:'Opener:'}</p>
         <h2 class="cat">${mine?ASK():`${who}, ${ASK(undefined,1)}`} <em>${esc(D.label[st.ask])}</em></h2>
-        ${mine?`<div class="field"><input id="q" placeholder="${sq(curSp()).ph||'Start typing a player’s name'}" autocomplete="off" spellcheck="false" aria-label="Player name"><div class="sug" id="sug" role="listbox"></div></div>`:`<p class="because">${who} is thinking…</p>`}`;
+        ${mine?`<div class="field"><input id="q" placeholder="${sq(curSp()).ph||'Start typing a player’s name'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Player name"><div class="sug" id="sug" role="listbox"></div></div>`:`<p class="because">${who} is thinking…</p>`}`;
     } else {
       const p = st.cur, opts = mine ? mpPickable(D, st, p) : [];
       body = `<div class="chips">${chips}</div>
@@ -1563,10 +1564,22 @@ function mpRender(){
   mpClock();
 }
 function mpMsg(t){ const m=$('msg'); if(m){ m.className='msg bad'; m.textContent=t; } const q=$('q'); if(q){ q.value=''; q.focus(); } }
+// Dropdown taps: lock in the row the finger first touched (iOS can redraw or shift the list before the
+// emulated mousedown arrives, which picked the wrong row or nothing), keep the keyboard up, pick once.
+function tapSug(sug, pick){
+  let t0=null, done=0;
+  const row=e=>e.target.closest&&e.target.closest('button[data-i]');
+  sug.addEventListener('touchstart', e=>{ const b=row(e), p=e.touches[0]; t0 = b ? {i:+b.dataset.i, x:p.clientX, y:p.clientY} : null; }, {passive:true});
+  sug.addEventListener('touchmove', e=>{ const p=e.touches[0]; if (t0 && Math.hypot(p.clientX-t0.x, p.clientY-t0.y) > 12) t0=null; }, {passive:true});
+  sug.addEventListener('touchend', e=>{ if (!t0) return; const i=t0.i; t0=null; e.preventDefault(); done=Date.now(); pick(i); });
+  sug.addEventListener('touchcancel', ()=>{ t0=null; });
+  sug.addEventListener('mousedown', e=>{ e.preventDefault(); if (Date.now()-done < 800) return; const b=row(e); if (b) pick(+b.dataset.i); });
+}
 function searchBox(q, sug, D, pick){
   let hits=[], hl=0;
   const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${esc(D.P[i][2])} · ${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0);
-    sug.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault(); pick(+b.dataset.i)}); };
+ };
+  tapSug(sug, pick);
   q.oninput=()=>{ const t=norm(q.value); hl=0; if(t.length<2){hits=[];return draw()}
     hits=findPlayers(D, t); draw(); };
   q.onkeydown=e=>{ if(e.key==='ArrowDown'){hl=Math.min(hl+1,hits.length-1);draw();e.preventDefault()} else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);draw();e.preventDefault()}
