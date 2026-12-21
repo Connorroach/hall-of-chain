@@ -637,17 +637,20 @@ function route(){
   document.querySelectorAll('#subj a').forEach(a=>a.classList.toggle('on', a.dataset.g==='sports' ? (h==='sports' || !!(SP[h] && !SP[h].grp)) : a.getAttribute('href')==='#'+h));
   if (h==='me' && window.bkAccount){ document.body.dataset.s='home'; window.bkAccount.page($('main')); window.scrollTo(0,0); return; }
   if (h==='credits'){ document.body.dataset.s='home'; $('main').innerHTML = `<div class="home"><div class="wrap"><div class="board" style="max-width:720px;margin:40px auto"><h2>Credits</h2>
-    <p>Player data comes from these open sources. Thank you to everyone who maintains them.</p>
+    <p>The answers in Hall of Chain and State Lines come from these sources. Thank you to everyone who builds and maintains them.</p>
     <ul class="small" style="font-size:15px;line-height:1.7">
-      <li>Football: nflverse (nflreadr data, CC BY 4.0) and cfbfastR college rosters; Heisman voting records from heisman.com</li>
-      <li>Basketball: Basketball Reference datasets compiled by sumitrodatta, and sportsdataverse</li>
-      <li>Animals: hand-checked list (IUCN Red List status, native ranges, team names and movie characters)</li>
-      <li>Baseball: the Lahman Baseball Database by Sean Lahman (CC BY-SA 3.0), the Chadwick Bureau register, and sportsdataverse</li>
-      <li>Geography: mledoze/countries (ODbL) plus hand-checked lists</li>
+      <li>Football: nflverse (nflreadr rosters, drafts and stats, CC BY 4.0); cfbfastR / sportsdataverse college rosters (from ESPN); Pro Football Reference season totals (via fantasydatapros); the Complete NFL Player Database on Kaggle (flynn28); Wikipedia (Pro Bowl and All-Pro rosters, coaching histories); Heisman voting records from heisman.com</li>
+      <li>Basketball: Basketball Reference (Sports Reference) datasets compiled by sumitrodatta; sportsdataverse / hoopR NBA rosters; Wikipedia (All-Star Games, coaching histories)</li>
+      <li>Baseball: the Lahman Baseball Database by Sean Lahman (CC BY-SA 3.0); the Chadwick Bureau register; sportsdataverse; MLB Stats API (statsapi.mlb.com: rosters and draft); Wikidata (colleges)</li>
+      <li>Hockey: NHL.com API (api-web.nhle.com: rosters and player pages); TidyTuesday NHL player data; sportsdataverse NHL rosters</li>
+      <li>All four sports: Sports Reference sites (Pro Football Reference, Basketball Reference, Baseball Reference, Hockey Reference) for answer checks; Wikidata (CC0) for players' fathers and other facts; Wikipedia</li>
       <li>Golf: PGA Tour player directory and tournament results (joe-mcdonald/pgatour_chatbot), plus Wikipedia lists of major champions, Ryder Cup, Presidents Cup and LIV Golf players</li>
-      <li>Hockey: TidyTuesday NHL player data and sportsdataverse NHL rosters</li>
       <li>Superheroes: SuperHeroDB data via the open Superhero API (akabab), plus hand-checked facts about creators and screen actors</li>
-      <li>Movies and Music: Wikidata (CC0)</li>
+      <li>Movies: Wikipedia movie data (prust/wikipedia-movie-data) and Wikidata (CC0: directors, Academy Awards, box office)</li>
+      <li>Music: Billboard Hot 100 charts (utdata/rwd-billboard-data), TidyTuesday Spotify songs data, and Wikidata (CC0: genres)</li>
+      <li>Animals: hand-checked list (IUCN Red List status, native ranges, team names and movie characters)</li>
+      <li>Geography: mledoze/countries (ODbL) plus hand-checked lists</li>
+      <li>State Lines: US state outlines from us-atlas (US Census Bureau boundaries), plus the sports data above and hand-checked lists of teams, schools, bowl games and champions</li>
     </ul><p><a href="#">Back to Hall of Chain</a></p></div></div></div>`; window.scrollTo(0,0); return; }
   if (SP[h]) sportPage(h); else if (h==='sports') home(); else welcome();
   window.scrollTo(0,0);
