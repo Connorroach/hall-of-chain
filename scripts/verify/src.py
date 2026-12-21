@@ -5,7 +5,8 @@ UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, 
 _last = {}
 
 def get(url, gap=0.0, ttl=None):
-    """GET with disk cache. gap: seconds between calls to the same host (sports-reference allows ~20/min)."""
+    if re.search(r'(sports|basketball|baseball|hockey|pro-football|fbref|stathead)-?reference\.com|stathead\.com|fbref\.com', url): raise ValueError('Sports Reference sites may not be accessed by scripts (their terms of use)')
+    """GET with disk cache. gap: seconds between calls to the same host."""
     f = os.path.join(CACHE, hashlib.md5(url.encode()).hexdigest())
     if os.path.exists(f) and (ttl is None or time.time() - os.path.getmtime(f) < ttl):
         return open(f, encoding='utf-8').read()
@@ -110,22 +111,4 @@ def mlb_person_teams(pid):
                 if sp.get('sport', {}).get('id', 1) == 1 and 'team' in sp: out.add((sp['team'].get('id'), int(sp['season'])))
     return out
 
-# ---------- NBA: basketball-reference franchise pages ----------
-BBR = 'https://www.basketball-reference.com'
-def bbr(path): return get(BBR + path, gap=3.5)
-def nba_franchises():
-    s = bbr('/teams/')
-    return sorted(set(re.findall(r'/teams/([A-Z]{3})/"', s)))
-def nba_franchise(code):
-    """(seasons {year: (league, team name)}, players [(name, bbref id, first year, last year)]) for one franchise."""
-    s = bbr(f'/teams/{code}/') or ''
-    seasons = {}
-    for row in re.findall(r'<tr ><th scope="row" class="left " data-stat="season" >(.*?)</tr>', s):
-        y = re.search(r'(\d{4})-\d\d', row); lg = re.search(r'data-stat="lg_id" ><a[^>]*>(\w+)<', row); tn = re.search(r'data-stat="team_name" ><a[^>]*>([^<]+)<', row)
-        if y and lg and tn: seasons[int(y.group(1)) + 1] = (lg.group(1), tn.group(1))
-    p = bbr(f'/teams/{code}/players.html') or ''
-    players = [(html_un(n), pid, int(a), int(b)) for pid, n, a, b in re.findall(
-        r'data-append-csv="([^"]+)" data-stat="player"[^>]*><a[^>]*>([^<]+)</a></td><td class="right " data-stat="year_min" >(\d+)</td><td class="right " data-stat="year_max" >(\d+)<', p)]
-    return seasons, players
-def html_un(s):
-    import html; return html.unescape(s)
+# NBA: no automated source. Sports Reference terms forbid automated access to their sites, so basketball is checked by eye.
