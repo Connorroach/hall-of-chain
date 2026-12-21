@@ -6,9 +6,12 @@ Current college players are skipped. Idempotent. Usage: python3 college_coaches_
 import json, os, sys, collections
 repo = sys.argv[1]; dry = '--dry' in sys.argv
 stints = collections.defaultdict(list)
-for l in open(os.path.join(os.path.dirname(__file__), 'coaches/college_basketball.txt'), encoding='utf-8'):
-    if l.startswith('#') or not l.strip(): continue
-    c, s, y = [x.strip() for x in l.split('|')]; a, b = map(int, y.split('-')); stints[s].append((c, a, b))
+for fn in ('college_basketball.txt', 'college_basketball_assist.txt'):   # assist = assistant jobs too (Connor 2026-12-20)
+    fp = os.path.join(os.path.dirname(__file__), 'coaches', fn)
+    if not os.path.exists(fp): continue
+    for l in open(fp, encoding='utf-8'):
+        if l.startswith('#') or not l.strip(): continue
+        c, s, y = [x.strip() for x in l.split('|')]; a, b = map(int, y.split('-')); stints[s].append((c, a, b))
 d = json.load(open(f'{repo}/data/basketball.json')); C = d['cats']; P = d['players']
 lab = {l: i for i, (t, l) in enumerate(C)}
 for s in stints: assert 'went to ' + s in lab, s

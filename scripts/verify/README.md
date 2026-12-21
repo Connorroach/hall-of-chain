@@ -31,3 +31,4 @@ pro-football-reference blocks the cloud, so football has no auto check: review i
 ## Assistant coaches (Connor 2026-12-20: assistants count for "played for coach X")
 - coach_stints.py <repo> football|basketball: every coaching job from each coach's Wikipedia infobox -> coaches/stints_<sport>.txt (needs a wiki cache; en.wikipedia.org API).
 - assistant_coaches.py <repo>: football. NFL jobs via nflverse weekly rosters (ACTIVE weeks, 2002+; season rosters before); college jobs 2004+ via cfbfastR rosters. Adds only. Re-run after any rebuild (after college_coaches.py).
+- Basketball: coach_stints.py . basketball, then assistant_coaches_nba.py (-> coaches/college_basketball_assist.txt), then college_coaches_nba.py (reads both stint files; same full-tenure rule).

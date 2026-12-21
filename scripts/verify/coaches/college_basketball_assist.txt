@@ -1,0 +1,308 @@
+# from stints_basketball.txt (Wikipedia, every college job incl. assistant): coach | school | season-ending years
+Adolph Rupp | Kentucky | 1931-1972
+Andy Enfield | Florida State | 2007-2011
+Andy Enfield | Florida | 2012-2013
+Andy Enfield | SMU | 2025-2026
+Andy Enfield | USC | 2014-2024
+Ben Howland | Gonzaga | 1982-1982
+Ben Howland | Mississippi State | 2016-2022
+Ben Howland | Pitt | 2000-2003
+Ben Howland | UC Santa Barbara | 1983-1994
+Ben Howland | UCLA | 2004-2013
+Bill Guthridge | Kansas State | 1963-1967
+Bill Guthridge | UNC | 1968-1997
+Bill Guthridge | UNC | 1998-2000
+Bill Self | Illinois | 2001-2003
+Bill Self | Kansas | 1986-1986
+Bill Self | Kansas | 2004-2026
+Bill Self | Oklahoma State | 1987-1993
+Bill Self | Oral Roberts | 1994-1997
+Bill Self | Tulsa | 1998-2000
+Billy Donovan | Florida | 1997-2015
+Billy Donovan | Kentucky | 1990-1994
+Billy Donovan | Marshall | 1995-1996
+Billy Tubbs | Oklahoma | 1981-1994
+Billy Tubbs | TCU | 1995-2002
+Bo Ryan | Wisconsin | 1977-1984
+Bo Ryan | Wisconsin | 2002-2015
+Bob Huggins | Cincinnati | 1990-2005
+Bob Huggins | Kansas State | 2007-2007
+Bob Huggins | Ohio State | 1979-1980
+Bob Huggins | UCF | 1984-1984
+Bob Huggins | West Virginia | 1978-1978
+Bob Huggins | West Virginia | 2008-2023
+Bob Knight | Indiana | 1972-2000
+Bob Knight | Texas Tech | 2002-2008
+Bob McKillop | Davidson | 1979-1979
+Bob McKillop | Davidson | 1990-2022
+Bobby Cremins | College of Charleston | 2007-2012
+Bobby Cremins | Georgia Tech | 1982-2000
+Bobby Cremins | South Carolina | 1974-1975
+Brad Stevens | Butler | 2002-2005
+Brad Stevens | Butler | 2008-2013
+Brad Underwood | Illinois | 2018-2026
+Brad Underwood | Kansas State | 2007-2011
+Brad Underwood | Kansas State | 2012-2012
+Brad Underwood | Oklahoma State | 2017-2017
+Brad Underwood | South Carolina | 2013-2013
+Bruce Pearl | Auburn | 2015-2025
+Bruce Pearl | Iowa | 1987-1992
+Bruce Pearl | Stanford | 1983-1986
+Bruce Pearl | Tennessee | 2006-2011
+Bruce Weber | Illinois | 2004-2012
+Bruce Weber | Kansas State | 2013-2022
+Bruce Weber | Purdue | 1981-1998
+Bruce Weber | Southern Illinois | 1999-2003
+Bruce Weber | Western Kentucky | 1980-1980
+Buzz Williams | Colorado State | 2001-2004
+Buzz Williams | Marquette | 2008-2008
+Buzz Williams | Marquette | 2009-2014
+Buzz Williams | Maryland | 2026-2026
+Buzz Williams | New Orleans | 2007-2007
+Buzz Williams | Northwestern | 2000-2000
+Buzz Williams | Texas A&M | 2005-2006
+Buzz Williams | Texas A&M | 2020-2025
+Buzz Williams | Texas | 1999-1999
+Buzz Williams | Virginia Tech | 2015-2019
+Dale Brown | LSU | 1973-1997
+Dale Brown | Utah State | 1967-1971
+Dale Brown | Washington State | 1972-1972
+Dan Hurley | Rhode Island | 2013-2018
+Dan Hurley | Rutgers | 1998-2001
+Dan Hurley | UConn | 2019-2026
+Dana Altman | Creighton | 1995-2010
+Dana Altman | Kansas State | 1987-1989
+Dana Altman | Kansas State | 1991-1994
+Dana Altman | Marshall | 1990-1990
+Dana Altman | Oregon | 2011-2026
+Dave Odom | South Carolina | 2002-2008
+Dave Odom | Wake Forest | 1977-1979
+Dave Odom | Wake Forest | 1990-2001
+Dean Smith | Kansas | 1954-1955
+Dean Smith | UNC | 1959-1961
+Dean Smith | UNC | 1962-1997
+Denny Crum | Louisville | 1972-2001
+Denny Crum | UCLA | 1960-1961
+Denny Crum | UCLA | 1969-1971
+Eddie Sutton | Arkansas | 1975-1985
+Eddie Sutton | Creighton | 1970-1974
+Eddie Sutton | Kentucky | 1986-1989
+Eddie Sutton | Oklahoma State | 1959-1959
+Eddie Sutton | Oklahoma State | 1991-2006
+Eddie Sutton | San Francisco | 2008-2008
+Fred Hoiberg | Iowa State | 2011-2015
+Fred Hoiberg | Nebraska | 2020-2026
+Gary Williams | Boston College | 1978-1978
+Gary Williams | Boston College | 1983-1986
+Gary Williams | Maryland | 1990-2011
+Gary Williams | Ohio State | 1987-1989
+Gene Keady | Arkansas | 1976-1978
+Gene Keady | Purdue | 1981-2005
+Gene Keady | St. John's | 2011-2015
+Gene Keady | Western Kentucky | 1979-1980
+Greg McDermott | Creighton | 2011-2026
+Greg McDermott | Iowa State | 2007-2010
+Gregg Marshall | Belmont | 1988-1988
+Gregg Marshall | College of Charleston | 1989-1996
+Gregg Marshall | Marshall | 1997-1998
+Gregg Marshall | Wichita State | 2008-2020
+Guy Lewis | Houston | 1954-1956
+Guy Lewis | Houston | 1957-1986
+Hubert Davis | UNC | 2013-2021
+Hubert Davis | UNC | 2022-2026
+Jamie Dixon | Hawaii | 1999-1999
+Jamie Dixon | Pitt | 2000-2003
+Jamie Dixon | Pitt | 2004-2016
+Jamie Dixon | TCU | 2017-2026
+Jamie Dixon | UC Santa Barbara | 1992-1992
+Jay Wright | UNLV | 1993-1994
+Jay Wright | Villanova | 1988-1992
+Jay Wright | Villanova | 2002-2022
+Jerry Tarkanian | Fresno State | 1996-2002
+Jerry Tarkanian | UNLV | 1974-1992
+Jim Boeheim | Syracuse | 1970-1976
+Jim Calhoun | UConn | 1987-2012
+Jim Larrañaga | Bowling Green | 1987-1997
+Jim Larrañaga | Davidson | 1972-1976
+Jim Larrañaga | Miami | 2012-2024
+Jim Valvano | Iona | 1976-1980
+Jim Valvano | NC State | 1981-1990
+Jim Valvano | Rutgers | 1968-1969
+Jim Valvano | UConn | 1971-1972
+Joe B. Hall | Kentucky | 1966-1972
+Joe B. Hall | Kentucky | 1973-1985
+John Beilein | Michigan | 2008-2019
+John Beilein | West Virginia | 2003-2007
+John Calipari | Arkansas | 2025-2026
+John Calipari | Kansas | 1983-1985
+John Calipari | Kentucky | 2010-2024
+John Calipari | Memphis | 2001-2009
+John Calipari | Pitt | 1986-1988
+John Calipari | UMass | 1989-1996
+John Chaney | Temple | 1983-2006
+John Thompson III | Georgetown | 2005-2017
+John Thompson III | Princeton | 1996-2000
+John Thompson III | Princeton | 2001-2004
+John Thompson | Georgetown | 1973-1999
+John Wooden | Indiana State | 1947-1948
+John Wooden | Indiana State | 1948-1948
+John Wooden | UCLA | 1949-1975
+Jon Scheyer | Duke | 2015-2018
+Jon Scheyer | Duke | 2019-2022
+Jon Scheyer | Duke | 2023-2026
+Jud Heathcote | Michigan State | 1977-1995
+Jud Heathcote | Washington State | 1965-1971
+Juwan Howard | Michigan | 2020-2024
+Kelvin Sampson | Houston | 2015-2026
+Kelvin Sampson | Indiana | 2007-2008
+Kelvin Sampson | Michigan State | 1980-1980
+Kelvin Sampson | Oklahoma | 1995-2006
+Kelvin Sampson | Washington State | 1986-1987
+Kelvin Sampson | Washington State | 1988-1994
+Kevin Ollie | UConn | 2011-2012
+Kevin Ollie | UConn | 2013-2018
+Larry Brown | Kansas | 1984-1988
+Larry Brown | Memphis | 2021-2021
+Larry Brown | Memphis | 2022-2022
+Larry Brown | SMU | 2013-2016
+Larry Brown | UCLA | 1980-1981
+Larry Brown | UNC | 1966-1967
+Leonard Hamilton | Florida State | 2003-2025
+Leonard Hamilton | Kentucky | 1975-1986
+Leonard Hamilton | Miami | 1991-2000
+Leonard Hamilton | Oklahoma State | 1987-1990
+Lorenzo Romar | Arizona | 2018-2018
+Lorenzo Romar | Loyola Marymount | 2025-2026
+Lorenzo Romar | Pepperdine | 1997-1999
+Lorenzo Romar | Pepperdine | 2019-2024
+Lorenzo Romar | Saint Louis | 2000-2002
+Lorenzo Romar | UCLA | 1993-1996
+Lorenzo Romar | Washington | 2003-2017
+Lou Carnesecca | St. John's | 1959-1965
+Lou Carnesecca | St. John's | 1966-1970
+Lou Carnesecca | St. John's | 1974-1992
+Lou Henson | Illinois | 1976-1996
+Lou Henson | New Mexico State | 1967-1975
+Lou Henson | New Mexico State | 1998-2005
+Lute Olson | Arizona | 1984-2007
+Lute Olson | Iowa | 1975-1983
+Mark Few | Gonzaga | 1990-1990
+Mark Few | Gonzaga | 1991-1999
+Mark Few | Gonzaga | 2000-2026
+Mark Gottfried | Alabama | 1999-2009
+Mark Gottfried | Murray State | 1996-1998
+Mark Gottfried | NC State | 2012-2017
+Mark Gottfried | UCLA | 1988-1995
+Matt Doherty | Davidson | 1990-1992
+Matt Doherty | Florida | 2006-2006
+Matt Doherty | Kansas | 1993-1999
+Matt Doherty | Notre Dame | 2000-2000
+Matt Doherty | SMU | 2007-2012
+Matt Doherty | UNC | 2001-2003
+Matt Painter | Purdue | 2005-2005
+Matt Painter | Purdue | 2006-2026
+Matt Painter | Southern Illinois | 1999-2003
+Matt Painter | Southern Illinois | 2004-2004
+Matt Painter | Washington | 1994-1994
+Mick Cronin | Cincinnati | 1997-2001
+Mick Cronin | Cincinnati | 2007-2019
+Mick Cronin | Louisville | 2002-2003
+Mick Cronin | Murray State | 2004-2006
+Mick Cronin | UCLA | 2020-2026
+Mike Brey | Duke | 1988-1995
+Mike Brey | Notre Dame | 2001-2023
+Mike Krzyzewski | Duke | 1981-2022
+Mike Krzyzewski | Indiana | 1975-1975
+Mike Montgomery | Boise State | 1974-1976
+Mike Montgomery | California | 2009-2014
+Mike Montgomery | Colorado State | 1971-1971
+Mike Montgomery | Florida | 1973-1973
+Mike Montgomery | Stanford | 1987-2004
+Nate Oats | Alabama | 2020-2026
+Nolan Richardson | Arkansas | 1986-2002
+Nolan Richardson | Tulsa | 1981-1985
+Nolan Richardson | Tulsa | 2010-2011
+Norm Stewart | Missouri | 1958-1961
+Norm Stewart | Missouri | 1968-1999
+Patrick Ewing | Georgetown | 2018-2023
+Paul Hewitt | Fordham | 1991-1992
+Paul Hewitt | Georgia Tech | 2001-2011
+Paul Hewitt | USC | 1990-1990
+Paul Hewitt | Villanova | 1993-1997
+Penny Hardaway | Memphis | 2019-2026
+Rick Barnes | Alabama | 1986-1986
+Rick Barnes | Clemson | 1995-1998
+Rick Barnes | Davidson | 1979-1980
+Rick Barnes | Ohio State | 1987-1987
+Rick Barnes | Providence | 1989-1994
+Rick Barnes | Tennessee | 2016-2026
+Rick Barnes | Texas | 1999-2015
+Rick Pitino | Hawaii | 1976-1976
+Rick Pitino | Iona | 2021-2023
+Rick Pitino | Kentucky | 1990-1997
+Rick Pitino | Louisville | 2002-2017
+Rick Pitino | Providence | 1986-1987
+Rick Pitino | St. John's | 2024-2026
+Rick Pitino | Syracuse | 1977-1978
+Roy Williams | Kansas | 1989-2003
+Roy Williams | UNC | 1979-1988
+Roy Williams | UNC | 2004-2021
+Scott Drew | Baylor | 2004-2026
+Scott Drew | Butler | 1992-1993
+Sean Miller | Arizona | 2010-2021
+Sean Miller | Miami | 1994-1995
+Sean Miller | NC State | 1997-2001
+Sean Miller | Pitt | 1996-1996
+Sean Miller | Texas | 2026-2026
+Sean Miller | Wisconsin | 1993-1993
+Sean Miller | Xavier | 2002-2004
+Sean Miller | Xavier | 2005-2009
+Sean Miller | Xavier | 2023-2025
+Shaka Smart | California | 2000-2001
+Shaka Smart | Clemson | 2007-2008
+Shaka Smart | Florida | 2009-2009
+Shaka Smart | Marquette | 2022-2026
+Shaka Smart | Texas | 2016-2021
+Shaka Smart | VCU | 2010-2015
+Steve Alford | Iowa | 2000-2007
+Steve Alford | Missouri State | 1996-1999
+Steve Alford | Nevada | 2020-2026
+Steve Alford | New Mexico | 2008-2013
+Steve Alford | UCLA | 2014-2018
+Steve Fisher | Michigan | 1983-1989
+Steve Fisher | Michigan | 1990-1997
+Steve Fisher | San Diego State | 2000-2017
+Steve Fisher | Western Michigan | 1980-1982
+Thad Matta | Butler | 1992-1994
+Thad Matta | Butler | 1998-2000
+Thad Matta | Butler | 2001-2001
+Thad Matta | Butler | 2023-2026
+Thad Matta | Indiana State | 1991-1991
+Thad Matta | Miami | 1995-1995
+Thad Matta | Miami | 1997-1997
+Thad Matta | Ohio State | 2005-2017
+Thad Matta | Xavier | 2002-2004
+Tom Crean | Georgia | 2019-2022
+Tom Crean | Indiana | 2009-2017
+Tom Crean | Marquette | 2000-2008
+Tom Crean | Michigan State | 1990-1990
+Tom Crean | Michigan State | 1996-1999
+Tom Crean | Pitt | 1995-1995
+Tom Crean | Western Kentucky | 1991-1994
+Tom Izzo | Michigan State | 1984-1995
+Tom Izzo | Michigan State | 1996-2026
+Tommy Lloyd | Arizona | 2022-2026
+Tommy Lloyd | Gonzaga | 2002-2021
+Tony Bennett | Washington State | 2004-2004
+Tony Bennett | Washington State | 2005-2006
+Tony Bennett | Washington State | 2007-2009
+Tony Bennett | Wisconsin | 2000-2003
+Tubby Smith | Georgia | 1996-1997
+Tubby Smith | Kentucky | 1990-1991
+Tubby Smith | Kentucky | 1998-2007
+Tubby Smith | Memphis | 2017-2018
+Tubby Smith | Minnesota | 2008-2013
+Tubby Smith | South Carolina | 1987-1989
+Tubby Smith | Texas Tech | 2014-2016
+Tubby Smith | Tulsa | 1992-1995
+Tubby Smith | VCU | 1980-1986
