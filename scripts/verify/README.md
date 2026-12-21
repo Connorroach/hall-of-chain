@@ -27,3 +27,7 @@ pro-football-reference blocks the cloud, so football has no auto check: review i
 - Baseball: 578 Negro-league players filed under an MLB nickname ("Black Yankees" as Yankees, "Elite Giants" as Giants, ...) and 1943-44 Phillies ("Blue Jays") filed as Toronto Blue Jays fixed; 2,162 earlier-name players added to the current franchise (e.g. Senators 1901-60 to Twins, Beaneaters/Bees to Braves).
 - Football: 220 players listed twice merged (e.g. Alex Smith 2005-2015 + 2016); pre-1999 15-rushing-TD and 20-INT seasons added for well-known players.
 - Geography, Superheroes, Movies, Golf: hand fixes in `fixes/2026-12-20.txt` and `fixes/2026-12-20-movies.py`.
+
+## Assistant coaches (Connor 2026-12-20: assistants count for "played for coach X")
+- coach_stints.py <repo> football|basketball: every coaching job from each coach's Wikipedia infobox -> coaches/stints_<sport>.txt (needs a wiki cache; en.wikipedia.org API).
+- assistant_coaches.py <repo>: football. NFL jobs via nflverse weekly rosters (ACTIVE weeks, 2002+; season rosters before); college jobs 2004+ via cfbfastR rosters. Adds only. Re-run after any rebuild (after college_coaches.py).
