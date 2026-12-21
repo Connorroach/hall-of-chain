@@ -1,0 +1,201 @@
+# subject | +/- | name | category | why   (daily check for 2026-12-21)
+basketball | + | Michael Jordan | played at age 40 or older | turned 40 on Feb 17, 2003 and kept playing (43 pts vs Nets days later)
+basketball | + | Jamal Crawford | played at age 40 or older | played for the Nets in Aug 2020, born Mar 20, 1980
+basketball | + | Spud Webb | has a food in their name (like Rice or Curry) | spud = potato
+basketball | + | Bison Dele | has an animal in their name | bison
+basketball | + | Renaldo Balkman | played for coach Dave Odom | South Carolina 2003-06 under Odom
+basketball | + | Tarence Kinsey | played for coach Dave Odom | South Carolina 2002-06 under Odom
+basketball | + | Jordan Adams | played for coach Ben Howland | UCLA 2012-13 under Howland
+basketball | + | Travis Wear | played for coach Ben Howland | UCLA 2011-13 under Howland
+basketball | + | David Wear | played for coach Ben Howland | UCLA 2011-13 under Howland
+basketball | + | Brandin Knight | played for coach Ben Howland | Pitt 1999-2003 under Howland
+geo | + | Oman | has a Persian Gulf coast | Musandam peninsula is on the Persian Gulf
+heroes | + | Plastic Man | has had their own animated TV series | The Plastic Man Comedy/Adventure Show (1979)
+heroes | + | MODOK | has had their own animated TV series | M.O.D.O.K. (Hulu, 2021)
+heroes | + | Blade | has had their own animated TV series | Marvel Anime: Blade (2011)
+heroes | + | Black Panther | has had their own animated TV series | Black Panther (BET, 2010)
+heroes | + | Leonardo | has had their own animated TV series | Teenage Mutant Ninja Turtles (1987)
+heroes | + | Donatello | has had their own animated TV series | Teenage Mutant Ninja Turtles (1987)
+heroes | + | Michelangelo | has had their own animated TV series | Teenage Mutant Ninja Turtles (1987)
+heroes | + | Raphael | has had their own animated TV series | Teenage Mutant Ninja Turtles (1987)
+heroes | + | Buffy | has had their own live-action TV series | Buffy the Vampire Slayer (1997)
+heroes | + | Blade | has had their own live-action TV series | Blade: The Series (2006)
+heroes | + | Captain Marvel (Billy Batson) | has had their own live-action TV series | Shazam! (CBS, 1974)
+heroes | + | Stargirl | has had their own live-action TV series | Stargirl (2020)
+heroes | + | Alfred Pennyworth | has had their own live-action TV series | Pennyworth (2019)
+heroes | + | Elektra | has appeared in an X-Men or Deadpool movie | Deadpool & Wolverine (2024)
+heroes | + | Blade | has appeared in an X-Men or Deadpool movie | Deadpool & Wolverine (2024)
+heroes | + | Human Torch | has appeared in an X-Men or Deadpool movie | Deadpool & Wolverine (2024)
+heroes | + | Dazzler | has appeared in an X-Men or Deadpool movie | Dark Phoenix (2019)
+heroes | + | Callisto | has appeared in an X-Men or Deadpool movie | X-Men: The Last Stand (2006)
+heroes | + | Arclight | has appeared in an X-Men or Deadpool movie | X-Men: The Last Stand (2006)
+heroes | + | Azazel | has appeared in an X-Men or Deadpool movie | X-Men: First Class (2011)
+heroes | + | Angel Salvadore | has appeared in an X-Men or Deadpool movie | X-Men: First Class (2011)
+heroes | + | Archangel | has appeared in an X-Men or Deadpool movie | X-Men: The Last Stand, X-Men: Apocalypse
+heroes | + | Shatterstar | has appeared in an X-Men or Deadpool movie | Deadpool 2 (2018)
+heroes | + | Vanisher | has appeared in an X-Men or Deadpool movie | Deadpool 2 (2018)
+heroes | + | Thanos | is an alien (not from Earth) | Eternal born on Titan
+heroes | + | Galactus | is an alien (not from Earth) | from Taa / planet-eater
+heroes | + | Brainiac | is an alien (not from Earth) | from Colu
+heroes | + | Sinestro | is an alien (not from Earth) | from Korugar
+heroes | + | Rocket Raccoon | is an alien (not from Earth) | from Halfworld
+heroes | + | Ego | is an alien (not from Earth) | the Living Planet
+heroes | + | Beta Ray Bill | is an alien (not from Earth) | Korbinite
+heroes | + | Kilowog | is an alien (not from Earth) | from Bolovax Vik
+heroes | + | Annihilus | is an alien (not from Earth) | from Arthros, Negative Zone
+heroes | + | Parademon | is an alien (not from Earth) | from Apokolips
+heroes | + | Man-Wolf | is a Spider-Man villain | Amazing Spider-Man #124
+heroes | + | Big Man | is a Spider-Man villain | Amazing Spider-Man #10
+heroes | + | Venom (MacDonald Gargan) | is a Spider-Man villain | Scorpion / Venom
+heroes | + | Black Cat | is a Spider-Man villain | began as a Spider-Man foe (ASM #194)
+heroes | + | Callisto | is a villain of the X-Men | Morlock leader who fought the X-Men
+heroes | + | Vanisher | is a villain of the X-Men | X-Men #2
+heroes | + | Arclight | is a villain of the X-Men | Marauders
+heroes | + | Azazel | is a villain of the X-Men | X-Men villain (comics + First Class)
+heroes | + | Kingpin | has "King" in their name | King-pin
+heroes | + | Kingo | has "King" in their name | King-o
+heroes | + | Robin (Carrie Kelley) | is part of the Batman Family | Robin in The Dark Knight Returns
+heroes | + | Captain Atom | was co-created by Steve Ditko | Ditko and Joe Gill (1960)
+heroes | + | Hawk | was co-created by Steve Ditko | Ditko and Steve Skeates (1968)
+heroes | + | Big Man | was co-created by Steve Ditko | Lee/Ditko, ASM #10
+heroes | + | Gwen Stacy | was co-created by Steve Ditko | Lee/Ditko, ASM #31
+heroes | + | J. Jonah Jameson | was co-created by Steve Ditko | Lee/Ditko, ASM #1
+heroes | + | Killer Frost | has been on the Suicide Squad | New 52 Squad, Assault on Arkham, Hell to Pay
+heroes | + | Namora | is from Atlantis | Atlantean, cousin of Namor
+heroes | + | Siren | can breathe underwater | Atlantean
+heroes | + | Mr Incredible | has starred in their own animated movie | The Incredibles (2004)
+heroes | + | Elastigirl | has starred in their own animated movie | The Incredibles (2004)
+heroes | + | Dash | has starred in their own animated movie | The Incredibles (2004)
+heroes | + | Violet Parr | has starred in their own animated movie | The Incredibles (2004)
+heroes | + | Jack-Jack | has starred in their own animated movie | The Incredibles (2004)
+heroes | + | Leonardo | has starred in their own animated movie | TMNT (2007), Mutant Mayhem (2023)
+heroes | + | Donatello | has starred in their own animated movie | TMNT (2007), Mutant Mayhem (2023)
+heroes | + | Michelangelo | has starred in their own animated movie | TMNT (2007), Mutant Mayhem (2023)
+heroes | + | Raphael | has starred in their own animated movie | TMNT (2007), Mutant Mayhem (2023)
+heroes | + | Hellboy | has starred in their own animated movie | Hellboy: Sword of Storms (2006)
+heroes | + | Mister Miracle | is a god, demigod or Eternal | New God
+heroes | + | Metron | is a god, demigod or Eternal | New God
+heroes | + | Ares | is a god, demigod or Eternal | Greek god of war
+heroes | + | Cyborg Superman | has been a member of the Sinestro Corps | Sinestro Corps War
+heroes | + | Scarecrow | has been a member of the Sinestro Corps | deputized in Blackest Night
+heroes | + | Storm | has been a member of the Horsemen of Apocalypse | X-Men: Apocalypse (2016)
+heroes | + | Psylocke | has been a member of the Horsemen of Apocalypse | X-Men: Apocalypse (2016)
+heroes | + | Magneto | has been a member of the Horsemen of Apocalypse | X-Men: Apocalypse (2016)
+heroes | + | Hulk | has been a member of the Horsemen of Apocalypse | War (Incredible Hulk, 1997)
+heroes | + | Ironheart | has "Iron" in their name | Iron-heart
+movies | + | Spaceballs | has "Space" in the title | Space-balls
+movies | + | Never Say Never Again | is a James Bond movie | Connery as Bond (non-Eon, like Casino Royale 1967)
+movies | + | The Empire Strikes Back | is part of the Star Wars franchise | Episode V
+movies | + | Return of the Jedi | is part of the Star Wars franchise | Episode VI
+movies | + | The Empire Strikes Back | was made or released by Lucasfilm | Lucasfilm
+movies | + | Return of the Jedi | was made or released by Lucasfilm | Lucasfilm
+movies | + | Star Wars: Episode II – Attack of the Clones | was made or released by Lucasfilm | Lucasfilm
+movies | + | Star Wars: Episode III – Revenge of the Sith | was made or released by Lucasfilm | Lucasfilm
+movies | + | Star Wars: The Force Awakens | was made or released by Lucasfilm | Lucasfilm
+movies | + | Raiders of the Lost Ark | was made or released by Lucasfilm | Lucasfilm
+movies | + | Indiana Jones and the Temple of Doom | was made or released by Lucasfilm | Lucasfilm
+movies | + | Indiana Jones and the Last Crusade | was made or released by Lucasfilm | Lucasfilm
+movies | + | Indiana Jones and the Kingdom of the Crystal Skull | was made or released by Lucasfilm | Lucasfilm
+movies | + | Labyrinth | was made or released by Lucasfilm | Lucasfilm (with Henson)
+movies | + | Howard the Duck | was made or released by Lucasfilm | Lucasfilm
+movies | + | American Graffiti | was made or released by Lucasfilm | Lucasfilm's first film
+movies | + | Midnight in Paris | stars Michael Sheen | Paul
+movies | + | Kingdom of Heaven | stars Michael Sheen | priest
+movies | + | The Twilight Saga: New Moon | stars Michael Sheen | Aro
+movies | + | Underworld: Evolution | stars Michael Sheen | Lucian
+movies | + | Alice in Wonderland (2010) | stars Michael Sheen | White Rabbit (voice)
+movies | + | Batman Begins | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | The Dark Knight | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | The Dark Knight Rises | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Inception | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Superman Returns | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | 300 | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Watchmen | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | The Hangover | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Pacific Rim | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Man of Steel | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Interstellar | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Jurassic World | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Warcraft | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Dune (2021) | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Crimson Peak | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Straight Outta Compton | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | 42 | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Krampus | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Central Intelligence | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | The Great Wall | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Clash of the Titans (2010) | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Wrath of the Titans | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Where the Wild Things Are | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Sucker Punch | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | 300: Rise of an Empire | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Enola Holmes | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | Seventh Son | was made or released by Legendary | Legendary Pictures co-produced
+movies | + | 10 (1979) | stars Dee Wallace | Mary Lewis
+movies | + | Halloween (2007) | stars Dee Wallace | Cynthia Strode
+movies | + | The Frighteners | stars Dee Wallace | Patricia Bradley
+movies | + | The Magnificent Seven (1960) | stars James Coburn | Britt
+movies | + | Maverick (1994) | stars James Coburn | Commodore Duvall
+movies | + | Payback (1999) | stars James Coburn | Fairfax
+movies | + | Monsters, Inc. (2001) | stars James Coburn | Waternoose (voice)
+movies | + | Sin City (2005) | was directed by Robert Rodriguez | co-directed with Frank Miller
+movies | + | Justice League (2017) | stars Amber Heard | Mera
+movies | + | Zack Snyder's Justice League | stars Amber Heard | Mera
+movies | + | Pineapple Express | stars Amber Heard | Angie
+movies | + | Magic Mike XXL | stars Amber Heard | Zoe
+movies | + | Paranoia (2013) | stars Amber Heard | Emma
+movies | + | Big Fish | stars Marion Cotillard | Joséphine
+movies | + | The Dark Knight Rises | stars Marion Cotillard | Miranda Tate / Talia
+movies | + | An Education | stars Olivia Williams | Miss Stubbs
+movies | + | X-Men: The Last Stand | stars Olivia Williams | Moira MacTaggert
+movies | + | Peter Pan (2003) | stars Olivia Williams | Mrs. Darling
+movies | + | Harry Potter and the Order of the Phoenix | stars Ralph Fiennes | Voldemort
+movies | + | Harry Potter and the Deathly Hallows – Part 1 | stars Ralph Fiennes | Voldemort
+movies | + | Harry Potter and the Deathly Hallows – Part 2 | stars Ralph Fiennes | Voldemort
+movies | + | Spectre | stars Ralph Fiennes | M
+movies | + | No Time to Die | stars Ralph Fiennes | M
+movies | + | The Hurt Locker | stars Ralph Fiennes | Contractor Team Leader
+movies | + | The Dark Knight Rises | stars Joseph Gordon-Levitt | John Blake
+movies | + | G.I. Joe: The Rise of Cobra | stars Joseph Gordon-Levitt | Cobra Commander
+movies | + | Magnolia | stars Melinda Dillon | Rose Gator
+movies | + | Slap Shot | stars Melinda Dillon | Suzanne Hanrahan
+movies | + | Dragonball Evolution | has "Dragon" in the title | Dragon-ball
+movies | + | Harry Potter and the Goblet of Fire | stars Robert Pattinson | Cedric Diggory
+movies | + | The Devil All the Time | stars Robert Pattinson | Preston Teagardin
+movies | + | Dune: Part Three | stars Robert Pattinson | Scytale
+movies | + | Doctor Strange (2016) | stars Mads Mikkelsen | Kaecilius
+movies | + | Indiana Jones and the Dial of Destiny | stars Mads Mikkelsen | Voller
+movies | + | Fantastic Beasts: The Secrets of Dumbledore | stars Mads Mikkelsen | Grindelwald
+movies | + | King Arthur (2004) | stars Mads Mikkelsen | Tristan
+movies | + | Clash of the Titans (2010) | stars Mads Mikkelsen | Draco
+movies | + | The Three Musketeers (2011) | stars Mads Mikkelsen | Rochefort
+movies | + | Mufasa: The Lion King | stars Mads Mikkelsen | Kiros (voice)
+movies | + | Avengers: Age of Ultron | stars Elizabeth Olsen | Wanda Maximoff
+movies | + | Captain America: Civil War | stars Elizabeth Olsen | Wanda Maximoff
+movies | + | Avengers: Infinity War | stars Elizabeth Olsen | Wanda Maximoff
+movies | + | Avengers: Endgame | stars Elizabeth Olsen | Wanda Maximoff
+movies | + | Now You See Me: Now You Don't | stars Mark Ruffalo | Dylan Rhodes
+movies | + | Windtalkers | stars Mark Ruffalo | Pappas
+movies | + | All the King's Men (2006) | stars Mark Ruffalo | Adam Stanton
+movies | + | Where the Wild Things Are | stars Mark Ruffalo | Adrian
+movies | + | Ride with the Devil | stars Mark Ruffalo | Alf Bowden
+music | + | The Jacksons | has been on a Hot 100 song with Mick Jagger | State of Shock (1984)
+music | + | The Temptations | has been on a Hot 100 song with Diana Ross | I'm Gonna Make You Love Me (1968)
+music | + | Dionne Warwick | has been on a Hot 100 song with Stevie Wonder | That's What Friends Are For (1985)
+music | + | Elton John | has been on a Hot 100 song with Stevie Wonder | That's What Friends Are For (1985)
+music | + | Beyonce | has been on a Hot 100 song with Ed Sheeran | Perfect (duet, 2017 #1)
+music | + | Janet Jackson | has had 8 or more #1 hits | 10 Hot 100 #1s
+animals | + | Wild boar | is a Chinese zodiac animal (any species of it counts) | Pig (same species)
+animals | + | Warthog | is a Chinese zodiac animal (any species of it counts) | Pig (wild pig)
+animals | + | Dingo | is a Chinese zodiac animal (any species of it counts) | Dog
+animals | + | Ibex | is a Chinese zodiac animal (any species of it counts) | Goat
+animals | + | Bighorn sheep | is a Chinese zodiac animal (any species of it counts) | Sheep
+animals | + | Mouse | is a Chinese zodiac animal (any species of it counts) | Rat (鼠 is rat or mouse)
+animals | + | Water buffalo | is a Chinese zodiac animal (any species of it counts) | Ox
+animals | + | Yak | is a Chinese zodiac animal (any species of it counts) | Ox
+animals | + | Dragonfly | has a different animal’s name inside its name | fly
+animals | + | Firefly | has a different animal’s name inside its name | fly
+animals | + | Starfish | has a different animal’s name inside its name | fish
+animals | + | Jellyfish | has a different animal’s name inside its name | fish
+animals | + | Scarlet macaw | has a color in its name | scarlet
+animals | + | Humpback whale | has a hump | named for it
