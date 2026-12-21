@@ -66,7 +66,7 @@ for line in ROWS.strip().splitlines():
     name, alt, cl, tags = [x.strip() for x in line.split('|')]
     tags = tags.split(); assert len(set(tags)) == len(tags), (name, tags)
     for t in tags: assert t in TAGS, (name, t)
-    f = {TAGS[t] for t in tags}
+    f = {TAGS[t] for t in tags if t != 'antel'}  # 'is an antelope' cut (Connor 2026-12-21: too hard)
     if CLS[cl][1]: f.add(('zcls', CLS[cl][1]))
     if cl in 'ISCLO': f.add(('zcls', 'is an invertebrate (no backbone)'))
     if COLOR.search(name): f.add(('zname', 'has a color in its name'))

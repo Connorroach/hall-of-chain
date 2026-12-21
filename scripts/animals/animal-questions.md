@@ -43,7 +43,7 @@
 - **is in the cat family** (13): Bobcat, Caracal, Cheetah, Cougar, House cat, Jaguar, Leopard, Lion, Lynx, Ocelot, Serval, Snow leopard, Tiger
 - **is in the dog family** (8): African wild dog, Arctic fox, Coyote, Dingo, Dog, Fennec fox, Gray wolf, Red fox
 - **is in the weasel family** (9): Badger, Ferret, Giant otter, Honey badger, Mink, River otter, Sea otter, Weasel, Wolverine
-- **is an antelope** (6): Gazelle, Impala, Kudu, Oryx, Springbok, Wildebeest
+- ~~is an antelope~~: cut 2026-12-21 (Connor: too hard, "what is that"); its answers were emptied in data/animals.json
 - **is an ape** (5): Bonobo, Chimpanzee, Gibbon, Gorilla, Orangutan
 
 ## Looks
