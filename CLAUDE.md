@@ -1,0 +1,95 @@
+# Hall of Chain: handoff guide for a new Claude session
+
+Read this first. It explains how the site works and the rules the owner (Connor) has set, so a fresh Claude Code
+session (yours or a friend's) can keep working without asking again. This repo is **public**: never commit keys,
+secrets, passwords or anyone's email address.
+
+## What it is
+- Live site: https://www.hallofchaingame.com (old https://hall-of-chain.vercel.app 308-redirects there, see `vercel.json`).
+- Hall of Chain: daily chain trivia. Name a player, the game names a fact about them, name someone else who fits it,
+  and keep going until the game runs out of questions. Subjects: football, basketball, baseball, hockey, golf,
+  superheroes, movies, music, animals (geography exists in a test build only).
+- State Lines (`/states` → `states.html`): second game, US map trivia, 10 questions a day, paid members only.
+- Static site, no build step. Every push to `main` auto-deploys on Vercel (Hobby plan).
+
+## Files
+| Path | What |
+| --- | --- |
+| `index.html` | The whole game (HTML + CSS + JS in one file). This repo copy is the source of truth. |
+| `data/<subject>.json` | Players/items and categories per subject. `SP` sizes in `index.html` must match each JSON's byte size: update them after any data edit. |
+| `account.js`, `config.js` | Supabase accounts, saved scores, profile (badges, rank, friends), multiplayer rooms (Supabase Realtime), feedback form. `config.js` holds only public values (project URL, publishable key, Stripe payment link, social handles). |
+| `track.js` | Anonymous play counts (`plays` table) and "better than X% of players today" (`day_results` RPC). |
+| `admin.html` (`/admin`) | Owner page to read and reply to player reports. |
+| `*.sql` | Supabase schema: `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. |
+| `supabase/functions/stripe-webhook/` | Edge function that sets `profiles.paid` after a Stripe checkout. Deployed on Supabase under the name `stripe-workbook`. |
+| `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `state_lines/` (README there), `verify/` (answer checks, README there). |
+| `social/` + `.github/workflows/daily-socials.yml` | Daily auto-posting of reels (README there). |
+
+## Data rules that are easy to break
+- `op` in each sports JSON = frozen daily-opener lists, and `c0` = original category count. Never regenerate them, or
+  past and future daily puzzles change.
+- Don't rebuild a whole sport from scratch (category order changes). Patch the live JSON instead ("transplant"
+  changed types), keep `c0`, then re-run `python3 scripts/extra_cats.py data/<sport>.json` and update `SP` sizes.
+- After a rebuild also re-apply: franchise-era merging, college coaches (`scripts/verify/college_coaches*.py`),
+  Heisman finalists for current college players, NHL birth data (`scripts/nhl_births_new.csv`),
+  heroes creator fix. `mlb.py` overwrites the live `baseball.json` unless `OUT` is set.
+- **Franchise rule (Connor):** relocated or renamed franchises count as the same team (SuperSonics players count for
+  the Thunder, Nordiques for the Avalanche, Expos for the Nationals, Whalers for the Hurricanes, etc.). Old-name
+  categories stay too. Never remove these. Exception: the 1947-54 Baltimore Bullets (a different, folded franchise).
+- **Coaches (Connor):** "coached by" counts assistant and coordinator jobs too, for every coach
+  (for example Joe Brady counts for Joe Burrow).
+- "Drafted by" = the team that made the pick; draft-night trades are a separate category.
+- Current college players only count for college questions.
+- Connor dislikes trivia nobody knows (birth months were removed). Superheroes: no hero/villain, gender, hair/eye questions.
+- Each new season: update champions (2026: Knicks, Hurricanes, Brewers; 2026 Heisman Jeremiah Smith), add the new
+  Heisman class to `scripts/finalists.txt`, refresh `college_now.py` then `extra_cats.py`.
+
+## Data sources
+nflverse, sportsdataverse, hoopR, cfbfastR (ESPN college rosters), Basketball-Reference datasets
+(sumitrodatta on GitHub), Lahman, Chadwick, NHL API (`api-web.nhle.com`), Wikidata, Wikipedia, and Sports Reference
+sites for slow spot checks only (at least 5 s between requests; pro-football-reference blocks scripts, so football is
+checked by eye). Kaggle and espn.com are blocked from the cloud sandbox. Known gaps: pre-1980 NFL colleges and Pro
+Bowls, hockey awards/stats, movies outside the US, music labels/bands, no college baseball/hockey data.
+
+## Answer checks (`scripts/verify/`)
+- `in_play.js` runs the real game for a date in headless Chromium and lists what the daily can ask;
+  `daily.py` makes the check report: `python3 scripts/verify/daily.py . YYYY-MM-DD`.
+- Cadence: every other day, checking the next **two** days in one PR.
+- Connor's rule: verified fixes **go live on their own**. Squash-merge after the `in_play.js` check passes, confirm the
+  Vercel deploy succeeded, then send Connor a short report of what changed.
+- Checker noise: roster APIs miss traded or call-up players (only the player's own page decides); baseball "wrong" hits
+  are often 19th-century or Negro-league clubs sharing a nickname, but check same-name real players first.
+- Fix files go in `scripts/verify/fixes/<date>.*`; look at recent ones for the patterns (movie hand-adds, dupes, etc.).
+
+## Player feedback
+- Reports land in the Supabase `feedback` table. Connor replies at `/admin`; a reply pops up for the player on their
+  next visit (and on their profile if signed in).
+- Claude can read reports through the read-only `bot_feedback(key, after_id)` RPC. The key is **not** in this repo:
+  ask Connor for it. Claude can't run SQL on the live database; schema changes are SQL that Connor pastes into the
+  Supabase SQL editor and runs.
+- Same rule as answer checks: verified fixes go live, then report what changed. Check feedback about once a day.
+
+## Accounts and payments
+- Supabase (email + password, email confirm off). Tables: `profiles` (username, paid), `scores`, `feedback`, `plays`,
+  friends; RPCs `day_scores`, `day_results`, `sport_rank`, `friends_board`, admin RPCs. Security is row-level; anon
+  can't read others' data except `profiles` (username, paid).
+- $5 unlimited unlock is **live** (real money): Stripe Payment Link in `config.js` → webhook → edge function sets
+  `profiles.paid`. Test with a real purchase and refund; Stripe pages are blocked in the cloud sandbox.
+
+## Social auto-posting
+GitHub Action, daily ~7:45 AM Central: builds reels from the live site and posts the 5 strongest (one per game,
+every 3 hours) to Instagram and TikTok (@hall.of.chain) via the Zernio API (repo secret `ZERNIO_API_KEY`).
+X is not connected. It uses no Claude usage. Manual runs: Actions → Daily social posts → Run workflow
+(`dry_run`, `kinds`, `platforms`, `oneoff=<folder in social/oneoff>` for one-off videos).
+
+## Working in this repo
+- Develop on a branch, open a PR, merge to `main` (deploys). Other sessions push too: fetch and rebase on
+  `origin/main` before pushing, and only ship the files you changed.
+- Test locally by serving the folder (`python3 -m http.server`) and opening it in Playwright.
+- Be economical: Connor is on a limited Claude plan.
+
+## Open gaps / ideas
+- Geography subject and the "N answers would stump Hall of Chain" hint exist only in a test build; not live until Connor says.
+- Online rankings rely on anonymous play logs, which started 2026-12-19.
+- Vercel Hobby is non-commercial; moving to Pro is Connor's call.
+- Profile tabs in `account.js` cover the four main sports only.
