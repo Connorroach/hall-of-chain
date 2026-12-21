@@ -1586,10 +1586,11 @@ function lev(a, b, max){   // edit distance (with swaps), stops early once it pa
   return p[n];
 }
 const allow = len => len<=3 ? 0 : len<=5 ? 1 : 2;
-// first-name and Jr./III questions: the search only matches last names, so typing "Matthew" doesn't list every answer (player report 2026-12-19)
+// first-name and Jr./III questions: a one-word search only matches last names, so typing "Matthew" doesn't list every answer (player report 2026-12-19);
+// a full name (two words or more) searches whole names, so "Odell Beckham Jr" still finds him (Connor 2026-12-21)
 const NAMEQ = {first:1, suffix:1};
 function findPlayers(D, t, lastOnly){
-  if (lastOnly){ const V = D.lastView || (D.lastView = {P:D.P, nm:D.P.map(p=>norm(p[0]).split(' ').slice(1).filter(w=>!/^(jr|sr|ii|iii|iv|v)$/.test(w)).join(' '))}); return findPlayers(V, t); }
+  if (lastOnly && !t.includes(' ')){ const V = D.lastView || (D.lastView = {P:D.P, nm:D.P.map(p=>norm(p[0]).split(' ').slice(1).filter(w=>!/^(jr|sr|ii|iii|iv|v)$/.test(w)).join(' '))}); return findPlayers(V, t); }
   const yrs=i=>{const s=String(D.P[i][1]), m=s.match(/\d{4}/g); return m && !s.startsWith('College') ? +m[m.length-1]-+m[0] : -1};  // current college players sort last
   const pop=(i,j)=>(D.P[j][3]-D.P[i][3])||(yrs(j)-yrs(i));
   const a=[],b=[],c=[];
