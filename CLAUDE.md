@@ -46,9 +46,12 @@ secrets, passwords or anyone's email address.
 
 ## Data sources
 nflverse, sportsdataverse, hoopR, cfbfastR (ESPN college rosters), Basketball-Reference datasets
-(sumitrodatta on GitHub), Lahman, Chadwick, NHL API (`api-web.nhle.com`), Wikidata, Wikipedia, and Sports Reference
-sites for slow spot checks only (at least 5 s between requests; pro-football-reference blocks scripts, so football is
-checked by eye). Kaggle and espn.com are blocked from the cloud sandbox. Known gaps: pre-1980 NFL colleges and Pro
+(sumitrodatta on GitHub), Lahman, Chadwick, NHL API (`api-web.nhle.com`), MLB Stats API, Wikidata, Wikipedia.
+**Sports Reference rule (Connor 2026-12-21: use it legally):** their terms forbid any automated access to their sites
+(Pro Football / Basketball / Baseball / Hockey Reference) and building sites from data scraped there. Never script
+requests to them (`scripts/verify/src.py` refuses those hosts); a person may read a page by eye. Facts themselves are free
+to reuse. Prefer official or open sources (NBA/NHL/MLB APIs, nflverse, Lahman, Wikidata) for new data. List every source
+on the in-game Credits page (`#credits` in `index.html`). Kaggle and espn.com are blocked from the cloud sandbox. Known gaps: pre-1980 NFL colleges and Pro
 Bowls, hockey awards/stats, movies outside the US, music labels/bands, no college baseball/hockey data.
 
 ## Answer checks (`scripts/verify/`)

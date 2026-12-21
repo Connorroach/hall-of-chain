@@ -10,7 +10,6 @@ Tools for checking that every accepted answer is right, and a daily check run be
 | `in_play.js <repo> <date> <out.json>` | Runs the real game (index.html, headless Chromium) for a date and lists what the daily can ask: the opener, the next question after the 40 best-known answers, and 12 sample 30-answer chains. `LEVELS=1` adds the old difficulty levels. |
 | `daily.py <repo> [date] [report.md]` | The daily check. Runs `in_play.js` for tomorrow (New York time), auto-checks the sports team/college questions in play, writes a report listing every question in play with its answers (full list up to 40). |
 | `check_nhl_teams.py` | Hockey teams vs NHL.com (api-web.nhle.com season rosters + each player's page). |
-| `check_nba_teams.py`, `check_nba_colleges.py` | Basketball teams/colleges vs Basketball Reference (one request per 3.5 s). College pages only list a player's last school, so "not on list" there is usually a transfer, not an error. |
 | `check_mlb_teams.py` | Baseball teams vs MLB.com (statsapi). Noisy for pre-1901 and Negro-league nicknames and same-name players; read before applying. |
 | `fix_teams.py <repo> <sport> <report.json>` | Applies a team report (drops wrong answers and the "both"/"position for"/"N or more teams" answers built on them, adds missing ones). |
 | `lineage.py <repo>` | Adds the current team to everyone who played for an earlier name of the franchise (Connor's rule). |
@@ -19,7 +18,8 @@ Tools for checking that every accepted answer is right, and a daily check run be
 
 After any data edit, update the `size:` values in index.html's `SP` table (they must match the JSON byte sizes),
 and never change `op` or `c0` in a data file (they freeze the daily openers). Sources cache in `$CACHE` (default /tmp/hoc-verify).
-pro-football-reference blocks the cloud, so football has no auto check: review it by eye.
+**No scripts on Sports Reference sites** (Pro Football / Basketball / Baseball / Hockey Reference): their terms forbid automated access,
+so `src.get` refuses those hosts. Football and basketball have no auto check: review them by eye (a person reading a page is fine).
 
 ## 2026-12-20 full pass
 - Hockey: 16 goalies listed for teams they never played a game for (NHL.com), 1 missing; Thrashers/Arenas/St. Pats/Cougars/Falcons players added to the franchise they became.
