@@ -34,9 +34,11 @@ secrets, passwords or anyone's email address.
   past and future daily puzzles change.
 - Don't rebuild a whole sport from scratch (category order changes). Patch the live JSON instead ("transplant"
   changed types), keep `c0`, then re-run `python3 scripts/extra_cats.py data/<sport>.json` and update `SP` sizes.
+- **Keeping sports current:** `python3 scripts/update_current.py . [football basketball hockey baseball] [--dry]` adds new players, trades, numbers, season stats and
+  managers in place from nflverse, hoopR, the NHL API and Retrosheet (adds only, positions never move), then update `SP` sizes. Run it with `--dry` first.
 - After a rebuild also re-apply: franchise-era merging, college coaches (`scripts/verify/college_coaches*.py`),
   Heisman finalists for current college players, NHL birth data (`scripts/nhl_births_new.csv`),
-  heroes creator fix, `scripts/verify/mlb_current.py` (positions for this season's MLB debuts). `mlb.py` overwrites the live `baseball.json` unless `OUT` is set.
+  heroes creator fix, `scripts/verify/mlb_current.py` (positions for this season's MLB debuts), `scripts/verify/fixes/2026-12-22-nfl-names.py` (football players listed twice). `mlb.py` overwrites the live `baseball.json` unless `OUT` is set.
 - **Franchise rule (Connor):** relocated or renamed franchises count as the same team (SuperSonics players count for
   the Thunder, Nordiques for the Avalanche, Expos for the Nationals, Whalers for the Hurricanes, etc.). Old-name
   categories stay too. Never remove these. Exception: the 1947-54 Baltimore Bullets (a different, folded franchise).
@@ -54,7 +56,7 @@ nflverse, sportsdataverse, hoopR, cfbfastR (ESPN college rosters), Basketball-Re
 **Sports Reference rule (Connor 2026-12-21: use it legally):** their terms forbid any automated access to their sites
 (Pro Football / Basketball / Baseball / Hockey Reference) and building sites from data scraped there. Never script
 requests to them (`scripts/verify/src.py` refuses those hosts); a person may read a page by eye. Facts themselves are free
-to reuse. Prefer official or open sources (NBA/NHL/MLB APIs, nflverse, Lahman, Wikidata) for new data. List every source
+to reuse. Prefer official or open sources (NBA/NHL/MLB APIs, nflverse, Lahman, Wikidata) for new data. For baseball prefer Retrosheet, Lahman and Chadwick: MLB's own data notice allows only personal, non-commercial, non-bulk use. List every source
 on the in-game Credits page (`#credits` in `index.html`). Kaggle and espn.com are blocked from the cloud sandbox. Known gaps: pre-1980 NFL colleges and Pro
 Bowls, hockey awards/stats, movies outside the US, music labels/bands, no college baseball/hockey data.
 

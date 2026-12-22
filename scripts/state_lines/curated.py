@@ -153,12 +153,12 @@ CHAMPS = {
 "World Series":"New York Yankees|St. Louis Cardinals|Athletics|Boston Red Sox|San Francisco Giants|Los Angeles Dodgers|Pittsburgh Pirates|Detroit Tigers|Cincinnati Reds|Baltimore Orioles|Minnesota Twins|Cleveland Guardians|Atlanta Braves|New York Mets|Chicago Cubs|Chicago White Sox|Philadelphia Phillies|Kansas City Royals|Miami Marlins|Los Angeles Angels|Arizona Diamondbacks|Houston Astros|Texas Rangers|Milwaukee Brewers",
 "Stanley Cup":"New York Rangers|Detroit Red Wings|Chicago Blackhawks|Boston Bruins|Philadelphia Flyers|New York Islanders|Pittsburgh Penguins|New Jersey Devils|Colorado Avalanche|Dallas Stars|Tampa Bay Lightning|Carolina Hurricanes|Anaheim Ducks|Los Angeles Kings|St. Louis Blues|Vegas Golden Knights|Florida Panthers",
 }
-# Bowl games by state (2025-26 season)
+# Bowl games by state (2026-27 season, plus last season's LA Bowl and GameAbove Sports Bowl, which were not on the 2026-27 list)
 BOWLS = {
-"California":"Rose Bowl|LA Bowl|Holiday Bowl","Louisiana":"Sugar Bowl|Independence Bowl|New Orleans Bowl",
-"Florida":"Orange Bowl|Citrus Bowl|Gator Bowl|Gasparilla Bowl|Cure Bowl|Pop-Tarts Bowl|Boca Raton Bowl",
-"Texas":"Cotton Bowl|Alamo Bowl|Texas Bowl|Sun Bowl|Armed Forces Bowl|First Responder Bowl","Arizona":"Fiesta Bowl|Arizona Bowl|Rate Bowl=Guaranteed Rate Bowl",
-"Georgia":"Peach Bowl","Alabama":"Birmingham Bowl|68 Ventures Bowl","Tennessee":"Liberty Bowl|Music City Bowl","Nevada":"Las Vegas Bowl",
+"California":"Rose Bowl|LA Bowl|Holiday Bowl|Poinsettia Bowl","Louisiana":"Sugar Bowl|Independence Bowl|New Orleans Bowl",
+"Florida":"Orange Bowl|Citrus Bowl|Gator Bowl|Gasparilla Bowl|Cure Bowl|Pop-Tarts Bowl|Boca Raton Bowl|ReliaQuest Bowl=Outback Bowl",
+"Texas":"Cotton Bowl|Alamo Bowl|Texas Bowl|Sun Bowl|Armed Forces Bowl|First Responder Bowl|Frisco Bowl|Frisco Football Classic","Arizona":"Fiesta Bowl|Arizona Bowl|Cactus Bowl=Rate Bowl=Guaranteed Rate Bowl",
+"Georgia":"Peach Bowl|Celebration Bowl","Alabama":"Birmingham Bowl|68 Ventures Bowl|Salute to Veterans Bowl=Camellia Bowl","Tennessee":"Liberty Bowl|Music City Bowl","Nevada":"Las Vegas Bowl",
 "Idaho":"Famous Idaho Potato Bowl=Potato Bowl","Hawaii":"Hawaii Bowl","North Carolina":"Duke's Mayo Bowl=Mayo Bowl","Maryland":"Military Bowl",
 "New York":"Pinstripe Bowl","Massachusetts":"Fenway Bowl","New Mexico":"New Mexico Bowl","South Carolina":"Myrtle Beach Bowl","Michigan":"GameAbove Sports Bowl",
 }

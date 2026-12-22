@@ -51,7 +51,9 @@ for t, p in pools.items(): pools[t] = [a if isinstance(a, list) else [a] for a i
 for t, d in qs.items():
     for s in d: assert s in STATES, (t, s)
     print(t, len(d), 'states', sum(len(v) for v in d.values()), 'answers', len(pools[t]), 'pool')
-json.dump({'states': STATES, 'q': qs, 'pool': pools}, open(os.path.join(HERE, 'game.json'), 'w'), separators=(',', ':'))
+# pick.json: answer counts frozen on 2026-12-22, used only to choose each day's states, so new answers don't change the daily
+PICK = json.load(open(os.path.join(HERE, 'pick.json')))
+json.dump({'states': STATES, 'q': qs, 'pool': pools, 'pick': PICK}, open(os.path.join(HERE, 'game.json'), 'w'), separators=(',', ':'))
 print(os.path.getsize(os.path.join(HERE, 'game.json')))
 # Every player in all four sports, for the answer search (so any name can be picked, right or wrong).
 # One line per player "Name" or "Name|Alternate name", best-known first. Fetched by the page as sl-names.json.
