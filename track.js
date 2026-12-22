@@ -1,5 +1,6 @@
 // Play counts for Hall of Chain and State Lines: logs each game started and finished, signed in or not.
 // Sends only an anonymous random id kept in this browser (no account, email or name), plus sport, difficulty and score.
+// When a player signs in, account.js links that id to their account (player_links) so world rankings count them once.
 // Rows go to Supabase public.plays (insert-only; see plays.sql). Counts: Supabase > Table Editor > daily_players / daily_games.
 (() => {
   const C = window.BK_CONFIG || {};
