@@ -196,6 +196,8 @@ body[data-s=hockey] .acct-b{color:#fff}
     }
     A.store.set(doneKey, [...done]);
   }
+  // ties this browser's anonymous play log to the account, so world rankings don't count the same person twice (world_everyone.sql)
+  function linkPlayer() { if (session && window.bkPid) sb.rpc('link_player', { dev: window.bkPid }).then(() => {}, () => {}); }
   async function loadProfile() {
     if (!session) { profile = null; return; }
     const { data } = await sb.from('profiles').select('username,paid').eq('id', session.user.id).maybeSingle();
@@ -279,13 +281,13 @@ body[data-s=hockey] .acct-b{color:#fff}
     return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${BADGES.length}</span></h3><div class="badges">${BADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`; };
 
   // ---------- friends (Connor 2026-12-19): add by username, both need accounts; needs friends.sql ----------
-  // world leaderboard (Connor 2026-12-19: "you should be ranked by the world"): top 10 by longest run + your row; needs world.sql, hides until run
+  // world leaderboard (Connor 2026-12-19: "you should be ranked by the world"): top 10 by longest run + your row; needs world_everyone.sql, hides until run; guests (no username) count too
   async function loadWorld(sp) {
     const box = $('world'); if (!box) return;
     let r; try { r = await sb.rpc('world_endless', { s: sp }); } catch (e) { return; }
     if (!$('world') || r.error || !Array.isArray(r.data) || !r.data.length) { box.innerHTML = ''; return; }
     const top = r.data.filter(x => x.rank <= 10 || x.me).slice(0, 11);
-    box.innerHTML = `<h3>World leaderboard</h3><p class="small" style="margin:-4px 0 8px">Everyone who plays ${esc(A.SP[sp].name.toLowerCase())}, ranked by longest run.</p><table><tr><th>#</th><th>Player</th><th class="n">Longest run</th><th class="n">Points</th></tr>${top.map((x, i) => `${x.me && x.rank > 11 && i ? '<tr><td colspan="4" class="small">…</td></tr>' : ''}<tr class="${x.me ? 'you' : ''}"><td>${x.rank === 1 ? '👑' : x.rank}</td><td class="notc">${esc(x.username || 'Player')}${x.me ? ' (you)' : ''}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
+    box.innerHTML = `<h3>World leaderboard</h3><p class="small" style="margin:-4px 0 8px">Everyone who plays ${esc(A.SP[sp].name.toLowerCase())}, ${r.data.some(x => !x.username) ? 'signed in or not, ' : ''}ranked by longest run.</p><table><tr><th>#</th><th>Player</th><th class="n">Longest run</th><th class="n">Points</th></tr>${top.map((x, i) => `${x.me && x.rank > 11 && i ? '<tr><td colspan="4" class="small">…</td></tr>' : ''}<tr class="${x.me ? 'you' : ''}"><td>${x.rank === 1 ? '👑' : x.rank}</td><td class="notc">${x.username ? esc(x.username) : '<span style="color:var(--mute)">Guest</span>'}${x.me ? ' (you)' : ''}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
   }
   async function loadFriends(sp) {
     const box = $('friends'); if (!box || !session) return;
@@ -374,7 +376,7 @@ body[data-s=hockey] .acct-b{color:#fff}
         <div id="badges">${ebadgesHTML(es, cl, st, 0, [])}</div>
         <h3>Nichest answers</h3><p class="small" style="margin:-4px 0 8px">Your deepest cuts: the least-known players you named, compared with everyone who fit that category.</p><div id="bestans"><p class="small">Loading…</p></div>
         <h3>Recent games</h3><table><tr><th>Date</th><th>Mode</th><th>Result</th><th class="n">Score</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${r.level === 'endless' ? 'Daily' : esc(M[r.level] ? (A.LVN ? A.LVN(sp, r.level) : M[r.level].name) : r.level)}</td><td>${r.level === 'endless' ? `Chain of ${r.points}` : r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td><td class="n">${(r.level === 'endless' ? chainPts(r.points) : r.points).toLocaleString()}</td></tr>`).join('')}</table>`;
-      // rank by longest run (needs endless.sql), else hides
+      // rank by longest run among everyone, signed in or not (needs world_everyone.sql), else hides
       sb.rpc('endless_rank', { s: sp }).then(({ data, error }) => { const r = Array.isArray(data) ? data[0] : data, box = $('rank'); if (cur !== sp || !box) return;
         if (error || !r) { box.remove(); return; }
         const top = Math.max(1, Math.round(r.rank / r.players * 100));
@@ -431,6 +433,7 @@ body[data-s=hockey] .acct-b{color:#fff}
   // ---------- hooks the game calls ----------
   async function gameDone(g) {
     if (!on || !session) return null;
+    linkPlayer();
     try {
       const day = A.todayKey();
       const { error } = await sb.from('scores').upsert([rowFor(g, day)], { onConflict: 'user_id,day,sport,level', ignoreDuplicates: true });
@@ -453,7 +456,7 @@ body[data-s=hockey] .acct-b{color:#fff}
       if (ev === 'PASSWORD_RECOVERY') { recovering = true; setTimeout(() => modal('newpw'), 0); }
       if (!s) { profile = null; header(); if (was) refresh(); else if (ev === 'INITIAL_SESSION') { afterCheckout(); setTimeout(checkReplies, 1200); } return; }
       if (was === s.user.id && ev !== 'USER_UPDATED') return;
-      setTimeout(async () => { await loadProfile(); header(); await sync(); if (!recovering) refresh(); afterCheckout(); setTimeout(checkReplies, 1200); }, 0);
+      setTimeout(async () => { await loadProfile(); header(); linkPlayer(); await sync(); if (!recovering) refresh(); afterCheckout(); setTimeout(checkReplies, 1200); }, 0);
     });
   }
   // ---------- multiplayer rooms over Supabase Realtime presence (same calls as the claude.ai room) ----------
