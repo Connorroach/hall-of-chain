@@ -11,6 +11,7 @@ Tools for checking that every accepted answer is right, and a daily check run be
 | `daily.py <repo> [date] [report.md]` | The daily check. Runs `in_play.js` for tomorrow (New York time), auto-checks the sports team/college questions in play, writes a report listing every question in play with its answers (full list up to 40). |
 | `check_nhl_teams.py` | Hockey teams vs NHL.com (api-web.nhle.com season rosters + each player's page). |
 | `check_mlb_teams.py` | Baseball teams vs MLB.com (statsapi). Noisy for pre-1901 and Negro-league nicknames and same-name players; read before applying. |
+| `mlb_current.py` | Not a check: fills in this season's MLB positions, handedness and birthplaces from MLB.com, which Lahman does not have yet. Run after a baseball rebuild. |
 | `fix_teams.py <repo> <sport> <report.json>` | Applies a team report (drops wrong answers and the "both"/"position for"/"N or more teams" answers built on them, adds missing ones). |
 | `lineage.py <repo>` | Adds the current team to everyone who played for an earlier name of the franchise (Connor's rule). |
 | `merge_dupes.py <repo> <sport>` | Merges a player listed twice under the same name (same position + college, touching years). |
