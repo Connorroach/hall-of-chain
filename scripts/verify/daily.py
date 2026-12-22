@@ -31,7 +31,7 @@ run('check_nhl_teams', 'hockey', list(cats['hockey']))
 run('check_mlb_teams', 'baseball', [l for l in cats['baseball'] if l.startswith('played for')])
 json.dump({f'{k[0]}|{k[1]}': v for k, v in auto.items()}, open(outp.replace('.md', '-auto.json'), 'w'), indent=1)
 W = open(outp, 'w')
-W.write(f'# Answer check for Daily #{P["day"]} ({P["key"]})\n\nAuto checks: hockey teams (NHL.com), baseball teams (MLB.com). '
+W.write(f'# Answer check for Daily #{P["day"]} ({P["key"]})\n\nAuto checks: hockey teams (NHL.com), baseball teams (Lahman and Retrosheet). '
         'Everything else needs a by-eye review. Relocated/renamed franchises count as the same team (Connor rule).\n\n')
 for s, lvs in P['subjects'].items():
     d = json.load(open(f'{repo}/data/{s}.json')); lab = {l: i for i, (t, l) in enumerate(d['cats'])}
