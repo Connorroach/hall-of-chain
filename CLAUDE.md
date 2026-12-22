@@ -21,7 +21,7 @@ secrets, passwords or anyone's email address.
 | `index.html` | The whole game (HTML + CSS + JS in one file). This repo copy is the source of truth. |
 | `data/<subject>.json` | Players/items and categories per subject. `SP` sizes in `index.html` must match each JSON's byte size: update them after any data edit. |
 | `account.js`, `config.js` | Supabase accounts, saved scores, profile (badges, rank, friends), multiplayer rooms (Supabase Realtime), feedback form. `config.js` holds only public values (project URL, publishable key, Stripe payment link, social handles). |
-| `ads.js`, `privacy.html` | Ad boxes (off) and the privacy page, see Ads below. |
+| `privacy.html` (`/privacy`) | What the site stores and who gets it: update it when that changes. |
 | `track.js` | Anonymous play counts (`plays` table) and "better than X% of players today" (`day_results` RPC). |
 | `admin.html` (`/admin`) | Owner page to read and reply to player reports. |
 | `*.sql` | Supabase schema: `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. |
@@ -88,14 +88,6 @@ GitHub Action, daily ~7:45 AM Central: builds reels from the live site and posts
 every 3 hours) to Instagram and TikTok (@hall.of.chain) via the Zernio API (repo secret `ZERNIO_API_KEY`).
 X is not connected. It uses no Claude usage. Manual runs: Actions → Daily social posts → Run workflow
 (`dry_run`, `kinds`, `platforms`, `oneoff=<folder in social/oneoff>` for one-off videos).
-
-## Ads
-- `ads.js` draws a 160x600 box on each side (screens 1400px and wider) and one box at the bottom of the page. Off while `ads` in `config.js`
-  is empty; `?ads=preview` shows placeholders. Its header lists the rules it keeps (none during a round, none for members unless
-  `ads.members` is true, side boxes must not be sticky). It covers the chain games only, not State Lines, Same Page or Same Athlete.
-- Only add AdSense ids once Connor says so. Going live also needs `ads.txt` with his publisher id, the European consent message switched on in
-  AdSense, and the "Ads aren't running yet" line in `privacy.html` updated.
-- `privacy.html` states what the site stores and who gets it: update it when that changes.
 
 ## SEO and analytics
 - Page titles, descriptions, sharing tags and JSON-LD sit in the `<head>` of `index.html` and `states.html` (State Lines: also
