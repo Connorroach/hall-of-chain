@@ -16,6 +16,9 @@ main{max-width:860px;margin:0 auto;padding:16px}
 button,.b{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 button.go{background:var(--acc);border-color:var(--acc);color:#111}
 button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+[hidden]{display:none!important}
+[data-delbox] button{margin:8px 8px 0 0}
+button.del{border-color:var(--bad);color:var(--bad)}
 button:disabled{opacity:.5;cursor:default}
 input,textarea{width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(127,127,127,.08);color:var(--ink);font:15px Inter,sans-serif}
 input:focus,textarea:focus{border-color:var(--acc);outline:none}
@@ -24,6 +27,7 @@ input:focus,textarea:focus{border-color:var(--acc);outline:none}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
 .tag{padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:12px;color:var(--ink)}
 .tag.k-answer{border-color:#60a5fa;color:#93c5fd}.tag.k-bug{border-color:var(--bad);color:var(--bad)}.tag.k-idea{border-color:var(--good);color:var(--good)}
+.tag.k-data{border-color:#facc15;color:#facc15}
 .tag.st-new{background:var(--acc);border-color:var(--acc);color:#111}
 .ans{margin-top:8px;font-weight:700}
 .msg{margin-top:6px;white-space:pre-wrap}
@@ -58,6 +62,16 @@ code{background:rgba(127,127,127,.15);padding:2px 6px;border-radius:6px;font-siz
     ['Working on it', () => 'Thanks! We’re working on this and will have it fixed soon.'],
     ['Great idea', () => 'Love this idea, thanks! We’ve added it to our list.'],
   ];
+  // requests to see or delete data come in as kind 'other' with this category (openFeedback in index.html)
+  const isData = f => f.kind === 'other' && f.category === 'Data request';
+  const DQUICK = [
+    ['Which one?', () => 'Happy to help. Do you want to see your data, or have your account deleted? Deleting can’t be undone.'],
+    ['Needs sign-in', () => 'Please sign in and send this again, so we know which account is yours.'],
+  ];
+  const quickFor = f => isData(f) ? DQUICK : QUICK;
+  const DHELP = `<div class="card"><b>How to handle these</b><p class="small">Only act on a request marked “Signed in as”. That is how you know the account is theirs.</p>
+    <p class="small"><b>To delete:</b> press “Delete this account” and type their username. It removes their sign-in, email, scores and friends, and tells them it’s done. It can’t be undone, and a $5 unlock is lost too. Stripe keeps its own payment records.</p>
+    <p class="small"><b>To see:</b> in Supabase, open Table Editor &gt; profiles, find the username and copy its id. Then open scores and filter user_id by that id.</p></div>`;
   let rows = [], view = 'open';
   const when = d => new Date(d).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
@@ -86,8 +100,8 @@ code{background:rgba(127,127,127,.15);padding:2px 6px;border-radius:6px;font-siz
     rows = data || []; render();
   }
   function tabs() {
-    const n = { open: rows.filter(r => r.status === 'new').length, replied: rows.filter(r => r.reply).length, all: rows.length };
-    $('tabs').innerHTML = [['open', 'Needs reply'], ['replied', 'Replied'], ['all', 'All']].map(([k, t]) => `<button data-v="${k}" aria-pressed="${view === k}">${t} (${n[k]})</button>`).join(' ');
+    const n = { open: rows.filter(r => r.status === 'new').length, data: rows.filter(r => isData(r) && r.status === 'new').length, replied: rows.filter(r => r.reply).length, all: rows.length };
+    $('tabs').innerHTML = [['open', 'Needs reply'], ['data', 'Data requests'], ['replied', 'Replied'], ['all', 'All']].map(([k, t]) => `<button data-v="${k}" aria-pressed="${view === k}">${t} (${n[k]})</button>`).join(' ');
     $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { view = b.dataset.v; render(); });
   }
   function card(f) {
@@ -97,23 +111,39 @@ code{background:rgba(127,127,127,.15);padding:2px 6px;border-radius:6px;font-siz
       : '<span class="err">Sent before replies existed, so the site can’t show them a reply' + (f.email ? ' (email them instead)' : '') + '.</span>';
     const mail = f.email ? ` · <a href="mailto:${esc(f.email)}?subject=${encodeURIComponent('Hall of Chain: your report')}&body=${encodeURIComponent(f.reply || '')}" data-mail="${f.id}">Email ${esc(f.email)}</a>` : '';
     return `<div class="card${f.status === 'done' ? ' done' : ''}" data-id="${f.id}">
-      <div class="meta"><span class="tag k-${esc(f.kind)}">${esc(KIND[f.kind] || f.kind)}</span>${f.status === 'new' ? '<span class="tag st-new">New</span>' : ''}<span>${when(f.created_at)}</span>${where ? `<span>· ${where}</span>` : ''}${f.page && f.page !== '/' ? `<span>· ${esc(f.page)}</span>` : ''}</div>
-      ${f.player || f.category ? `<div class="ans">${esc(f.player || '?')}${f.category ? ` <span class="small">for</span> “${esc(f.category)}”` : ''}</div>` : ''}
+      <div class="meta"><span class="tag k-${isData(f) ? 'data' : esc(f.kind)}">${isData(f) ? 'Data request' : esc(KIND[f.kind] || f.kind)}</span>${f.status === 'new' ? '<span class="tag st-new">New</span>' : ''}<span>${when(f.created_at)}</span>${where ? `<span>· ${where}</span>` : ''}${f.page && f.page !== '/' ? `<span>· ${esc(f.page)}</span>` : ''}</div>
+      ${!isData(f) && (f.player || f.category) ? `<div class="ans">${esc(f.player || '?')}${f.category ? ` <span class="small">for</span> “${esc(f.category)}”` : ''}</div>` : ''}
       ${f.message ? `<div class="msg">${esc(f.message)}</div>` : ''}
       <div class="who">${who}${mail}<br>${reach}</div>
       ${f.reply ? `<div class="sent"><span class="small">You replied ${f.replied_at ? when(f.replied_at) : ''}</span>\n${esc(f.reply)}</div>` : ''}
-      <div class="rep"><div class="row quick">${QUICK.map((q, i) => `<button data-q="${i}">${esc(q[0])}</button>`).join('')}</div>
+      <div class="rep"><div class="row quick">${quickFor(f).map((q, i) => `<button data-q="${i}">${esc(q[0])}</button>`).join('')}</div>
         <div class="row"><textarea maxlength="2000" placeholder="${f.reply ? 'Edit your reply…' : 'Write a reply…'}">${esc(f.reply || '')}</textarea></div>
-        <div class="row"><button class="go" data-a="send">${f.reply ? 'Update reply' : 'Send reply'}</button>${f.status !== 'done' ? '<button data-a="done">Done, no reply</button>' : '<button data-a="reopen">Move back to Needs reply</button>'}<span class="small" data-m></span></div></div>
+        <div class="row"><button class="go" data-a="send">${f.reply ? 'Update reply' : 'Send reply'}</button>${f.status !== 'done' ? '<button data-a="done">Done, no reply</button>' : '<button data-a="reopen">Move back to Needs reply</button>'}<span class="small" data-m></span></div>
+        ${isData(f) && f.signed_in && f.username ? `<div class="row"><button class="del" data-del>Delete this account</button><span data-delbox hidden></span></div>` : ''}</div>
     </div>`;
   }
   function render() {
     tabs();
-    const list = rows.filter(r => view === 'all' || (view === 'open' ? r.status === 'new' : !!r.reply));
-    main.innerHTML = list.length ? list.map(card).join('') : `<p class="small">${view === 'open' ? 'All caught up. No reports waiting for a reply.' : 'Nothing here yet.'}</p>`;
+    const list = rows.filter(r => view === 'all' || (view === 'data' && isData(r)) || (view === 'open' ? r.status === 'new' : view === 'replied' && !!r.reply));
+    main.innerHTML = (view === 'data' ? DHELP : '') + (list.length ? list.map(card).join('') : `<p class="small">${view === 'open' ? 'All caught up. No reports waiting for a reply.' : 'Nothing here yet.'}</p>`);
     main.querySelectorAll('.card').forEach(el => {
       const f = rows.find(r => r.id == el.dataset.id), ta = el.querySelector('textarea'), m = el.querySelector('[data-m]');
-      el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { ta.value = QUICK[b.dataset.q][1](f); ta.focus(); });
+      el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { ta.value = quickFor(f)[b.dataset.q][1](f); ta.focus(); });
+      const del = el.querySelector('[data-del]');
+      if (del) del.onclick = () => {   // second step: type the username
+        const box = el.querySelector('[data-delbox]'); del.hidden = true; box.hidden = false;
+        box.innerHTML = `<label class="small" style="width:100%">Type <b>${esc(f.username)}</b> to delete this account for good.<input data-un autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:6px"></label><button class="del" data-yes disabled>Delete for good</button><button data-no>Cancel</button><span class="small err" data-dm></span>`;
+        const un = box.querySelector('[data-un]'), yes = box.querySelector('[data-yes]'), dm = box.querySelector('[data-dm]');
+        const same = () => un.value.trim().toLowerCase() === f.username.toLowerCase();
+        un.oninput = () => { yes.disabled = !same(); }; un.focus();
+        box.querySelector('[data-no]').onclick = () => { box.innerHTML = ''; box.hidden = true; del.hidden = false; };
+        yes.onclick = async () => {
+          if (!same()) return; yes.disabled = true; dm.textContent = 'Deleting…';
+          const { error } = await sb.rpc('admin_delete_account', { fid: f.id, uname: un.value.trim() });
+          if (error) { dm.textContent = /admin_delete_account/.test(error.message) ? 'Run delete_account.sql in Supabase first. Nothing was deleted.' : error.message; yes.disabled = false; return; }
+          await load();
+        };
+      };
       el.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
         const a = b.dataset.a, text = a === 'send' ? ta.value.trim() : (f.reply || '');
         if (a === 'send' && !text) { m.textContent = 'Write something first.'; return; }

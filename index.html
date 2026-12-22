@@ -904,7 +904,7 @@ function openFeedback(){
   const bg = document.createElement('div'); bg.className = 'fb-bg';
   bg.innerHTML = `<div class="fbm" role="dialog" aria-modal="true" aria-labelledby="fbh"><button class="x" aria-label="Close">×</button>
     <h2 id="fbh">Help Us Make Hall of Chain Better</h2>
-    <label for="fbk">What's it about?</label><select id="fbk"><option value="answer">An answer that should count</option><option value="bug">Something broken</option><option value="idea">An idea</option><option value="other">Something else</option></select>
+    <label for="fbk">What's it about?</label><select id="fbk"><option value="answer">An answer that should count</option><option value="bug">Something broken</option><option value="idea">An idea</option><option value="other">Something else</option><option value="data">See or delete my data</option></select>
     <div id="fbans"><label for="fbp">Player you named</label><input id="fbp" maxlength="80" autocomplete="off"><label for="fbc">Category (what Hall of Chain asked)</label><input id="fbc" maxlength="120" autocomplete="off" placeholder="e.g. went to Davidson"></div>
     <label for="fbt">Details</label><textarea id="fbt" maxlength="1000" rows="4" placeholder="Tell us what happened"></textarea>
     <label for="fbe">Email <span style="font-weight:400;opacity:.7">(optional)</span></label><input id="fbe" type="email" maxlength="120" autocomplete="email" placeholder="If you'd like our reply by email too">
@@ -912,10 +912,11 @@ function openFeedback(){
     <button class="btn" id="fbgo">Send</button><p class="small" id="fbmsg" role="status"></p></div>`;
   document.body.appendChild(bg);
   const close = () => bg.remove(); bg.querySelector('.x').onclick = close; bg.onclick = e => { if (e.target === bg) close(); };
-  const k = bg.querySelector('#fbk'), sync = () => { bg.querySelector('#fbans').hidden = k.value !== 'answer'; }; k.onchange = sync; sync();
+  const k = bg.querySelector('#fbk'), sync = () => { bg.querySelector('#fbans').hidden = k.value !== 'answer'; bg.querySelector('#fbt').placeholder = k.value === 'data' ? 'Do you want to see your data, or have it deleted? Sign in first, so we know which account is yours.' : 'Tell us what happened'; }; k.onchange = sync; sync();
   bg.querySelector('#fbgo').onclick = async () => {
     const v = id => bg.querySelector(id).value.trim(), row = { kind: k.value, sport: sp || null, message: v('#fbt') || null, email: v('#fbe') || null };
     if (k.value === 'answer'){ row.player = v('#fbp') || null; row.category = v('#fbc') || null; }
+    if (k.value === 'data'){ row.kind = 'other'; row.category = 'Data request'; }   // the database only takes the other four kinds; /admin sorts by this category
     const msg = bg.querySelector('#fbmsg');
     if (!row.message && !row.player){ msg.textContent = 'Add a few details first.'; return; }
     if (row.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.email)){ msg.textContent = 'That email doesn’t look right. Fix it or leave it blank.'; return; }
