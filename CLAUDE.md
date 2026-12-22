@@ -89,7 +89,10 @@ X is not connected. It uses no Claude usage. Manual runs: Actions → Daily soci
 - Page titles, descriptions, sharing tags and JSON-LD sit in the `<head>` of `index.html` and `states.html` (State Lines: also
   `scripts/state_lines/make_states.py` + `app.html`, so a rebuild keeps them). Keep both `google-site-verification` tags.
 - The About / How to play / FAQ text is the `#about` section in `index.html`, shown under the subjects on the welcome page only.
-  It states real rules (25 seconds, sharing unlock, $5 unlock, midnight reset): update it when a rule changes.
+  It states real rules (25 seconds, $5 unlock, midnight reset): update it when a rule changes.
+- Sport pages `/nfl-trivia`, `/nba-trivia`, `/mlb-trivia`, `/nhl-trivia` are built by `scripts/landing/build.py` (text, checked examples).
+  Their game comes from the homepage at load time through `landing.js`, so `index.html` changes need no rebuild. `landing.js` relies on
+  `index.html` keeping `<main id="main">`, the header before it and the scripts after it.
 - `vercel.json` `cleanUrls` serves `/states` and `/admin` and redirects the `.html` addresses. New public pages go in `sitemap.xml`.
 - `.vercelignore` keeps `scripts/`, `supabase/`, `*.sql` and `*.md` off the live site. Don't make the site load anything from there.
 - Google Analytics is off: `ga4` in `config.js` is empty. Only add an ID once Connor says so.

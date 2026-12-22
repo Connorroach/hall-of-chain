@@ -46,10 +46,10 @@
     if (event === 'start') gtag('event', 'game_start', g);
     if (event === 'finish') gtag('event', 'game_complete', { ...g, chain_length: f.moves, score: f.points });
   };
-  // share buttons: results (sh...), the unlock-by-sharing note (g...) and the locked page (inv...)
-  const SHARE = { Native: 'native', Share: 'native', Sms: 'text', X: 'x', Wa: 'whatsapp', Fb: 'facebook', Save: 'image', Copy: 'copy' };
+  // share buttons on the results screens
+  const SHARE = { Native: 'native', Sms: 'text', X: 'x', Wa: 'whatsapp', Fb: 'facebook', Save: 'image', Copy: 'copy' };
   document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('button[id],a[id]'), m = b && /^(sh|g|inv)(Native|Share|Sms|X|Wa|Fb|Save|Copy)$/.exec(b.id);
-    if (m) gtag('event', 'share', { method: SHARE[m[2]], content_type: { sh: 'result', g: 'unlock_note', inv: 'locked_page' }[m[1]] });
+    const b = e.target.closest && e.target.closest('button[id],a[id]'), m = b && /^sh(Native|Sms|X|Wa|Fb|Save|Copy)$/.exec(b.id);
+    if (m) gtag('event', 'share', { method: SHARE[m[1]] });
   }, true);
 })();
