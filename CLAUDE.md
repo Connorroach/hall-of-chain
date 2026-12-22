@@ -36,7 +36,7 @@ secrets, passwords or anyone's email address.
   changed types), keep `c0`, then re-run `python3 scripts/extra_cats.py data/<sport>.json` and update `SP` sizes.
 - After a rebuild also re-apply: franchise-era merging, college coaches (`scripts/verify/college_coaches*.py`),
   Heisman finalists for current college players, NHL birth data (`scripts/nhl_births_new.csv`),
-  heroes creator fix. `mlb.py` overwrites the live `baseball.json` unless `OUT` is set.
+  heroes creator fix, `scripts/verify/mlb_current.py` (positions for this season's MLB debuts). `mlb.py` overwrites the live `baseball.json` unless `OUT` is set.
 - **Franchise rule (Connor):** relocated or renamed franchises count as the same team (SuperSonics players count for
   the Thunder, Nordiques for the Avalanche, Expos for the Nationals, Whalers for the Hurricanes, etc.). Old-name
   categories stay too. Never remove these. Exception: the 1947-54 Baltimore Bullets (a different, folded franchise).
