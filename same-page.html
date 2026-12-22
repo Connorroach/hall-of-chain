@@ -66,8 +66,8 @@ const DAY=(()=>{const d=new Date();return Math.max(1,Math.floor((Date.UTC(d.getF
 const track=(e,f)=>window.bkTrack&&window.bkTrack(e,{game:'same',...f});
 
 /* ---------- words ---------- */
-// "The Beaches!" -> "beaches": lower case, no accents, punctuation or leading the/a/an
-const clean=s=>{const t=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();return t.replace(/^(the|an?) (?=.)/,'')};
+// "The Beaches!" -> "beaches": lower case, no accents, punctuation, hyphens or leading the/a/an
+const clean=s=>{const t=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.\-‐-―]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();return t.replace(/^(the|an?) (?=.)/,'')};
 const squash=s=>s.replace(/ /g,'');
 // same answer: ignores spaces and singular/plural
 function same(a,b){a=squash(a);b=squash(b);if(a===b)return true;if(a.length>b.length)[a,b]=[b,a];return b===a+'s'||b===a+'es'||(a.endsWith('y')&&b===a.slice(0,-1)+'ies')}
@@ -77,6 +77,7 @@ let B=null;
 async function loadBrain(){
  const [j,buf]=await Promise.all([fetch('data/same-page.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('data/same-page.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]);
  const raw=new Uint8Array(buf),D=j.dims,words=j.words.split(' '),ix=new Map(words.map((w,i)=>[w,i]));
+ words.forEach((w,i)=>{const j=w.replace(/_/g,'');if(!ix.has(j))ix.set(j,i)}); // "icecream" and "t-shirt" work as one word
  const row=i=>{const v=new Float32Array(D);let n=0;for(let k=0;k<D;k+=2){const b=raw[(i*D+k)/2];v[k]=(b>>4)-8;v[k+1]=(b&15)-8;n+=v[k]*v[k]+v[k+1]*v[k+1]}n=Math.sqrt(n)||1;for(let k=0;k<D;k++)v[k]/=n;return v};
  B={words,ix,row,say:j.say.map((i,n)=>({w:words[i],v:row(i),b:j.bonus[n]}))};
 }
@@ -131,9 +132,9 @@ const label=()=>G.daily?`Daily #${DAY}`:'Free play';
 function play(note=''){
  const n=G.rounds.length,last=G.rounds[n-1];
  app.innerHTML=`<div class="top"><span>${label()}</span><span>Round ${n+1}</span></div>${last?pair(last):''}
- <h2 class="ask">${last?'What connects them?':'Say any word'}</h2>
+ <h2 class="ask">${last?'What connects them?':'Say any one word'}</h2>
  <div class="lock">${LOCK}<div><b>The computer’s answer is locked in</b><span>Lock code <code>${short(G.next.code)}</code></span></div></div>
- <form id="f"><input id="in" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="go" aria-label="Your word" placeholder="${last?'Your word…':'Anything at all…'}"><button class="btn">Say it</button></form>
+ <form id="f"><input id="in" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="go" aria-label="Your word" placeholder="${last?'One word…':'Any one word…'}"><button class="btn">Say it</button></form>
  <p class="msg" id="msg" role="status">${esc(note)}</p>
  ${n>1?hist(G.rounds.slice(0,-1)):''}
  ${n?'<div class="row"><button class="btn ghost" id="stop">Stop here</button></div>':''}
@@ -146,6 +147,7 @@ let busy=false;
 async function submit(text){
  if(busy)return;const bad=t=>{const m=$('#msg');m.textContent=t;m.className='msg bad'};
  let w=clean(text);if(!w)return bad('Type a word first.');
+ if(w.includes(' '))return bad('One word only. The computer gets just one too.');
  const used=G.rounds.flatMap(r=>[r.you,r.cpu]);
  if(used.some(u=>same(u,w)))return bad(`“${w}” has already been said. Try a new word.`);
  busy=true;
@@ -188,8 +190,8 @@ async function result(){
 function home(ready){
  const d=store.get('d'+DAY),f=store.get('free');
  app.innerHTML=`<h1>Same <span>Page</span></h1><p class="sub">Say the same word as the computer.</p>
- <ul class="rules"><li><span class="num">1</span><span>You and the computer each say <b>any word</b>.</span></li>
- <li><span class="num">2</span><span>Now both of you think of a word that <b>connects those two</b>. Egg and morning? Maybe breakfast.</span></li>
+ <ul class="rules"><li><span class="num">1</span><span>You and the computer each say <b>any one word</b>.</span></li>
+ <li><span class="num">2</span><span>Now both of you think of one word that <b>connects those two</b>. Egg and morning? Maybe breakfast.</span></li>
  <li><span class="num">3</span><span>Keep going with the two newest words until you both say <b>the same thing</b>. Fewer rounds is better, and no word can be used twice.</span></li></ul>
  <div class="lock">${LOCK}<div><b>No cheating</b><span>The computer locks in its answer before you type yours, and you can check every lock at the end.</span></div></div>
  <div class="row"><button class="btn" id="day" ${ready?'':'disabled'}>${!ready?'Loading…':d&&d.done?'See today’s result':d?'Keep playing today’s game':'Play today’s game'}</button><button class="btn ghost" id="free" ${ready?'':'disabled'}>${f&&!f.done?'Continue free play':'Free play'}</button></div>

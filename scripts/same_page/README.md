@@ -5,6 +5,7 @@ Page: `same-page.html` (edit it directly). The computer's word knowledge: `data/
 
 - **Fairness (Connor):** the computer's next word is picked from the previous two words and locked before the answer box opens. In the page,
   `connect(a, b, used)` never receives the player's new word, and `lock()` shows a SHA-256 code of the answer. Keep both when editing.
+- **One word each (Connor):** the player can only type one word, because the computer only says one.
 - No AI calls and no server: everything runs in the browser, so plays cost nothing.
 - Daily: the computer's first word comes from the `OPEN` list in the page, by day. Only add to the end of that list.
 - Changing the data or the scoring changes the computer's answers for anyone part-way through that day's daily game.
