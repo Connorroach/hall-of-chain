@@ -26,7 +26,7 @@
     const fonts = Promise.race([new Promise(r => setTimeout(r, 1500)), Promise.all(sheets).then(() => Promise.all(['400 16px Inter', '800 16px Inter', '400 40px ' + face].map(f => document.fonts.load(f)))).catch(() => {})]);
     // files first, in order, then the game script
     await Promise.all(scripts.filter(s => s.getAttribute('src')).map(s => new Promise(done => {
-      const n = document.createElement('script'); n.async = false; n.src = s.getAttribute('src'); n.onload = n.onerror = done; document.body.append(n); })));
+      const n = document.createElement('script'); n.async = false; if (s.integrity) { n.integrity = s.integrity; n.crossOrigin = 'anonymous'; } n.src = s.getAttribute('src'); n.onload = n.onerror = done; document.body.append(n); })));
     await fonts;
     scripts.filter(s => !s.getAttribute('src')).forEach(s => { const n = document.createElement('script'); n.textContent = s.textContent; document.body.append(n); });
   })().catch(e => { console.error(e); fail(); });
