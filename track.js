@@ -28,3 +28,27 @@
     } catch (e) {}
   };
 })();
+// Google Analytics 4: off until config.js has a ga4 id. Then it sends page views plus game_start, game_complete
+// (with chain_length) and share (with the button used), on top of the play counts above.
+(() => {
+  const id = (window.BK_CONFIG || {}).ga4;
+  if (!/^G-[A-Z0-9]+$/.test(id || '')) return;
+  window.dataLayer = window.dataLayer || [];
+  const gtag = window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const el = document.createElement('script'); el.async = true; el.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(el);
+  const log = window.bkTrack;
+  window.bkTrack = (event, f = {}) => {
+    log(event, f);
+    const g = { game_name: f.game || 'chain', subject: f.sport || 'states', play_mode: f.mode };
+    if (event === 'start') gtag('event', 'game_start', g);
+    if (event === 'finish') gtag('event', 'game_complete', { ...g, chain_length: f.moves, score: f.points });
+  };
+  // share buttons: results (sh...), the unlock-by-sharing note (g...) and the locked page (inv...)
+  const SHARE = { Native: 'native', Share: 'native', Sms: 'text', X: 'x', Wa: 'whatsapp', Fb: 'facebook', Save: 'image', Copy: 'copy' };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('button[id],a[id]'), m = b && /^(sh|g|inv)(Native|Share|Sms|X|Wa|Fb|Save|Copy)$/.exec(b.id);
+    if (m) gtag('event', 'share', { method: SHARE[m[2]], content_type: { sh: 'result', g: 'unlock_note', inv: 'locked_page' }[m[1]] });
+  }, true);
+})();

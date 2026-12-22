@@ -85,6 +85,15 @@ every 3 hours) to Instagram and TikTok (@hall.of.chain) via the Zernio API (repo
 X is not connected. It uses no Claude usage. Manual runs: Actions → Daily social posts → Run workflow
 (`dry_run`, `kinds`, `platforms`, `oneoff=<folder in social/oneoff>` for one-off videos).
 
+## SEO and analytics
+- Page titles, descriptions, sharing tags and JSON-LD sit in the `<head>` of `index.html` and `states.html` (State Lines: also
+  `scripts/state_lines/make_states.py` + `app.html`, so a rebuild keeps them). Keep both `google-site-verification` tags.
+- The About / How to play / FAQ text is the `#about` section in `index.html`, shown under the subjects on the welcome page only.
+  It states real rules (25 seconds, sharing unlock, $5 unlock, midnight reset): update it when a rule changes.
+- `vercel.json` `cleanUrls` serves `/states` and `/admin` and redirects the `.html` addresses. New public pages go in `sitemap.xml`.
+- `.vercelignore` keeps `scripts/`, `supabase/`, `*.sql` and `*.md` off the live site. Don't make the site load anything from there.
+- Google Analytics is off: `ga4` in `config.js` is empty. Only add an ID once Connor says so.
+
 ## Working in this repo
 - Develop on a branch, open a PR, merge to `main` (deploys). Other sessions push too: fetch and rebase on
   `origin/main` before pushing, and only ship the files you changed.
