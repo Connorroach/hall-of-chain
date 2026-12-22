@@ -102,7 +102,7 @@ function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(see
 function today(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-LAUNCH)/864e5)+1}
 // difficulty: question type + how many answers exist + how hard the state is to spot on a map
 const TRICKY={Vermont:1,'New Hampshire':1,'Rhode Island':1,Connecticut:1,Delaware:1,Maryland:1,'West Virginia':1,Wyoming:1,Colorado:.8,'North Dakota':.6,'South Dakota':.6,Nebraska:.5,Kansas:.5,Iowa:.6,Missouri:.5,Arkansas:.6,Indiana:.6,Mississippi:.6,Alabama:.6,Utah:.5,Nevada:.4,'New Mexico':.5,Arizona:.4,Kentucky:.5,Tennessee:.4,'South Carolina':.5,'North Carolina':.3,Massachusetts:.6,'New Jersey':.7,Wisconsin:.4,Minnesota:.4,Illinois:.4,Ohio:.5,Georgia:.4,Oregon:.4,Washington:.3,Montana:.5,Idaho:.5,Pennsylvania:.4,Virginia:.6,Oklahoma:.2,Maine:.3,Louisiana:.1};
-const CANDS=(()=>{const c=[];for(const t in TYPES)for(const s in G.q[t]){const n=G.q[t][s].length;c.push({t,s,g:TYPES[t].g,d:TYPES[t].b+(TRICKY[s]||0)-0.45*Math.log2(n)})}
+const CANDS=(()=>{const c=[];for(const t in TYPES)for(const s in G.q[t]){const n=(G.pick[t]||{})[s]||G.q[t][s].length;c.push({t,s,g:TYPES[t].g,d:TYPES[t].b+(TRICKY[s]||0)-0.45*Math.log2(n)})}
  c.sort((a,b)=>a.d-b.d||(a.t+a.s<b.t+b.s?-1:1));c.forEach((x,i)=>x.p=(i+.5)/c.length);return c})();
 // one question from each of the 10 groups every day (no repeated prompts), ordered easiest to hardest
 function puzzle(n){
