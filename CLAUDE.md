@@ -21,6 +21,7 @@ secrets, passwords or anyone's email address.
 | `index.html` | The whole game (HTML + CSS + JS in one file). This repo copy is the source of truth. |
 | `data/<subject>.json` | Players/items and categories per subject. `SP` sizes in `index.html` must match each JSON's byte size: update them after any data edit. |
 | `account.js`, `config.js` | Supabase accounts, saved scores, profile (badges, rank, friends), multiplayer rooms (Supabase Realtime), feedback form. `config.js` holds only public values (project URL, publishable key, Stripe payment link, social handles). |
+| `privacy.html` (`/privacy`) | What the site stores and who gets it: update it when that changes. |
 | `track.js` | Anonymous play counts (`plays` table) and "better than X% of players today" (`day_results` RPC). |
 | `admin.html` (`/admin`) | Owner page to read and reply to player reports. |
 | `*.sql` | Supabase schema: `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. |

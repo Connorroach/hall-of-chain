@@ -770,7 +770,7 @@ function moreGames(){
   const card = (href, art, name, tag, text) => `<a class="mcard" href="${href}"><div class="mpic">${art}</div><div class="mbody"><h2>${name}</h2><small>${tag}</small><p>${text}</p><span class="btn">Play ${name}</span></div></a>`;
   $('main').innerHTML = `<div class="home"><div class="wrap"><div class="mhead"><h1>More games to play</h1><p>Done with your chains? Try something different.</p></div>
     <div class="mgrid">${card('/same-page', SPART, 'Same Page', 'Free', 'You and the computer each say a word. Keep going until you both say the same one.')}${card('/same-athlete', SAART, 'Same Athlete', 'Free', 'You and the computer each name an athlete. Keep going until you both name the same one.')}${card('/states', SLART, 'State Lines', 'Members only', 'A state lights up. Name a team, a champ or a star from it. Ten states a day.')}</div>
-  </div><footer>${fbLink()?`<div>${fbLink()}</div>`:''}<div style="margin-top:8px"><a href="#credits">Credits</a></div></footer></div>`;
+  </div><footer>${fbLink()?`<div>${fbLink()}</div>`:''}<div style="margin-top:8px"><a href="#credits">Credits</a> · <a href="/privacy">Privacy</a></div></footer></div>`;
 }
 function welcome(){
   document.body.dataset.s = 'home';
@@ -787,7 +787,7 @@ function welcome(){
     <a class="morel" href="#more"><span class="mart">${SLART}${SPART}</span><span class="mtx"><b>More games to play</b><span>Same Page, Same Athlete and State Lines</span></span><i aria-hidden="true">&rarr;</i></a>
     <div class="wact"><button class="btn" id="wsign" hidden>Sign In</button><span class="small" id="wsignt" hidden>Save your streaks and see your rank</span></div>
     ${socialsHTML()}
-  </div><footer>${fbLink()?`<div>${fbLink()}</div>`:''}<div style="margin-top:8px"><a href="#credits">Credits</a></div></footer></div>`;
+  </div><footer>${fbLink()?`<div>${fbLink()}</div>`:''}<div style="margin-top:8px"><a href="#credits">Credits</a> · <a href="/privacy">Privacy</a></div></footer></div>`;
   if (ABOUT) $('main').querySelector('.welcome footer').before(ABOUT);
   // sign-in button: opens the account sign-in when signed out, the profile when signed in (site only)
   const sb = $('wsign'), sync = () => { if (!$('wsign')) return; const a = document.getElementById('acct'); if (!window.bkAccount || !a || !a.children.length) return; const out = !!document.getElementById('acctin'); sb.hidden = false; sb.textContent = out ? 'Sign In' : 'My Profile'; $('wsignt').hidden = !out; };
@@ -811,7 +811,7 @@ function home(){
       <p>Name a player. Hall of Chain fires back with something about them. Name someone else who fits. Keep the chain going as long as you can. The questions get harder as you go.</p>
       <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>Hall of Chain counters</b><span>Say Steph Curry, and it fires back: “Name someone who wore #30”, “went to Davidson”, “played for the Warriors”.</span></div><div><b>No repeats</b><span>Every category burns once. It starts easy and gets harder with every answer. How far can you go?</span></div></div>
     </div>
-  </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters.${fbLink()?`<div style="margin-top:10px">${fbLink()}</div>`:''}</footer></div>`;
+  </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters. <a href="/privacy">Privacy</a>${fbLink()?`<div style="margin-top:10px">${fbLink()}</div>`:''}</footer></div>`;
 }
 
 async function sportPage(sp){
