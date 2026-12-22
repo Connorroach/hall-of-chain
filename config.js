@@ -9,8 +9,5 @@ window.BK_CONFIG = {
   socials: { instagram: 'hall.of.chain', x: '', tiktok: 'hall.of.chain' },
   // Google Analytics 4 Measurement ID ('G-...'). Empty = Google Analytics is off and nothing is loaded from or sent to Google.
   ga4: '',
-  // Google AdSense (ads.js). client = publisher id ('ca-pub-' + 16 digits), side / bottom = ad unit slot ids. Empty = ads are off and
-  // nothing is loaded from Google. members: true would show ads to people who paid for the $5 unlock too.
-  ads: { client: '', side: '', bottom: '', members: false },
   supabaseKey: 'sb_publishable_5kX0E_lwoEEK7Z9tR1Ss_Q_W_YcX_MG',
 };
