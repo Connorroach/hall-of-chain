@@ -25,7 +25,7 @@ secrets, passwords or anyone's email address.
 | `privacy.html` (`/privacy`) | What the site stores and who gets it: update it when that changes. |
 | `track.js` | Anonymous play counts (`plays` table) and "better than X% of players today" (`day_results` RPC). |
 | `admin.html` (`/admin`) | Owner page to read and reply to player reports. |
-| `*.sql` | Supabase schema: `delete_account.sql` (delete button at `/admin`, not run yet as of 2026-12-22), `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. |
+| `*.sql` | Supabase schema: `delete_account.sql` (delete button at `/admin`), `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. |
 | `supabase/functions/stripe-webhook/` | Edge function that sets `profiles.paid` after a Stripe checkout. Deployed on Supabase under the name `stripe-workbook`. |
 | `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `soccer/` (README there: how `data/soccer.json` is built and its rules), `state_lines/` (README there), `verify/` (answer checks, README there). |
 | `social/` + `.github/workflows/daily-socials.yml` | Daily auto-posting of reels (README there). |
@@ -75,8 +75,7 @@ Bowls, hockey awards/stats, movies outside the US, music labels/bands, no colleg
 - Claude can read reports through the read-only `bot_feedback(key, after_id)` RPC. The key is **not** in this repo:
   ask Connor for it. Claude can't run SQL on the live database; schema changes are SQL that Connor pastes into the
   Supabase SQL editor and runs.
-- Requests to see or delete data come in as kind `other`, category `Data request`, and have their own tab at `/admin`. Its delete button needs `delete_account.sql`
-  (Connor runs it). They are Connor's to handle: never act on one yourself.
+- Requests to see or delete data come in as kind `other`, category `Data request`, and have their own tab at `/admin`. Its delete button uses `delete_account.sql`. They are Connor's to handle: never act on one yourself.
 - Same rule as answer checks: verified fixes go live, then report what changed. Check feedback about once a day.
 
 ## Accounts and payments
@@ -96,7 +95,7 @@ X is not connected. It uses no Claude usage. Manual runs: Actions → Daily soci
 - `ads.js` draws a 160x600 box on each side (screens 1400px and wider) and one box at the bottom of the page. Off while `ads` in `config.js`
   is empty; `?ads=preview` shows placeholders. Its header lists the rules it keeps (none during a round, none for members unless
   `ads.members` is true, side boxes must not be sticky). It covers the chain games only, not State Lines, Same Page or Same Athlete.
-- Only add AdSense ids once Connor says so. Going live also needs `ads.txt` with his publisher id, the European consent message switched on in
+- Only add AdSense ids once Connor says so. `ads.txt` holds his publisher id and proves the site is his. Going live also needs the European consent message switched on in
   AdSense, and the "Ads aren't running yet" line in `privacy.html` updated.
 - `privacy.html` states what the site stores and who gets it: update it when that changes.
 
