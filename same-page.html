@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same Page – Say the Same Word as the Computer | Hall of Chain</title>
+<meta name="description" content="Same Page is a free word game from Hall of Chain. You and the computer each say a word, then keep finding one that connects the last two until you both say the same thing.">
+<link rel="canonical" href="https://www.hallofchaingame.com/same-page">
+<meta name="theme-color" content="#101611">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hall of Chain">
+<meta property="og:title" content="Same Page – Say the Same Word as the Computer"><meta property="og:description" content="You and the computer each say a word, then keep finding one that connects the last two until you both say the same thing.">
+<meta property="og:url" content="https://www.hallofchaingame.com/same-page"><meta property="og:image" content="https://www.hallofchaingame.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hall of Chain">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Same Page","url":"https://www.hallofchaingame.com/same-page","description":"A free word game. You and the computer each say a word, then keep finding one that connects the last two until you both say the same thing.","genre":["Word game"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","playMode":"https://schema.org/SinglePlayer","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://www.hallofchaingame.com/#org","name":"Hall of Chain","url":"https://www.hallofchaingame.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Saira+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101611;--ink:#f3f6f2;--mute:#b9c4bb;--line:rgba(255,255,255,.14);--acc:#ff6a13;--acc2:#ffd23f;--good:#38d27a;--bad:#ff8a7a;--card:#1b241d;--hfont:'Saira Condensed',Impact,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 50% -200px,#1f2a21,var(--bg));color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.brand{font-family:var(--hfont);font-weight:800;font-size:22px;letter-spacing:.5px;text-transform:uppercase;color:inherit;text-decoration:none}.brand b{color:var(--acc)}
+.homeb{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:inherit;border:1.5px solid currentColor;opacity:.85}.homeb:hover{opacity:1;color:var(--acc)}.homeb svg{width:17px;height:17px}
+h1{font-family:var(--hfont);font-size:clamp(44px,11vw,68px);line-height:.95;margin:18px 0 6px;text-transform:uppercase}h1 span{color:var(--acc)}
+.sub{color:var(--mute);margin:0 0 18px}
+.btn{appearance:none;border:0;border-radius:12px;padding:14px 20px;font:800 16px Inter,sans-serif;cursor:pointer;background:var(--acc);color:#1a0d00;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.rules{display:grid;gap:10px;margin:16px 0 20px;padding:0;list-style:none}.rules li{display:flex;gap:10px;color:var(--mute)}.rules b{color:var(--ink)}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:#26322a;color:var(--acc2);font:800 13px/26px Inter;text-align:center}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;font-weight:700;color:var(--mute);font-size:14px;margin:14px 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px 16px;text-align:center;min-width:0}
+.tile small{display:block;color:var(--mute);font-weight:600;font-size:13px}
+.tile b{display:block;font:800 clamp(24px,7.5vw,40px)/1.05 var(--hfont);text-transform:uppercase;overflow-wrap:anywhere}
+.tile.you{border-top:4px solid var(--acc)}.tile.cpu{border-top:4px solid var(--acc2)}.tile.new b{animation:pop .35s ease-out}
+.win .tile{border-color:var(--good);background:#1a3323}
+@keyframes pop{from{transform:scale(.6);opacity:0}}@media(prefers-reduced-motion:reduce){.tile.new b{animation:none}}
+.ask{font:800 clamp(24px,6.5vw,32px)/1.1 var(--hfont);text-transform:uppercase;margin:18px 0 8px}
+.lock{display:flex;align-items:center;gap:10px;background:#0c120d;border:1px solid var(--acc2);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.lock svg{flex:none;width:20px;height:20px;color:var(--acc2)}.lock div{flex:1;min-width:0}.lock b{display:block}.lock span{color:var(--mute)}
+code{font:600 13px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+form{display:flex;gap:8px}
+form input{flex:1;min-width:0;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:#0c120d;color:var(--ink);font:600 17px Inter,sans-serif;outline:none}form input:focus{border-color:var(--acc)}
+.msg{min-height:24px;font-size:14px;color:var(--mute);margin:8px 0 0}.msg.bad{color:var(--bad);font-weight:600}
+.hist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.hist li{display:grid;grid-template-columns:28px 1fr 1fr 74px;gap:8px;align-items:center;padding:8px 10px;background:#141c16;border-radius:10px;font-size:15px}
+.hist li>*{min-width:0;overflow-wrap:anywhere}.hist i{font-style:normal;color:var(--mute);font-size:13px}.hist .t{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.hist .hd{background:none;padding-block:0;font-size:13px;color:var(--mute)}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.chk{list-style:none;padding:0;display:grid;gap:10px}.chk code{display:block;overflow-wrap:anywhere;color:var(--mute);font-size:12px}.chk b{color:var(--ink)}.ok{color:var(--good);font-weight:700}
+.stats{display:flex;gap:22px;margin:16px 0;color:var(--mute);font-size:14px}.stats b{display:block;font:800 30px/1 var(--hfont);color:var(--ink)}
+.foot{color:var(--mute);font-size:13px;margin-top:22px}.foot a{color:inherit}
+</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head><body>
+<div class="wrap"><header><a class="brand" href="/">Hall of <b>Chain</b></a><a class="homeb" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a></header>
+<main id="app"><h1>Same <span>Page</span></h1><p class="sub">A free word game. You and the computer each say a word, then keep finding one that connects the last two until you both say the same thing.</p></main></div>
+<script src="config.js"></script><script src="track.js"></script>
+<script>
+const LAUNCH=Date.UTC(2026,11,21), URL_=location.origin+'/same-page', KEY='sp1';
+// the computer's first word of the daily game, one per day in this order. Add new ones at the end only.
+const OPEN='pirate volcano pizza library penguin guitar desert wedding robot pumpkin castle lightning coffee dinosaur museum trophy jungle mirror snowman rocket bakery dragon lighthouse wallet circus honey tornado ladder vampire picnic submarine crown cactus hospital fireworks spider chocolate island detective piano camel stadium candle ghost taxi mushroom hammer waterfall cowboy zebra telescope blanket tractor diamond elevator popcorn wolf umbrella treasure airport banana knight igloo microphone garden shark clock bridge magician lemon helmet beach cheese parade skeleton train onion throne passport octopus campfire violin barn emperor balloon turtle mountain whistle soup astronaut fence perfume tiger newspaper anchor sandwich puppet moon hotel bicycle wizard pillow owl farm'.split(' ');
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return JSON.parse(localStorage.getItem(KEY+k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
+const DAY=(()=>{const d=new Date();return Math.max(1,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-LAUNCH)/864e5)+1)})();
+const track=(e,f)=>window.bkTrack&&window.bkTrack(e,{game:'same',...f});
+
+/* ---------- words ---------- */
+// "The Beaches!" -> "beaches": lower case, no accents, punctuation or leading the/a/an
+const clean=s=>{const t=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();return t.replace(/^(the|an?) (?=.)/,'')};
+const squash=s=>s.replace(/ /g,'');
+// same answer: ignores spaces and singular/plural
+function same(a,b){a=squash(a);b=squash(b);if(a===b)return true;if(a.length>b.length)[a,b]=[b,a];return b===a+'s'||b===a+'es'||(a.endsWith('y')&&b===a.slice(0,-1)+'ies')}
+
+/* ---------- what the computer knows (built by scripts/same_page/build.py) ---------- */
+let B=null;
+async function loadBrain(){
+ const [j,buf]=await Promise.all([fetch('data/same-page.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('data/same-page.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]);
+ const raw=new Uint8Array(buf),D=j.dims,words=j.words.split(' '),ix=new Map(words.map((w,i)=>[w,i]));
+ const row=i=>{const v=new Float32Array(D);let n=0;for(let k=0;k<D;k+=2){const b=raw[(i*D+k)/2];v[k]=(b>>4)-8;v[k+1]=(b&15)-8;n+=v[k]*v[k]+v[k+1]*v[k+1]}n=Math.sqrt(n)||1;for(let k=0;k<D;k++)v[k]/=n;return v};
+ B={words,ix,row,say:j.say.map((i,n)=>({w:words[i],v:row(i),b:j.bonus[n]}))};
+}
+const dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
+function near(a,b){ // one typo apart: a missing, extra, wrong or swapped letter
+ if(Math.abs(a.length-b.length)>1||a===b)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;
+ const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2));
+}
+function known(w){const f=x=>B.ix.has(x)?x:null;return f(w.replace(/ /g,'_'))||f(squash(w))||f(w.replace(/ies$/,'y'))||f(w.replace(/s$/,''))||f(w.replace(/es$/,''))}
+// how the computer understands a typed answer: {fix: respelled word or null, v: meaning or null if it has no idea}
+function read(w){
+ const k=known(w);if(k)return{fix:null,v:B.row(B.ix.get(k))};
+ const parts=w.split(' ');
+ if(parts.length>1){const vs=parts.map(known).filter(Boolean).map(p=>B.row(B.ix.get(p)));if(vs.length){const v=vs[0].map((_,i)=>vs.reduce((s,x)=>s+x[i],0)),n=Math.hypot(...v)||1;return{fix:null,v:v.map(x=>x/n)}}}
+ else if(w.length>3){const f=B.words.find(x=>x.length>3&&!x.includes('_')&&near(w,x));if(f)return{fix:f,v:B.row(B.ix.get(f))}}
+ return{fix:null,v:null};
+}
+// The computer's next word. It is given the last two words and the words already used, and nothing else.
+function connect(a,b,used){
+ const score=v=>{if(!v)return null;const s=B.say.map(x=>dot(x.v,v)),m=s.reduce((p,c)=>p+c)/s.length,d=Math.sqrt(s.reduce((p,c)=>p+(c-m)**2,0)/s.length);return s.map(x=>(x-m)/d)};
+ let x=score(read(a).v),y=score(read(b).v);x=x||y;y=y||x;if(!x)x=y=B.say.map(()=>0);
+ let best=null,top=-1e9;
+ B.say.forEach((o,i)=>{const s=Math.min(x[i],y[i])+.175*Math.max(x[i],y[i])+o.b;if(s>top&&!used.some(u=>same(u,o.w))){top=s;best=o.w}});
+ return best;
+}
+const heat=(a,b)=>{const x=read(a).v,y=read(b).v,c=x&&y?dot(x,y):0;return c>=.45?2:c>=.2?1:0};
+const HEAT=[['🧊','Far'],['🌤️','Close'],['🔥','So close']];
+
+/* ---------- the lock ---------- */
+const sha=async t=>{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const short=h=>h.slice(0,4).toUpperCase()+' '+h.slice(4,8).toUpperCase();
+// Seals the computer's word before the answer box opens. The code on screen is the SHA-256 of "word:random letters".
+async function lock(word){const salt=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');const seal=word+':'+salt;return{word,seal,code:await sha(seal)}}
+
+/* ---------- game ---------- */
+let G=null; // {daily, rounds:[{you,cpu,heat,seal,code}], next:lock, done:'win'|'stop'|null}
+const slot=()=>G.daily?'d'+DAY:'free';
+const save=()=>store.set(slot(),G);
+async function start(daily){
+ const s=store.get(daily?'d'+DAY:'free');
+ if(s&&(daily||!s.done))G=s;
+ else{G={daily,rounds:[],done:null,next:null};
+  const w=daily?OPEN[(DAY-1)%OPEN.length]:OPEN[crypto.getRandomValues(new Uint32Array(1))[0]%OPEN.length];
+  G.next=await lock(w);save();track('start',{mode:daily?'daily':'free'})}
+ G.done?result():play();
+}
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>';
+const FAIR=`<p>The computer picks its word using only the last two words, before your answer box opens. It never sees what you type until both words are shown.</p><p>The lock code is a fingerprint of its answer. If the answer changed, the code would no longer fit. When the game ends you can see every answer next to its code.</p>`;
+const pair=(r,cls='')=>`<div class="pair ${cls}"><div class="tile you new"><small>You</small><b>${esc(r.you)}</b></div><div class="tile cpu new"><small>Computer</small><b>${esc(r.cpu)}</b></div></div>`;
+const hist=rs=>rs.length?`<ul class="hist"><li class="hd"><span></span><span>You</span><span>Computer</span><span></span></li>${rs.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<li><i>${i+1}</i><span>${esc(r.you)}</span><span>${esc(r.cpu)}</span><span class="t">${r.win?'🤝 Match':HEAT[r.heat].join(' ')}</span></li>`).join('')}</ul>`:'';
+const label=()=>G.daily?`Daily #${DAY}`:'Free play';
+function play(note=''){
+ const n=G.rounds.length,last=G.rounds[n-1];
+ app.innerHTML=`<div class="top"><span>${label()}</span><span>Round ${n+1}</span></div>${last?pair(last):''}
+ <h2 class="ask">${last?'What connects them?':'Say any word'}</h2>
+ <div class="lock">${LOCK}<div><b>The computer’s answer is locked in</b><span>Lock code <code>${short(G.next.code)}</code></span></div></div>
+ <form id="f"><input id="in" maxlength="40" autocomplete="off" autocapitalize="off" enterkeyhint="go" aria-label="Your word" placeholder="${last?'Your word…':'Anything at all…'}"><button class="btn">Say it</button></form>
+ <p class="msg" id="msg" role="status">${esc(note)}</p>
+ ${n>1?hist(G.rounds.slice(0,-1)):''}
+ ${n?'<div class="row"><button class="btn ghost" id="stop">Stop here</button></div>':''}
+ <details><summary>How do I know it isn’t cheating?</summary>${FAIR}</details>`;
+ $('#in').focus({preventScroll:true});
+ $('#f').onsubmit=e=>{e.preventDefault();submit($('#in').value)};
+ if(n)$('#stop').onclick=()=>{G.done='stop';save();track('finish',{mode:G.daily?'daily':'free',won:false,moves:G.rounds.length});result()};
+}
+let busy=false;
+async function submit(text){
+ if(busy)return;const bad=t=>{const m=$('#msg');m.textContent=t;m.className='msg bad'};
+ let w=clean(text);if(!w)return bad('Type a word first.');
+ const used=G.rounds.flatMap(r=>[r.you,r.cpu]);
+ if(used.some(u=>same(u,w)))return bad(`“${w}” has already been said. Try a new word.`);
+ busy=true;
+ try{
+  const cpu=G.next,r=read(w);let note='';
+  if(r.fix&&!same(cpu.word,w)){if(used.some(u=>same(u,r.fix)))return bad(`“${r.fix}” has already been said. Try a new word.`);note=`I read “${w}” as “${r.fix}”.`;w=r.fix}
+  else if(!r.v)note=`The computer doesn’t know “${w}”, so it will lean on its own word.`;
+  const win=same(cpu.word,w),rounds=[...G.rounds,{you:w,cpu:cpu.word,heat:heat(w,cpu.word),win,seal:cpu.seal,code:cpu.code}];
+  // lock the next answer now, before the box opens again
+  const next=win?null:await lock(connect(w,cpu.word,rounds.flatMap(r=>[r.you,r.cpu])));
+  G.rounds=rounds;G.next=next;
+  if(win){G.done='win';const s=store.get('stats')||{n:0,sum:0,best:0};s.n++;s.sum+=rounds.length;s.best=s.best?Math.min(s.best,rounds.length):rounds.length;store.set('stats',s);
+   track('finish',{mode:G.daily?'daily':'free',won:true,moves:rounds.length})}
+  save();win?result():play(note);
+ }finally{busy=false}
+}
+const rnd=n=>n+(n===1?' round':' rounds');
+function shareText(){const n=G.rounds.length,e=G.rounds.map(r=>r.win?'🤝':HEAT[r.heat][0]);return `HALL OF CHAIN · SAME PAGE${G.daily?' #'+DAY:''}\n${(e.length>12?['…',...e.slice(-12)]:e).join('')}\n${G.done==='win'?`I said the same word as the computer in ${rnd(n)}`:`No match after ${rnd(n)}`}\n${URL_}`}
+async function result(){
+ const n=G.rounds.length,last=G.rounds[n-1],win=G.done==='win',s=store.get('stats');
+ app.innerHTML=`<div class="top"><span>${label()}</span><span>${rnd(n)}</span></div>
+ <h1>${win?'Same <span>page!</span>':'Not <span>yet</span>'}</h1><p class="sub">${win?`You and the computer both said the same thing in ${rnd(n)}.`:`You stopped after ${rnd(n)} without a match.`}</p>
+ ${pair(last,win?'win':'')}
+ <div class="row">${win?'':'<button class="btn" id="on">Keep going</button>'}<button class="btn ${win?'':'ghost'}" id="again">${win?'Play again':'New game'}</button></div>
+ ${s?`<div class="stats"><span><b>${s.best}</b>Best</span><span><b>${(s.sum/s.n).toFixed(1)}</b>Average</span><span><b>${s.n}</b>Matches</span></div>`:''}
+ <h2 class="ask">Share it</h2>
+ <div class="row"><button class="btn ghost" id="shNative">Share</button><button class="btn ghost" id="shCopy">Copy</button><a class="btn ghost" id="shSms">Text it</a><a class="btn ghost" id="shX" target="_blank" rel="noopener">Post on X</a></div><p class="msg" id="msg" role="status"></p>
+ <h2 class="ask">Every round</h2>${hist(G.rounds)}
+ <details><summary>Check the computer’s locks</summary>${FAIR}<ul class="chk" id="chk"></ul><p>To check one yourself, put the text in quotes into any SHA-256 tool. You will get the same code.</p></details>
+ <p class="foot">${G.daily?'A new daily word comes out at midnight. ':''}Score is the number of rounds, so lower is better.</p>`;
+ if(!win)$('#on').onclick=()=>{G.done=null;save();play()};
+ $('#again').onclick=()=>{store.set('free',null);start(false)};
+ const t=shareText(),E=encodeURIComponent(t);$('#shSms').href=`sms:${/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'&':'?'}body=${E}`;$('#shX').href='https://twitter.com/intent/tweet?text='+E;
+ if(!navigator.share)$('#shNative').hidden=true;$('#shNative').onclick=()=>navigator.share({text:t}).catch(()=>{});
+ $('#shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('#msg').textContent='Copied. Paste it anywhere.'}catch(e){$('#msg').textContent='Your browser blocked copying here.'}};
+ scrollTo(0,0);
+ const ok=await Promise.all(G.rounds.map(async r=>await sha(r.seal)===r.code&&r.seal.split(':')[0]===r.cpu));
+ const c=$('#chk');if(c)c.innerHTML=G.rounds.map((r,i)=>`<li>Round ${i+1}: <b>${esc(r.cpu)}</b> · code ${short(r.code)} <span class="ok">${ok[i]?'✓ Fits':'✗ Does not fit'}</span><code>“${esc(r.seal)}”</code><code>${r.code}</code></li>`).join('');
+}
+function home(ready){
+ const d=store.get('d'+DAY),f=store.get('free');
+ app.innerHTML=`<h1>Same <span>Page</span></h1><p class="sub">Say the same word as the computer.</p>
+ <ul class="rules"><li><span class="num">1</span><span>You and the computer each say <b>any word</b>.</span></li>
+ <li><span class="num">2</span><span>Now both of you think of a word that <b>connects those two</b>. Egg and morning? Maybe breakfast.</span></li>
+ <li><span class="num">3</span><span>Keep going with the two newest words until you both say <b>the same thing</b>. Fewer rounds is better, and no word can be used twice.</span></li></ul>
+ <div class="lock">${LOCK}<div><b>No cheating</b><span>The computer locks in its answer before you type yours, and you can check every lock at the end.</span></div></div>
+ <div class="row"><button class="btn" id="day" ${ready?'':'disabled'}>${!ready?'Loading…':d&&d.done?'See today’s result':d?'Keep playing today’s game':'Play today’s game'}</button><button class="btn ghost" id="free" ${ready?'':'disabled'}>${f&&!f.done?'Continue free play':'Free play'}</button></div>
+ <p class="foot">The daily game starts everyone against the same first computer word. Free play is unlimited. The computer’s word knowledge comes from ConceptNet Numberbatch (<a href="/#credits">credits</a>).</p>`;
+ $('#day').onclick=()=>start(true);$('#free').onclick=()=>start(false);
+}
+home(false);
+loadBrain().then(()=>home(true)).catch(()=>{$('#day').outerHTML='<button class="btn" id="day">Try again</button>';$('#day').onclick=()=>location.reload();$('.foot').textContent='The word list didn’t load. Check your connection and try again.'});
+</script></body></html>
