@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same Athlete – Name the Same Player as the Computer | Hall of Chain</title>
+<meta name="description" content="Same Athlete is a free sports game from Hall of Chain. You and the computer each name an athlete, then keep naming one who connects the last two until you both name the same one.">
+<link rel="canonical" href="https://www.hallofchaingame.com/same-athlete">
+<meta name="theme-color" content="#101611">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hall of Chain">
+<meta property="og:title" content="Same Athlete – Name the Same Player as the Computer"><meta property="og:description" content="You and the computer each name an athlete, then keep naming one who connects the last two until you both name the same one.">
+<meta property="og:url" content="https://www.hallofchaingame.com/same-athlete"><meta property="og:image" content="https://www.hallofchaingame.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hall of Chain">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Same Athlete","url":"https://www.hallofchaingame.com/same-athlete","description":"A free sports game. You and the computer each name an athlete, then keep naming one who connects the last two until you both name the same one.","genre":["Sports","Trivia"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","playMode":"https://schema.org/SinglePlayer","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://www.hallofchaingame.com/#org","name":"Hall of Chain","url":"https://www.hallofchaingame.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Saira+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="same-page.css"><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head><body>
+<div class="wrap"><header><a class="brand" href="/">Hall of <b>Chain</b></a><a class="homeb" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a></header>
+<main id="app"><h1>Same <span>Athlete</span></h1><p class="sub">A free sports game. You and the computer each name an athlete, then keep naming one who connects the last two until you both name the same one.</p></main></div>
+<script src="config.js"></script><script src="track.js"></script>
+<script>
+// the computer's first athlete of the daily game, one per day in this order. Add new ones at the end only.
+const OPENERS="Shaquille O'Neal|Tom Brady|Serena Williams|Ken Griffey Jr.|Tiger Woods|Wayne Gretzky|Allen Iverson|Usain Bolt|Peyton Manning|Mike Tyson|Derek Jeter|Lionel Messi|Stephen Curry|Barry Sanders|Simone Biles|David Ortiz|Charles Barkley|Rob Gronkowski|Sidney Crosby|Muhammad Ali|Kobe Bryant|Randy Moss|Shohei Ohtani|Caitlin Clark|Joe Montana|Tony Hawk|Larry Bird|Aaron Judge|Travis Kelce|Rafael Nadal|Dwyane Wade|Barry Bonds|Michael Phelps|Walter Payton|David Beckham|Kevin Garnett|Deion Sanders|Alex Ovechkin|Babe Ruth|Conor McGregor|Magic Johnson|Brett Favre|Mia Hamm|Phil Mickelson|Scottie Pippen|Jerry Rice|Jackie Robinson|John Cena|Kevin Durant|Emmitt Smith|Roger Federer|Alex Rodriguez|Yao Ming|Bo Jackson|Mario Lemieux|Danica Patrick|Dirk Nowitzki|Ray Lewis|Cristiano Ronaldo|Mike Trout".split('|');
+const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+let P=[],ix=new Map(),F=[],W=[],STARS=[];
+// built by scripts/same_page/build_athletes.py: every athlete as [name, sport, years, fame, star?, facts, other name], most famous first
+async function load(){
+ const d=await fetch('data/same-athlete.json').then(r=>{if(!r.ok)throw 0;return r.json()});F=d.facts;W=d.w;
+ P=d.p.map(([n,sp,y,f,star,facts,alt])=>({n,sp,y,f,pop:(.3+f)**1.7,star,facts,set:new Set(facts),k:clean(n),alt:alt?clean(alt):'',a:+y.slice(0,4)||0,b:+y.slice(5)||0}));
+ ix=new Map(P.map(p=>[p.n,p]));STARS=P.filter(p=>p.star);
+}
+const shared=(a,b)=>a.facts.filter(f=>b.set.has(f)).sort((x,y)=>W[y]-W[x]);
+// how strongly two athletes are linked: their rarest shared facts count most, and being on a team at the same time counts extra
+function link(a,b){
+ const s=shared(a,b),mates=a.sp===b.sp&&Math.min(a.b,b.b)-Math.max(a.a,b.a)>=2;let t=0,k=1;
+ for(const f of s){t+=k*W[f]*(mates&&F[f][0]==='team'?2.4:1);k*=.6}
+ return t;
+}
+// The computer's next athlete. It is given the last two athletes and the ones already used, and nothing else.
+function connect(a,b,used){
+ const x=ix.get(a),y=ix.get(b),u=new Set(used);let best=null,top=-1;
+ for(const p of STARS){if(u.has(p.n))continue;const i=link(p,x),j=link(p,y),s=(Math.min(i,j)+.3*Math.max(i,j))*p.pop;if(s>top){top=s;best=p.n}}
+ return best;
+}
+const label=f=>F[f][0]==='misc'&&F[f][1]==='active today'?'playing today':F[f][1].replace(/^won the /,'winning the ');
+const SHOW=['team','col','misc','city','honor','place','coach','champ','feat','first'],dull=f=>['era','pos','sport','num'].includes(F[f][0])||F[f][1]==='active today';
+const list=(a,b,n)=>{const s=shared(a,b),good=s.filter(f=>!dull(f)).sort((x,y)=>SHOW.indexOf(F[x][0])-SHOW.indexOf(F[y][0]));return(good.length?good:s).slice(0,n).map(label)};
+const heat=(a,b)=>{const t=link(ix.get(a),ix.get(b));return t>=HOT?2:t>=WARM?1:0};
+const HOT=8,WARM=3;
+function suggest(text){
+ const v=clean(text);if(v.length<2)return[];const pre=[],mid=[];
+ for(const p of P){if(p.k.startsWith(v)||p.alt.startsWith(v)&&p.alt)pre.push(p);else if((' '+p.k).includes(' '+v)||p.alt&&(' '+p.alt).includes(' '+v))mid.push(p);if(pre.length+mid.length>=60)break}
+ return pre.concat(mid).sort((a,b)=>b.f-a.f).slice(0,8).map(p=>({w:p.n,sub:p.sp+(p.y?' · '+p.y.replace('-','–').replace('–2026','–'):'')}));
+}
+const esc_=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const GAME={key:'sa1',name:['Same','Athlete'],path:'/same-athlete',launch:Date.UTC(2026,11,22),open:OPENERS,track:'athletes',load,same:(a,b)=>a===b,connect,heat,suggest,
+ read(text){const v=clean(text);if(!v)return{bad:'Type a name first.'};const p=ix.get(text)||P.find(p=>p.k===v||p.alt===v);return p?{w:p.n}:{bad:'Pick a name from the list as you type.'}},
+ common(a,b){const c=list(ix.get(a),ix.get(b),3);return c.length?`<b>In common:</b> ${esc_(c.join(', '))}`:'<b>In common:</b> not much. Get creative.'},
+ why(a,b,c){const p=ix.get(c),x=list(ix.get(a),p,2),y=list(ix.get(b),p,2);return`<b>Why ${esc_(c)}?</b> ${esc_(a)}: ${esc_(x.join(', ')||'a hunch')}. ${esc_(b)}: ${esc_(y.join(', ')||'a hunch')}.`},
+ t:{sub:'Name the same athlete as the computer.',many:'athletes',first:'Name any athlete',ask:'Who connects them?',label:'Your athlete',hint1:'Any athlete…',hint:'Name an athlete…',fresh:'Try someone new.',
+  won:'Same <span>athlete!</span>',both:'You and the computer both named the same athlete',share:'I named the same athlete as the computer',
+  rules:['You and the computer each name <b>any athlete</b>, from any sport.','Now both of you name someone who <b>connects those two</b>: a teammate, a team, a school, a city, a number, anything.','Keep going with the two newest names until you both name <b>the same athlete</b>. Fewer rounds is better, and nobody can be used twice.'],
+  foot:'The daily game starts everyone against the same first computer athlete. Free play is unlimited. Want any word at all? Try <a href="/same-page">Same Page</a>. <a href="/#credits">Data credits</a>'}};
+document.body.classList.add('names');
+</script><script src="same-page.js"></script></body></html>

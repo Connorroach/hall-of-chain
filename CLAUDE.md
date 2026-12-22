@@ -10,7 +10,8 @@ secrets, passwords or anyone's email address.
   and keep going until the game runs out of questions. Subjects: football, basketball, baseball, hockey, soccer, golf,
   superheroes, movies, music, animals (geography exists in a test build only).
 - State Lines (`/states` → `states.html`): second game, US map trivia, 10 questions a day, paid members only.
-- Same Page (`/same-page` → `same-page.html`): third game, free. You and the computer say words until you both say the same one (README in `scripts/same_page/`).
+- Same Page (`/same-page` → `same-page.html`): third game, free. You and the computer say one word each until you both say the same one.
+  Same Athlete (`/same-athlete` → `same-athlete.html`) is the sports version, linked from the sports page. Both run on `same-page.js` + `same-page.css` (README in `scripts/same_page/`).
 - More games page: `/#more` (`moreGames()` in `index.html`) lists the games that aren't chain games, linked from the welcome page. Add new non-chain games there.
 - Static site, no build step. Every push to `main` auto-deploys on Vercel (Hobby plan).
 
