@@ -139,12 +139,17 @@ for c, f in CAT.items():
         if t in byt: byt[t]['c'].add(f)
         else: un += 1
     if have.get(c): print(c, len(have[c]), 'not in our people:', un)
+TODO, BOX = [], json.load(open(R+'/infobox.json')) if os.path.exists(R+'/infobox.json') else {}
 for c, ts in have.items():
     for a, n in CLUB.items():
         if c == a+' players' or c == a+' footballers':
             add = [byt[t] for t in ts if t in byt and n not in byt[t]['clubs']]
+            if LG[n] not in ('W', 'MLS', 'USA') and not re.search(r"Women|W\.F\.C\.|Femen|Lyonnes", a):   # these lists include youth players: see check_added.py
+                TODO += [(q['t'], a, n) for q in add if q['n'] >= 13]
+                add = [q for q in add if any(a.lower() in x.lower() or re.search(r'\b'+re.escape(n)+r'\b', x) for x in BOX.get(q['t'], []) if not re.search(r' [BC](\]|\|)|\b(II|U-?\d\d|Under|Academy|Castilla|Atlètic|Reserves|Primavera|Next Gen|Futuro)\b', x))]
             for q in add: q['clubs'][n].append(('', ''))
             print(n, len(ts), 'listed,', len(add), 'added from Wikipedia:', [q['name'] for q in sorted(add, key=lambda q: -q['n'])[:6]])
+json.dump(TODO, open(R+'/todo.json', 'w'), ensure_ascii=False)
 # hand facts: type|label|names
 def who(n):  # an exact article title, else the best-known player with that name, else that nickname
     return [byt[n]] if n in byt else sorted(byname.get(key(n), []), key=lambda q: (key(q['name']) != key(n), -q['n']))
@@ -240,6 +245,11 @@ for q in sorted(keep, key=lambda q: (-NOTE(q), -q['n'], q['name'])):
     row = [q['name'], 'born '+q['b'][:4] if q['b'][:4].isdigit() else '', '/'.join(p for p in ('GK','DF','MF','FW') if p in q['pos']) or 'Player', NOTE(q), ids]
     if al: row.append(', '.join(al))
     players.append(row)
+if old:  # saved games point at players by position in this list: known players stay where they were, new ones go on the end
+    new_ = collections.defaultdict(list)
+    for r in players: new_[(r[0], r[1])].append(r)
+    kept = [new_[(r[0], r[1])].pop(0) if new_[(r[0], r[1])] else r for r in old['players']]
+    left = {id(r) for l in new_.values() for r in l}; players = kept+[r for r in players if id(r) in left]
 if old and old.get('op'): op = old['op']
 else:
     t = ['Barcelona','Manchester United','Real Madrid','Liverpool','the LA Galaxy','Arsenal','Juventus','Chelsea','Paris Saint-Germain','Manchester City','Inter Miami','AC Milan','Bayern Munich','Tottenham','Inter Milan','Atlético Madrid','Everton','Borussia Dortmund','Leicester City','Ajax','the New York Red Bulls','Roma','Newcastle United','Benfica','Aston Villa','Napoli','West Ham','Porto','the Seattle Sounders','Monaco','Leeds United','Celtic','D.C. United','Sevilla','Marseille','Rangers','Valencia','LAFC','Bayer Leverkusen','Lyon','Toronto FC','Boca Juniors','Fulham','Atlanta United','Galatasaray','Lazio','Wolves','Santos','Sporting CP','Club América','Crystal Palace']
