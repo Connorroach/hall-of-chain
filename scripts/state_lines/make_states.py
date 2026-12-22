@@ -5,12 +5,16 @@ gj, tpl, out = sys.argv[1:4]; site = len(sys.argv) > 4
 s = open(tpl, encoding='utf-8').read(); d = open(gj, encoding='utf-8').read()
 s = s.replace('/*DATA*/null', d)
 if site:
-    s = s.replace('<!--HEAD-->', '''<meta name="description" content="State Lines is the members-only daily map game from Hall of Chain. A state lights up, you name a team, champion, school or star from it. Ten states a day.">
+    s = s.replace('<!--HEAD-->', '''<meta name="description" content="State Lines is a daily sports map game from Hall of Chain. A US state lights up and you have 20 seconds to name a team, champion or star from it. Ten states a day.">
 <link rel="canonical" href="https://www.hallofchaingame.com/states">
 <meta name="theme-color" content="#101611">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="State Lines · Hall of Chain"><meta property="og:image" content="https://www.hallofchaingame.com/og.png">''')
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hall of Chain">
+<meta property="og:title" content="State Lines – Daily US Map Sports Trivia Game | Hall of Chain"><meta property="og:description" content="State Lines is a daily sports map game from Hall of Chain. A US state lights up and you have 20 seconds to name a team, champion or star from it. Ten states a day.">
+<meta property="og:url" content="https://www.hallofchaingame.com/states"><meta property="og:image" content="https://www.hallofchaingame.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hall of Chain, the daily sports trivia chain game">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="State Lines – Daily US Map Sports Trivia Game | Hall of Chain"><meta name="twitter:description" content="State Lines is a daily sports map game from Hall of Chain. A US state lights up and you have 20 seconds to name a team, champion or star from it. Ten states a day."><meta name="twitter:image" content="https://www.hallofchaingame.com/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"State Lines","url":"https://www.hallofchaingame.com/states","description":"State Lines is a daily sports map game from Hall of Chain. A US state lights up and you have 20 seconds to name a team, champion or star from it. Ten states a day.","genre":["Trivia","Sports"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","playMode":"https://schema.org/SinglePlayer","inLanguage":"en","image":"https://www.hallofchaingame.com/og.png","publisher":{"@type":"Organization","@id":"https://www.hallofchaingame.com/#org","name":"Hall of Chain","url":"https://www.hallofchaingame.com/"},"offers":{"@type":"Offer","name":"Hall of Chain Unlimited (one-time unlock)","price":"5.00","priceCurrency":"USD"}}</script>''')
     s = s.replace('<!--GATE-->', '''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="track.js"></script>

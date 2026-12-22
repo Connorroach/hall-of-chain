@@ -1,14 +1,5 @@
 {
-  "rewrites": [
-    {
-      "source": "/states",
-      "destination": "/states.html"
-    },
-    {
-      "source": "/admin",
-      "destination": "/admin.html"
-    }
-  ],
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/",
