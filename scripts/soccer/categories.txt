@@ -1,0 +1,84 @@
+# English Wikipedia categories used for honours and leagues (clubs and national teams come from Wikidata)
+2026 FIFA World Cup players
+Ballon d'Or winners
+New York Cosmos (1970–1985) players
+Real Madrid CF players
+FC Barcelona players
+Manchester United F.C. players
+UEFA Champions League–winning players
+Premier League players
+UEFA European Championship–winning players
+Copa América–winning players
+Major League Soccer players
+UEFA Women's Champions League–winning players
+FIFA Men's Century Club
+FIFA Women's Century Club
+FIFA World Cup–winning players
+FIFA Women's World Cup–winning players
+Africa Cup of Nations–winning players
+UEFA Women's Championship–winning players
+UEFA Europa League–winning players
+Ballon d'Or Féminin winners
+FIFA World Player of the Year winners
+The Best FIFA Men's Player winners
+Golden Boy winners
+European Golden Shoe winners
+Pichichi Trophy winners
+UEFA Champions League top scorers
+Saudi Pro League players
+Major League Soccer All-Stars
+Designated Players (MLS)
+Olympic gold medalists for the United States in soccer
+English Football Hall of Fame inductees
+National Soccer Hall of Fame members
+UEFA Euro 2024 players
+UEFA Euro 2020 players
+2024 Copa América players
+# clubs where Wikidata is thin, then the biggest clubs, as a second source for "played for"
+Portland Thorns FC players
+North Carolina Courage players
+Orlando Pride players
+Washington Spirit players
+Gotham FC players
+Chicago Stars FC players
+Kansas City Current players
+San Diego Wave FC players
+Angel City FC players
+Seattle Reign FC players
+Houston Dash players
+Chelsea F.C. Women players
+Arsenal W.F.C. players
+Manchester City W.F.C. players
+Manchester United W.F.C. players
+FC Barcelona Femení players
+OL Lyonnes players
+Inter Miami CF players
+San Diego FC players
+Los Angeles FC players
+LA Galaxy players
+Atlanta United FC players
+Manchester City F.C. players
+Liverpool F.C. players
+Chelsea F.C. players
+Arsenal F.C. players
+Tottenham Hotspur F.C. players
+Paris Saint-Germain FC players
+FC Bayern Munich players
+Borussia Dortmund players
+Juventus FC players
+AC Milan players
+Inter Milan players
+Atlético Madrid footballers
+Al-Nassr FC players
+AS Roma players
+SSC Napoli players
+Newcastle United F.C. players
+Aston Villa F.C. players
+Everton F.C. players
+West Ham United F.C. players
+Leicester City F.C. players
+National Women's Soccer League players
+Bundesliga players
+Ligue 1 players
+Serie A players
+La Liga players

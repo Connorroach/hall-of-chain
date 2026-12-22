@@ -1,0 +1,85 @@
+# manager | game team | from | to   (first competitive season dates, checked by hand; used with each player's own club dates)
+Alex Ferguson|Manchester United|1986-11-06|2013-06-30
+Arsène Wenger|Arsenal|1996-10-01|2018-06-30
+Arsène Wenger|Monaco|1987-07-01|1994-09-17
+Pep Guardiola|Barcelona|2008-07-01|2012-06-30
+Pep Guardiola|Bayern Munich|2013-07-01|2016-06-30
+Pep Guardiola|Manchester City|2016-07-01|2026-06-30
+José Mourinho|Porto|2002-01-23|2004-06-30
+José Mourinho|Chelsea|2004-07-01|2007-09-20
+José Mourinho|Inter Milan|2008-07-01|2010-06-30
+José Mourinho|Real Madrid|2010-07-01|2013-06-30
+José Mourinho|Chelsea|2013-07-01|2015-12-17
+José Mourinho|Manchester United|2016-07-01|2018-12-18
+José Mourinho|Tottenham|2019-11-20|2021-04-19
+José Mourinho|Roma|2021-07-01|2024-01-16
+José Mourinho|Fenerbahçe|2024-07-01|2025-08-29
+Jürgen Klopp|Borussia Dortmund|2008-07-01|2015-06-30
+Jürgen Klopp|Liverpool|2015-10-08|2024-06-30
+Carlo Ancelotti|Parma|1996-07-01|1998-06-30
+Carlo Ancelotti|Juventus|1999-02-09|2001-06-30
+Carlo Ancelotti|AC Milan|2001-11-06|2009-06-30
+Carlo Ancelotti|Chelsea|2009-07-01|2011-05-31
+Carlo Ancelotti|Paris Saint-Germain|2011-12-30|2013-06-30
+Carlo Ancelotti|Real Madrid|2013-07-01|2015-06-30
+Carlo Ancelotti|Bayern Munich|2016-07-01|2017-09-28
+Carlo Ancelotti|Napoli|2018-07-01|2019-12-10
+Carlo Ancelotti|Everton|2019-12-21|2021-06-01
+Carlo Ancelotti|Real Madrid|2021-07-01|2025-05-31
+Zinedine Zidane|Real Madrid|2016-01-04|2018-05-31
+Zinedine Zidane|Real Madrid|2019-03-11|2021-05-31
+Diego Simeone|Atlético Madrid|2011-12-23|2026-12-31
+Antonio Conte|Atalanta|2009-09-21|2010-01-07
+Antonio Conte|Juventus|2011-07-01|2014-06-30
+Antonio Conte|Chelsea|2016-07-01|2018-06-30
+Antonio Conte|Inter Milan|2019-07-01|2021-05-31
+Antonio Conte|Tottenham|2021-11-02|2023-03-26
+Mauricio Pochettino|Southampton|2013-01-18|2014-05-27
+Mauricio Pochettino|Tottenham|2014-07-01|2019-11-19
+Mauricio Pochettino|Paris Saint-Germain|2021-01-02|2022-06-30
+Mauricio Pochettino|Chelsea|2023-07-01|2024-05-31
+Thomas Tuchel|Borussia Dortmund|2015-07-01|2017-05-30
+Thomas Tuchel|Paris Saint-Germain|2018-07-01|2020-12-24
+Thomas Tuchel|Chelsea|2021-01-26|2022-09-07
+Thomas Tuchel|Bayern Munich|2023-03-24|2024-06-30
+Louis van Gaal|Ajax|1991-09-28|1997-06-30
+Louis van Gaal|Barcelona|1997-07-01|2000-05-31
+Louis van Gaal|Barcelona|2002-07-01|2003-01-28
+Louis van Gaal|Bayern Munich|2009-07-01|2011-04-10
+Louis van Gaal|Manchester United|2014-07-14|2016-05-23
+Johan Cruyff|Ajax|1985-07-01|1988-01-04
+Johan Cruyff|Barcelona|1988-07-01|1996-05-18
+Brian Clough|Nottingham Forest|1975-01-06|1993-05-31
+Brian Clough|Leeds United|1974-07-30|1974-09-12
+Brian Clough|Brighton|1973-11-01|1974-07-19
+Bill Shankly|Liverpool|1959-12-01|1974-07-12
+Bob Paisley|Liverpool|1974-08-26|1983-06-30
+Matt Busby|Manchester United|1945-10-01|1969-06-04
+Rafael Benítez|Valencia|2001-07-01|2004-06-30
+Rafael Benítez|Liverpool|2004-07-01|2010-06-03
+Rafael Benítez|Inter Milan|2010-07-01|2010-12-23
+Rafael Benítez|Chelsea|2012-11-21|2013-05-31
+Rafael Benítez|Napoli|2013-07-01|2015-05-31
+Rafael Benítez|Real Madrid|2015-07-01|2016-01-04
+Rafael Benítez|Newcastle United|2016-03-11|2019-06-30
+Rafael Benítez|Everton|2021-07-01|2022-01-16
+Claudio Ranieri|Napoli|1991-07-01|1992-11-01
+Claudio Ranieri|Fiorentina|1993-07-01|1997-06-30
+Claudio Ranieri|Valencia|1997-09-22|1999-06-30
+Claudio Ranieri|Atlético Madrid|1999-07-01|2000-03-03
+Claudio Ranieri|Chelsea|2000-09-18|2004-05-31
+Claudio Ranieri|Valencia|2004-07-01|2005-02-25
+Claudio Ranieri|Parma|2007-02-12|2007-05-31
+Claudio Ranieri|Juventus|2007-07-01|2009-05-18
+Claudio Ranieri|Roma|2009-09-02|2011-02-20
+Claudio Ranieri|Inter Milan|2011-09-22|2012-03-26
+Claudio Ranieri|Monaco|2012-07-01|2014-05-20
+Claudio Ranieri|Leicester City|2015-07-13|2017-02-23
+Claudio Ranieri|Fulham|2018-11-14|2019-02-28
+Claudio Ranieri|Roma|2019-03-08|2019-05-31
+Claudio Ranieri|Roma|2024-11-14|2025-05-31
+Mikel Arteta|Arsenal|2019-12-20|2026-12-31
+Bruce Arena|D.C. United|1996-01-03|1998-10-31
+Bruce Arena|the New York Red Bulls|2006-07-18|2007-11-05
+Bruce Arena|the LA Galaxy|2008-08-18|2016-11-22
+Bruce Arena|the New England Revolution|2019-05-14|2023-09-09

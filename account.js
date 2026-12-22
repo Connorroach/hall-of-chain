@@ -54,6 +54,7 @@ body[data-s=hockey] .acct-b{color:#fff}
 .me .sptabs [data-sp=basketball]{--tb:#c98b4f;--tp:#5a3a1c;--ta:#ff7a1a;--tf:Bungee,Impact,sans-serif;--ts:11px}
 .me .sptabs [data-sp=baseball]{--tb:#2c7a35;--tp:#0f2a17;--ta:#e2231a;--tf:'Roboto Slab',Georgia,serif}
 .me .sptabs [data-sp=hockey]{--tb:#ffffff;--tp:#cfe3f0;--ta:#d2232a;--ti:#0f1f2e;--tf:'Barlow Condensed','Arial Narrow',sans-serif}
+.me .sptabs [data-sp=soccer]{--tb:#1b2a78;--tp:#0b1030;--ta:#2ff3a0;--tf:Anton,Impact,sans-serif}
 .me .sptabs [data-sp=golf]{--tb:#145c3c;--tp:#0a2e21;--ta:#f2c230;--tf:'Playfair Display',Georgia,serif}
 .me .sptabs [data-sp=heroes]{--tb:#2a1f7a;--tp:#100c2e;--ta:#ffcc00;--tf:Bangers,Impact,sans-serif}
 .me .sptabs [data-sp=movies]{--tb:#5a0b0f;--tp:#140606;--ta:#e50914;--ti:#f5c518;--tf:Limelight,Georgia,serif}
