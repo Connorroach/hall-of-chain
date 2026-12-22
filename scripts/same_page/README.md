@@ -1,0 +1,21 @@
+# Same Page (`/same-page`)
+
+Word game: the player and the computer each say a word, then each says one that connects the last two, until both say the same thing.
+Page: `same-page.html` (edit it directly). The computer's word knowledge: `data/same-page.json` + `data/same-page.bin`, made by `build.py`.
+
+- **Fairness (Connor):** the computer's next word is picked from the previous two words and locked before the answer box opens. In the page,
+  `connect(a, b, used)` never receives the player's new word, and `lock()` shows a SHA-256 code of the answer. Keep both when editing.
+- No AI calls and no server: everything runs in the browser, so plays cost nothing.
+- Daily: the computer's first word comes from the `OPEN` list in the page, by day. Only add to the end of that list.
+- Changing the data or the scoring changes the computer's answers for anyone part-way through that day's daily game.
+- `same_page.sql` (repo root) lets the `plays` table accept this game. Until it is run, plays are simply not counted.
+
+Rebuild:
+
+    pip install numpy wordfreq nltk && python3 -m nltk.downloader wordnet
+    curl -LO https://conceptnet.s3.amazonaws.com/downloads/2019/numberbatch/numberbatch-en-19.08.txt.gz
+    curl -Lo bad.txt https://raw.githubusercontent.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words/master/en
+    python3 build.py numberbatch-en-19.08.txt.gz bad.txt ../../data
+
+`data/same-page.bin`: one row per word in `words`, `dims` numbers each, 4 bits a number (value + 8), two to a byte.
+Source: ConceptNet Numberbatch 19.08 (CC BY-SA 4.0), so these two data files are shared under CC BY-SA 4.0 too. Credited on `#credits`.
