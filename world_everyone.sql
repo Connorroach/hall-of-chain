@@ -10,36 +10,66 @@ create table if not exists public.player_links (
   created_at timestamptz not null default now(),
   primary key (player, user_id)
 );
+-- guess = matched from past games, not yet seen signed in. The first version of this file had no such column: its matches were all guesses.
+do $$ begin
+  if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'player_links' and column_name = 'guess') then
+    alter table public.player_links add column guess boolean not null default false;
+    update public.player_links set guess = true where created_at = (select min(created_at) from public.player_links);
+  end if;
+end $$;
 alter table public.player_links enable row level security;
 revoke all on public.player_links from anon, authenticated;
 
+-- Every account game is also in the play log. For account games no linked browser explains, pick the likeliest browser:
+-- same subject, day and chain, finished before the score was saved; most games in common first, then closest in time.
+-- When two browsers fit equally well either one is taken, so the player still counts once.
+create or replace function public.guess_links(uids uuid[]) returns void
+language plpgsql volatile security definer set search_path = public as $$
+declare c record;
+begin
+  delete from public.player_links where guess and user_id = any(uids);
+  for c in
+    with sc as (select user_id, day, sport, points, created_at from public.scores where level = 'endless' and user_id = any(uids)),
+         f as (select player, day, sport, points, created_at from public.plays
+               where level = 'endless' and mode = 'daily' and game = 'chain' and event = 'finish' and points is not null)
+    select sc.user_id, f.player,
+      count(*) filter (where f.points = sc.points) - count(*) filter (where f.points <> sc.points) as fit,
+      min(abs(extract(epoch from sc.created_at - f.created_at))) filter (where f.points = sc.points) as gap
+    from sc join f on f.day = sc.day and f.sport = sc.sport and f.created_at <= sc.created_at + interval '15 seconds'
+    group by sc.user_id, f.player having bool_or(f.points = sc.points)
+    order by fit desc, gap, f.player
+  loop
+    if not exists (select 1 from public.player_links l where l.player = c.player)
+      and exists (   -- a game of theirs that this browser explains and none of their linked browsers does
+        select 1 from public.scores sc join public.plays p on p.player = c.player and p.day = sc.day and p.sport = sc.sport and p.points = sc.points
+          and p.level = 'endless' and p.mode = 'daily' and p.game = 'chain' and p.event = 'finish'
+        where sc.user_id = c.user_id and sc.level = 'endless' and p.created_at <= sc.created_at + interval '15 seconds'
+          and not exists (select 1 from public.player_links l join public.plays q on q.player = l.player
+            where l.user_id = c.user_id and q.day = sc.day and q.sport = sc.sport and q.points = sc.points
+              and q.level = 'endless' and q.mode = 'daily' and q.game = 'chain' and q.event = 'finish'))
+    then
+      insert into public.player_links (player, user_id, guess) values (c.player, c.user_id, true);
+    end if;
+  end loop;
+end $$;
+revoke all on function public.guess_links(uuid[]) from public, anon, authenticated;
+
+-- called by the site when a signed-in player opens it: the real browser replaces any guess
 create or replace function public.link_player(dev text) returns void
-language sql volatile security definer set search_path = public as $$
-  insert into public.player_links (player, user_id)
-  select dev, auth.uid() where auth.uid() is not null and char_length(dev) between 8 and 40
-  on conflict do nothing;
-$$;
+language plpgsql volatile security definer set search_path = public as $$
+declare redo uuid[];
+begin
+  if auth.uid() is null or dev is null or char_length(dev) not between 8 and 40 then return; end if;
+  if exists (select 1 from public.player_links where player = dev and user_id = auth.uid() and not guess) then return; end if;
+  select array_agg(user_id) into redo from public.player_links where player = dev and guess and user_id <> auth.uid();
+  delete from public.player_links where player = dev and guess;
+  insert into public.player_links (player, user_id) values (dev, auth.uid()) on conflict do nothing;
+  perform public.guess_links(array_append(coalesce(redo, '{}'), auth.uid()));
+end $$;
 revoke all on function public.link_player(text) from public, anon;
 grant execute on function public.link_player(text) to authenticated;
 
--- games from before this file: a saved score and a logged finish are the same game when sport, day and chain match and
--- only one browser fits, either within 15 seconds, or (score saved later, at sign-up) any earlier time for chains of 10+
-insert into public.player_links (player, user_id)
-select min(p.player), sc.user_id
-from public.scores sc
-join public.plays p on p.day = sc.day and p.sport = sc.sport and p.points = sc.points
-  and p.level = 'endless' and p.mode = 'daily' and p.game = 'chain' and p.event = 'finish'
-where sc.level = 'endless' and abs(extract(epoch from sc.created_at - p.created_at)) <= 15
-group by sc.user_id, sc.day, sc.sport having count(distinct p.player) = 1
-union
-select min(p.player), sc.user_id
-from public.scores sc
-join public.plays p on p.day = sc.day and p.sport = sc.sport and p.points = sc.points
-  and p.level = 'endless' and p.mode = 'daily' and p.game = 'chain' and p.event = 'finish'
-where sc.level = 'endless' and sc.points >= 10 and p.created_at <= sc.created_at + interval '15 seconds'
-group by sc.user_id, sc.day, sc.sport having count(distinct p.player) = 1
-on conflict do nothing;
-
+create index if not exists plays_player_idx on public.plays (player);
 create index if not exists plays_endless_idx on public.plays (sport, player) where level = 'endless' and mode = 'daily' and game = 'chain';
 
 -- longest run per player in one subject: accounts from their saved scores, guests from the play log.
@@ -80,3 +110,5 @@ language sql stable security definer set search_path = public as $$
   select rk, username, best, mine from o where rn <= 10 or mine order by rn;
 $$;
 grant execute on function public.world_endless(text) to anon, authenticated;
+
+select public.guess_links(array(select distinct user_id from public.scores where level = 'endless'));   -- games from before this file

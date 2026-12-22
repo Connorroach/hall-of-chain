@@ -287,7 +287,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     let r; try { r = await sb.rpc('world_endless', { s: sp }); } catch (e) { return; }
     if (!$('world') || r.error || !Array.isArray(r.data) || !r.data.length) { box.innerHTML = ''; return; }
     const top = r.data.filter(x => x.rank <= 10 || x.me).slice(0, 11);
-    box.innerHTML = `<h3>World leaderboard</h3><p class="small" style="margin:-4px 0 8px">Everyone who plays ${esc(A.SP[sp].name.toLowerCase())}, signed in or not, ranked by longest run.</p><table><tr><th>#</th><th>Player</th><th class="n">Longest run</th><th class="n">Points</th></tr>${top.map((x, i) => `${x.me && x.rank > 11 && i ? '<tr><td colspan="4" class="small">…</td></tr>' : ''}<tr class="${x.me ? 'you' : ''}"><td>${x.rank === 1 ? '👑' : x.rank}</td><td class="notc">${x.username ? esc(x.username) : '<span style="color:var(--mute)">Guest</span>'}${x.me ? ' (you)' : ''}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
+    box.innerHTML = `<h3>World leaderboard</h3><p class="small" style="margin:-4px 0 8px">Everyone who plays ${esc(A.SP[sp].name.toLowerCase())}, ${r.data.some(x => !x.username) ? 'signed in or not, ' : ''}ranked by longest run.</p><table><tr><th>#</th><th>Player</th><th class="n">Longest run</th><th class="n">Points</th></tr>${top.map((x, i) => `${x.me && x.rank > 11 && i ? '<tr><td colspan="4" class="small">…</td></tr>' : ''}<tr class="${x.me ? 'you' : ''}"><td>${x.rank === 1 ? '👑' : x.rank}</td><td class="notc">${x.username ? esc(x.username) : '<span style="color:var(--mute)">Guest</span>'}${x.me ? ' (you)' : ''}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
   }
   async function loadFriends(sp) {
     const box = $('friends'); if (!box || !session) return;
@@ -433,6 +433,7 @@ body[data-s=hockey] .acct-b{color:#fff}
   // ---------- hooks the game calls ----------
   async function gameDone(g) {
     if (!on || !session) return null;
+    linkPlayer();
     try {
       const day = A.todayKey();
       const { error } = await sb.from('scores').upsert([rowFor(g, day)], { onConflict: 'user_id,day,sport,level', ignoreDuplicates: true });
