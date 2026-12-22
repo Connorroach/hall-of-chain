@@ -1,7 +1,10 @@
 # Same Page (`/same-page`)
 
 Word game: the player and the computer each say a word, then each says one that connects the last two, until both say the same thing.
-Page: `same-page.html` (edit it directly). The computer's word knowledge: `data/same-page.json` + `data/same-page.bin`, made by `build.py`.
+Same Athlete (`/same-athlete`) is the same game with athletes. Shared game: `same-page.js` + `same-page.css`; each page (`same-page.html`, `same-athlete.html`,
+edit them directly) defines a `GAME` object: what can be said and how the computer connects two answers.
+
+## Same Page The computer's word knowledge: `data/same-page.json` + `data/same-page.bin`, made by `build.py`.
 
 - **Fairness (Connor):** the computer's next word is picked from the previous two words and locked before the answer box opens. In the page,
   `connect(a, b, used)` never receives the player's new word, and `lock()` shows a SHA-256 code of the answer. Keep both when editing.
@@ -20,3 +23,15 @@ Rebuild:
 
 `data/same-page.bin`: one row per word in `words`, `dims` numbers each, 4 bits a number (value + 8), two to a byte.
 Source: ConceptNet Numberbatch 19.08 (CC BY-SA 4.0), so these two data files are shared under CC BY-SA 4.0 too. Credited on `#credits`.
+
+## Same Athlete
+
+`data/same-athlete.json`: about 16,000 athletes the player can pick (`star` = 1 for the ~930 the computer may name), and the facts they share
+(team, town, college, coach, number, honors). Rebuild after a sport's data changes much (new season, new stars):
+
+    python3 wikidata_fame.py /tmp/fame
+    python3 build_athletes.py /tmp/fame ../../data
+
+- `athletes_hand.py` holds the hand-made parts: stars of other sports (tennis, boxing, Olympics, WNBA...), the best-known names in each sport,
+  team towns (with past towns, so a Brooklyn Dodger counts for New York City), all-time greats. Add new stars there.
+- The daily's first athlete comes from `OPENERS` in the page. Add to the end only, and use names exactly as the data spells them.
