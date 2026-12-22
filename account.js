@@ -444,6 +444,10 @@ body[data-s=hockey] .acct-b{color:#fff}
       return Array.isArray(data) ? data.map(x => typeof x === 'number' ? x : x.day_scores) : null;
     } catch (e) { return null; }
   }
+  // for ads.js: true = paid member, false = not one, null = not known yet (or the profile didn't load)
+  let known = false;
+  const adFree = () => !on || !known ? null : !session ? false : profile ? !!profile.paid : null;
+  const tellAds = () => { known = true; window.dispatchEvent(new Event('bk-account')); };
   function noRank(el) {
     if (!on) { el.textContent = 'Player rankings are coming soon.'; return; }
     if (session) { el.textContent = 'Saved to your account.'; return; }
@@ -456,9 +460,9 @@ body[data-s=hockey] .acct-b{color:#fff}
     sb.auth.onAuthStateChange((ev, s) => {
       const was = session && session.user.id; session = s;
       if (ev === 'PASSWORD_RECOVERY') { recovering = true; setTimeout(() => modal('newpw'), 0); }
-      if (!s) { profile = null; header(); if (was) refresh(); else if (ev === 'INITIAL_SESSION') { afterCheckout(); setTimeout(checkReplies, 1200); } return; }
+      if (!s) { profile = null; tellAds(); header(); if (was) refresh(); else if (ev === 'INITIAL_SESSION') { afterCheckout(); setTimeout(checkReplies, 1200); } return; }
       if (was === s.user.id && ev !== 'USER_UPDATED') return;
-      setTimeout(async () => { await loadProfile(); header(); linkPlayer(); await sync(); if (!recovering) refresh(); afterCheckout(); setTimeout(checkReplies, 1200); }, 0);
+      setTimeout(async () => { await loadProfile(); tellAds(); header(); linkPlayer(); await sync(); if (!recovering) refresh(); afterCheckout(); setTimeout(checkReplies, 1200); }, 0);
     });
   }
   // ---------- multiplayer rooms over Supabase Realtime presence (same calls as the claude.ai room) ----------
@@ -510,7 +514,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     history.replaceState(null, '', location.pathname + location.hash);
     if (!session) return toast(['Thanks!', 'Sign in with the account you used to pay, and unlimited mode will be waiting.']);
     for (let i = 0; i < 15 && !paid(); i++) { await new Promise(r => setTimeout(r, 2000)); await loadProfile(); }
-    if (paid()) { toast(['Unlimited unlocked 🏆', 'Play as many games as you want in every sport and difficulty.']); A.route(); }
+    if (paid()) { tellAds(); toast(['Unlimited unlocked 🏆', 'Play as many games as you want in every sport and difficulty.']); A.route(); }
     else toast(['Payment received', 'Your unlock is still processing. Refresh in a minute. If it doesn’t show up, contact us and we’ll sort it out.']);
   }
   // player feedback (wrong answers that should count, bugs, ideas): insert-only table, Connor reads it in Supabase
@@ -551,7 +555,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     };
     showIt();
   }
-  window.bkAccount = { init, page, gameDone, noRank, room, paid, buy, feedback };
+  window.bkAccount = { init, page, gameDone, noRank, room, paid, adFree, buy, feedback };
 })();
 // pick up new versions of the site: when someone goes back to the home page and the site has been updated since they opened it, reload
 (() => {
