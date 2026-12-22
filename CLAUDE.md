@@ -7,7 +7,7 @@ secrets, passwords or anyone's email address.
 ## What it is
 - Live site: https://www.hallofchaingame.com (old https://hall-of-chain.vercel.app 308-redirects there, see `vercel.json`).
 - Hall of Chain: daily chain trivia. Name a player, the game names a fact about them, name someone else who fits it,
-  and keep going until the game runs out of questions. Subjects: football, basketball, baseball, hockey, golf,
+  and keep going until the game runs out of questions. Subjects: football, basketball, baseball, hockey, soccer, golf,
   superheroes, movies, music, animals (geography exists in a test build only).
 - State Lines (`/states` → `states.html`): second game, US map trivia, 10 questions a day, paid members only.
 - Same Page (`/same-page` → `same-page.html`): third game, free. You and the computer say words until you both say the same one (README in `scripts/same_page/`).
@@ -24,7 +24,7 @@ secrets, passwords or anyone's email address.
 | `admin.html` (`/admin`) | Owner page to read and reply to player reports. |
 | `*.sql` | Supabase schema: `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. |
 | `supabase/functions/stripe-webhook/` | Edge function that sets `profiles.paid` after a Stripe checkout. Deployed on Supabase under the name `stripe-workbook`. |
-| `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `state_lines/` (README there), `verify/` (answer checks, README there). |
+| `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `soccer/` (README there: how `data/soccer.json` is built and its rules), `state_lines/` (README there), `verify/` (answer checks, README there). |
 | `social/` + `.github/workflows/daily-socials.yml` | Daily auto-posting of reels (README there). |
 
 ## Data rules that are easy to break

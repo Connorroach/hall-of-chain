@@ -1,0 +1,131 @@
+# enwiki club article | name used in the game | league group (EPL ENG ESP ITA GER FRA NED POR SCO TUR MLS BRA ARG MEX KSA W) | optional women's/predecessor articles merged into it
+Arsenal F.C.|Arsenal|EPL|Arsenal W.F.C.
+Aston Villa F.C.|Aston Villa|EPL|Aston Villa W.F.C.
+AFC Bournemouth|Bournemouth|EPL|
+Brentford F.C.|Brentford|EPL|
+Brighton & Hove Albion F.C.|Brighton|EPL|Brighton & Hove Albion W.F.C.
+Burnley F.C.|Burnley|EPL|
+Chelsea F.C.|Chelsea|EPL|Chelsea F.C. Women
+Crystal Palace F.C.|Crystal Palace|EPL|
+Everton F.C.|Everton|EPL|Everton F.C. Women
+Fulham F.C.|Fulham|EPL|
+Leeds United F.C.|Leeds United|EPL|Leeds City F.C.
+Leicester City F.C.|Leicester City|EPL|Leicester City W.F.C.
+Liverpool F.C.|Liverpool|EPL|Liverpool F.C. Women
+Manchester City F.C.|Manchester City|EPL|Manchester City W.F.C.
+Manchester United F.C.|Manchester United|EPL|Manchester United W.F.C.
+Newcastle United F.C.|Newcastle United|EPL|
+Nottingham Forest F.C.|Nottingham Forest|EPL|
+Southampton F.C.|Southampton|EPL|
+Sunderland A.F.C.|Sunderland|EPL|
+Tottenham Hotspur F.C.|Tottenham|EPL|Tottenham Hotspur F.C. Women
+West Ham United F.C.|West Ham|EPL|West Ham United F.C. Women
+Wolverhampton Wanderers F.C.|Wolves|EPL|
+Blackburn Rovers F.C.|Blackburn Rovers|ENG|
+Bolton Wanderers F.C.|Bolton|ENG|
+Middlesbrough F.C.|Middlesbrough|ENG|
+Portsmouth F.C.|Portsmouth|ENG|
+Stoke City F.C.|Stoke City|ENG|
+Wrexham A.F.C.|Wrexham|ENG|
+FC Barcelona|Barcelona|ESP|FC Barcelona Femení
+Real Madrid CF|Real Madrid|ESP|Real Madrid Femenino
+Atlético Madrid|Atlético Madrid|ESP|Atlético Madrid Femenino
+Sevilla FC|Sevilla|ESP|
+Valencia CF|Valencia|ESP|
+Villarreal CF|Villarreal|ESP|
+Athletic Bilbao|Athletic Bilbao|ESP|
+Real Betis|Real Betis|ESP|
+Real Sociedad|Real Sociedad|ESP|
+Juventus FC|Juventus|ITA|Juventus FC (women)
+AC Milan|AC Milan|ITA|
+Inter Milan|Inter Milan|ITA|
+AS Roma|Roma|ITA|AS Roma (women)
+SS Lazio|Lazio|ITA|
+SSC Napoli|Napoli|ITA|
+ACF Fiorentina|Fiorentina|ITA|
+Atalanta BC|Atalanta|ITA|
+Parma Calcio 1913|Parma|ITA|
+FC Bayern Munich|Bayern Munich|GER|FC Bayern Munich (women)
+Borussia Dortmund|Borussia Dortmund|GER|
+Bayer 04 Leverkusen|Bayer Leverkusen|GER|
+RB Leipzig|RB Leipzig|GER|
+FC Schalke 04|Schalke|GER|
+SV Werder Bremen|Werder Bremen|GER|
+VfL Wolfsburg|Wolfsburg|GER|VfL Wolfsburg (women)
+Hamburger SV|Hamburg|GER|
+Borussia Mönchengladbach|Mönchengladbach|GER|
+Eintracht Frankfurt|Eintracht Frankfurt|GER|
+VfB Stuttgart|Stuttgart|GER|
+Paris Saint-Germain FC|Paris Saint-Germain|FRA|Paris Saint-Germain FC (women)
+Olympique de Marseille|Marseille|FRA|
+Olympique Lyonnais|Lyon|FRA|OL Lyonnes
+AS Monaco FC|Monaco|FRA|
+Lille OSC|Lille|FRA|
+AFC Ajax|Ajax|NED|
+PSV Eindhoven|PSV|NED|
+Feyenoord|Feyenoord|NED|
+S.L. Benfica|Benfica|POR|
+FC Porto|Porto|POR|
+Sporting CP|Sporting CP|POR|
+Celtic F.C.|Celtic|SCO|
+Rangers F.C.|Rangers|SCO|
+Galatasaray S.K. (football)|Galatasaray|TUR|
+Fenerbahçe S.K. (football)|Fenerbahçe|TUR|
+Beşiktaş J.K.|Beşiktaş|TUR|
+Al-Nassr FC|Al Nassr|KSA|
+Al Hilal SFC|Al Hilal|KSA|
+Al-Ittihad Club (Jeddah)|Al-Ittihad|KSA|
+Al-Ahli Saudi FC|Al-Ahli|KSA|
+Santos FC|Santos|BRA|
+CR Flamengo|Flamengo|BRA|
+SC Corinthians Paulista|Corinthians|BRA|
+São Paulo FC|São Paulo|BRA|
+SE Palmeiras|Palmeiras|BRA|
+Boca Juniors|Boca Juniors|ARG|
+Club Atlético River Plate|River Plate|ARG|
+Club América|Club América|MEX|
+C.D. Guadalajara|Chivas (Guadalajara)|MEX|
+Tigres UANL|Tigres|MEX|
+C.F. Monterrey|Monterrey|MEX|
+Atlanta United FC|Atlanta United|MLS|
+Austin FC|Austin FC|MLS|
+Charlotte FC|Charlotte FC|MLS|
+Chicago Fire FC|the Chicago Fire|MLS|
+FC Cincinnati|FC Cincinnati|MLS|
+Colorado Rapids|the Colorado Rapids|MLS|
+Columbus Crew|the Columbus Crew|MLS|
+D.C. United|D.C. United|MLS|
+FC Dallas|FC Dallas|MLS|
+Houston Dynamo FC|the Houston Dynamo|MLS|
+Inter Miami CF|Inter Miami|MLS|
+LA Galaxy|the LA Galaxy|MLS|
+Los Angeles FC|LAFC|MLS|
+Minnesota United FC|Minnesota United|MLS|
+CF Montréal|CF Montréal|MLS|
+Nashville SC|Nashville SC|MLS|
+New England Revolution|the New England Revolution|MLS|
+New York City FC|New York City FC|MLS|
+New York Red Bulls|the New York Red Bulls|MLS|
+Orlando City SC|Orlando City|MLS|
+Philadelphia Union|the Philadelphia Union|MLS|
+Portland Timbers|the Portland Timbers|MLS|
+Real Salt Lake|Real Salt Lake|MLS|
+San Diego FC|San Diego FC|MLS|
+San Jose Earthquakes|the San Jose Earthquakes|MLS|
+Seattle Sounders FC|the Seattle Sounders|MLS|
+Sporting Kansas City|Sporting Kansas City|MLS|
+St. Louis City SC|St. Louis City|MLS|
+Toronto FC|Toronto FC|MLS|
+Vancouver Whitecaps FC|the Vancouver Whitecaps|MLS|
+New York Cosmos (1970–1985)|the New York Cosmos|USA|
+Portland Thorns FC|the Portland Thorns|W|
+North Carolina Courage|the North Carolina Courage|W|
+Orlando Pride|the Orlando Pride|W|
+Washington Spirit|the Washington Spirit|W|
+Gotham FC|Gotham FC|W|
+Chicago Stars FC|the Chicago Stars (Red Stars)|W|
+Houston Dash|the Houston Dash|W|
+Kansas City Current|the Kansas City Current|W|
+San Diego Wave FC|the San Diego Wave|W|
+Angel City FC|Angel City|W|
+Seattle Reign FC|the Seattle Reign|W|

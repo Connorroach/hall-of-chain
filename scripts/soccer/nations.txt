@@ -1,0 +1,94 @@
+United States|the United States
+Mexico|Mexico
+Canada|Canada
+England|England
+Scotland|Scotland
+Wales|Wales
+Northern Ireland|Northern Ireland
+Republic of Ireland|Ireland
+Brazil|Brazil
+Argentina|Argentina
+Uruguay|Uruguay
+Colombia|Colombia
+Chile|Chile
+Ecuador|Ecuador
+Peru|Peru
+Paraguay|Paraguay
+Venezuela|Venezuela
+Spain|Spain
+Germany|Germany
+France|France
+Italy|Italy
+Portugal|Portugal
+Netherlands|the Netherlands
+Belgium|Belgium
+Croatia|Croatia
+Serbia|Serbia
+Switzerland|Switzerland
+Austria|Austria
+Poland|Poland
+Denmark|Denmark
+Sweden|Sweden
+Norway|Norway
+Finland|Finland
+Iceland|Iceland
+Czech Republic|the Czech Republic
+Ukraine|Ukraine
+Russia|Russia
+Turkey|Turkey
+Greece|Greece
+Romania|Romania
+Hungary|Hungary
+Bosnia and Herzegovina|Bosnia and Herzegovina
+Costa Rica|Costa Rica
+Honduras|Honduras
+Panama|Panama
+Jamaica|Jamaica
+Nigeria|Nigeria
+Ghana|Ghana
+Cameroon|Cameroon
+Senegal|Senegal
+Ivory Coast|the Ivory Coast
+Mali|Mali
+DR Congo|DR Congo
+Morocco|Morocco
+Egypt|Egypt
+Algeria|Algeria
+Tunisia|Tunisia
+South Africa|South Africa
+Japan|Japan
+South Korea|South Korea
+Australia|Australia
+New Zealand|New Zealand
+Iran|Iran
+Saudi Arabia|Saudi Arabia
+Qatar|Qatar
+Haiti|Haiti
+Curaçao|Curaçao
+Cape Verde|Cape Verde
+Iraq|Iraq
+Jordan|Jordan
+Uzbekistan|Uzbekistan
+Bulgaria|Bulgaria
+Slovakia|Slovakia
+Slovenia|Slovenia
+Albania|Albania
+Georgia|Georgia
+Israel|Israel
+China|China
+Togo|Togo
+Angola|Angola
+Gabon|Gabon
+Guinea|Guinea
+Armenia|Armenia
+Trinidad and Tobago|Trinidad and Tobago
+El Salvador|El Salvador
+Bolivia|Bolivia
+Liberia|Liberia
+Montenegro|Montenegro
+North Macedonia|North Macedonia
+Burkina Faso|Burkina Faso
+Soviet Union|Russia
+Yugoslavia|Serbia
+Czechoslovakia|the Czech Republic
+East Germany|Germany
