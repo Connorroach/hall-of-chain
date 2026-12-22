@@ -26,7 +26,7 @@ secrets, passwords or anyone's email address.
 | `admin.html` (`/admin`) | Owner page to read and reply to player reports. |
 | `*.sql` | Supabase schema: `delete_account.sql` (delete button at `/admin`, not run yet as of 2026-12-22), `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `profiles_private.sql` (hides sign-up date, unlock date and Stripe ID from other players; not run yet as of 2026-12-22). `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. |
 | `supabase/functions/stripe-webhook/` | Edge function that sets `profiles.paid` after a Stripe checkout. Deployed on Supabase under the name `stripe-workbook`. |
-| `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `soccer/` (README there: how `data/soccer.json` is built and its rules), `state_lines/` (README there), `verify/` (answer checks, README there). |
+| `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `soccer/` (README there: how `data/soccer.json` is built and its rules), `state_lines/` (README there), `verify/` (answer checks, README there). |
 | `social/` + `.github/workflows/daily-socials.yml` | Daily auto-posting of reels (README there). |
 
 ## Data rules that are easy to break
@@ -51,12 +51,13 @@ secrets, passwords or anyone's email address.
   Heisman class to `scripts/finalists.txt`, refresh `college_now.py` then `extra_cats.py`.
 
 ## Data sources
-nflverse, sportsdataverse, hoopR, cfbfastR (ESPN college rosters), Basketball-Reference datasets
-(sumitrodatta on GitHub), Lahman, Chadwick, NHL API (`api-web.nhle.com`), MLB Stats API, Wikidata, Wikipedia.
+nflverse, sportsdataverse, hoopR, cfbfastR (ESPN college rosters), Lahman, Retrosheet, Chadwick, NHL API (`api-web.nhle.com`), Wikidata, Wikipedia.
+Since 2026-12-22 no answers rest on copies of Sports Reference or on MLB's API (Connor asked to replace both): every fact from them was re-checked
+against the sources above, except the ones in `scripts/verify/unproven.csv` (no open source found, nothing contradicts them). How: `scripts/verify/README.md`.
 **Sports Reference rule (Connor 2026-12-21: use it legally):** their terms forbid any automated access to their sites
 (Pro Football / Basketball / Baseball / Hockey Reference) and building sites from data scraped there. Never script
 requests to them (`scripts/verify/src.py` refuses those hosts); a person may read a page by eye. Facts themselves are free
-to reuse. Prefer official or open sources (NBA/NHL/MLB APIs, nflverse, Lahman, Wikidata) for new data. For baseball prefer Retrosheet, Lahman and Chadwick: MLB's own data notice allows only personal, non-commercial, non-bulk use. List every source
+to reuse. Prefer open sources (nflverse, hoopR, Lahman, Wikidata, Wikipedia) for new data. For baseball use Retrosheet, Lahman and Chadwick: MLB's own data notice allows only personal, non-commercial, non-bulk use, so never call its API (`src.py` refuses it). List every source
 on the in-game Credits page (`#credits` in `index.html`). Kaggle and espn.com are blocked from the cloud sandbox. Known gaps: pre-1980 NFL colleges and Pro
 Bowls, hockey awards/stats, movies outside the US, music labels/bands, no college baseball/hockey data.
 

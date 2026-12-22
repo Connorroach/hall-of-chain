@@ -6,6 +6,7 @@ _last = {}
 
 def get(url, gap=0.0, ttl=None):
     if re.search(r'(sports|basketball|baseball|hockey|pro-football|fbref|stathead)-?reference\.com|stathead\.com|fbref\.com', url): raise ValueError('Sports Reference sites may not be accessed by scripts (their terms of use)')
+    if 'statsapi.mlb.com' in url: raise ValueError("MLB's API is for personal, non-commercial use only: use mlb_open.py")
     """GET with disk cache. gap: seconds between calls to the same host."""
     f = os.path.join(CACHE, hashlib.md5(url.encode()).hexdigest())
     if os.path.exists(f) and (ttl is None or time.time() - os.path.getmtime(f) < ttl):
@@ -63,28 +64,6 @@ def nhl_team(nick, ids=None):
                     if ids is not None: ids.setdefault(norm(nm), set()).add(p['id'])
     return out
 
-# ---------- MLB: statsapi.mlb.com full-season rosters ----------
-def mlb_teams(year):
-    j = json.loads(get(f'https://statsapi.mlb.com/api/v1/teams?sportId=1&season={year}') or '{}')
-    return [(t['id'], t.get('teamName') or t['name']) for t in j.get('teams', [])]
-def mlb_nick_index(y0=1876, y1=2026):
-    """{nickname: [(team id, year)]} from statsapi team names by season."""
-    idx = {}
-    for y in range(y0, y1 + 1):
-        for tid, nick in mlb_teams(y): idx.setdefault(nick, []).append((tid, y))
-    return idx
-def mlb_team(pairs):
-    urls = [f'https://statsapi.mlb.com/api/v1/teams/{t}/roster?season={y}&rosterType=fullSeason' for t, y in pairs]
-    out = {}
-    for u, t in pget(urls).items():
-        if not t: continue
-        y = int(re.search(r'season=(\d+)', u).group(1))
-        for r in json.loads(t).get('roster', []):
-            nm = r['person'].get('fullName')
-            if not nm: continue
-            out.setdefault(norm(nm), []).append((nm, y))
-    return out
-
 _nhl_ids = None
 def nhl_ids():
     """{norm name: {player ids}} from every NHL season roster."""
@@ -100,15 +79,5 @@ def nhl_player_teams(pid):
     j = json.loads(t)
     return {s['teamName']['default'] for s in j.get('seasonTotals', []) if s.get('leagueAbbrev') == 'NHL'}, j
 
-def mlb_person_teams(pid):
-    """{(team name, year)} a player appeared for, from MLB.com year-by-year stats (hitting + pitching + fielding)."""
-    t = get(f'https://statsapi.mlb.com/api/v1/people/{pid}?hydrate=stats(group=[hitting,pitching,fielding],type=yearByYear)')
-    if not t: return None
-    out = set()
-    for pp in json.loads(t).get('people', []):
-        for st in pp.get('stats', []):
-            for sp in st.get('splits', []):
-                if sp.get('sport', {}).get('id', 1) == 1 and 'team' in sp: out.add((sp['team'].get('id'), int(sp['season'])))
-    return out
-
+# MLB: see mlb_open.py (Lahman and Retrosheet).
 # NBA: no automated source. Sports Reference terms forbid automated access to their sites, so basketball is checked by eye.

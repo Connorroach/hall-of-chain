@@ -1,40 +1,27 @@
-"""Baseball 'played for the X' answers vs MLB.com (statsapi). Season rosters find candidates; each player's MLB.com stats decide."""
-import sys, os, json, re
-sys.path.insert(0, os.path.dirname(__file__)); import src, compare
+"""Baseball 'played for the X' answers vs Lahman (finished seasons) and Retrosheet (this season): see mlb_open.py. Needs pip install pylahman.
+Only regular-season games count, so a player who appeared for a team only in the postseason shows up as wrong: read before applying."""
+import collections, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import compare, mlb_open
+from src import norm
 def run(repo, only=None):
-    d, byname, lab = compare.load(repo, 'baseball')
-    idx = src.mlb_nick_index()            # nickname -> [(team id, year)]
-    nick_of = {(t, y): n for n, prs in idx.items() for t, y in prs}
-    ids = {}                              # norm name -> {person id}
-    allpairs = [pr for prs in idx.values() for pr in prs]
-    rost = src.pget([f'https://statsapi.mlb.com/api/v1/teams/{t}/roster?season={y}&rosterType=fullSeason' for t, y in allpairs])
-    for t in rost.values():
-        for r in json.loads(t or '{}').get('roster', []): ids.setdefault(src.norm(r['person'].get('fullName', '')), set()).add(r['person']['id'])
-    out = {}
+    d, byname, lab = compare.load(repo, 'baseball'); idx = collections.defaultdict(list); out = {}
+    for q in mlb_open.players():
+        for n in q['names']: idx[n].append(q)
+    def match(p):   # Lahman/Retrosheet players with his name whose years overlap his; the same first year wins
+        lo, hi = compare.years(p); c = {id(q): q for n in compare.names_of(p) for q in idx.get(norm(n), []) if q['debut'] <= hi and q['last'] >= lo}
+        return [q for q in c.values() if q['debut'] == lo] or list(c.values())
+    M = [match(p) for p in d['players']]; known = {n for q in mlb_open.players() for n, _ in q['seasons']}
     for l, ci in lab.items():
         if d['cats'][ci][0] != 'team' or (only and l not in only): continue
-        nick = l.replace('played for the ', '')
-        if nick not in idx: out[l] = {'note': 'nickname not in MLB.com (other league)'}; continue
-        m, e, u = compare.compare(d, byname, ci, src.mlb_team(idx[nick]))
-        fids = {t for t, y in idx[nick]}   # Connor 2026-12-20: every era of a franchise counts as the same team
-        need = {i for name, *_ in e + m for i in ids.get(src.norm(name), set())}
-        src.pget([f'https://statsapi.mlb.com/api/v1/people/{i}?hydrate=stats(group=[hitting,pitching,fielding],type=yearByYear)' for i in need])
-        def teams_of(name, y0=0, y1=9999):
-            pids = ids.get(src.norm(name), set())
-            s = set()
-            for i in pids: s |= {(t, y) for t, y in (src.mlb_person_teams(i) or set()) if y0 - 1 <= y <= y1 + 1}  # same name, same years
-            return s or None
-        wrong, miss, unsure = [], [], []
-        for name, yrs in e:
-            yy = [int(x) for x in re.findall(r'\d{4}', yrs)] or [0, 9999]
-            t = teams_of(name, min(yy), max(yy))
-            if t is None: unsure.append((name, yrs))
-            elif not ({tid for tid, y in t} & fids): wrong.append((name, yrs, sorted({nick_of.get(pr, '?') for pr in t})))
-        for name, y0, y1, ours in m:
-            t = teams_of(name, y0, y1)
-            if t and (nick, ) and any(nick_of.get(pr) == nick for pr in t): miss.append((name, y0, y1))
-        out[l] = {'wrong': wrong, 'missing': miss, 'unsure': unsure, 'not_in_game': u}
-        print(f'{l}: {len(wrong)} wrong, {len(miss)} missing, {len(unsure)} unsure, {len(u)} not in game', flush=True)
+        nick = l.replace('played for the ', ''); wrong, miss, unsure = [], [], []
+        if nick not in known: out[l] = {'note': 'team not in Lahman (other league)'}; continue
+        for p, c in zip(d['players'], M):
+            has = [any(n == nick for n, _ in q['seasons']) for q in c]
+            if ci in p[4] and not c: unsure.append((p[0], p[1]))
+            elif ci in p[4] and not any(has): wrong.append((p[0], p[1], sorted({n for q in c for n, _ in q['seasons']})))
+            elif ci not in p[4] and len(c) == 1 and has[0]: miss.append((p[0], c[0]['debut'], c[0]['last']))
+        out[l] = {'wrong': wrong, 'missing': miss, 'unsure': unsure, 'not_in_game': []}
+        print(f'{l}: {len(wrong)} wrong, {len(miss)} missing, {len(unsure)} unsure', flush=True)
     return out
 if __name__ == '__main__':
     r = run(sys.argv[1], sys.argv[2:] or None)

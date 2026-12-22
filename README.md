@@ -25,7 +25,7 @@ Until `config.js` is filled in, the Sign in button stays hidden and scores are k
 - The $5 unlimited unlock needs a Stripe Payment Link (`PAY_URL` in `index.html`) and a way to remember who paid.
 
 ## Rebuilding the data
-`scripts/` holds the Python scripts that build `data/*.json` from public sources (nflverse, sportsdataverse, Basketball-Reference datasets, the Lahman database, cfbfastR college rosters, and the Heisman.com finalist list in `finalists.txt`). They expect the raw downloads under `/root/data/`; paths are at the top of each script.
+`scripts/` holds the Python scripts that build `data/*.json` from public sources (nflverse, sportsdataverse, the Lahman database, cfbfastR college rosters, and the Heisman.com finalist list in `finalists.txt`). They expect the raw downloads under `/root/data/`; paths are at the top of each script.
 
 ## $5 unlimited unlock (Stripe)
 1. Create a Stripe Payment Link for a $5 one-off product. After payment, redirect to `https://hall-of-chain.vercel.app/?unlocked=1`. Put the link in `payUrl` in `config.js`.
