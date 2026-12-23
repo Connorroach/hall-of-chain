@@ -475,8 +475,7 @@ const answerPts = g => { const D = DATA[g.sp]; return D ? g.chain.reduce((a,s)=>
 const WIN_MAX = 500;
 const EXTRA_MOVE = 20;
 const winBonus = g => !g.won ? 0 : (!g.par ? WIN_MAX : Math.max(0, WIN_MAX - EXTRA_MOVE * Math.max(0, g.chain.length - g.par)));
-// points (Connor 2026-12-19: the longer you go the more you get): answer n is worth 10×n, so a chain of N = 5·N·(N+1)
-const chainPts = n => 5*n*(n+1);
+// no points in the game (Connor 2026-12-23): the score is how long your chain is. Saved "points"/pts fields hold the chain length
 const pointsFor = g => g.lv==='endless' ? g.chain.length : answerPts(g) + winBonus(g);  // endless: score = how long your chain is
 const scoreOf = g => (g.won ? 100000 : 0) + pointsFor(g);   // rank value: wins above losses, then points
 const PAR = new Map();
@@ -940,7 +939,7 @@ function intro(sp, lv){
 }
 
 function lockedPage(sp){
-  const res = LVS(sp).map(l=>{const r=store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}; return l==='endless' ? `<div><b>Today</b>Chain of ${r.pts||0} · ${chainPts(r.pts||0).toLocaleString()} pts</div>` : `<div><b>${LVN(sp,l)}</b>${(r.pts||0).toLocaleString()} pts${r.won?' · won':''}</div>`}).join('');
+  const res = LVS(sp).map(l=>{const r=store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}; return l==='endless' ? `<div><b>Today</b>Chain of ${r.pts||0}</div>` : `<div><b>${LVN(sp,l)}</b>${(r.pts||0).toLocaleString()} pts${r.won?' · won':''}</div>`}).join('');
   $('main').innerHTML = `<div class="wrap"><div class="board intro locked-pg">
     <div class="biglock">${LOCKSVG}</div>
     <span class="pill">${SP[sp].lg} · Daily #${dayNo()+1}</span>
@@ -1077,7 +1076,7 @@ function play(){
   $('main').innerHTML = `<div class="wrap"><div class="game">
     <div class="board">
       <div class="meta"><span class="mode">${G.mode==='daily'?`${lg} Daily #${G.day+1}`:`${lg} Unlimited`}${LV.endless?'':' · '+LV.name}</span>
-        <div class="score">${LV.endless?`<div><b>${G.chain.length}</b><small>Chain</small></div><div><b>${chainPts(G.chain.length).toLocaleString()}</b><small>Points</small></div>`:`<div><b>${pointsFor(G).toLocaleString()}</b><small>Points</small></div><div><b>${G.chain.length}</b><small>Moves</small></div>`}${G.par?`<div><b>${G.par}</b><small>Fastest win</small></div>`:''}</div></div>
+        <div class="score">${LV.endless?`<div><b>${G.chain.length}</b><small>Chain</small></div>`:`<div><b>${pointsFor(G).toLocaleString()}</b><small>Points</small></div><div><b>${G.chain.length}</b><small>Moves</small></div>`}${G.par?`<div><b>${G.par}</b><small>Fastest win</small></div>`:''}</div></div>
       <p class="ask">${prev?`Hall of Chain looked at ${esc(D.P[prev.p][0])} and says:`:'Your opener:'}</p>
       <h2 class="cat">${ASK()} <em>${esc(D.label[S.ask])}</em></h2>
       ${prev?(prev.t===0?`<span class="tier">Fresh category</span><p class="because">${LV.endless?`Hall of Chain has nothing left to ask about ${esc(D.P[prev.p][0])}, so here’s a fresh one.`:`We don’t know enough about ${esc(D.P[prev.p][0])} to count that as a stump, so Hall of Chain gets a fresh category.`}</p>`:`<span class="tier">${LV.endless?endTag():`${TNAME[TIER[D.type[S.ask]]]} · ${ansPts(D,S.ask)} pts`}</span>`):`<span class="tier">${LV.endless?endTag():`${ansPts(D,S.ask)} pts`}</span>`}
@@ -1120,7 +1119,7 @@ const endTag = () => `Question ${G.chain.length+1}`;
 function chainHTML(){
   const D = DATA[G.sp];
   if (!G.chain.length) return `<p class="empty">${LV.endless?'Your answers show up here. Every answer makes the next question a little harder.':'Your answers show up here. Every answer earns points, and harder categories are worth more.'}</p>`;
-  return `<ol class="chain">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="who">${esc(D.P[s.p][0])}</div><div class="why">${esc(D.label[s.c])}</div></div><span class="pts">${LV.endless?`+${(i+1)*10}`:`+${ansPts(D,s.c)}${s.t===9?' 🏆':''}`}</span></li>`).join('')}</ol>`;
+  return `<ol class="chain">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="who">${esc(D.P[s.p][0])}</div><div class="why">${esc(D.label[s.c])}</div></div>${LV.endless?'':`<span class="pts">+${ansPts(D,s.c)}${s.t===9?' 🏆':''}</span>`}</li>`).join('')}</ol>`;
 }
 
 function answer(p){
@@ -1136,7 +1135,7 @@ function answer(p){
   if (LV.endless){ const qi = G.chain.length + 1, e = endlessPick(D, p, usedC, rem, qi, G.seed + G.chain.length*7919 + 1);
     G.chain.push({p, c:S.ask, pts:0, t: e && !e.fresh ? 1 : 0, q: Math.min(3, Math.floor(G.chain.length/5))}); G.score = scoreOf(G); save();
     if (!e){ G.over = true; save(); return results(); }
-    play(); const m=$('msg'); if (m){ m.className='msg good'; m.textContent = G.chain.length % 5 === 0 ? `${G.chain.length} in a row! +${G.chain.length*10} points. It only gets harder (and pays more) from here.` : `Nice. ${G.chain.length} in a row. +${G.chain.length*10} points.`; }
+    play(); const m=$('msg'); if (m){ m.className='msg good'; m.textContent = G.chain.length % 5 === 0 ? `${G.chain.length} in a row! It only gets harder from here.` : `Nice. ${G.chain.length} in a row.`; }
     return; }
   const o = opts(D, p, usedC, rem, true, G.chain.length);
   const step = {p, c:S.ask, pts:0};
@@ -1307,7 +1306,7 @@ function dayRows(rows, mine){
 }
 function runsHTML(rows, top){
   const show = rows.filter((x,i)=>i<top || x.me);
-  return `<table><tr><th>#</th><th>Player</th><th class="n">Chain</th><th class="n">Points</th></tr>${show.map(x=>`<tr class="${x.me?'you':''}"><td>${x.rank===1?'👑':rows.indexOf(x)<top?x.rank:'–'}</td><td class="notc">${x.username?esc(x.username)+(x.me?' (you)':''):x.me?'You':x.anon?'Player':'Guest'}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
+  return `<table><tr><th>#</th><th>Player</th><th class="n">Chain</th></tr>${show.map(x=>`<tr class="${x.me?'you':''}"><td>${x.rank===1?'👑':rows.indexOf(x)<top?x.rank:'–'}</td><td class="notc">${x.username?esc(x.username)+(x.me?' (you)':''):x.me?'You':x.anon?'Player':'Guest'}</td><td class="n">${x.best}</td></tr>`).join('')}</table>`;
 }
 function bindRuns(sp, ready, mine, best){
   const box = $('runs'); if (!box) return;
@@ -1334,15 +1333,15 @@ function results(){
   { const p0 = pointsFor(G); if (G.pts !== p0){ G.pts = p0; G.score = scoreOf(G); save(); } }
   const st = stats(sp, G.lv);  // after saving pts, so Best counts this game
   if (G.lgS && !G.lgF && window.bkTrack){ G.lgF = 1; window.bkTrack('finish', {sport:G.sp, level:G.lv, mode:G.mode, won:!!G.won, moves:G.chain.length, points:G.pts}); save(); }
-  const head = LV.endless ? (G.timeout ? `Time’s up! Your chain: ${G.chain.length}.` : `Your chain: ${G.chain.length}.`) : G.won ? `You beat Hall of Chain in ${movesTxt(G.chain.length)}!` : G.timeout ? 'Time\u2019s up. Hall of Chain survived.' : 'Hall of Chain survived.';
+  const head = LV.endless ? (G.timeout ? 'Time’s up!' : 'Your chain is done.') : G.won ? `You beat Hall of Chain in ${movesTxt(G.chain.length)}!` : G.timeout ? 'Time\u2019s up. Hall of Chain survived.' : 'Hall of Chain survived.';
   const ap = answerPts(G), wb = winBonus(G);
   const sub = LV.endless ? `${G.chain.length >= 20 ? 'That’s serious knowledge.' : G.chain.length >= 10 ? 'Nice run.' : 'Every answer makes the next question harder.'} Come back tomorrow and go further.` : `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (500 minus 20 for each of your ${G.chain.length-G.par} move${G.chain.length-G.par===1?'':'s'} over the fastest win of ${movesTxt(G.par)}).`) : '.') : '. Stump Hall of Chain next time for up to 500 bonus points.');
   $('main').innerHTML = `<div class="wrap"><div class="board result">
-    <div class="head"><div class="big">${(LV.endless?chainPts(G.chain.length):(G.pts||0)).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div>${LV.endless?'':`<span class="pill">${LV.name}</span>`}<h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
+    <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">${LV.endless?'in a row':'points'}</small></div><div>${LV.endless?'':`<span class="pill">${LV.name}</span>`}<h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
     <div id="hist"></div>
     ${LV.endless?`<section class="runs" id="runs"><h3>Best ${esc(SP[sp].name)} Runs</h3><div class="rt" role="tablist" aria-label="Best runs"><button type="button" role="tab" id="runs-day" data-k="day" aria-controls="runsb">Today</button><button type="button" role="tab" id="runs-all" data-k="all" aria-controls="runsb">All Time</button></div><div id="runsb" role="tabpanel"></div></section>`:''}
     ${missedHTML(D)}
-    ${LV.endless&&G.chain.length?`<h3>All your answers</h3><ol class="chain allans">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="why">${esc(ASK())} ${esc(D.label[s.c])}</div><div class="who">${esc(D.P[s.p][0])}</div></div><span class="pts">+${(i+1)*10}</span></li>`).join('')}</ol>`:''}
+    ${LV.endless&&G.chain.length?`<h3>All your answers</h3><ol class="chain allans">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="why">${esc(ASK())} ${esc(D.label[s.c])}</div><div class="who">${esc(D.P[s.p][0])}</div></div></li>`).join('')}</ol>`:''}
     ${G.mode==='daily'?nextHTML(sp, G.lv):''}
     ${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">${sq(sp).grp?'Other subjects':'Other sports'}</a></div>
     ${G.mode==='daily'?`<div class="stats"><div><b>${st.played}</b><span>Played</span></div>${LV.endless?'':`<div><b>${st.wins}</b><span>Wins</span></div>`}<div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.best==null?'—':st.best.toLocaleString()}</b><span>${LV.endless?'Best chain':'Best score'}</span></div></div>`:''}
@@ -1408,8 +1407,8 @@ function shareText(){
   for (let i=0;i<tiles.length;i+=10) rows.push(tiles.slice(i,i+10).join(''));
   const head = `Hall of Chain ${SP[G.sp].em} ${LV.endless?SP[G.sp].name:LV.name}${G.mode==='daily'?' #'+(G.day+1):''}`;
   if (LV.endless){ const n = G.chain.length, rk = G.rk;
-    return `${head}\n🔗 ${n} in a row · ${chainPts(n).toLocaleString()} pts${rk ? `\n🏅 Beat ${rk.pct}% of players today` : ''}\n${SHARE_URL.replace(/^https:\/\//,'')}`; }
-  const res = LV.endless ? `Chain of ${G.chain.length} · ${chainPts(G.chain.length).toLocaleString()} pts` : G.won ? `Won in ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts` : `Lost after ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts`;
+    return `${head}\n🔗 ${n} in a row${rk ? `\n🏅 Beat ${rk.pct}% of players today` : ''}\n${SHARE_URL.replace(/^https:\/\//,'')}`; }
+  const res = LV.endless ? `Chain of ${G.chain.length}` : G.won ? `Won in ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts` : `Lost after ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts`;
   return `${head}\n${res}\n${rows.join('\n')}\n${SHARE_URL.replace(/^https:\/\//,'')}`;
 }
 async function drawCard(){
@@ -1432,12 +1431,12 @@ async function drawCard(){
   x.fillStyle = T.acc; roundRect(x, (W-bw)/2, 670, bw, 92, 46); x.fill();
   x.fillStyle = '#fff'; x.fillText(badge, W/2, 735);
   // endless: stat boxes instead of tiles (Connor 2026-12-19)
-  if (LV.endless){ const rk = G.rk, st = [[chainPts(G.chain.length).toLocaleString(), 'POINTS']].concat(rk ? [[`${rk.pct}%`, 'PLAYERS BEATEN']] : []);
+  if (LV.endless){ const rk = G.rk, st = rk ? [[`${rk.pct}%`, 'PLAYERS BEATEN']] : [], up = rk ? 0 : 130;  // no box without a rank, so the text moves up
     const bw2 = 290, gp = 30, x00 = (W - (st.length*bw2 + (st.length-1)*gp))/2;
     st.forEach(([v, l], i) => { const bx = x00 + i*(bw2+gp); x.fillStyle = 'rgba(0,0,0,.25)'; roundRect(x, bx, 815, bw2, 190, 24); x.fill();
       x.fillStyle = T.acc2; x.font = F(96); x.fillText(v, bx + bw2/2, 920); x.fillStyle = T.ink; x.font = '800 28px Inter, sans-serif'; x.fillText(l, bx + bw2/2, 970); });
-    x.fillStyle = T.ink; x.font = F(70); x.fillText('Think you can beat me?', W/2, 1130);
-    x.font = '600 40px Inter, sans-serif'; x.fillStyle = T.acc2; x.fillText('See how long your chain can go.', W/2, 1194);
+    x.fillStyle = T.ink; x.font = F(70); x.fillText('Think you can beat me?', W/2, 1130 - up);
+    x.font = '600 40px Inter, sans-serif'; x.fillStyle = T.acc2; x.fillText('See how long your chain can go.', W/2, 1194 - up);
     x.font = '600 28px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText(new Date().toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}), W/2, H-60);
     return await new Promise(r => c.toBlob(r, 'image/png')); }
   // tiles
