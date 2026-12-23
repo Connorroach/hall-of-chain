@@ -289,7 +289,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     let r; try { r = await sb.rpc('world_endless', { s: sp }); } catch (e) { return; }
     if (!$('world') || r.error || !Array.isArray(r.data) || !r.data.length) { box.innerHTML = ''; return; }
     const top = r.data.filter(x => x.rank <= 10 || x.me).slice(0, 11);
-    box.innerHTML = `<h3>All-time world leaderboard</h3><p class="small" style="margin:-4px 0 8px">The best ${esc(A.SP[sp].name.toLowerCase())} games ever, not just today’s. Each player’s longest run counts once${r.data.some(x => !x.username) ? ', signed in or not' : ''}.</p><table><tr><th>#</th><th>Player</th><th class="n">Longest run</th><th class="n">Points</th></tr>${top.map((x, i) => `${x.me && x.rank > 11 && i ? '<tr><td colspan="4" class="small">…</td></tr>' : ''}<tr class="${x.me ? 'you' : ''}"><td>${x.rank === 1 ? '👑' : x.rank}</td><td class="notc">${x.username ? esc(x.username) : '<span style="color:var(--mute)">Guest</span>'}${x.me ? ' (you)' : ''}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
+    box.innerHTML = `<h3>All-time world leaderboard</h3><p class="small" style="margin:-4px 0 8px">The best ${esc(A.SP[sp].name.toLowerCase())} games ever, not just today’s. Each player’s longest run counts once${r.data.some(x => !x.username) ? ', signed in or not' : ''}.</p><table><tr><th>#</th><th>Player</th><th class="n">Longest run</th><th class="n">Points</th></tr>${top.map((x, i) => `${x.me && x.rank > 11 && i ? '<tr><td colspan="4" class="small">…</td></tr>' : ''}<tr class="${x.me ? 'you' : ''}"><td>${x.rank === 1 ? '👑' : i < 10 ? x.rank : '–'}</td><td class="notc">${x.username ? esc(x.username) : '<span style="color:var(--mute)">Guest</span>'}${x.me ? ' (you)' : ''}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
   }
   async function loadFriends(sp) {
     const box = $('friends'); if (!box || !session) return;
@@ -382,11 +382,11 @@ body[data-s=hockey] .acct-b{color:#fff}
       sb.rpc('endless_rank', { s: sp }).then(({ data, error }) => { const r = Array.isArray(data) ? data[0] : data, box = $('rank'); if (cur !== sp || !box) return;
         if (error || !r) { box.remove(); return; }
         const top = Math.max(1, Math.round(r.rank / r.players * 100));
-        box.innerHTML = `<b>#${Number(r.rank).toLocaleString()}</b><span><strong>Your all-time rank</strong>Out of ${Number(r.players).toLocaleString()} ${esc(SP[sp].name.toLowerCase())} player${r.players > 1 ? `s · top ${top}%` : ''}<br>Based on your best daily game ever: a chain of ${Number(r.best)} (${chainPts(Number(r.best)).toLocaleString()} pts)</span>`; }).catch(() => { const box = $('rank'); if (box) box.remove(); });
+        box.innerHTML = `<b>${r.rank == 1 ? '#1' : `Top ${top}%`}</b><span><strong>Your all-time rank</strong>Among all ${esc(SP[sp].name.toLowerCase())} players<br>Based on your best daily game ever: a chain of ${Number(r.best)} (${chainPts(Number(r.best)).toLocaleString()} pts)</span>`; }).catch(() => { const box = $('rank'); if (box) box.remove(); });
       loadFriends(sp); loadWorld(sp);
       let fin = [], deep = 0;
       finishes(sp, es).then(f => { fin = f; if (cur !== sp || !$('fins')) return;
-        $('fins').innerHTML = f.length ? `<table><tr><th>Date</th><th class="n">Chain</th><th class="n">Finish</th></tr>${f.slice(0, 5).map(x => `<tr><td>${x.rank === 1 ? '👑 ' : x.rank === 2 ? '🥈 ' : x.rank === 3 ? '🥉 ' : ''}${fmt(x.day)}</td><td class="n">${x.points}</td><td class="n"><b>#${x.rank}</b> of ${x.n.toLocaleString()}${x.n > 1 ? ` · top ${Math.max(1, Math.round(x.rank / x.n * 100))}%` : ''}</td></tr>`).join('')}</table>` : '<p class="small">Your best daily finishes will show up here.</p>';
+        $('fins').innerHTML = f.length ? `<table><tr><th>Date</th><th class="n">Chain</th><th class="n">Finish</th></tr>${f.slice(0, 5).map(x => `<tr><td>${x.rank === 1 ? '👑 ' : x.rank === 2 ? '🥈 ' : x.rank === 3 ? '🥉 ' : ''}${fmt(x.day)}</td><td class="n">${x.points}</td><td class="n"><b>${x.rank === 1 ? 'Best of the day' : `Top ${Math.max(1, Math.round(x.rank / x.n * 100))}%`}</b></td></tr>`).join('')}</table>` : '<p class="small">Your best daily finishes will show up here.</p>';
         if ($('badges')) $('badges').innerHTML = ebadgesHTML(es, cl, st, deep, fin); });
       const all = [], used = new Map();
       for (const r of rs) { if (!r.game) continue; let a = null; try { a = await A.answersOf(r.game); } catch (e) {} (a || []).forEach(x => { used.set(x[0], (used.get(x[0]) || 0) + 1); if (x[4] >= 5) all.push({ n: x[0], c: x[1], p: x[2], q: x[3], m: x[4], day: r.day, lv: r.level }); }); }
@@ -417,7 +417,7 @@ body[data-s=hockey] .acct-b{color:#fff}
       sb.rpc('sport_rank', { s: sp }).then(({ data, error }) => { const r = Array.isArray(data) ? data[0] : data, box = $('rank'); if (cur !== sp || !box) return;
         if (error || !r) { box.remove(); return; }
         const top = Math.max(1, Math.round(r.rank / r.players * 100));
-        box.innerHTML = `<b>#${Number(r.rank).toLocaleString()}</b><span>of ${Number(r.players).toLocaleString()} ${esc(SP[sp].name.toLowerCase())} players${r.players > 1 ? ` · top ${top}%` : ''}<br>${Number(r.wins).toLocaleString()} win${r.wins == 1 ? '' : 's'} · ${Number(r.points).toLocaleString()} total points</span>`; }).catch(() => { const box = $('rank'); if (box) box.remove(); });
+        box.innerHTML = `<b>${r.rank == 1 ? '#1' : `Top ${top}%`}</b><span>among all ${esc(SP[sp].name.toLowerCase())} players<br>${Number(r.wins).toLocaleString()} win${r.wins == 1 ? '' : 's'} · ${Number(r.points).toLocaleString()} total points</span>`; }).catch(() => { const box = $('rank'); if (box) box.remove(); });
       loadFriends(sp);
       const all = [], used = new Map();
       for (const r of rs) { if (!r.game) continue; let a = null; try { a = await A.answersOf(r.game); } catch (e) {} (a || []).forEach(x => { used.set(x[0], (used.get(x[0]) || 0) + 1); if (x[4] >= 5) all.push({ n: x[0], c: x[1], p: x[2], q: x[3], m: x[4], day: r.day, lv: r.level }); }); }

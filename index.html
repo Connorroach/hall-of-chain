@@ -308,12 +308,6 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .runs .n{text-align:right;white-space:nowrap}
 .runs .you td{font-weight:800;background:color-mix(in srgb,var(--acc) 18%,transparent)}
 .runs p{margin:12px 0 0;text-align:center}
-.swarm{margin:16px 0 6px;text-align:center}
-.swarm .sh{font:800 26px/1.1 var(--hfont);margin:0}.swarm .sh b{color:var(--acc)}
-.swarm .ss{font-size:13px;color:var(--mute);margin:2px 0 8px}
-.swarm svg{display:block;width:100%;height:auto;overflow:visible}
-.swarm .sk{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
-.swarm .sk i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
 .missed{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04)}
 .missed .mq{font-size:15px;margin-bottom:8px}
 .missed .ma{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
@@ -1249,58 +1243,15 @@ function stats(sp, lv){
   return {played,wins,best,streak};
 }
 
-// today's results as a player swarm (Connor picked option D, 2026-12-19): one dot per player, stacked by points, you = big --acc dot
-function rankHTML(all, mine){
-  const n = all.length, rank = 1 + all.filter(x=>x.points>mine.points).length, beat = all.filter(x=>x.points<mine.points).length, pct = n > 1 ? Math.round(beat/(n-1)*100) : 100;
-  if (G && G.mode==='daily' && (!G.rk || G.rk.rank!==rank || G.rk.n!==n)){ G.rk = {rank, n, pct}; setTimeout(()=>{ if ($('shNative')) bindShare(); }, 0); }  // share text + card show your rank (Connor 2026-12-19: no squares, just how far you went and the stats)
-  return `<div style="text-align:center;padding:18px 12px 14px;margin:14px 0;border:1px solid var(--line);border-radius:16px">
-    <div style="font:800 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)">Your rank today</div>
-    <div style="font:400 72px/1 'Bebas Neue',Impact,sans-serif;color:var(--acc);margin:6px 0 2px">#${rank.toLocaleString()}</div>
-    <div style="font:700 16px Inter,sans-serif">of ${n.toLocaleString()} player${n===1?'':'s'}</div>
-    <div style="height:10px;border-radius:99px;background:color-mix(in srgb,var(--cardink) 18%,transparent);margin:14px auto 8px;max-width:320px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--acc);border-radius:99px"></i></div>
-    <div style="font:700 18px Inter,sans-serif">You beat <b style="color:var(--acc)">${pct}%</b> of players</div>${chainChart(all, mine)}</div>`;
-}
-// everyone's chain lengths today as a line (how many players ended at each length), your point marked (Connor 2026-12-19 20:42: line, not bars) (Connor 2026-12-19 20:41)
-function chainChart(all, mine){
-  const W = 320, H = 120, top = Math.max(10, ...all.map(x=>x.points), mine.points), cnt = Array(top+1).fill(0); all.forEach(x=>cnt[Math.min(top, x.points)]++);
-  const hi = Math.max(1, ...cnt), bw = W/(top+1), me = mine.points, step = [1,2,5,10,20,25,50].find(v=>top/v<=8) || 100;
-  const X = k => k*bw + bw/2, Y = c => H - c/hi*(H-22), pts = cnt.map((c,k)=>`${X(k).toFixed(1)},${Y(c).toFixed(1)}`);
-  const line = `<path d="M${pts.join(' L')}" fill="none" style="stroke:color-mix(in srgb,var(--cardink) 70%,transparent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const area = `<path d="M${X(0).toFixed(1)},${H} L${pts.join(' L')} L${X(top).toFixed(1)},${H} Z" style="fill:color-mix(in srgb,var(--cardink) 12%,transparent)"/>`;
-  const ticks = []; for (let v=0; v<=top; v+=step) ticks.push(`<text x="${X(v).toFixed(1)}" y="${H+15}" text-anchor="middle" style="fill:var(--mute);font:600 11px Inter,sans-serif">${v}</text>`);
-  const xm = X(me), ym = Y(cnt[me]);
-  return `<div style="margin-top:16px"><svg viewBox="0 0 ${W} ${H+20}" style="display:block;width:100%;max-width:420px;margin:0 auto;overflow:visible" role="img" aria-label="Chain lengths of everyone who played today">${area}${line}
-    <line x1="0" x2="${W}" y1="${H+.5}" y2="${H+.5}" style="stroke:var(--line)"/>
-    <line x1="${xm.toFixed(1)}" x2="${xm.toFixed(1)}" y1="${H}" y2="${(ym).toFixed(1)}" style="stroke:var(--acc)" stroke-width="2" stroke-dasharray="3 3"/>
-    <circle cx="${xm.toFixed(1)}" cy="${ym.toFixed(1)}" r="6" style="fill:var(--acc);stroke:var(--panel)" stroke-width="2"><title>You · chain of ${me} · ${cnt[me]} player${cnt[me]===1?'':'s'} ended here</title></circle>
-    <text x="${Math.min(W-14, Math.max(14, xm)).toFixed(1)}" y="${(ym-11).toFixed(1)}" text-anchor="middle" style="fill:var(--acc);font:800 13px Inter,sans-serif">You</text>${ticks.join('')}</svg>
-    <div style="font:600 12px Inter,sans-serif;color:var(--mute);margin-top:4px">Everyone’s chain length today</div></div>`;
-}
-function swarmHTML(all, mine, below, lvName){
-  const W = 340, maxH = 150, n = all.length, top = Math.max(...all.map(x=>x.points), mine.points, 1);
-  const step = [5,10,20,25,50,100,200,250,500,1000,2000,2500,5000].find(x=>top/x<=5) || 10000, max = Math.ceil(top/step)*step || step;
-  let rad = 4, cols, stack;
-  for (;;){ cols = Math.floor(W/(rad*2)); const bin = max/cols; stack = {}; for (const x of all){ const k = Math.min(cols-1, Math.floor(x.points/bin)); stack[k] = (stack[k]||0)+1; }
-    if (Math.max(...Object.values(stack))*rad*2 <= maxH || rad <= 1.2) break; rad -= .2; }
-  const bin = max/cols, H = Math.min(maxH, Math.max(...Object.values(stack))*rad*2) + 64, base = H - 20, seen = {}, X = k => (k+.5)*rad*2;
-  let meDone = false, mx = 0, my = 0;
-  const dots = [...all].sort((a,b)=>(a.points-b.points)||(a.won-b.won)).map(x=>{
-    const k = Math.min(cols-1, Math.floor(x.points/bin)), j = (seen[k] = (seen[k]||0)+1), cy = base - (j-.5)*rad*2;
-    if (!meDone && x.won===mine.won && x.points===mine.points){ meDone = true; seen[k]--; mx = X(k); return ''; }
-    return `<circle cx="${X(k).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(rad*.85).toFixed(2)}" style="fill:${x.won?'var(--acc2)':'color-mix(in srgb,var(--cardink) 42%,transparent)'}"><title>${LV.endless?`Chain of ${x.points} · ${chainPts(x.points).toLocaleString()} pts`:`${x.points.toLocaleString()} pts · ${x.won?'won':'lost'}`}</title></circle>`;
-  }).join('');
-  { const k = Math.min(cols-1, Math.floor(mine.points/bin)); my = base - (seen[k]||0)*rad*2 - Math.max(7, rad*2) - 2; }
-  const tick = v => `<text x="${(v/max*W).toFixed(1)}" y="${H-4}" text-anchor="${v===0?'start':v===max?'end':'middle'}" style="fill:var(--mute);font:600 11px Inter,sans-serif">${v.toLocaleString()}</text>`;
-  const ticks = []; for (let v=0; v<=max; v+=step) ticks.push(tick(v));
-  return `<div class="swarm"><p class="sh">You beat <b>${below.toLocaleString()}/${n.toLocaleString()}</b> players</p>
-    <p class="ss">${LV.endless?'Each dot is one player today. Longer chains rank higher.':`Each dot is one ${esc(lvName)} player today. Winners rank first, then points.`}</p>
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="You beat ${below} of ${n} ${esc(lvName)} players today">${dots}
-      <line x1="0" x2="${W}" y1="${base+1}" y2="${base+1}" style="stroke:var(--line)"/>
-      <circle cx="${mx}" cy="${my}" r="${Math.max(7, rad*2)}" style="fill:var(--acc);stroke:var(--panel)" stroke-width="2.5"><title>You · ${LV.endless?`chain of ${mine.points}`:`${mine.points.toLocaleString()} pts`}</title></circle>
-      <text x="${Math.min(W-16, Math.max(16, mx))}" y="${my - Math.max(7, rad*2) - 5}" text-anchor="middle" style="fill:var(--acc);font:800 13px Inter,sans-serif">You</text>
-      ${ticks.join('')}</svg>
-    <div class="sk">${LV.endless?'':`<span><i style="background:var(--acc2)"></i>Beat Hall of Chain</span><span><i style="background:color-mix(in srgb,var(--cardink) 42%,transparent)"></i>Lost</span>`}<span><i style="background:var(--acc)"></i>You</span></div>
-    <p class="ss" style="margin-top:4px">${LV.endless?'Chain length today':'Points scored today'}</p></div>`;
+// how you did today: only the share of players you beat. The number of players stays hidden everywhere (Connor 2026-12-23), so no rank, "of N" or per-player chart
+function beatHTML(all, mine, below){
+  const pct = Math.round(below/(all.length-1)*100);
+  if (G && G.mode==='daily' && (!G.rk || G.rk.pct!==pct)){ G.rk = {pct}; setTimeout(()=>{ if ($('shNative')) bindShare(); }, 0); }  // share text + card show it too
+  return `<div style="text-align:center;padding:18px 12px 16px;margin:14px 0;border:1px solid var(--line);border-radius:16px">
+    <div style="font:800 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)">You beat</div>
+    <div style="font:400 72px/1 'Bebas Neue',Impact,sans-serif;color:var(--acc);margin:6px 0 2px">${pct}%</div>
+    <div style="font:700 16px Inter,sans-serif">of players today</div>
+    <div style="height:10px;border-radius:99px;background:color-mix(in srgb,var(--cardink) 18%,transparent);margin:14px auto 0;max-width:320px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--acc);border-radius:99px"></i></div></div>`;
 }
 // on a loss: the question you were stuck on and players who would have worked (Connor 2026-12-18)
 function missedHTML(D){
@@ -1319,7 +1270,7 @@ function dayRows(rows, mine){
 }
 function runsHTML(rows, top){
   const show = rows.filter((x,i)=>i<top || x.me);
-  return `<table><tr><th>#</th><th>Player</th><th class="n">Chain</th><th class="n">Points</th></tr>${show.map(x=>`<tr class="${x.me?'you':''}"><td>${x.rank===1?'👑':x.rank}</td><td class="notc">${x.username?esc(x.username)+(x.me?' (you)':''):x.me?'You':x.anon?'Player':'Guest'}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
+  return `<table><tr><th>#</th><th>Player</th><th class="n">Chain</th><th class="n">Points</th></tr>${show.map(x=>`<tr class="${x.me?'you':''}"><td>${x.rank===1?'👑':rows.indexOf(x)<top?x.rank:'–'}</td><td class="notc">${x.username?esc(x.username)+(x.me?' (you)':''):x.me?'You':x.anon?'Player':'Guest'}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
 }
 function bindRuns(sp, ready, mine, best){
   const box = $('runs'); if (!box) return;
@@ -1377,7 +1328,7 @@ function results(){
     });
   }, 30);
   if (G.mode==='daily'){
-    // everyone's results today (site: play log for all players; else signed-in scores), for "better than X%" and the player swarm
+    // everyone's results today (site: play log for all players; else signed-in scores), for "better than X%" 
     const acct = window.bkAccount ? window.bkAccount.gameDone(G) : postScore();
     const day = window.bkDay ? new Promise(r=>setTimeout(r,1500)).then(()=>window.bkDay(G.sp, G.lv)) : Promise.resolve(null);
     bindRuns(sp, Promise.all([acct, day]).then(r=>r[1], ()=>null), G.pts||0, st.best);
@@ -1388,9 +1339,9 @@ function results(){
       if (!all){ if (window.bkAccount) window.bkAccount.noRank(el); else el.textContent='Sign in on claude.ai to see how you rank against other players.'; return; }
       if (!all.some(x=>x.won===mine.won && x.points===mine.points)) all.push(mine);   // your own result may not have landed yet
       const others = all.length-1;
-      if (others<=0){ el.innerHTML='You’re the first to finish today’s '+lg+(LV.endless?'':' '+LV.name)+' puzzle. <span style="display:block;font-size:14px;font-weight:600;color:var(--mute)">Your “Better than X% of players” shows here once others finish. Open today’s result again later to see it.</span>'; return; }
+      if (others<=0){ el.innerHTML='Open today’s result again later to see what percentage of players you beat.'; return; }
       const below = all.filter(x=>rank(x)<rank(mine)).length;
-      const h=$('hist'); if (h){ el.remove(); h.innerHTML = LV.endless ? rankHTML(all, mine) : swarmHTML(all, mine, below, LV.name); }
+      const h=$('hist'); if (h){ el.remove(); h.innerHTML = beatHTML(all, mine, below); }
     });
   } else bindRuns(sp, window.bkDay ? window.bkDay(sp, G.lv) : Promise.resolve(null), null, st.best);
 }
@@ -1420,7 +1371,7 @@ function shareText(){
   for (let i=0;i<tiles.length;i+=10) rows.push(tiles.slice(i,i+10).join(''));
   const head = `Hall of Chain ${SP[G.sp].em} ${LV.endless?SP[G.sp].name:LV.name}${G.mode==='daily'?' #'+(G.day+1):''}`;
   if (LV.endless){ const n = G.chain.length, rk = G.rk;
-    return `${head}\n🔗 ${n} in a row · ${chainPts(n).toLocaleString()} pts${rk ? `\n🏅 #${rk.rank.toLocaleString()} of ${rk.n.toLocaleString()} today · beat ${rk.pct}% of players` : ''}\n${SHARE_URL.replace(/^https:\/\//,'')}`; }
+    return `${head}\n🔗 ${n} in a row · ${chainPts(n).toLocaleString()} pts${rk ? `\n🏅 Beat ${rk.pct}% of players today` : ''}\n${SHARE_URL.replace(/^https:\/\//,'')}`; }
   const res = LV.endless ? `Chain of ${G.chain.length} · ${chainPts(G.chain.length).toLocaleString()} pts` : G.won ? `Won in ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts` : `Lost after ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts`;
   return `${head}\n${res}\n${rows.join('\n')}\n${SHARE_URL.replace(/^https:\/\//,'')}`;
 }
@@ -1444,7 +1395,7 @@ async function drawCard(){
   x.fillStyle = T.acc; roundRect(x, (W-bw)/2, 670, bw, 92, 46); x.fill();
   x.fillStyle = '#fff'; x.fillText(badge, W/2, 735);
   // endless: stat boxes instead of tiles (Connor 2026-12-19)
-  if (LV.endless){ const rk = G.rk, st = [[chainPts(G.chain.length).toLocaleString(), 'POINTS']].concat(rk ? [[`#${rk.rank.toLocaleString()}`, `OF ${rk.n.toLocaleString()} TODAY`], [`${rk.pct}%`, 'PLAYERS BEATEN']] : []);
+  if (LV.endless){ const rk = G.rk, st = [[chainPts(G.chain.length).toLocaleString(), 'POINTS']].concat(rk ? [[`${rk.pct}%`, 'PLAYERS BEATEN']] : []);
     const bw2 = 290, gp = 30, x00 = (W - (st.length*bw2 + (st.length-1)*gp))/2;
     st.forEach(([v, l], i) => { const bx = x00 + i*(bw2+gp); x.fillStyle = 'rgba(0,0,0,.25)'; roundRect(x, bx, 815, bw2, 190, 24); x.fill();
       x.fillStyle = T.acc2; x.font = F(96); x.fillText(v, bx + bw2/2, 920); x.fillStyle = T.ink; x.font = '800 28px Inter, sans-serif'; x.fillText(l, bx + bw2/2, 970); });
