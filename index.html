@@ -1243,7 +1243,7 @@ function stats(sp, lv){
   return {played,wins,best,streak};
 }
 
-// how you did today: only the share of players you beat. The number of players stays hidden everywhere (Connor 2026-12-23), so no rank, "of N" or per-player chart
+// how you did today: only the share of players you beat. The number of players stays hidden everywhere (Connor 2026-12-23), so no rank or "of N"
 function beatHTML(all, mine, below){
   const pct = Math.round(below/(all.length-1)*100);
   if (G && G.mode==='daily' && (!G.rk || G.rk.pct!==pct)){ G.rk = {pct}; setTimeout(()=>{ if ($('shNative')) bindShare(); }, 0); }  // share text + card show it too
@@ -1251,7 +1251,31 @@ function beatHTML(all, mine, below){
     <div style="font:800 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)">You beat</div>
     <div style="font:400 72px/1 'Bebas Neue',Impact,sans-serif;color:var(--acc);margin:6px 0 2px">${pct}%</div>
     <div style="font:700 16px Inter,sans-serif">of players today</div>
-    <div style="height:10px;border-radius:99px;background:color-mix(in srgb,var(--cardink) 18%,transparent);margin:14px auto 0;max-width:320px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--acc);border-radius:99px"></i></div></div>`;
+    <div style="height:10px;border-radius:99px;background:color-mix(in srgb,var(--cardink) 18%,transparent);margin:14px auto 0;max-width:320px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--acc);border-radius:99px"></i></div>${LV.endless?chainCurve(all.map(x=>x.points), mine.points):''}</div>`;
+}
+// today's chain lengths as one smooth hump with your dot on it (Connor 2026-12-23). Smoothed until there is a single peak and always drawn
+// the same height, so nobody can count players from it. Don't add counts, a second axis or per-length spikes.
+function curveOf(vals, top){
+  const o = [...vals].sort((a,b)=>a-b), q = f => o[Math.round((o.length-1)*f)], far = q(.75)+1.5*(q(.75)-q(.25))+3, L = o.filter(v=>v<=far);   // one huge run would flatten the hump, so it only sits in the tail
+  const N = 120, xs = Array.from({length:N+1}, (_,i)=>i/N*top); let bw = Math.max(3, top/12), ys;
+  for (;;){ ys = xs.map(x=>L.reduce((t,v)=>t+Math.exp(-(((x-v)/bw)**2)/2), 0));
+    let peaks = 0; for (let i=0;i<=N;i++) if ((i===0 || ys[i]>ys[i-1]) && (i===N || ys[i]>=ys[i+1])) peaks++;
+    if (peaks<=1 || bw>top) break; bw *= 1.1; }
+  const hi = Math.max(...ys); return {xs, ys:ys.map(y=>y/hi)};
+}
+function chainCurve(vals, me){
+  const W = 320, H = 110, top = Math.max(10, ...vals, me), {xs, ys} = curveOf(vals, top), step = [1,2,5,10,20,25,50].find(v=>top/v<=8) || 100;
+  const X = v => 8 + v/top*(W-16), Y = y => H - y*(H-26), pts = xs.map((x,i)=>`${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join(' L');
+  const xm = X(me), ym = Y(ys[Math.round(me/top*(xs.length-1))]), ticks = [];
+  for (let v=0; v<=top; v+=step) ticks.push(`<text x="${X(v).toFixed(1)}" y="${H+15}" text-anchor="middle" style="fill:var(--mute);font:600 11px Inter,sans-serif">${v}</text>`);
+  return `<div style="margin-top:18px"><svg viewBox="0 0 ${W} ${H+20}" style="display:block;width:100%;max-width:420px;margin:0 auto;overflow:visible" role="img" aria-label="Where your chain of ${me} falls among today’s chain lengths">
+    <path d="M${X(0)},${H} L${pts} L${X(top)},${H} Z" style="fill:color-mix(in srgb,var(--cardink) 12%,transparent)"/>
+    <path d="M${pts}" fill="none" style="stroke:color-mix(in srgb,var(--cardink) 70%,transparent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="0" x2="${W}" y1="${H+.5}" y2="${H+.5}" style="stroke:var(--line)"/>
+    <line x1="${xm.toFixed(1)}" x2="${xm.toFixed(1)}" y1="${H}" y2="${ym.toFixed(1)}" style="stroke:var(--acc)" stroke-width="2" stroke-dasharray="3 3"/>
+    <circle cx="${xm.toFixed(1)}" cy="${ym.toFixed(1)}" r="6" style="fill:var(--acc);stroke:var(--panel)" stroke-width="2"/>
+    <text x="${Math.min(W-14, Math.max(14, xm)).toFixed(1)}" y="${(ym-11).toFixed(1)}" text-anchor="middle" style="fill:var(--acc);font:800 13px Inter,sans-serif">You</text>${ticks.join('')}</svg>
+    <div style="font:600 12px Inter,sans-serif;color:var(--mute);margin-top:4px">Today’s chain lengths</div></div>`;
 }
 // on a loss: the question you were stuck on and players who would have worked (Connor 2026-12-18)
 function missedHTML(D){
