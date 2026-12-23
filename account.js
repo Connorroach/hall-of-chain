@@ -444,6 +444,9 @@ body[data-s=hockey] .acct-b{color:#fff}
       return Array.isArray(data) ? data.map(x => typeof x === 'number' ? x : x.day_scores) : null;
     } catch (e) { return null; }
   }
+  // leaderboards on the results page: rows of {rank, username, best, me}, or null when not available
+  const rowsOf = async (fn, args) => { if (!on) return null; try { const { data, error } = await sb.rpc(fn, args); return !error && Array.isArray(data) ? data : null; } catch (e) { return null; } };
+  const board = (sp, all) => all ? rowsOf('world_endless', { s: sp }) : rowsOf('day_board', { d: A.todayKey(), s: sp, dev: window.bkPid || null });  // day_board.sql
   function noRank(el) {
     if (!on) { el.textContent = 'Player rankings are coming soon.'; return; }
     if (session) { el.textContent = 'Saved to your account.'; return; }
@@ -551,7 +554,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     };
     showIt();
   }
-  window.bkAccount = { init, page, gameDone, noRank, room, paid, buy, feedback };
+  window.bkAccount = { init, page, gameDone, noRank, board, room, paid, buy, feedback };
 })();
 // pick up new versions of the site: when someone goes back to the home page and the site has been updated since they opened it, reload
 (() => {
