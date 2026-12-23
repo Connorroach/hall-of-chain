@@ -50,6 +50,13 @@ secrets, passwords or anyone's email address.
 - Each new season: update champions (2026: Knicks, Hurricanes, Brewers; 2026 Heisman Jeremiah Smith), add the new
   Heisman class to `scripts/finalists.txt`, refresh `college_now.py` then `extra_cats.py`.
 
+## How questions are picked (`endlessPick` in `index.html`)
+- Questions 2-6 come from `earlyPick` (since the 2026-12-24 daily, `FRESH_DAY`): any friendly, well-known category, picked by kind first. Each category
+  gets its turn one day in 5 (one in 3 in small subjects, `resting`), so the first questions differ from day to day. Jersey numbers wait until question 4.
+- Two-fact questions ("played quarterback and won a Super Bowl", type `duo`) are made in the browser by `addDuos` from pairs of facts in the data file
+  (`DUOS` lists which kinds pair up). They are not in `data/*.json`, so fix the underlying fact and they follow. Avoid pairs that can be misread (title + decade).
+- Changing the picking rules changes puzzles people are in the middle of: gate changes on a future day number, as `FRESH_DAY` does.
+
 ## Data sources
 nflverse, sportsdataverse, hoopR, cfbfastR (ESPN college rosters), Lahman, Retrosheet, Chadwick, NHL API (`api-web.nhle.com`), Wikidata, Wikipedia.
 Since 2026-12-22 no answers rest on copies of Sports Reference or on MLB's API (Connor asked to replace both): every fact from them was re-checked
