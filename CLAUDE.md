@@ -52,7 +52,8 @@ secrets, passwords or anyone's email address.
 
 ## How questions are picked (`endlessPick` in `index.html`)
 - Questions 2-6 come from `earlyPick` (since the 2026-12-24 daily, `FRESH_DAY`): any friendly, well-known category, picked by kind first. Each category
-  gets its turn one day in 5 (one in 3 in small subjects, `resting`), so the first questions differ from day to day. Jersey numbers wait until question 4.
+  gets its turn one day in 5 (one in 3 in small subjects and Movies, `resting`), so the first questions differ from day to day. Jersey numbers wait until question 4.
+- Movies starts easier (Connor 2026-12-23): its openers and questions 2-6 come only from the well-known names in `FRIENDLY` / `FRIENDLY_MORE`, not from `op`.
 - Two-fact questions ("played quarterback and won a Super Bowl", type `duo`) are made in the browser by `addDuos` from pairs of facts in the data file
   (`DUOS` lists which kinds pair up). They are not in `data/*.json`, so fix the underlying fact and they follow. Avoid pairs that can be misread (title + decade).
 - Changing the picking rules changes puzzles people are in the middle of: gate changes on a future day number, as `FRESH_DAY` does.
