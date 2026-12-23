@@ -296,6 +296,18 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .result h2{font:400 clamp(26px,4vw,40px)/1.05 var(--hfont);margin:0}
 .result .pct{font-size:18px;font-weight:800;margin-top:6px}
 .result h3{font:400 22px/1.1 var(--hfont);margin:28px 0 10px}
+.runs{margin:14px 0;border:1px solid var(--line);border-radius:16px;padding:14px}
+.runs h3{margin:0 0 10px;text-align:center}
+.runs .rt{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--cardink) 10%,transparent)}
+.runs .rt button{min-height:44px;border:0;border-radius:9px;background:transparent;color:inherit;font:800 15px/1 Inter,sans-serif;cursor:pointer}
+.runs .rt button[aria-selected=true]{background:var(--cardink);color:var(--panel)}
+.runs table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.runs th{font-size:12px;color:var(--mute);text-align:left;padding:6px 8px}
+.runs td{padding:9px 8px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.runs th:first-child,.runs td:first-child{width:44px}
+.runs .n{text-align:right;white-space:nowrap}
+.runs .you td{font-weight:800;background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.runs p{margin:12px 0 0;text-align:center}
 .swarm{margin:16px 0 6px;text-align:center}
 .swarm .sh{font:800 26px/1.1 var(--hfont);margin:0}.swarm .sh b{color:var(--acc)}
 .swarm .ss{font-size:13px;color:var(--mute);margin:2px 0 8px}
@@ -1230,6 +1242,36 @@ function missedHTML(D){
   const show = ok.slice(0, 8), more = ok.length - show.length;
   return `<div class="missed"><div class="mq">You got stuck on: <b>${ASK()} ${esc(D.label[S.ask])}</b></div><div class="ma">You could have said ${show.map(q=>`<span>${esc(D.P[q][0])}</span>`).join('')}${more>0?`<em>and ${more.toLocaleString()} more</em>`:''}</div></div>`;
 }
+// best runs on the results page: today's top 5 and the all-time top 10, plus your own row (Connor 2026-12-23)
+// names for today need day_board.sql; until then the anonymous day results fill in, without names
+function dayRows(rows, mine){
+  const all = (rows||[]).map(x=>({best:+x.points||0}));
+  if (mine != null){ let i = all.findIndex(x=>x.best===mine); if (i<0) i = all.push({best:mine})-1; all[i].me = true; }
+  return all.sort((a,b)=>b.best-a.best || !!b.me-!!a.me).map(x=>({...x, rank:1+all.filter(y=>y.best>x.best).length, anon:!x.me}));
+}
+function runsHTML(rows, top){
+  const show = rows.filter((x,i)=>i<top || x.me);
+  return `<table><tr><th>#</th><th>Player</th><th class="n">Chain</th><th class="n">Points</th></tr>${show.map(x=>`<tr class="${x.me?'you':''}"><td>${x.rank===1?'👑':x.rank}</td><td class="notc">${x.username?esc(x.username)+(x.me?' (you)':''):x.me?'You':x.anon?'Player':'Guest'}</td><td class="n">${x.best}</td><td class="n">${chainPts(x.best).toLocaleString()}</td></tr>`).join('')}</table>`;
+}
+function bindRuns(sp, ready, mine, best){
+  const box = $('runs'); if (!box) return;
+  const got = {}, tabs = [...box.querySelectorAll('[role=tab]')], out = box.querySelector('#runsb'); let cur = '';
+  const fetchRows = async all => {
+    const day = await ready, acct = window.bkAccount && window.bkAccount.board;   // wait until this game has been saved
+    const rows = acct ? await window.bkAccount.board(sp, all) : null;
+    if (all) return rows;
+    return rows && (mine == null || rows.some(x=>x.me)) ? rows : day ? dayRows(day, mine) : null; };
+  const show = async k => {
+    cur = k; tabs.forEach(t=>{ const on = t.dataset.k===k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    out.setAttribute('aria-labelledby', 'runs-'+k);
+    out.innerHTML = '<p class="small">Loading…</p>';
+    const rows = await (got[k] = got[k] || fetchRows(k==='all'));
+    if (cur !== k || !out.isConnected) return;
+    if (!rows){ got[k] = null; out.innerHTML = '<p class="small">Couldn’t load these right now. Try again in a moment.</p>'; return; }
+    out.innerHTML = rows.length ? runsHTML(rows, k==='all' ? 10 : 5) + (k==='all' && best && !rows.some(x=>x.me) ? `<p class="small">Your best chain: <b>${best}</b></p>` : '') : `<p class="small">No runs yet${k==='all'?'':' today'}.</p>`; };
+  tabs.forEach((t,i)=>{ t.onclick = ()=>show(t.dataset.k); t.onkeydown = e=>{ if (e.key==='ArrowLeft' || e.key==='ArrowRight'){ e.preventDefault(); const o = tabs[1-i]; o.focus(); o.click(); } }; });
+  show('day');
+}
 function results(){
   stopClock();
   const D = DATA[G.sp], sp=G.sp, lg=SP[sp].lg; LV = lvFor(G); S = derive(G);
@@ -1242,6 +1284,7 @@ function results(){
   $('main').innerHTML = `<div class="wrap"><div class="board result">
     <div class="head"><div class="big">${(LV.endless?chainPts(G.chain.length):(G.pts||0)).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div>${LV.endless?'':`<span class="pill">${LV.name}</span>`}<h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
     <div id="hist"></div>
+    ${LV.endless?`<section class="runs" id="runs"><h3>Best ${esc(SP[sp].name)} Runs</h3><div class="rt" role="tablist" aria-label="Best runs"><button type="button" role="tab" id="runs-day" data-k="day" aria-controls="runsb">Today</button><button type="button" role="tab" id="runs-all" data-k="all" aria-controls="runsb">All Time</button></div><div id="runsb" role="tabpanel"></div></section>`:''}
     ${missedHTML(D)}
     ${LV.endless&&G.chain.length?`<h3>All your answers</h3><ol class="chain allans">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="why">${esc(ASK())} ${esc(D.label[s.c])}</div><div class="who">${esc(D.P[s.p][0])}</div></div><span class="pts">+${(i+1)*10}</span></li>`).join('')}</ol>`:''}
     ${G.mode==='daily'?nextHTML(sp, G.lv):''}
@@ -1269,6 +1312,7 @@ function results(){
     // everyone's results today (site: play log for all players; else signed-in scores), for "better than X%" and the player swarm
     const acct = window.bkAccount ? window.bkAccount.gameDone(G) : postScore();
     const day = window.bkDay ? new Promise(r=>setTimeout(r,1500)).then(()=>window.bkDay(G.sp, G.lv)) : Promise.resolve(null);
+    bindRuns(sp, Promise.all([acct, day]).then(r=>r[1], ()=>null), G.pts||0, st.best);
     Promise.all([acct, day]).then(([vals, rows])=>{
       const el=$('pct'); if(!el) return;
       const mine = {won:!!G.won, points:G.pts||0}, rank = x => (x.won?100000:0) + x.points;
@@ -1280,7 +1324,7 @@ function results(){
       const below = all.filter(x=>rank(x)<rank(mine)).length;
       const h=$('hist'); if (h){ el.remove(); h.innerHTML = LV.endless ? rankHTML(all, mine) : swarmHTML(all, mine, below, LV.name); }
     });
-  }
+  } else bindRuns(sp, window.bkDay ? window.bkDay(sp, G.lv) : Promise.resolve(null), null, st.best);
 }
 // ---------- share card ----------
 const SHARE_URL = /claude\.ai|claudeusercontent/.test(location.host) ? 'https://claude.ai/artifact/9iJyH5UrwG1aUEiWGdj2Pp' : location.origin + '/';
