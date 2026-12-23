@@ -24,7 +24,7 @@ secrets, passwords or anyone's email address.
 | `privacy.html` (`/privacy`) | What the site stores and who gets it: update it when that changes. |
 | `track.js` | Anonymous play counts (`plays` table) and "better than X% of players today" (`day_results` RPC). |
 | `admin.html` (`/admin`) | Owner page to read and reply to player reports. |
-| `*.sql` | Supabase schema: `delete_account.sql` (delete button at `/admin`, not run yet as of 2026-12-22), `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `profiles_private.sql` (hides sign-up date, unlock date and Stripe ID from other players; not run yet as of 2026-12-22). `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. `day_board.sql` (usernames on the results page's best runs of the day; not run yet as of 2026-12-23) needs `world_everyone.sql`. |
+| `*.sql` | Supabase schema: `delete_account.sql` (delete button at `/admin`, not run yet as of 2026-12-22), `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `profiles_private.sql` (hides sign-up date, unlock date and Stripe ID from other players; not run yet as of 2026-12-22). `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. `day_board.sql` (usernames on the results page's best runs of the day; run 2026-12-23) needs `world_everyone.sql`. |
 | `supabase/functions/stripe-webhook/` | Edge function that sets `profiles.paid` after a Stripe checkout. Deployed on Supabase under the name `stripe-workbook`. |
 | `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `soccer/` (README there: how `data/soccer.json` is built and its rules), `state_lines/` (README there), `verify/` (answer checks, README there). |
 | `social/` + `.github/workflows/daily-socials.yml` | Daily auto-posting of reels (README there). |
@@ -87,7 +87,7 @@ Bowls, hockey awards/stats, movies outside the US, music labels/bands, no colleg
   Supabase SQL editor and runs.
 - Requests to see or delete data come in as kind `other`, category `Data request`, and have their own tab at `/admin`. Its delete button needs `delete_account.sql`
   (Connor runs it). They are Connor's to handle: never act on one yourself.
-- Never show players how many people play (Connor 2026-12-23): only "beat X% of players" / "Top X%" and the top-run leaderboards, no "#4 of 20" or per-player charts.
+- Never show players how many people play (Connor 2026-12-23): only "beat X% of players" / "Top X%" and the top-run leaderboards, no "#4 of 20" or charts people could be counted from (`chainCurve` is smoothed to one hump on purpose).
 - Same rule as answer checks: verified fixes go live, then report what changed. Check feedback about once a day.
 
 ## Accounts and payments
