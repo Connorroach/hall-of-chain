@@ -87,6 +87,7 @@ Bowls, hockey awards/stats, movies outside the US, music labels/bands, no colleg
   Supabase SQL editor and runs.
 - Requests to see or delete data come in as kind `other`, category `Data request`, and have their own tab at `/admin`. Its delete button needs `delete_account.sql`
   (Connor runs it). They are Connor's to handle: never act on one yourself.
+- Never show players how many people play (Connor 2026-12-23): only "beat X% of players" / "Top X%" and the top-run leaderboards, no "#4 of 20" or per-player charts.
 - Same rule as answer checks: verified fixes go live, then report what changed. Check feedback about once a day.
 
 ## Accounts and payments
