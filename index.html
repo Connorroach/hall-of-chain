@@ -333,10 +333,15 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .mode-b.on{border-color:var(--acc);background:var(--acc);color:#fff}.mode-b.on span{color:#fff}
 .mdesc{margin:10px 0 0;font-size:15px}
 @media(max-width:600px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.clock{height:10px;margin-top:16px;border-radius:5px;background:rgba(127,127,127,.25);overflow:hidden}
-.clock b{display:block;height:100%;width:100%;background:var(--good)}
-.clock.low b{background:var(--bad)}
-.secs{font:400 18px/1 var(--hfont);text-align:right;margin-top:6px;color:var(--mute);font-variant-numeric:tabular-nums}
+/* answer timer: sits right above the answer box, so a phone keyboard or the name list never covers it (Connor 2026-12-23) */
+.timer{display:flex;align-items:center;gap:12px;margin-top:18px}.timer+.field{margin-top:10px}.timer+.field input{scroll-margin-top:190px}
+.clock{flex:1;height:16px;border-radius:8px;background:rgba(127,127,127,.25);overflow:hidden}
+.clock b{display:block;height:100%;width:100%;border-radius:8px;background:var(--good)}
+.secs{flex:none;min-width:2.1em;font:400 40px/1 var(--hfont);text-align:right;color:var(--cardink);font-variant-numeric:tabular-nums}
+.timer.warn .clock b{background:#f5b301}
+.timer.low .clock b{background:var(--bad)}.timer.low .secs{color:var(--bad);animation:tpulse 1s ease-in-out infinite}
+@keyframes tpulse{50%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.timer.low .secs{animation:none}}
 .lock{border:2px dashed var(--line);border-radius:14px;padding:16px;margin-top:16px}
 .lock h4{margin:0 0 4px;font:400 20px/1.1 var(--hfont)}
 .lock p{margin:0 0 8px;color:var(--mute);font-size:15px}
@@ -450,6 +455,15 @@ hockey:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid sli
 const TIER = {duo:2,decade:1,dtrade:3,suffix:4,both:3,posteam:2,colteam:4,team:1,pos:1,champ:1,num:2,col:2,dteam:2,award:2,allstar:2,pick1:2,honor:2,mile:2,hof:2,dyear:3,dround:3,bplace:3,bprov:3,journey:3,hand:3,bats:3,shoots:3,hs:3,intl:3,stat:3,heis:3,natty:3,coach:3,hstate:3,rival:3,age:3,career:3,oneteam:3,transfer:3,dad:3,pick:3,word:3,hyph:4,allit:3,size:4,pub:1,align:1,gender:1,grp:2,race:3,fyear:3,occ:3,base:2,oneword:2,noid:3,alter:4,fam:3,famhero:3,mcu:1,screen:1,actor:3,creator:2,power:2,solo:2,tvown:2,tv:2,dcfilm:2,xfilm:2,rival:2,anim:2,animown:2,toon:1,toonown:2,hair:3,eye:4,myear:3,genre:1,dir:2,cast:2,oscar:1,bp:2,nombp:2,oscarcat:3,series:2,composer:3,company:2,country:2,dur:3,tnum:3,tword:3,based:3,mgenre:1,origin:2,label:2,bdec:2,band:1,member:3,grammy:1,rrhof:2,maward:3,instr:2,died:3,solo:1,mword:3,city:3,fest:4,bign:2,n1:1,top10:1,hits:2,span:3,fyr:3,xmas:3,feat:1,collab:2,gmaj:1,gmajany:1,gmulti:2,gone:3,gslam:3,gmajdec:2,gplay:2,fedex:2,gw20:2,no1:2,olymp:3,pgawin:1,wyr:2,event:3,ryder:1,ryderdec:2,ryderyr:2,pres:2,presyr:2,liv:1,livteam:4,gcont:1,gsub:2,gbord:2,gland:2,gnoland:2,glang:2,gcur:2,gname:3,gequ:3,gsouth:2,gcapl:4,gcapn:3,ghost:2,gwc:2,gorg:2,gbig:2,gmon:3,gmtn:3,griv:3,gsea:3,zcls:1,zdiet:1,zfly:1,zhome:1,zcont:1,zhab:2,zgrp:2,zlook:2,zteam:2,zus:2,zname:3,zbeh:3,zsub:3,zmov:3,zzod:3,zins:3,zcomb:3,zboth:4,zstb:4,zthr:4,zbaby:4,zisl:4,znat:3,natl:1,league:1,lboth:3,wcwin:1,wcyr:2,wcsq:2,wcnum:3,wcgoal:2,ctitle:2,strophy:2,sboot:2,scap:3};  // born (birth year) removed 2026-12-18, first (same first name) removed 2026-12-19 per Connor; letter (name starts with X) removed 2026-12-19 per Connor: too easy
 const TNAME = ['','Easy one','Getting harder','Deep cut','Digging deep','Last resort'];
 const TIME = 25; let tick = null;
+const TIMER = `<div class="timer" id="timer"><div class="clock" id="clock"><b id="cbar"></b></div><div class="secs" id="secs" role="timer" aria-live="off"></div></div>`;
+const drawClock = (left, total) => { // green, then yellow for the last 10 seconds, then red for the last 5
+  $('cbar').style.width = Math.min(100, left/total*100)+'%'; $('secs').textContent = `${Math.ceil(left)}s`;
+  $('timer').classList.toggle('warn', left <= 10 && left > 5); $('timer').classList.toggle('low', left <= 5);
+};
+const showTimer = () => { // the page keeps its scroll between questions: don't leave the timer under the sticky header
+  const t = $('timer'), h = document.querySelector('.top'); if (!t || !h) return;
+  const d = t.getBoundingClientRect().top - h.getBoundingClientRect().bottom - 10; if (d < 0) window.scrollBy(0, d);
+};
 const stopClock = () => { clearInterval(tick); tick = null; };
 // scoring: beat the computer in as few moves as possible. score is a rank value only:
 // any win beats any loss, fewer moves beats more; among losses a longer chain ranks higher.
@@ -1068,8 +1082,8 @@ function play(){
       <h2 class="cat">${ASK()} <em>${esc(D.label[S.ask])}</em></h2>
       ${prev?(prev.t===0?`<span class="tier">Fresh category</span><p class="because">${LV.endless?`Hall of Chain has nothing left to ask about ${esc(D.P[prev.p][0])}, so here’s a fresh one.`:`We don’t know enough about ${esc(D.P[prev.p][0])} to count that as a stump, so Hall of Chain gets a fresh category.`}</p>`:`<span class="tier">${LV.endless?endTag():`${TNAME[TIER[D.type[S.ask]]]} · ${ansPts(D,S.ask)} pts`}</span>`):`<span class="tier">${LV.endless?endTag():`${ansPts(D,S.ask)} pts`}</span>`}
       ${G.lv==='rookie'?`<p class="because">${D.members[S.ask].filter(x=>D.P[x][3]&&!S.usedP.has(x)).length} well-known ${NOUNS()} in our records fit.</p>`:''}
+      ${TIMER}
       <div class="field"><input id="q" placeholder="${NAMEQ[D.type[S.ask]]?'Type their last name':(sq(curSp()).ph||'Start typing a player’s name')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Player name" aria-autocomplete="list" aria-controls="sug"><div class="sug" id="sug" role="listbox"></div></div>
-      <div class="clock" id="clock"><b id="cbar"></b></div><div class="secs" id="secs" aria-live="off"></div>
       <div class="msg" id="msg" role="status"></div>
       <div class="row"><button class="btn ghost" id="quit">I’m stuck, end game</button></div>
     </div>
@@ -1091,12 +1105,11 @@ function play(){
     else if(e.key==='Escape'){hits=[];draw()}
   };
   q.onblur=()=>setTimeout(()=>sug.classList.remove('on'),150);
-  q.focus({preventScroll:true});
+  q.focus({preventScroll:true}); showTimer();
   const run = () => {
-    const left = Math.max(0, TIME - (Date.now() - G.ts)/1000), bar=$('cbar'), sec=$('secs');
-    if (!bar) return stopClock();
-    bar.style.width = (left/TIME*100)+'%'; sec.textContent = `${Math.ceil(left)}s`;
-    $('clock').classList.toggle('low', left < 5);
+    const left = Math.max(0, TIME - (Date.now() - G.ts)/1000);
+    if (!$('cbar')) return stopClock();
+    drawClock(left, TIME);
     if (left <= 0){ G.over = true; G.timeout = true; save(); results(); }
   };
   tick = setInterval(run, 100); run();
@@ -1639,8 +1652,8 @@ function mpBegin(){
 function mpLeft(){ const st = MP.st; return Math.max(0, (st.dl - (MP.host ? Date.now() : Date.now() - MP.off))/1000); }
 function mpClock(){
   if (!MP || !MP.st || MP.st.ph!=='play') return;
-  const left = mpLeft(), bar=$('cbar'), sec=$('secs'); if (!bar) return;
-  bar.style.width = Math.min(100, left/(MP_TIME/1000)*100)+'%'; sec.textContent = `${Math.ceil(left)}s`; $('clock').classList.toggle('low', left<5);
+  if (!$('cbar')) return;
+  drawClock(mpLeft(), MP_TIME/1000);
   if (!MP.host && MP.lost && Date.now()-MP.lost > 8000) mpRender();
 }
 let mpKey = '';
@@ -1666,15 +1679,17 @@ function mpRender(){
       body = `<div class="chips">${chips}</div>
         <p class="ask">${st.ch.length?`${esc((st.pl[st.ch[st.ch.length-1][0]]||['',''])[1])} picked:`:'Opener:'}</p>
         <h2 class="cat">${mine?ASK():`${who}, ${ASK(undefined,1)}`} <em>${esc(D.label[st.ask])}</em></h2>
+        ${TIMER}
         ${mine?`<div class="field"><input id="q" placeholder="${sq(curSp()).ph||'Start typing a player’s name'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Player name"><div class="sug" id="sug" role="listbox"></div></div>`:`<p class="because">${who} is thinking…</p>`}`;
     } else {
       const p = st.cur, opts = mine ? mpPickable(D, st, p) : [];
       body = `<div class="chips">${chips}</div>
         <p class="ask">${who} named <b>${esc(D.P[p][0])}</b>. ✔ Hall of Chain agrees.</p>
         <h2 class="cat">${mine?`Now pick what the next player has to match`:`${who} is picking a category…`}</h2>
+        ${TIMER}
         ${mine?`<p class="because">The most interesting picks are at the top. Anything you pick is something true about ${esc(D.P[p][0])}.</p><div class="picks">${opts.map(c=>`<button class="pick t${TIER[D.type[c]]}" data-c="${c}">${esc(D.label[c])}<small>${TNAME[TIER[D.type[c]]]}</small></button>`).join('')}</div>`:''}`;
     }
-    body += `<div class="clock" id="clock"><b id="cbar"></b></div><div class="secs" id="secs"></div><div class="msg" id="msg" role="status">${esc(st.ev||'')}</div>`;
+    body += `<div class="msg" id="msg" role="status">${esc(st.ev||'')}</div>`;
   } else {
     const w = st.pl[st.win];
     body = `<span class="pill">${lg} · Room ${MP.code}</span><h2 style="margin-top:12px">${w?`${esc(w[1])} wins!`:'Game over'}</h2>
