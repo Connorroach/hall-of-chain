@@ -44,6 +44,8 @@ for s, lvs in P['subjects'].items():
     for ch in lvs.get('daily', {}).get('chains', [])[:3]: W.write('- sample chain: ' + ' > '.join(f'{c} = {n}' for c, n in ch) + '\n')
     for l, k in cats[s].most_common():
         ci = lab.get(l); ps = mem.get(ci, [])
+        two = lvs.get('daily', {}).get('facts', {}).get(l)  # a two-fact question: everyone who fits both facts
+        if two: a, b = (lab[x] for x in two); ps = [p for p in mem[a] if b in p[4]]
         W.write(f'\n### {l} ({len(ps)} answers{", OPENER" if k >= 100 else ""})\n')
         a = auto.get((s, l))
         if a:

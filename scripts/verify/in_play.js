@@ -46,7 +46,9 @@ const srv = http.createServer((q, r) => {
           }
           chains.push(ch);
         }
-        sub.daily = { opener: D.label[g.start], openerType: D.type[g.start], answers: D.ncount[g.start], par: -1, parPath: [], next, chains };
+        // two-fact questions are made in the browser, so list which two data facts each one is
+        const facts = {}; for (const l of new Set([...next.map(x=>x[1]), ...chains.flat().map(x=>x[0])])){ const c = D.label.indexOf(l), d = D.duo && D.duo.get(c); if (d) facts[l] = d.map(x=>D.label[x]); }
+        sub.daily = { facts, opener: D.label[g.start], openerType: D.type[g.start], answers: D.ncount[g.start], par: -1, parPath: [], next, chains };
       }
       for (const lv of (LEVELS ? ['rookie','veteran','allpro','hof'] : [])) {  // old difficulty levels: LEVELS=1
         const g = newGame(sp, 'daily', lv); setG(g);
