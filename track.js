@@ -13,19 +13,25 @@
   const clip = (v, n) => v == null ? null : String(v).slice(0, n);
   const num = v => Number.isFinite(+v) && v !== null && v !== '' ? Math.max(0, Math.min(1e7, Math.round(+v))) : null;
   // everyone's finished daily results for a sport + difficulty today (needs rankings.sql): [{won, points}, ...] or null
-  window.bkDay = async (sport, level) => {
+  window.bkDay = async (sport, level, d) => {
     try {
       const r = await fetch(C.supabaseUrl + '/rest/v1/rpc/day_results', { method: 'POST',
-        headers: { apikey: C.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ d: day(), s: sport, l: level }) });
+        headers: { apikey: C.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ d: d || day(), s: sport, l: level }) });
       if (!r.ok) return null; const j = await r.json(); return Array.isArray(j) ? j : null;
     } catch (e) { return null; }
   };
+  // tells open results pages and profiles that a daily was just finished, so they reload their stats (bkLive in account.js).
+  // The message is empty: the numbers always come from the database, so a made-up message can't change anything.
+  const ping = sport => fetch(C.supabaseUrl + '/realtime/v1/api/broadcast', { method: 'POST', keepalive: true,
+    headers: { apikey: C.supabaseKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages: [{ topic: 'live-' + sport, event: 'finish', payload: {}, private: false }] }) }).catch(() => {});
   window.bkTrack = (event, f = {}) => {
     try {
       const row = { player: pid, event, day: f.day || day(), game: f.game || 'chain', sport: clip(f.sport, 20), level: clip(f.level, 20),
         mode: clip(f.mode, 10), won: typeof f.won === 'boolean' ? f.won : null, moves: num(f.moves), points: num(f.points) };
       fetch(C.supabaseUrl + '/rest/v1/plays', { method: 'POST', keepalive: true,
-        headers: { apikey: C.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).catch(() => {});
+        headers: { apikey: C.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) })
+        .then(r => { if (r.ok && event === 'finish' && row.game === 'chain' && row.mode === 'daily' && row.sport) ping(row.sport); }).catch(() => {});
     } catch (e) {}
   };
 })();

@@ -93,6 +93,11 @@ Bowls, hockey awards/stats, movies outside the US, music labels/bands, no colleg
 - Never show players how many people play (Connor 2026-12-23): only "beat X% of players" / "Top X%" and the top-run leaderboards, no "#4 of 20" or charts people could be counted from (`chainCurve` is smoothed to one hump on purpose).
 - Same rule as answer checks: verified fixes go live, then report what changed. Check feedback about once a day.
 
+## Live stats
+- The results page and the profile's rank, leaderboard and finishes update about a second after anyone finishes a daily (Connor 2026-12-24).
+  `track.js` sends an empty message on the Supabase Realtime channel `live-<subject>`; `live()` in `account.js` hears it and reloads the numbers
+  from the database (also every 30 seconds and when the tab is reopened). No SQL needed. The friends board still updates on reload.
+
 ## Accounts and payments
 - Supabase (email + password, email confirm off). Tables: `profiles` (username, paid), `scores`, `feedback`, `plays`,
   friends; RPCs `day_scores`, `day_results`, `sport_rank`, `friends_board`, admin RPCs. Security is row-level; anon

@@ -1308,24 +1308,25 @@ function runsHTML(rows, top){
   const show = rows.filter((x,i)=>i<top || x.me);
   return `<table><tr><th>#</th><th>Player</th><th class="n">Chain</th></tr>${show.map(x=>`<tr class="${x.me?'you':''}"><td>${x.rank===1?'👑':rows.indexOf(x)<top?x.rank:'–'}</td><td class="notc">${x.username?esc(x.username)+(x.me?' (you)':''):x.me?'You':x.anon?'Player':'Guest'}</td><td class="n">${x.best}</td></tr>`).join('')}</table>`;
 }
-function bindRuns(sp, ready, mine, best){
-  const box = $('runs'); if (!box) return;
+function bindRuns(sp, ready, mine, best, dk){   // returns a function that reloads the open tab in place
+  const box = $('runs'); if (!box) return ()=>{};
   const got = {}, tabs = [...box.querySelectorAll('[role=tab]')], out = box.querySelector('#runsb'); let cur = '';
   const fetchRows = async all => {
     const day = await ready, acct = window.bkAccount && window.bkAccount.board;   // wait until this game has been saved
-    const rows = acct ? await window.bkAccount.board(sp, all) : null;
+    const rows = acct ? await window.bkAccount.board(sp, all, dk) : null;
     if (all) return rows;
     return rows && (mine == null || rows.some(x=>x.me)) ? rows : day ? dayRows(day, mine) : null; };
-  const show = async k => {
+  const show = async (k, keep) => {
     cur = k; tabs.forEach(t=>{ const on = t.dataset.k===k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     out.setAttribute('aria-labelledby', 'runs-'+k);
-    out.innerHTML = '<p class="small">Loading…</p>';
+    if (!keep) out.innerHTML = '<p class="small">Loading…</p>';
     const rows = await (got[k] = got[k] || fetchRows(k==='all'));
     if (cur !== k || !out.isConnected) return;
-    if (!rows){ got[k] = null; out.innerHTML = '<p class="small">Couldn’t load these right now. Try again in a moment.</p>'; return; }
+    if (!rows){ got[k] = null; if (keep) return; out.innerHTML = '<p class="small">Couldn’t load these right now. Try again in a moment.</p>'; return; }
     out.innerHTML = rows.length ? runsHTML(rows, k==='all' ? 10 : 5) + (k==='all' && best && !rows.some(x=>x.me) ? `<p class="small">Your best chain: <b>${best}</b></p>` : '') : `<p class="small">No runs yet${k==='all'?'':' today'}.</p>`; };
   tabs.forEach((t,i)=>{ t.onclick = ()=>show(t.dataset.k); t.onkeydown = e=>{ if (e.key==='ArrowLeft' || e.key==='ArrowRight'){ e.preventDefault(); const o = tabs[1-i]; o.focus(); o.click(); } }; });
   show('day');
+  return day => { ready = Promise.resolve(day); for (const k in got) delete got[k]; return show(cur, true); };
 }
 function results(){
   stopClock();
@@ -1363,23 +1364,31 @@ function results(){
       el.innerHTML = r.path.map(([a,q],i)=>`<div><b>${i+1}</b><span>${ASK()} ${esc(D.label[a])}: <strong>${esc(D.P[q][0])}</strong>${i===r.path.length-1?'. Hall of Chain has nothing left to ask. Win.':''}</span></div>`).join('');
     });
   }, 30);
+  const dk = todayKey(), game = G, box = $('hist'), live = (window.bkAccount && window.bkAccount.live) || (()=>{});   // dk: a page left open past midnight keeps showing its own day
   if (G.mode==='daily'){
     // everyone's results today (site: play log for all players; else signed-in scores), for "better than X%" 
     const acct = window.bkAccount ? window.bkAccount.gameDone(G) : postScore();
-    const day = window.bkDay ? new Promise(r=>setTimeout(r,1500)).then(()=>window.bkDay(G.sp, G.lv)) : Promise.resolve(null);
-    bindRuns(sp, Promise.all([acct, day]).then(r=>r[1], ()=>null), G.pts||0, st.best);
-    Promise.all([acct, day]).then(([vals, rows])=>{
-      const el=$('pct'); if(!el) return;
+    const day = window.bkDay ? new Promise(r=>setTimeout(r,1500)).then(()=>window.bkDay(game.sp, game.lv, dk)) : Promise.resolve(null);
+    const redoRuns = bindRuns(sp, Promise.all([acct, day]).then(r=>r[1], ()=>null), G.pts||0, st.best, dk);
+    const drawBeat = (vals, rows) => {
+      const el=$('pct'), h=$('hist'); if (h!==box || G!==game) return;
       const mine = {won:!!G.won, points:G.pts||0}, rank = x => (x.won?100000:0) + x.points;
       let all = rows && rows.length ? rows.map(x=>({won:!!x.won, points:+x.points||0})) : vals ? vals.map(v=>({won:v>=100000, points:v%100000})) : null;
-      if (!all){ if (window.bkAccount) window.bkAccount.noRank(el); else el.textContent='Sign in on claude.ai to see how you rank against other players.'; return; }
+      if (!all){ if (!el) return; if (window.bkAccount) window.bkAccount.noRank(el); else el.textContent='Sign in on claude.ai to see how you rank against other players.'; return; }
       if (!all.some(x=>x.won===mine.won && x.points===mine.points)) all.push(mine);   // your own result may not have landed yet
       const others = all.length-1;
-      if (others<=0){ el.innerHTML='Open today’s result again later to see what percentage of players you beat.'; return; }
+      if (others<=0){ if (el) el.textContent='Your percentage will show up here as more people play.'; return; }
       const below = all.filter(x=>rank(x)<rank(mine)).length;
-      const h=$('hist'); if (h){ el.remove(); h.innerHTML = beatHTML(all, mine, below); }
-    });
-  } else bindRuns(sp, window.bkDay ? window.bkDay(sp, G.lv) : Promise.resolve(null), null, st.best);
+      if (el) el.remove();
+      const html = beatHTML(all, mine, below); if (h.dataset.was !== html){ h.innerHTML = html; h.dataset.was = html; }
+    };
+    Promise.all([acct, day]).then(([vals, rows])=>{ drawBeat(vals, rows);
+      if ($('hist')===box) live(sp, async ()=>{ if ($('hist')!==box) return false;
+        const now = window.bkDay ? await window.bkDay(game.sp, game.lv, dk) : null; if ($('hist')!==box) return false;
+        if (now && now.length) drawBeat(null, now);
+        await redoRuns(now); }); });
+  } else { const redoRuns = bindRuns(sp, window.bkDay ? window.bkDay(sp, G.lv, dk) : Promise.resolve(null), null, st.best, dk);
+    live(sp, async ()=>{ if ($('hist')!==box) return false; await redoRuns(window.bkDay ? await window.bkDay(game.sp, game.lv, dk) : null); }); }
 }
 // ---------- share card ----------
 const SHARE_URL = /claude\.ai|claudeusercontent/.test(location.host) ? 'https://claude.ai/artifact/9iJyH5UrwG1aUEiWGdj2Pp' : location.origin + '/';
