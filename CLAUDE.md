@@ -58,6 +58,10 @@ secrets, passwords or anyone's email address.
   (`DUOS` lists which kinds pair up). They are not in `data/*.json`, so fix the underlying fact and they follow. Avoid pairs that can be misread (title + decade).
 - Changing the picking rules changes puzzles people are in the middle of: gate changes on a future day number, as `FRESH_DAY` does.
 
+- Dec 25, 2026 only: `XMAS` in `index.html` replaces every subject's opener with a Christmas question (Connor 2026-12-24). Categories of type `holiday` have no tier, so
+  they are never asked anywhere else. Answers and sources: `scripts/verify/fixes/2026-12-25/`. `christmas.js` is the Christmas look (lights, snow, hat, banner); it turns
+  itself off after Sunday Dec 27, 2026 and can be deleted with its script tags after that.
+
 ## Scoring
 - No points in the chain games (Connor 2026-12-23): the score is the chain length, and that's all players see. The saved `points` / `pts` fields hold the chain length and drive the ranks, so keep them. State Lines keeps its own points.
 
