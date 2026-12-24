@@ -112,7 +112,17 @@ function plan(acc, tracks) {
   function build(g, i, when, acc) {
     const jobs = [];
     const caption = g.caption || `${g.line}\n\nThen keep the chain going until you stump Hall of Chain. Free daily puzzles at hallofchaingame.com (link in bio).\n\n${g.tags} #HallOfChain #SportsTrivia`;
-    if (acc.instagram && g.reel) {
+    // A one-off with an `image` goes to Instagram and Facebook as a picture post instead of a reel.
+    if (g.image) for (const [plat, name] of [['instagram', 'Instagram'], ['facebook', 'Facebook']]) if (acc[plat]) jobs.push({
+      label: `${name} picture: ${g.id}`,
+      body: {
+        content: caption,
+        mediaItems: [{ type: 'image', file: g.image }],
+        platforms: [{ platform: plat, accountId: acc[plat].id }],
+        ...when,
+      },
+    });
+    if (acc.instagram && g.reel && !g.image) {
       const track = tracks[i % Math.max(1, tracks.length)];
       jobs.push({
         label: `Instagram reel: ${g.id}${track ? ` (${track.title || track.audioId}${track.displayArtist ? ' - ' + track.displayArtist : ''})` : ' (no music)'}`,
