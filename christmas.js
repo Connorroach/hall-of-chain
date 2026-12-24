@@ -48,7 +48,7 @@ body[data-s=hockey] main>.wrap>.board::after,body[data-s=hockey] .game>.board::a
   const GIFT = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="17" width="32" height="20" rx="2" fill="#0f7a47"/><rect x="2" y="11" width="36" height="8" rx="2" fill="#159a5a"/><path d="M17 11h6v26h-6z" fill="#ffd23f"/><path d="M20 11C14 11 8 8 11 4s8 1 9 7c1-6 6-11 9-7s-3 7-9 7z" fill="none" stroke="#ffd23f" stroke-width="3"/></svg>';
   window.bkXmas = { banner: () => {
     if (Date.now() >= END) return '';
-    const [t, s] = day() <= 24 ? ['Merry Christmas Eve!', 'Come back tomorrow: every puzzle opens with a Christmas question.']
+    const [t, s] = day() <= 24 ? ['Merry Christmas Eve!', 'Tomorrow only: everything is free! Unlimited games in every subject, plus State Lines. No account needed.']
       : day() === 25 ? ['Merry Christmas!', 'Everything is free today: play Unlimited in every subject, and State Lines too.'] : ['Happy Holidays!', 'Thanks for playing Hall of Chain. New puzzles every night at midnight.'];
     return `<section class="xban" aria-label="Christmas">${GIFT}<div><b>${t}</b><span>${s}</span></div></section>`; } };
   // the lights hang from the top of the page and scroll away with it, so they never cover a question on a phone
