@@ -399,15 +399,16 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <details><summary><h3>What if my answer should have counted?</h3></summary><p>Use the report link in the game. Reports get checked, and confirmed mistakes get fixed.</p></details>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="christmas.js"></script>
 <script src="config.js"></script>
 <script src="track.js"></script>
 <script src="account.js"></script>
 <script>
 {
 const SP = {
-  football:{name:'Football',lg:'NFL',file:'data/football.json',size:5227437,em:'\u{1F3C8}',ball:'football',
+  football:{name:'Football',lg:'NFL',file:'data/football.json',size:5246854,em:'\u{1F3C8}',ball:'football',
     blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
-  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:748697,em:'\u{1F3C0}',ball:'basketball',
+  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:753605,em:'\u{1F3C0}',ball:'basketball',
     blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
   baseball:{name:'Baseball',lg:'MLB',file:'data/baseball.json',size:2901215,em:'⚾',ball:'baseball',
     blurb:'Every MLB player since 1871, through the 2026 rookies: teams, managers, awards, stats, birthplaces.'},
@@ -417,16 +418,16 @@ const SP = {
     blurb:'Clubs and countries from around the world: the Premier League to MLS, World Cups, Champions League winners and famous managers.'},
   golf:{name:'Golf',lg:'PGA Tour',file:'data/golf.json',size:124485,em:'\u26F3',ball:'golf ball',noun:'golfer',nouns:'golfers',art:'a',who:'who',ph:'Start typing a golfer’s name',
     blurb:'Every major champion since 1860, Ryder and Presidents Cups, LIV, PGA Tour winners, colleges and countries.'},
-  heroes:{name:'Superheroes',lg:'Superheroes',grp:'pop',file:'data/heroes.json',size:51933,em:'\u{1F9B8}',noun:'character',nouns:'characters',art:'a',who:'who',all:'hero and villain',ph:'Start typing a hero or villain',
+  heroes:{name:'Superheroes',lg:'Superheroes',grp:'pop',file:'data/heroes.json',size:52197,em:'\u{1F9B8}',noun:'character',nouns:'characters',art:'a',who:'who',all:'hero and villain',ph:'Start typing a hero or villain',
     blurb:'Marvel, DC and more: teams, creators, debuts, powers and the actors who played them.'},
-  movies:{name:'Movies',lg:'Movies',grp:'pop',file:'data/movies.json',size:638013,em:'\u{1F3AC}',noun:'movie',nouns:'movies',art:'a',who:'that',all:'movie',ph:'Start typing a movie title',
+  movies:{name:'Movies',lg:'Movies',grp:'pop',file:'data/movies.json',size:647967,em:'\u{1F3AC}',noun:'movie',nouns:'movies',art:'a',who:'that',all:'movie',ph:'Start typing a movie title',
     blurb:'Thousands of well-known films: directors, stars, Oscars, franchises and studios.'},
-  music:{name:'Music',lg:'Music',grp:'pop',file:'data/music.json',size:525700,em:'\u{1F3B5}',noun:'artist',nouns:'artists',art:'an',who:'who',all:'artist',ph:'Start typing an artist or band',
+  music:{name:'Music',lg:'Music',grp:'pop',file:'data/music.json',size:525772,em:'\u{1F3B5}',noun:'artist',nouns:'artists',art:'an',who:'who',all:'artist',ph:'Start typing an artist or band',
     blurb:'Singers, rappers and bands: genres, labels, Grammys, hometowns and bandmates.'}
 };
-SP.geo = {name:'Geography',lg:'Geography',grp:'pop',file:'data/geo.json',size:26957,em:'\u{1F30D}',noun:'country',nouns:'countries',art:'a',who:'that',all:'country',ph:'Start typing a country',
+SP.geo = {name:'Geography',lg:'Geography',grp:'pop',file:'data/geo.json',size:27037,em:'\u{1F30D}',noun:'country',nouns:'countries',art:'a',who:'that',all:'country',ph:'Start typing a country',
   blurb:'Every country in the world: continents, borders, languages, seas, rivers, Olympic hosts and more.'};
-SP.animals = {name:'Animals',lg:'Animals',grp:'pop',file:'data/animals.json',size:34873,em:'\u{1F43E}',noun:'animal',nouns:'animals',art:'an',who:'that',all:'animal',ph:'Start typing an animal',
+SP.animals = {name:'Animals',lg:'Animals',grp:'pop',file:'data/animals.json',size:34950,em:'\u{1F43E}',noun:'animal',nouns:'animals',art:'an',who:'that',all:'animal',ph:'Start typing an animal',
   blurb:'About 300 well-known animals: where they live, what they eat, their families, team mascots, movie characters and more.'};
 const LVNAMES = {football:['Benchwarmer','Starter','Pro Bowler','Gold Jacket'], basketball:['Pickup Player','Sixth Man','All-Star','GOAT'],
   baseball:['Little Leaguer','Minor Leaguer','All-Star','Cooperstown'], hockey:['Beer Leaguer','Grinder','Sniper','Cup Champion'], soccer:['Park Player','Squad Player','Captain','Ballon d’Or'], golf:['Weekend Hacker','Club Champion','Tour Pro','Major Champion'], heroes:['Sidekick','Hero','Superhero','Legend'],
@@ -731,8 +732,23 @@ function openers(D, type){
   const r = rng(hash(type+(D.C0||D.C))); for (let i=ok.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ok[i],ok[j]]=[ok[j],ok[i]]}
   return ok;
 }
+// Christmas Day openers (Connor 2026-12-24): every subject's Dec 25 daily opens with a Christmas question, for that one day only. [category in the data file, wording shown that day].
+// Categories of type 'holiday' have no TIER, so they are never asked anywhere else. Answers: scripts/verify/fixes/2026-12-25/
+const XMAS_DAY = 9, XMAS = {
+  football:['was on an NFL team that played on Christmas Day'], basketball:['has played in an NBA game on Christmas Day since 2001'],
+  baseball:['played for the Cardinals','played for the Cardinals, the bird on all the Christmas cards'], hockey:['was born in Finland','was born in Finland, home of Santa Claus'],
+  soccer:['played in the Premier League','played in the Premier League, home of Boxing Day soccer'], golf:['won the Masters','won the Masters and its Christmas-green jacket'],
+  heroes:['can fly','can fly, like Santa’s reindeer'], movies:['is a Christmas movie or takes place at Christmas'], music:['has a Christmas or holiday song on the Hot 100'],
+  geo:['has land inside the Arctic Circle','has land inside the Arctic Circle, right by Santa’s workshop'], animals:['lives in the Arctic','lives in the Arctic, like Santa’s reindeer']};
+const XMAS_FILMS = ['Home Alone','Elf','A Christmas Story','The Polar Express','The Santa Clause','It\'s a Wonderful Life','How the Grinch Stole Christmas','National Lampoon\'s Christmas Vacation'];  // shown first when a player gets stuck on the opener
+function xmasCat(D, day){
+  if (D.xm){ D.label[D.xm[0]] = D.xm[1]; D.xm = null; }  // back to the everyday wording first (a tab left open past midnight)
+  const x = day === XMAS_DAY && XMAS[D.sp], c = x ? D.label.indexOf(x[0]) : -1; if (c < 0) return null;
+  D.xm = [c, x[0]]; D.label[c] = x[1] || x[0]; return c;
+}
 const SPLIT_DAY = 4, LVKEYS = ['rookie','veteran','allpro','hof'];  // 2026-12-20: first daily with a different opener per difficulty
 function startCat(D, seed, day, lv){
+  const xm = xmasCat(D, day); if (xm != null) return xm;
   if (FRIENDLY[D.sp] && (day == null || day >= FRESH_DAY)){ const O = FRIENDLY[D.sp].map(l=>D.label.indexOf(l)).filter(c=>c>=0);
     return O[day == null ? Math.floor(rng(seed)()*O.length) : (day - FRESH_DAY) % O.length]; }
   const T = openers(D,'team'), C = openers(D,'col');
@@ -849,7 +865,7 @@ const SLPROMO = `<a class="slpromo" href="/states">${SLART}<div><b>State Lines<s
 // About / how to play / FAQ: written in the page's HTML so search engines can read it, shown under the subjects on the welcome page only
 const ABOUT = $('about'); if (ABOUT) ABOUT.remove();
 // one-day announcement at the top of the welcome page (Connor: Dec 22, 2026 only, the visitor's own date). Soccer joins by itself once SP has it.
-const introHTML = () => { if (todayKey() !== '2026-12-22') return ''; const soc = !!SP.soccer;
+const introHTML = () => { if (window.bkXmas) return window.bkXmas.banner(); if (todayKey() !== '2026-12-22') return ''; const soc = !!SP.soccer;
   return `<section class="intro22" aria-label="New games"><div><p>Now introducing</p><h2>Same Page${soc?' and Soccer':''}!</h2><span>${soc?'Two new games, both free to play.':'Can you say the same word as the computer?'}</span></div><div class="ibtn">${soc?'<a class="btn" href="/same-page">Play Same Page</a><a class="btn" href="#soccer">Play Soccer</a>':'<a class="btn" href="/same-page">Play for free now</a>'}</div></section>`; };
 // More games page (#more): every game that isn't a chain game. A new one needs a card here and its name on the welcome page's link.
 function moreGames(){
@@ -1292,7 +1308,8 @@ function chainCurve(vals, me){
 // on a loss: the question you were stuck on and players who would have worked (Connor 2026-12-18)
 function missedHTML(D){
   if (G.won || S.ask == null || S.ask < 0) return '';
-  const F = fameOf(D), ok = D.members[S.ask].filter(q=>!S.usedP.has(q)).sort((a,b)=>F[b]-F[a]);
+  const F = fameOf(D), first = D.sp==='movies' && D.xm && D.xm[0]===S.ask ? XMAS_FILMS : [], lead = q => first.includes(D.P[q][0]) ? 1 : 0;
+  const ok = D.members[S.ask].filter(q=>!S.usedP.has(q)).sort((a,b)=>lead(b)-lead(a) || F[b]-F[a]);
   if (!ok.length) return '';
   const show = ok.slice(0, 8), more = ok.length - show.length;
   return `<div class="missed"><div class="mq">You got stuck on: <b>${ASK()} ${esc(D.label[S.ask])}</b></div><div class="ma">You could have said ${show.map(q=>`<span>${esc(D.P[q][0])}</span>`).join('')}${more>0?`<em>and ${more.toLocaleString()} more</em>`:''}</div></div>`;
