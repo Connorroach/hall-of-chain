@@ -1,0 +1,181 @@
+# Hand-checked fixes, daily check for 2026-12-24 and 2026-12-25
+basketball | + | Kevin Willis (1984–2006) | played for coach Tom Izzo | Michigan State when Izzo was an assistant there (from 1983)
+basketball | + | Sam Vincent | played for coach Tom Izzo | Michigan State when Izzo was an assistant there (from 1983)
+basketball | + | Scott Skiles | played for coach Tom Izzo | Michigan State when Izzo was an assistant there (from 1983)
+basketball | + | Ken Johnson (1985) | played for coach Tom Izzo | Michigan State when Izzo was an assistant there (from 1983)
+basketball | + | Malcolm Thomas | played for coach Steve Fisher | San Diego State under Fisher
+basketball | + | Randy Holcomb | played for coach Steve Fisher | San Diego State under Fisher
+basketball | + | Tariq Abdul-Wahad | played for coach Steve Fisher | started at Michigan under Fisher
+basketball | + | Makhtar N'Diaye | played for coach Steve Fisher | started at Michigan under Fisher
+basketball | + | Ben Davis | played for coach Lute Olson | Arizona under Olson
+basketball | + | Will Bynum | played for coach Lute Olson | Arizona under Olson
+basketball | + | Mustafa Shakur | played for coach Lute Olson | Arizona under Olson
+basketball | + | Steffond Johnson | played for coach Dale Brown | started at LSU
+basketball | + | Anthony Jones (1986–1989) | played for coach John Thompson | started at Georgetown
+basketball | + | Anthony Tucker | played for coach John Thompson | started at Georgetown
+basketball | + | John Turner (1991) | played for coach John Thompson | started at Georgetown
+basketball | + | David West | played for coach Thad Matta | Xavier 2001-04
+basketball | + | Lionel Chalmers | played for coach Thad Matta | Xavier 2001-04
+basketball | + | Jordan Sibert | played for coach Thad Matta | started at Ohio State
+basketball | + | Jahmyl Telfort | played for coach Thad Matta | Butler 2023-25
+basketball | + | Jeff Sheppard | played for coach Tubby Smith | Kentucky under Smith (head coach 1997-2007, assistant 1989-91)
+basketball | + | Wayne Turner | played for coach Tubby Smith | Kentucky under Smith (head coach 1997-2007, assistant 1989-91)
+basketball | + | Joe Crawford (2008) | played for coach Tubby Smith | Kentucky under Smith (head coach 1997-2007, assistant 1989-91)
+basketball | + | Reggie Hanson | played for coach Tubby Smith | Kentucky under Smith (head coach 1997-2007, assistant 1989-91)
+basketball | + | Jamal Mashburn | played for coach Tubby Smith | Kentucky under Smith (head coach 1997-2007, assistant 1989-91)
+basketball | + | Shandon Anderson | played for coach Tubby Smith | Georgia 1995-96
+basketball | + | Tracy Moore | played for coach Tubby Smith | Tulsa under Smith
+basketball | + | Shea Seals | played for coach Tubby Smith | Tulsa under Smith
+basketball | + | Jeremiah Martin | played for coach Tubby Smith | Memphis 2016-18
+basketball | + | Ryan Humphrey | played for coach Mike Brey | Notre Dame under Brey
+basketball | + | Ben Hansbrough | played for coach Mike Brey | Notre Dame under Brey
+basketball | + | Matt Ryan | played for coach Mike Brey | Notre Dame under Brey
+basketball | + | Danny Ferry | played for coach Mike Brey | Duke when Brey was an assistant (1987-95)
+basketball | + | Alaa Abdelnaby | played for coach Mike Brey | Duke when Brey was an assistant (1987-95)
+basketball | + | Lance Blanks | played for coach Dave Odom | Virginia when Odom was an assistant (1982-89)
+basketball | + | Kenton Edelin | played for coach Dave Odom | Virginia when Odom was an assistant (1982-89)
+baseball | + | Bob Johnson (1960–1970) | played for the Rangers | 1961-71 Senators became the Rangers
+baseball | + | Tommy McCraw | played for the Rangers | 1961-71 Senators became the Rangers
+baseball | + | Roy Heiser | played for the Rangers | 1961-71 Senators became the Rangers
+baseball | + | Luther Taylor | played for the Guardians | Cleveland 1901-02 (Lahman)
+baseball | + | George Leitner | played for the Guardians | Cleveland 1901-02 (Lahman)
+baseball | + | Harry McNeal | played for the Guardians | Cleveland 1901-02 (Lahman)
+baseball | + | Malachi Hogan | played for the Guardians | Cleveland 1901-02 (Lahman)
+baseball | + | Bert Cunningham | played for the Dodgers | Brooklyn 1887 (Lahman)
+golf | + | Luke Donald | won the Valspar Championship (2012–2026) | 2012, as the Transitions Championship
+golf | + | Ted Potter, Jr. | won the Pebble Beach Pro-Am (2012–2026) | 2018
+golf | + | Ted Potter, Jr. | won a PGA Tour event in 2012 or later | 2012 Greenbrier, 2018 Pebble Beach
+golf | - | Ted Potter, Jr. | has a last name starting with J | last name is Potter
+golf | + | Ted Potter, Jr. | has a last name starting with P | 
+golf | + | Lawson Little | went to Stanford | Stanford alumni
+golf | + | Bob Rosburg | went to Stanford | Stanford alumni
+golf | - | Harrison Endycott | won a PGA Tour event in 2012 or later | only win was on the Korn Ferry Tour (Wikipedia)
+soccer | + | Lucy Bronze | was named FIFA’s best player of the year | The Best FIFA Women’s Player 2020, 2021-22, 2023-25
+soccer | + | Alexia Putellas | was named FIFA’s best player of the year | The Best FIFA Women’s Player 2020, 2021-22, 2023-25
+soccer | + | Aitana Bonmatí | was named FIFA’s best player of the year | The Best FIFA Women’s Player 2020, 2021-22, 2023-25
+soccer | + | Georgia Stanway | played for Bayern Munich | Bayern 2022-26
+soccer | + | Georgia Stanway | played for both Arsenal and Bayern Munich | Bayern 2022-26
+soccer | + | Georgia Stanway | played for both Bayern Munich and Manchester City | Bayern 2022-26
+soccer | - | Udo Lattek | played for both Barcelona and Bayern Munich | coached there, never played there
+soccer | - | Udo Lattek | played forward for Barcelona | coached there, never played there
+soccer | - | Udo Lattek | played midfield for Barcelona | coached there, never played there
+soccer | - | Udo Lattek | played for both Bayern Munich and Borussia Dortmund | coached there, never played there
+soccer | - | Udo Lattek | played for Barcelona | coached there, never played there
+soccer | - | Udo Lattek | played for Bayern Munich | coached there, never played there
+soccer | - | Udo Lattek | played for Borussia Dortmund | coached there, never played there
+soccer | - | Udo Lattek | played for Mönchengladbach | coached there, never played there
+soccer | + | Ali Riley | was on 5 or more World Cup rosters | 2007-2023
+soccer | + | Ria Percival | was on 5 or more World Cup rosters | 2007-2023
+soccer | + | Caroline Seger | was on 5 or more World Cup rosters | 2007-2023
+soccer | + | Sophie Schmidt | was on 5 or more World Cup rosters | 2007-2023
+heroes | + | Wonder Woman | is a god, demigod or Eternal | daughter of Zeus
+heroes | + | Punisher | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Deadshot | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Huntress | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Question | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Amanda Waller | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Katana | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Falcon | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | War Machine | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Nova | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Luke Cage | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | General Zod | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Archangel | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Miss Martian | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Superboy | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Impulse | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Blue Beetle (Jaime Reyes) | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Red Arrow | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Wonder Girl | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Robin (Tim Drake) | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Robin (Damian Wayne) | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Bumblebee | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Red Hood | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Guy Gardner | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Kyle Rayner | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Captain Atom | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Captain Cold | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Red Tornado | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Black Manta | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Doomsday | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Winter Soldier | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Emma Frost | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Psylocke | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Pyro | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Callisto | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Forge | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Beta Ray Bill | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Taskmaster | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Red Hulk | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Oracle | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Banshee | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Sebastian Shaw | has appeared in an animated TV series | Justice League Unlimited, Young Justice, Teen Titans, X-Men, Spider-Man, Avengers or Batman cartoons
+heroes | + | Black Canary | has been a member of the Birds of Prey | comics (Harley also in the 2020 movie)
+heroes | + | Batgirl | has been a member of the Birds of Prey | comics (Harley also in the 2020 movie)
+heroes | + | Katana | has been a member of the Birds of Prey | comics (Harley also in the 2020 movie)
+heroes | + | Poison Ivy | has been a member of the Birds of Prey | comics (Harley also in the 2020 movie)
+heroes | + | Harley Quinn | has been a member of the Birds of Prey | comics (Harley also in the 2020 movie)
+heroes | + | General Zod | can fly | Kryptonian
+heroes | + | Faora | can fly | Kryptonian
+heroes | + | General Zod | shoots beams from their eyes | Kryptonian heat vision
+heroes | + | Faora | shoots beams from their eyes | Kryptonian heat vision
+heroes | + | Superboy-Prime | shoots beams from their eyes | Kryptonian heat vision
+heroes | + | Wasp | can fly | wings
+heroes | + | Emma Frost | has been a member of the Hellfire Club | X-Men comics
+heroes | + | Sebastian Shaw | has been a member of the Hellfire Club | X-Men comics
+heroes | + | Magneto | has been a member of the Hellfire Club | X-Men comics
+heroes | + | Jean Grey | has been a member of the Hellfire Club | X-Men comics
+heroes | + | Phoenix | has been a member of the Hellfire Club | X-Men comics
+heroes | + | Psylocke | has been a member of the Hellfire Club | X-Men comics
+heroes | + | Spectre | has been a member of the Justice Society | founding member / JSA
+heroes | + | Hawkgirl | has been a member of the Justice Society | founding member / JSA
+heroes | + | Drax the Destroyer | is an alien (not from Earth) | the movie version
+heroes | + | Nova | was co-created by Marv Wolfman | 
+heroes | + | Black Cat | was co-created by Marv Wolfman | 
+heroes | + | Nightwing | was co-created by Marv Wolfman | 
+heroes | + | Robin (Tim Drake) | was co-created by Marv Wolfman | 
+heroes | + | Pyro | was co-created by Chris Claremont | 
+heroes | + | Callisto | was co-created by Chris Claremont | 
+heroes | + | Goblin Queen | was co-created by Chris Claremont | 
+heroes | + | Vindicator | was co-created by Chris Claremont | 
+heroes | + | Forge | was co-created by Chris Claremont | 
+heroes | + | Kyle Rayner | first appeared in the 1990s | 1994, 1996, 1999
+heroes | + | Magog | first appeared in the 1990s | 1994, 1996, 1999
+heroes | + | Batgirl (Cassandra Cain) | first appeared in the 1990s | 1994, 1996, 1999
+heroes | + | Misfit | first appeared in the 2000s | 
+heroes | + | Bushido | first appeared in the 2000s | 
+heroes | + | Osiris | first appeared in the 2000s | 
+heroes | + | Forge | first appeared in the 1980s | 1982-84
+heroes | + | Cloak | first appeared in the 1980s | 1982-84
+heroes | + | Dagger | first appeared in the 1980s | 1982-84
+heroes | + | Callisto | first appeared in the 1980s | 1982-84
+heroes | + | Beta Ray Bill | first appeared in the 1980s | 1982-84
+heroes | + | Goblin Queen | first appeared in the 1980s | 1982-84
+heroes | + | Guy Gardner | first appeared in the 1960s | 1966-68
+heroes | + | Red Tornado | first appeared in the 1960s | 1966-68
+heroes | + | Enchantress | first appeared in the 1960s | 1966-68
+heroes | + | Black Manta | has been on the Suicide Squad | New 52 / Rebirth
+heroes | + | Captain Cold | has been on the Suicide Squad | New 52 / Rebirth
+heroes | + | Winter Soldier | has been a member of the Thunderbolts | comics
+heroes | + | Punisher | has been a member of the Thunderbolts | comics
+heroes | + | Red Hulk | has been a member of the Thunderbolts | comics
+heroes | + | Luke Cage | has been a member of the Thunderbolts | comics
+heroes | + | Deathstroke | has starred in their own animated movie | Deathstroke: Knights & Dragons (2020)
+animals | + | Honeybee | has stripes or rings (even just on its tail or face) | banded
+animals | + | Swan | is native to Australia | black swan
+animals | + | Kingfisher | is native to Australia | kookaburra
+animals | + | Kingfisher | is native to Africa | 
+animals | + | Viper | is native to Africa | puff adder
+heroes | + | Deadpool | has been a member of the Avengers | Avengers Unity Squad
+heroes | + | Rogue | has been a member of the Avengers | Uncanny Avengers
+heroes | + | Mantis | has been a member of the Avengers | joined in the 1970s comics
+heroes | + | Human Torch | has been a member of the Avengers | Uncanny Avengers
+heroes | + | Cable | has been a member of the Avengers | Uncanny Avengers
+heroes | + | Hyperion | has been a member of the Avengers | 2013 Avengers
+heroes | + | Cannonball | has been a member of the Avengers | 2013 Avengers
+heroes | + | Blade | has been a member of the Avengers | 2018 Avengers
+heroes | + | Valkyrie | has been a member of the Avengers | Secret Avengers
+heroes | + | Red Hulk | has been a member of the Avengers | 2011 Avengers
+heroes | + | Mister Fantastic | has been a member of the Avengers | joined in 1989
+heroes | + | Rocket Raccoon | has been a member of the Avengers | Avengers: Endgame
+heroes | + | Nebula | has been a member of the Avengers | Avengers: Endgame
