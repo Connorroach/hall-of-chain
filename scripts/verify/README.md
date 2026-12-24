@@ -44,3 +44,7 @@ Every fact from them was matched player by player with an open source, and only 
 - Football: Wikipedia season tables, league-leader lists and honors.
 Fixes: `fixes/2026-12-22-open-sources.py` (mostly two players with the same name mixed up). `scripts/nba.py`, `nfl_seasons_1970_98.py` and
 `mlb_draftcol.py` were removed because they read the old sources; patch `data/basketball.json` in place instead of rebuilding it.
+
+## 2026-12-24: combined questions and split credits
+`fixes/2026-12-24-structure.py` keeps "played for both the X and the Y" equal to the two team questions (moved franchises count) and gives every spelling
+of a music act (Jay Z / JAY-Z) the same collaborators. Safe to re-run after any change to teams or music credits.
