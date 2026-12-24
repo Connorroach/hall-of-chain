@@ -23,11 +23,12 @@ if site:
 // Members only: same Supabase account + profiles.paid flag as the $5 Unlimited unlock on the main game.
 window.SL_HOME = '/';
 window.SL_ACCESS = async () => {
+  const free = () => !!(window.bkFreeDay && window.bkFreeDay()); if (free()) return { ok: true };  // config.js: Christmas Day 2026
   const C = window.BK_CONFIG || {};
   if (!(C.supabaseUrl && C.supabaseKey && window.supabase)) return { ok: false };
   const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
   const { data: { session } } = await sb.auth.getSession();
-  const buy = () => { if (!C.payUrl || !session) return false; const u = new URL(C.payUrl);
+  const buy = () => { if (free()) { location.reload(); return true; } if (!C.payUrl || !session) return false; const u = new URL(C.payUrl);
     u.searchParams.set('client_reference_id', session.user.id); if (session.user.email) u.searchParams.set('prefilled_email', session.user.email);
     location.href = u.toString(); return true; };
   if (!session) return { ok: false, buy };

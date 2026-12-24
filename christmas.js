@@ -49,7 +49,7 @@ body[data-s=hockey] main>.wrap>.board::after,body[data-s=hockey] .game>.board::a
   window.bkXmas = { banner: () => {
     if (Date.now() >= END) return '';
     const [t, s] = day() <= 24 ? ['Merry Christmas Eve!', 'Come back tomorrow: every puzzle opens with a Christmas question.']
-      : day() === 25 ? ['Merry Christmas!', 'Today every puzzle opens with a Christmas question.'] : ['Happy Holidays!', 'Thanks for playing Hall of Chain. New puzzles every night at midnight.'];
+      : day() === 25 ? ['Merry Christmas!', 'Everything is free today: play Unlimited in every subject, and State Lines too.'] : ['Happy Holidays!', 'Thanks for playing Hall of Chain. New puzzles every night at midnight.'];
     return `<section class="xban" aria-label="Christmas">${GIFT}<div><b>${t}</b><span>${s}</span></div></section>`; } };
   // the lights hang from the top of the page and scroll away with it, so they never cover a question on a phone
   // snow falls behind the cards, never over a question or the answer box

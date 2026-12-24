@@ -495,6 +495,7 @@ body[data-s=hockey] .acct-b{color:#fff}
   const paid = () => !!(profile && profile.paid);
   function buy(msgEl) {
     const say = t => { if (msgEl) msgEl.textContent = t; };
+    if (window.bkFreeDay && window.bkFreeDay()) return say('No need to pay today: everything is free for Christmas. Refresh the page to play.');
     if (!on || !C.payUrl) return say('Payments aren’t switched on yet. Check back soon.');
     if (!session) { say('Create a free account first, so your unlock works on every device.'); return modal('up'); }
     const u = new URL(C.payUrl);
