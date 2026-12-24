@@ -11,3 +11,7 @@ window.BK_CONFIG = {
   ga4: '',
   supabaseKey: 'sb_publishable_5kX0E_lwoEEK7Z9tR1Ss_Q_W_YcX_MG',
 };
+
+// Everything free for everyone on Christmas Day 2026 only (Connor 2026-12-24): Unlimited and State Lines, no account needed. Goes by the
+// visitor's own date and switches itself off at midnight. Nobody's account is marked as paid.
+window.bkFreeDay = () => { const d = new Date(); return d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 25; };
