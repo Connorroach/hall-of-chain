@@ -15,3 +15,8 @@ window.BK_CONFIG = {
 // Everything free for everyone on Christmas Day 2026 only (Connor 2026-12-24): Unlimited and State Lines, no account needed. Goes by the
 // visitor's own date and switches itself off at midnight. Nobody's account is marked as paid.
 window.bkFreeDay = () => { const d = new Date(); return d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 25; };
+
+// Seven Straight opens for everyone at midnight Eastern, Dec 26, 2026 (Connor 2026-12-25). Until then the live site hides its links and the page says
+// when it opens; previews and local copies are open. After that day this can be deleted along with its uses.
+window.bkSevenAt = Date.UTC(2026, 11, 26, 5);
+window.bkSevenOpen = () => Date.now() >= window.bkSevenAt || !/(^|\.)hallofchaingame\.com$/.test(location.hostname);

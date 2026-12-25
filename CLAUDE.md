@@ -8,10 +8,13 @@ secrets, passwords or anyone's email address.
 - Live site: https://www.hallofchaingame.com (old https://hall-of-chain.vercel.app 308-redirects there, see `vercel.json`).
 - Hall of Chain: daily chain trivia. Name a player, the game names a fact about them, name someone else who fits it,
   and keep going until the game runs out of questions. Subjects: football, basketball, baseball, hockey, soccer, golf,
-  superheroes, movies, music, animals (geography exists in a test build only).
+  superheroes, movies, music, geography, animals.
 - State Lines (`/states` → `states.html`): second game, US map trivia, 10 questions a day, paid members only.
 - Same Page (`/same-page` → `same-page.html`): third game, free. You and the computer say one word each until you both say the same one.
   Same Athlete (`/same-athlete` → `same-athlete.html`) is the sports version, linked from the sports page. Both run on `same-page.js` + `same-page.css` (README in `scripts/same_page/`).
+- Seven Straight (`/seven-straight` → `seven-straight.html` + `.js` + `.css`): fourth game, free (Connor 2026-12-25). Seven questions, broad to narrow, no name twice; one version per category
+  (opens at midnight ET on Dec 26, 2026: `bkSevenOpen` in `config.js`)
+  (`#football` is Touchdown Drive, `#basketball` Buzzer Beater ...), linked from each category's page (`S7` in `index.html`). Rounds and Connor's rules for writing them: `scripts/seven/README.md`.
 - More games page: `/#more` (`moreGames()` in `index.html`) lists the games that aren't chain games, linked from the welcome page. Add new non-chain games there.
 - Static site, no build step. Every push to `main` auto-deploys on Vercel (Hobby plan).
 
@@ -24,9 +27,9 @@ secrets, passwords or anyone's email address.
 | `privacy.html` (`/privacy`) | What the site stores and who gets it: update it when that changes. |
 | `track.js` | Anonymous play counts (`plays` table) and "better than X% of players today" (`day_results` RPC). |
 | `admin.html` (`/admin`) | Owner page to read and reply to player reports. |
-| `*.sql` | Supabase schema: `delete_account.sql` (delete button at `/admin`, not run yet as of 2026-12-22), `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `profiles_private.sql` (hides sign-up date, unlock date and Stripe ID from other players; not run yet as of 2026-12-22). `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. `day_board.sql` (usernames on the results page's best runs of the day; run 2026-12-23) needs `world_everyone.sql`. |
+| `*.sql` | Supabase schema: `delete_account.sql` (delete button at `/admin`, not run yet as of 2026-12-22), `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `profiles_private.sql` (hides sign-up date, unlock date and Stripe ID from other players; not run yet as of 2026-12-22). `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. `drive_answers.sql` (Seven Straight: what share of players gave each answer; run 2026-12-25). `day_board.sql` (usernames on the results page's best runs of the day; run 2026-12-23) needs `world_everyone.sql`. |
 | `supabase/functions/stripe-webhook/` | Edge function that sets `profiles.paid` after a Stripe checkout. Deployed on Supabase under the name `stripe-workbook`. |
-| `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `soccer/` (README there: how `data/soccer.json` is built and its rules), `state_lines/` (README there), `verify/` (answer checks, README there). |
+| `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `soccer/` (README there: how `data/soccer.json` is built and its rules), `state_lines/` (README there), `seven/` (README there), `verify/` (answer checks, README there). |
 | `social/` + `.github/workflows/daily-socials.yml` | Daily auto-posting of reels (README there). |
 
 ## Data rules that are easy to break
@@ -139,7 +142,7 @@ X is not connected. It uses no Claude usage. Manual runs: Actions → Daily soci
 - Be economical: Connor is on a limited Claude plan.
 
 ## Open gaps / ideas
-- Geography subject and the "N answers would stump Hall of Chain" hint exist only in a test build; not live until Connor says.
+- The "N answers would stump Hall of Chain" hint exists only in a test build; not live until Connor says.
 - Online rankings rely on anonymous play logs, which started 2026-12-19.
 - Vercel Hobby is non-commercial; moving to Pro is Connor's call.
 - Profile tabs in `account.js` cover the four main sports only.
