@@ -14,7 +14,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const LG = { football: 'NFL', basketball: 'NBA', baseball: 'MLB', hockey: 'NHL' };
 const EM = { football: '🏈', basketball: '🏀', baseball: '⚾', hockey: '🏒', states: '🗺️' };
 // question types that make good "you know this one!" misses
-const LOSS_TYPES = { football: ['col'], basketball: ['col', 'dteam'], baseball: ['col', 'bplace'], hockey: ['bplace', 'bprov', 'num'] };
+const LOSS_TYPES = { football: ['col'], basketball: ['col', 'dteam'], baseball: ['team', 'posteam'], hockey: ['bplace', 'bprov', 'num'] };
 
 export function serve(port = 0) {
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.css': 'text/css', '.webmanifest': 'application/json' };
