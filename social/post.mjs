@@ -78,9 +78,23 @@ async function trending(accountId) {
   }
 }
 
+function startTime() {
+  const now = Date.now();
+  const m = /^(\d{1,2}):(\d{2})$/.exec(process.env.START_LOCAL || '');
+  if (!m) return now;
+  const tz = process.env.START_TZ || 'America/Chicago';
+  const local = new Date(new Date(now).toLocaleString('en-US', { timeZone: tz })); // wall clock in tz
+  const target = new Date(local); target.setHours(+m[1], +m[2], 0, 0);
+  const t = now + (target - local);
+  if (t > now) console.log(`Holding the first post until ${m[1]}:${m[2]} ${tz} (${new Date(t).toISOString()}).`);
+  return Math.max(now, t);
+}
+
 function plan(acc, tracks) {
   const jobs = [];
-  const at = h => new Date(Date.now() + h * 3600e3).toISOString();
+  // START_LOCAL (e.g. 08:00 in START_TZ): never post the first reel before then; later ones follow every GAP hours.
+  const base = startTime();
+  const at = h => new Date(base + h * 3600e3).toISOString();
   const all = Object.fromEntries([...posts.games, ...(posts.plays || [])].map(g => [g.id, g]));
   const kinds = (process.env.KINDS || 'daily,win,loss').split(',').map(k => k.trim());
   const kindOf = id => /-(win|loss)$/.exec(id)?.[1] || 'daily';
@@ -104,7 +118,7 @@ function plan(acc, tracks) {
     return jobs;
   }
   list.forEach((g, i) => {
-    const when = i === 0 ? { publishNow: true } : { scheduledFor: at(i * GAP) };
+    const when = i === 0 && base <= Date.now() + 60e3 ? { publishNow: true } : { scheduledFor: at(i * GAP) };
     jobs.push(...build(g, i, when, acc));
   });
   return jobs;

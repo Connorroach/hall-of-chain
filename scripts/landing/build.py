@@ -56,7 +56,7 @@ PAGES = {
         '<b>Old teams count.</b> Montreal Expos players also count for the Nationals.'],
   faq=[('Do players from the 1800s count?','Yes. The list starts with the 1871 season, and early clubs can come up as clues.'),
        ('Do managers come up?','Yes. A clue can ask for someone who played for a certain manager.'),
-       ('Are college clues only about big programs?','No. Any college in our records can come up, though the puzzle opens with well-known ones.')]),
+       ('Do college clues come up?','Only from question 30 on. Few fans know where baseball players went to school, so those clues wait until you are deep into a chain.')]),
  'nhl-trivia': dict(sport='hockey', lg='NHL', nav='NHL trivia',
   title='NHL Trivia Game – Daily Hockey Player Chain | Hall of Chain',
   desc='A free daily NHL trivia game. Start with a team, name a player, then link the next by sweater number, birthplace, position or Stanley Cup win.',

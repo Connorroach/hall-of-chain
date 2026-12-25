@@ -8,10 +8,13 @@ secrets, passwords or anyone's email address.
 - Live site: https://www.hallofchaingame.com (old https://hall-of-chain.vercel.app 308-redirects there, see `vercel.json`).
 - Hall of Chain: daily chain trivia. Name a player, the game names a fact about them, name someone else who fits it,
   and keep going until the game runs out of questions. Subjects: football, basketball, baseball, hockey, soccer, golf,
-  superheroes, movies, music, animals (geography exists in a test build only).
+  superheroes, movies, music, geography, animals.
 - State Lines (`/states` → `states.html`): second game, US map trivia, 10 questions a day, paid members only.
 - Same Page (`/same-page` → `same-page.html`): third game, free. You and the computer say one word each until you both say the same one.
   Same Athlete (`/same-athlete` → `same-athlete.html`) is the sports version, linked from the sports page. Both run on `same-page.js` + `same-page.css` (README in `scripts/same_page/`).
+- Seven Straight (`/seven-straight` → `seven-straight.html` + `.js` + `.css`): fourth game, free (Connor 2026-12-25). Seven questions, broad to narrow, no name twice; one version per category
+  (opens at midnight ET on Dec 26, 2026: `bkSevenOpen` in `config.js`)
+  (`#football` is Touchdown Drive, `#basketball` Buzzer Beater ...), linked from each category's page (`S7` in `index.html`). Rounds and Connor's rules for writing them: `scripts/seven/README.md`.
 - More games page: `/#more` (`moreGames()` in `index.html`) lists the games that aren't chain games, linked from the welcome page. Add new non-chain games there.
 - Static site, no build step. Every push to `main` auto-deploys on Vercel (Hobby plan).
 
@@ -24,9 +27,9 @@ secrets, passwords or anyone's email address.
 | `privacy.html` (`/privacy`) | What the site stores and who gets it: update it when that changes. |
 | `track.js` | Anonymous play counts (`plays` table) and "better than X% of players today" (`day_results` RPC). |
 | `admin.html` (`/admin`) | Owner page to read and reply to player reports. |
-| `*.sql` | Supabase schema: `delete_account.sql` (delete button at `/admin`, not run yet as of 2026-12-22), `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `profiles_private.sql` (hides sign-up date, unlock date and Stripe ID from other players; not run yet as of 2026-12-22). `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. `day_board.sql` (usernames on the results page's best runs of the day; run 2026-12-23) needs `world_everyone.sql`. |
+| `*.sql` | Supabase schema: `delete_account.sql` (delete button at `/admin`, not run yet as of 2026-12-22), `supabase.sql` (accounts), `feedback.sql`, `plays.sql`, `rankings.sql`, `friends.sql`, `subjects.sql`, `endless.sql`, `world.sql`. All have already been run on the live project. `profiles_private.sql` (hides sign-up date, unlock date and Stripe ID from other players; not run yet as of 2026-12-22). `world_everyone.sql` (world rankings count guests too; replaces `endless_rank` and `world_endless`) comes last: don't re-run `endless.sql` or `world.sql` after it. `drive_answers.sql` (Seven Straight: what share of players gave each answer; run 2026-12-25). `day_board.sql` (usernames on the results page's best runs of the day; run 2026-12-23) needs `world_everyone.sql`. |
 | `supabase/functions/stripe-webhook/` | Edge function that sets `profiles.paid` after a Stripe checkout. Deployed on Supabase under the name `stripe-workbook`. |
-| `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `soccer/` (README there: how `data/soccer.json` is built and its rules), `state_lines/` (README there), `verify/` (answer checks, README there). |
+| `scripts/` | Python data builders (`nfl.py`, `nfl_post.py`, `nba_leg.py`, `mlb.py`, `nhl.py`, `common.py`, `extra_cats.py`, `college_now.py`, `make_site.py`), `animals/`, `soccer/` (README there: how `data/soccer.json` is built and its rules), `state_lines/` (README there), `seven/` (README there), `verify/` (answer checks, README there). |
 | `social/` + `.github/workflows/daily-socials.yml` | Daily auto-posting of reels (README there). |
 
 ## Data rules that are easy to break
@@ -54,8 +57,16 @@ secrets, passwords or anyone's email address.
 - Questions 2-6 come from `earlyPick` (since the 2026-12-24 daily, `FRESH_DAY`): any friendly, well-known category, picked by kind first. Each category
   gets its turn one day in 5 (one in 3 in small subjects and Movies, `resting`), so the first questions differ from day to day. Jersey numbers wait until question 4.
 - Movies starts easier (Connor 2026-12-23): its openers and questions 2-6 come only from the well-known names in `FRIENDLY` / `FRIENDLY_MORE`, not from `op`.
+- Movies asks mostly about the movies themselves, with actors mixed in (Connor 2026-12-24), from the 2026-12-26 daily (`MOVIE_DAY`): an actor question at most once
+  every 5 (`CAST_GAP`), openers from `MOVIE_OPEN`, extra easy questions from `MOVIE_MORE`. Facts and 2,800 added films: `scripts/movies/` (README there). They sit at the end of
+  `data/movies.json` (films from `p0` on, categories from the first `mset` on); `dropMovies` hides them before that day and can be deleted after it.
 - Two-fact questions ("played quarterback and won a Super Bowl", type `duo`) are made in the browser by `addDuos` from pairs of facts in the data file
   (`DUOS` lists which kinds pair up). They are not in `data/*.json`, so fix the underlying fact and they follow. Avoid pairs that can be misread (title + decade).
+- Playoff questions by year (Connor 2026-12-24), from the 2026-12-26 daily (`POST_DAY`): types `post` (2000 on, can come early) and `postold` (before 2000, asked later). Built by
+  `scripts/playoffs.py` (sources and what counts are at its top): run it after each postseason, then update `SP` sizes. Basketball starts in 2002 (no open source before that);
+  football asks "was on a playoff team" through 2012 and "played in the playoffs" from 2013, when snap counts start. `dropPost` can be deleted after Dec 26, 2026.
+- Baseball asks no college question before question 30 and never opens with one (Connor 2026-12-24: nobody knows where MLB players went to college). `LATE_COL`,
+  `COLLEGE_Q` and `tooSoon` in `index.html`; from the 2026-12-25 daily (`COLLEGE_DAY`), Unlimited and multiplayer too. Its daily opens with a team every day.
 - Changing the picking rules changes puzzles people are in the middle of: gate changes on a future day number, as `FRESH_DAY` does.
 
 - Dec 25, 2026 only: `XMAS` in `index.html` replaces every subject's opener with a Christmas question (Connor 2026-12-24). Categories of type `holiday` have no tier, so
@@ -107,7 +118,7 @@ Bowls, hockey awards/stats, movies outside the US, music labels/bands, no colleg
   `profiles.paid`. Test with a real purchase and refund; Stripe pages are blocked in the cloud sandbox.
 
 ## Social auto-posting
-GitHub Action, daily ~7:45 AM Central: builds reels from the live site and posts the 5 strongest (one per game,
+GitHub Action, scheduled 2 AM Central (GitHub starts it hours late; it never posts before 8 AM Central, backups at 2:30 and 3 AM, one posting run a day): builds reels from the live site and posts the 5 strongest (one per game,
 every 3 hours) to Instagram and TikTok (@hall.of.chain) via the Zernio API (repo secret `ZERNIO_API_KEY`).
 X is not connected. It uses no Claude usage. Manual runs: Actions → Daily social posts → Run workflow
 (`dry_run`, `kinds`, `platforms`, `oneoff=<folder in social/oneoff>` for one-off videos).
@@ -131,7 +142,7 @@ X is not connected. It uses no Claude usage. Manual runs: Actions → Daily soci
 - Be economical: Connor is on a limited Claude plan.
 
 ## Open gaps / ideas
-- Geography subject and the "N answers would stump Hall of Chain" hint exist only in a test build; not live until Connor says.
+- The "N answers would stump Hall of Chain" hint exists only in a test build; not live until Connor says.
 - Online rankings rely on anonymous play logs, which started 2026-12-19.
 - Vercel Hobby is non-commercial; moving to Pro is Connor's call.
 - Profile tabs in `account.js` cover the four main sports only.
