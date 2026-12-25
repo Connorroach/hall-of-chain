@@ -1,0 +1,33 @@
+# Playoff teams by NFL season, 1970-2001, from Wikipedia's page for each year ("1993-94 NFL playoffs"). Later years come from nflverse.
+1970: 49ers, Bengals, Colts, Cowboys, Dolphins, Lions, Raiders, Vikings
+1971: 49ers, Browns, Chiefs, Colts, Cowboys, Dolphins, Vikings, Washington Commanders
+1972: 49ers, Browns, Cowboys, Dolphins, Packers, Raiders, Steelers, Washington Commanders
+1973: Bengals, Cowboys, Dolphins, Raiders, Rams, Steelers, Vikings, Washington Commanders
+1974: Cardinals, Bills, Dolphins, Raiders, Rams, Steelers, Vikings, Washington Commanders
+1975: Cardinals, Bengals, Colts, Cowboys, Raiders, Rams, Steelers, Vikings
+1976: Colts, Cowboys, Patriots, Raiders, Rams, Steelers, Vikings, Washington Commanders
+1977: Bears, Broncos, Colts, Cowboys, Raiders, Rams, Steelers, Vikings
+1978: Broncos, Cowboys, Dolphins, Eagles, Falcons, Oilers, Patriots, Rams, Steelers, Vikings
+1979: Bears, Broncos, Buccaneers, Chargers, Cowboys, Dolphins, Eagles, Oilers, Rams, Steelers
+1980: Bills, Browns, Chargers, Cowboys, Eagles, Falcons, Oilers, Raiders, Rams, Vikings
+1981: 49ers, Bengals, Bills, Buccaneers, Chargers, Cowboys, Dolphins, Eagles, Giants, Jets
+1982: Cardinals, Bengals, Browns, Buccaneers, Chargers, Cowboys, Dolphins, Falcons, Jets, Lions, Packers, Patriots, Raiders, Steelers, Vikings, Washington Commanders
+1983: 49ers, Broncos, Cowboys, Dolphins, Lions, Raiders, Rams, Seahawks, Steelers, Washington Commanders
+1984: 49ers, Bears, Broncos, Dolphins, Giants, Raiders, Rams, Seahawks, Steelers, Washington Commanders
+1985: 49ers, Bears, Browns, Cowboys, Dolphins, Giants, Jets, Patriots, Raiders, Rams
+1986: 49ers, Bears, Broncos, Browns, Chiefs, Giants, Jets, Patriots, Rams, Washington Commanders
+1987: 49ers, Bears, Broncos, Browns, Colts, Oilers, Saints, Seahawks, Vikings, Washington Commanders
+1988: 49ers, Bears, Bengals, Bills, Browns, Eagles, Oilers, Rams, Seahawks, Vikings
+1989: 49ers, Bills, Broncos, Browns, Eagles, Giants, Oilers, Rams, Steelers, Vikings
+1990: 49ers, Bears, Bengals, Bills, Chiefs, Dolphins, Eagles, Giants, Oilers, Raiders, Saints, Washington Commanders
+1991: Bears, Bills, Broncos, Chiefs, Cowboys, Falcons, Jets, Lions, Oilers, Raiders, Saints, Washington Commanders
+1992: 49ers, Bills, Chargers, Chiefs, Cowboys, Dolphins, Eagles, Oilers, Saints, Steelers, Vikings, Washington Commanders
+1993: 49ers, Bills, Broncos, Chiefs, Cowboys, Giants, Lions, Oilers, Packers, Raiders, Steelers, Vikings
+1994: 49ers, Bears, Browns, Chargers, Chiefs, Cowboys, Dolphins, Lions, Packers, Patriots, Steelers, Vikings
+1995: 49ers, Bills, Chargers, Chiefs, Colts, Cowboys, Dolphins, Eagles, Falcons, Lions, Packers, Steelers
+1996: 49ers, Bills, Broncos, Colts, Cowboys, Eagles, Jaguars, Packers, Panthers, Patriots, Steelers, Vikings
+1997: 49ers, Broncos, Buccaneers, Chiefs, Dolphins, Giants, Jaguars, Lions, Packers, Patriots, Steelers, Vikings
+1998: 49ers, Bills, Broncos, Cardinals, Cowboys, Dolphins, Falcons, Jaguars, Jets, Packers, Patriots, Vikings
+1999: Bills, Buccaneers, Colts, Cowboys, Dolphins, Jaguars, Lions, Rams, Seahawks, Titans, Vikings, Washington Commanders
+2000: Broncos, Buccaneers, Colts, Dolphins, Eagles, Giants, Raiders, Rams, Ravens, Saints, Titans, Vikings
+2001: 49ers, Bears, Buccaneers, Dolphins, Eagles, Jets, Packers, Patriots, Raiders, Rams, Ravens, Steelers

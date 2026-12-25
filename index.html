@@ -406,13 +406,13 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <script>
 {
 const SP = {
-  football:{name:'Football',lg:'NFL',file:'data/football.json',size:5296929,em:'\u{1F3C8}',ball:'football',
+  football:{name:'Football',lg:'NFL',file:'data/football.json',size:5472601,em:'\u{1F3C8}',ball:'football',
     blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
-  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:753605,em:'\u{1F3C0}',ball:'basketball',
+  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:780420,em:'\u{1F3C0}',ball:'basketball',
     blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
-  baseball:{name:'Baseball',lg:'MLB',file:'data/baseball.json',size:2901215,em:'⚾',ball:'baseball',
+  baseball:{name:'Baseball',lg:'MLB',file:'data/baseball.json',size:2951956,em:'⚾',ball:'baseball',
     blurb:'Every MLB player since 1871, through the 2026 rookies: teams, managers, awards, stats, birthplaces.'},
-  hockey:{name:'Hockey',lg:'NHL',file:'data/hockey.json',size:943030,em:'\u{1F3D2}',ball:'puck',
+  hockey:{name:'Hockey',lg:'NHL',file:'data/hockey.json',size:1041686,em:'\u{1F3D2}',ball:'puck',
     blurb:'Every NHL roster since 1917: teams, sweater numbers, birthplaces, Cups.'},
   soccer:{name:'Soccer',lg:'Soccer',file:'data/soccer.json',size:5098519,em:'\u26BD',ball:'soccer ball',ph:'Start typing a soccer player’s name',
     blurb:'Clubs and countries from around the world: the Premier League to MLS, World Cups, Champions League winners and famous managers.'},
@@ -453,7 +453,7 @@ soccer:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid sli
 golf:`<svg class="art" viewBox="0 30 300 270" preserveAspectRatio="xMidYMid meet"><rect x="-900" y="-400" width="2100" height="1120" fill="#145c3c"/><g opacity=".5"><path d="M-900 -400h2100v1120H-900z" fill="url(#gfs)"/></g><ellipse cx="150" cy="300" rx="520" ry="70" fill="#2f7f43"/><ellipse cx="150" cy="250" rx="140" ry="60" fill="#3f9a52"/><ellipse cx="150" cy="250" rx="90" ry="34" fill="#55b166"/><ellipse cx="172" cy="248" rx="9" ry="4" fill="#0b2a1c"/><path d="M172 248V70" stroke="#f5f5f0" stroke-width="5" stroke-linecap="round"/><path d="M175 72l70 22-70 22z" fill="#f2c230"/><circle cx="118" cy="262" r="12" fill="#fff"/><g fill="#d9d9d0"><circle cx="114" cy="258" r="1.6"/><circle cx="121" cy="259" r="1.6"/><circle cx="117" cy="265" r="1.6"/><circle cx="123" cy="266" r="1.6"/></g><rect x="-900" y="-400" width="2100" height="1120" fill="url(#gfg)"/><defs><linearGradient id="gfs" gradientUnits="userSpaceOnUse" x1="-200" y1="0" x2="500" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="#0f4a31"/><stop offset=".5" stop-color="#1a6b45"/><stop offset="1" stop-color="#0f4a31"/></linearGradient><linearGradient id="gfg" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="330"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient></defs></svg>`,
 hockey:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid slice"><rect width="300" height="320" fill="#eef6fb"/><path d="M0 160h300" stroke="#d2232a" stroke-width="8" opacity=".8"/><path d="M0 70h300M0 250h300" stroke="#1f4e9e" stroke-width="8" opacity=".7"/><circle cx="150" cy="160" r="60" fill="none" stroke="#1f4e9e" stroke-width="4" opacity=".6"/><g stroke="#cfe0ec" stroke-width="2" opacity=".9"><path d="M20 30l80 40M200 280l80-30M30 210l60 10"/></g><rect width="300" height="320" fill="url(#hk)"/><defs><linearGradient id="hk" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#0f1f2e" stop-opacity="0"/><stop offset="1" stop-color="#0f1f2e" stop-opacity=".8"/></linearGradient></defs><path d="M228 20L150 138h-52" stroke="#c48a4a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M154 132h-56" stroke="#1d1d1d" stroke-width="12" stroke-linecap="round"/><ellipse cx="150" cy="190" rx="50" ry="16" fill="#000"/><rect x="100" y="166" width="100" height="24" fill="#1b1d1c"/><ellipse cx="150" cy="166" rx="50" ry="16" fill="#3a3d3b"/><ellipse cx="138" cy="162" rx="22" ry="5" fill="#5a5f5c"/></svg>`
 };
-const TIER = {duo:2,decade:1,dtrade:3,suffix:4,both:3,posteam:2,colteam:4,team:1,pos:1,champ:1,num:2,col:2,dteam:2,award:2,allstar:2,pick1:2,honor:2,mile:2,hof:2,dyear:3,dround:3,bplace:3,bprov:3,journey:3,hand:3,bats:3,shoots:3,hs:3,intl:3,stat:3,heis:3,natty:3,coach:3,hstate:3,rival:3,age:3,career:3,oneteam:3,transfer:3,dad:3,pick:3,word:3,hyph:4,allit:3,size:4,pub:1,align:1,gender:1,grp:2,race:3,fyear:3,occ:3,base:2,oneword:2,noid:3,alter:4,fam:3,famhero:3,mcu:1,screen:1,actor:3,creator:2,power:2,solo:2,tvown:2,tv:2,dcfilm:2,xfilm:2,rival:2,anim:2,animown:2,toon:1,toonown:2,hair:3,eye:4,myear:3,genre:1,dir:2,cast:2,oscar:1,bp:2,nombp:2,oscarcat:3,series:2,composer:3,company:2,country:2,dur:3,tnum:3,tword:3,based:3,mgenre:1,origin:2,label:2,bdec:2,band:1,member:3,grammy:1,rrhof:2,maward:3,instr:2,died:3,solo:1,mword:3,city:3,fest:4,bign:2,n1:1,top10:1,hits:2,span:3,fyr:3,xmas:3,feat:1,collab:2,gmaj:1,gmajany:1,gmulti:2,gone:3,gslam:3,gmajdec:2,gplay:2,fedex:2,gw20:2,no1:2,olymp:3,pgawin:1,wyr:2,event:3,ryder:1,ryderdec:2,ryderyr:2,pres:2,presyr:2,liv:1,livteam:4,gcont:1,gsub:2,gbord:2,gland:2,gnoland:2,glang:2,gcur:2,gname:3,gequ:3,gsouth:2,gcapl:4,gcapn:3,ghost:2,gwc:2,gorg:2,gbig:2,gmon:3,gmtn:3,griv:3,gsea:3,zcls:1,zdiet:1,zfly:1,zhome:1,zcont:1,zhab:2,zgrp:2,zlook:2,zteam:2,zus:2,zname:3,zbeh:3,zsub:3,zmov:3,zzod:3,zins:3,zcomb:3,zboth:4,zstb:4,zthr:4,zbaby:4,zisl:4,znat:3,natl:1,league:1,lboth:3,wcwin:1,wcyr:2,wcsq:2,wcnum:3,wcgoal:2,ctitle:2,strophy:2,sboot:2,scap:3};  // born (birth year) removed 2026-12-18, first (same first name) removed 2026-12-19 per Connor; letter (name starts with X) removed 2026-12-19 per Connor: too easy
+const TIER = {duo:2,post:2,postold:3,decade:1,dtrade:3,suffix:4,both:3,posteam:2,colteam:4,team:1,pos:1,champ:1,num:2,col:2,dteam:2,award:2,allstar:2,pick1:2,honor:2,mile:2,hof:2,dyear:3,dround:3,bplace:3,bprov:3,journey:3,hand:3,bats:3,shoots:3,hs:3,intl:3,stat:3,heis:3,natty:3,coach:3,hstate:3,rival:3,age:3,career:3,oneteam:3,transfer:3,dad:3,pick:3,word:3,hyph:4,allit:3,size:4,pub:1,align:1,gender:1,grp:2,race:3,fyear:3,occ:3,base:2,oneword:2,noid:3,alter:4,fam:3,famhero:3,mcu:1,screen:1,actor:3,creator:2,power:2,solo:2,tvown:2,tv:2,dcfilm:2,xfilm:2,rival:2,anim:2,animown:2,toon:1,toonown:2,hair:3,eye:4,myear:3,genre:1,dir:2,cast:2,oscar:1,bp:2,nombp:2,oscarcat:3,series:2,composer:3,company:2,country:2,dur:3,tnum:3,tword:3,based:3,mgenre:1,origin:2,label:2,bdec:2,band:1,member:3,grammy:1,rrhof:2,maward:3,instr:2,died:3,solo:1,mword:3,city:3,fest:4,bign:2,n1:1,top10:1,hits:2,span:3,fyr:3,xmas:3,feat:1,collab:2,gmaj:1,gmajany:1,gmulti:2,gone:3,gslam:3,gmajdec:2,gplay:2,fedex:2,gw20:2,no1:2,olymp:3,pgawin:1,wyr:2,event:3,ryder:1,ryderdec:2,ryderyr:2,pres:2,presyr:2,liv:1,livteam:4,gcont:1,gsub:2,gbord:2,gland:2,gnoland:2,glang:2,gcur:2,gname:3,gequ:3,gsouth:2,gcapl:4,gcapn:3,ghost:2,gwc:2,gorg:2,gbig:2,gmon:3,gmtn:3,griv:3,gsea:3,zcls:1,zdiet:1,zfly:1,zhome:1,zcont:1,zhab:2,zgrp:2,zlook:2,zteam:2,zus:2,zname:3,zbeh:3,zsub:3,zmov:3,zzod:3,zins:3,zcomb:3,zboth:4,zstb:4,zthr:4,zbaby:4,zisl:4,znat:3,natl:1,league:1,lboth:3,wcwin:1,wcyr:2,wcsq:2,wcnum:3,wcgoal:2,ctitle:2,strophy:2,sboot:2,scap:3};  // born (birth year) removed 2026-12-18, first (same first name) removed 2026-12-19 per Connor; letter (name starts with X) removed 2026-12-19 per Connor: too easy
 const TNAME = ['','Easy one','Getting harder','Deep cut','Digging deep','Last resort'];
 const TIME = 25; let tick = null;
 const TIMER = `<div class="timer" id="timer"><div class="clock" id="clock"><b id="cbar"></b></div><div class="secs" id="secs" role="timer" aria-live="off"></div></div>`;
@@ -505,6 +505,7 @@ let LV = MODES.veteran;
 const VARIETY_DAY = 2;  // 2026-12-18 (Connor: make it live for today's puzzles): first daily with the per-game question shuffle (earlier dailies stay as played)
 const FRESH_DAY = 8;  // 2026-12-24 (Connor: "the first 5 questions are the same every day"): first daily with rotating early questions and two-fact questions
 const COLLEGE_DAY = 9, COLLEGE_Q = 30;  // 2026-12-25 (Connor: "no one knows where [MLB] players went to college"): from this daily on, baseball never opens with a college and only asks one from question 30
+const POST_DAY = 10;  // 2026-12-26 (Connor: "name a player that played in the playoffs of [year]"): first day with playoff questions. 'post' = 2000 on, 'postold' = before (asked later in a chain)
 const LATE_COL = {baseball:1};  // subjects that hold college questions back
 // is category c a college question that is too early to ask? qi = 0-based question number
 const tooSoon = (D, c, qi) => !!LATE_COL[D.sp] && D.type[c]==='col' && qi < COLLEGE_Q - 1;
@@ -553,6 +554,11 @@ function addDuos(sp, j){
   for (const p of P){ const add = []; pairs(p, k=>{ const c = id.get(k); if (c != null) add.push(c); }); if (add.length) p[4] = p[4].concat(add); }
   return duo;
 }
+// playoff questions wait until POST_DAY, so puzzles people are in the middle of don't change. They are the last categories in the file. Can go after that day
+function dropPost(j){
+  const n = j.cats.findIndex(c=>c[0]==='post' || c[0]==='postold'); if (n < 0) return;
+  j.cats.length = n; for (const p of j.players) if (p[4].some(c=>c>=n)) p[4] = p[4].filter(c=>c<n);
+}
 const DATA = {};
 async function load(sp, onp){
   if (DATA[sp]) return DATA[sp];
@@ -564,7 +570,8 @@ async function load(sp, onp){
     const all = new Uint8Array(got); let o=0; for(const p of parts){all.set(p,o);o+=p.length}
     text = new TextDecoder().decode(all);
   } else text = await res.text();
-  const j = JSON.parse(text), C0 = j.c0||j.cats.length, duo = addDuos(sp, j);
+  const j = JSON.parse(text); if (dayNo() < POST_DAY) dropPost(j);
+  const C0 = j.c0||j.cats.length, duo = addDuos(sp, j);
   const C = j.cats.length, P = j.players;
   const type = j.cats.map(c=>c[0]), label = j.cats.map(c=>c[1]);
   const members = Array.from({length:C},()=>[]), ncount = new Int32Array(C);
@@ -639,7 +646,7 @@ const RAMP = 18;
 const FAMS = {team:'team',both:'team',posteam:'team',colteam:'team',dteam:'team',journey:'team',oneteam:'team',col:'col',transfer:'col',coach:'coach',
   letter:'name',word:'name',hyph:'name',allit:'name',suffix:'name',mword:'name',tword:'name',gname:'name',oneword:'name',
   decade:'year',dyear:'year',myear:'year',fyear:'year',fyr:'year',bdec:'year',span:'year',wyr:'year',ryderyr:'year',presyr:'year',
-  stat:'stat',mile:'stat',award:'award',allstar:'award',honor:'award',hof:'award',bplace:'home',bprov:'home',hstate:'home',
+  stat:'stat',mile:'stat',award:'award',allstar:'award',honor:'award',hof:'award',post:'post',postold:'post',bplace:'home',bprov:'home',hstate:'home',
   dround:'draft',dtrade:'draft',pick:'draft',pick1:'draft',cast:'cast',actor:'cast',hits:'chart',top10:'chart',n1:'chart',feat:'collab',collab:'collab',gbord:'border',zcont:'zwhere',zboth:'zwhere',zus:'zwhere',zisl:'zwhere',zcomb:'zwhere',event:'event',pgawin:'event',wcyr:'wc',wcsq:'wc',wcnum:'wc',wcgoal:'wc',wcwin:'wc',league:'league',lboth:'league'};
 const famOf = (D, c) => { const t = D.type[c]; return FAMS[t] || t; };
 const rampAt = qi => ({tiers: qi<3?[1]:qi<6?[1,2]:qi<9?[2]:qi<12?[2,3]:qi<15?[3]:[3,4,5], up: qi>=9, home: qi>=15});
@@ -814,7 +821,7 @@ function route(){
   if (h==='credits'){ document.body.dataset.s='home'; $('main').innerHTML = `<div class="home"><div class="wrap"><div class="board" style="max-width:720px;margin:40px auto"><h2>Credits</h2>
     <p>The answers in Hall of Chain and State Lines come from these sources. Thank you to everyone who builds and maintains them.</p>
     <ul class="small" style="font-size:15px;line-height:1.7">
-      <li>Football: nflverse (nflreadr rosters, drafts and stats, CC BY 4.0); cfbfastR / sportsdataverse college rosters (from ESPN); the Complete NFL Player Database on Kaggle (flynn28); Wikipedia (Pro Bowl, All-Pro and Hall of Fame honors, season stats before 1999, coaching histories, CC BY-SA); Heisman voting records from heisman.com</li>
+      <li>Football: nflverse (nflreadr rosters, drafts and stats, CC BY 4.0); cfbfastR / sportsdataverse college rosters (from ESPN); the Complete NFL Player Database on Kaggle (flynn28); Wikipedia (Pro Bowl, All-Pro and Hall of Fame honors, season stats before 1999, playoff teams, coaching histories, CC BY-SA); Heisman voting records from heisman.com</li>
       <li>Basketball: Wikipedia (player, draft, award and season pages, All-Star Games, coaching histories, CC BY-SA); Wikidata (CC0); sportsdataverse / hoopR NBA rosters and box scores (from ESPN, CC BY 4.0)</li>
       <li>Baseball: the Lahman Baseball Database by Sean Lahman (CC BY-SA 3.0); the Chadwick Bureau register; Retrosheet (2026 games, managers and player biographies, via the Chadwick Bureau): “The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org.”; Wikidata and Wikipedia (colleges)</li>
       <li>Hockey: NHL.com API (api-web.nhle.com: rosters and player pages); TidyTuesday NHL player data; sportsdataverse NHL rosters</li>
