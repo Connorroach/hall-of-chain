@@ -115,7 +115,7 @@ Bowls, hockey awards/stats, movies outside the US, music labels/bands, no colleg
   `profiles.paid`. Test with a real purchase and refund; Stripe pages are blocked in the cloud sandbox.
 
 ## Social auto-posting
-GitHub Action, daily ~7:45 AM Central: builds reels from the live site and posts the 5 strongest (one per game,
+GitHub Action, scheduled 2 AM Central (GitHub starts it hours late; it never posts before 8 AM Central, backups at 2:30 and 3 AM, one posting run a day): builds reels from the live site and posts the 5 strongest (one per game,
 every 3 hours) to Instagram and TikTok (@hall.of.chain) via the Zernio API (repo secret `ZERNIO_API_KEY`).
 X is not connected. It uses no Claude usage. Manual runs: Actions → Daily social posts → Run workflow
 (`dry_run`, `kinds`, `platforms`, `oneoff=<folder in social/oneoff>` for one-off videos).
