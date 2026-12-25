@@ -47,7 +47,7 @@ class Sub:
         keep.sort(key=lambda i:(-(s.P[i][3] or 0),-len(s.S[i]))); new={o:k for k,o in enumerate(keep)}
         rows=[]
         for i in keep:
-            p=s.P[i]; r=[p[0],str(p[1]),str(p[2])]
+            p=s.P[i]; r=[p[0],str(p[1]),'' if s.name=='music' else str(p[2])]  # no song titles next to artists (Connor 2026-12-25)
             if len(p)>5 and p[5]: r.append(p[5])
             rows.append(r)
         json.dump({'players':rows,'rounds':[{'id':id,'plays':[{'q':one(t),'a':sorted(new[i] for i in a)} for t,a in q]} for id,q in s.rounds]},
