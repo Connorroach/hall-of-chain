@@ -16,17 +16,19 @@ if site:
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="State Lines – Daily US Map Sports Trivia Game | Hall of Chain"><meta name="twitter:description" content="State Lines is a daily sports map game from Hall of Chain. A US state lights up and you have 20 seconds to name a team, champion or star from it. Ten states a day."><meta name="twitter:image" content="https://www.hallofchaingame.com/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"State Lines","url":"https://www.hallofchaingame.com/states","description":"State Lines is a daily sports map game from Hall of Chain. A US state lights up and you have 20 seconds to name a team, champion or star from it. Ten states a day.","genre":["Trivia","Sports"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","playMode":"https://schema.org/SinglePlayer","inLanguage":"en","image":"https://www.hallofchaingame.com/og.png","publisher":{"@type":"Organization","@id":"https://www.hallofchaingame.com/#org","name":"Hall of Chain","url":"https://www.hallofchaingame.com/"},"offers":{"@type":"Offer","name":"Hall of Chain Unlimited (one-time unlock)","price":"5.00","priceCurrency":"USD"}}</script>''')
     s = s.replace('<!--GATE-->', '''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="christmas.js"></script>
 <script src="config.js"></script>
 <script src="track.js"></script>
 <script>
 // Members only: same Supabase account + profiles.paid flag as the $5 Unlimited unlock on the main game.
 window.SL_HOME = '/';
 window.SL_ACCESS = async () => {
+  const free = () => !!(window.bkFreeDay && window.bkFreeDay()); if (free()) return { ok: true };  // config.js: Christmas Day 2026
   const C = window.BK_CONFIG || {};
   if (!(C.supabaseUrl && C.supabaseKey && window.supabase)) return { ok: false };
   const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
   const { data: { session } } = await sb.auth.getSession();
-  const buy = () => { if (!C.payUrl || !session) return false; const u = new URL(C.payUrl);
+  const buy = () => { if (free()) { location.reload(); return true; } if (!C.payUrl || !session) return false; const u = new URL(C.payUrl);
     u.searchParams.set('client_reference_id', session.user.id); if (session.user.email) u.searchParams.set('prefilled_email', session.user.email);
     location.href = u.toString(); return true; };
   if (!session) return { ok: false, buy };

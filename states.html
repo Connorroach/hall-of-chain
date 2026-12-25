@@ -77,17 +77,19 @@ svg.map{width:100%;height:auto;display:block}
 <div class="wrap" id="app"><h1>State <span>Lines</span></h1><p class="sub">The daily US map sports trivia game from <a href="/">Hall of Chain</a>. A state lights up, and you have 20 seconds and three guesses to name a team, champion, school or star from it. Ten states a day, for members.</p></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="christmas.js"></script>
 <script src="config.js"></script>
 <script src="track.js"></script>
 <script>
 // Members only: same Supabase account + profiles.paid flag as the $5 Unlimited unlock on the main game.
 window.SL_HOME = '/';
 window.SL_ACCESS = async () => {
+  const free = () => !!(window.bkFreeDay && window.bkFreeDay()); if (free()) return { ok: true };  // config.js: Christmas Day 2026
   const C = window.BK_CONFIG || {};
   if (!(C.supabaseUrl && C.supabaseKey && window.supabase)) return { ok: false };
   const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
   const { data: { session } } = await sb.auth.getSession();
-  const buy = () => { if (!C.payUrl || !session) return false; const u = new URL(C.payUrl);
+  const buy = () => { if (free()) { location.reload(); return true; } if (!C.payUrl || !session) return false; const u = new URL(C.payUrl);
     u.searchParams.set('client_reference_id', session.user.id); if (session.user.email) u.searchParams.set('prefilled_email', session.user.email);
     location.href = u.toString(); return true; };
   if (!session) return { ok: false, buy };
@@ -154,7 +156,7 @@ function mapSVG(cur,showName){
  if(cur){const st=G.states[cur];if(st.a<2500)h+=`<circle class="ring" cx="${st.c[0]}" cy="${st.c[1]}" r="26"/>`;if(showName){const y=st.c[1]+(st.a<2500?-36:8);h+=`<text class="stname" x="${st.c[0]}" y="${y}">${cur}</text>`}}
  return h+'</svg>';
 }
-const head=()=>`<header><a class="brand" href="${window.SL_HOME||'#'}">Hall of <b>Chain</b></a><span class="hdr-r"><a class="homeb" href="${window.SL_HOME||'#'}" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><span class="pill">Members only</span></span></header>`;
+const head=()=>`<header><a class="brand" href="${window.SL_HOME||'#'}">Hall of <b>Chain</b></a><span class="hdr-r"><a class="homeb" href="${window.SL_HOME||'#'}" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><span class="pill">${window.bkFreeDay&&window.bkFreeDay()?'Free today':'Members only'}</span></span></header>`;
 function dots(){return `<div class="dots">${P.map((_,i)=>`<i class="${S.res[i]?(S.res[i].ok?'ok':'no'):(i===S.i&&!S.done?'on':'')}"></i>`).join('')}</div>`}
 function home(){
  app.innerHTML=head()+`<h1>State <span>Lines</span></h1><p class="sub">Daily #${N} · ${Q} states · one at a time</p>

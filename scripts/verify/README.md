@@ -48,3 +48,6 @@ Fixes: `fixes/2026-12-22-open-sources.py` (mostly two players with the same name
 ## 2026-12-24: combined questions and split credits
 `fixes/2026-12-24-structure.py` keeps "played for both the X and the Y" equal to the two team questions (moved franchises count) and gives every spelling
 of a music act (Jay Z / JAY-Z) the same collaborators. Safe to re-run after any change to teams or music credits.
+
+- `mlb_wikidata_colleges.py <repo>`: adds colleges a baseball player attended even without playing there (Jeter / Michigan) from Wikidata P69; unique names only. Re-run after a baseball rebuild.
+- `assistant_coaches.py` now also counts college assistant jobs before 2004 (one-college players whose last college season falls in the stint).

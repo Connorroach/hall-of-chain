@@ -57,6 +57,9 @@ for gid, v in G.items():
     es = {i for n in v['names'] for i in idx.get(norm(n), []) if (not born(P[i]) or not v['born'] or born(P[i]) & v['born']) and yrs(P[i])[0] <= max(v['seas']) and yrs(P[i])[-1] >= min(v['seas'])}
     for i in es: who[i].add(gid)
     if len(es) > 1: ent[gid] = es
+BEST = ['Brad Banta', 'Micheal Barrow', 'Tony Carter', 'Mike Cloud', 'Rich Coady', 'Rod Coleman', 'Bill Conaty', 'Jumbo Elliott', 'Lee Flowers', 'Matt Hatchette', 'Ed Jasper', 'Mike A. Jones', 'N. D. Kalu', 'Mo Lewis',
+        'Monty Montgomery', 'Rich Owens', 'Ula Tuitele', 'Mookie Moore', 'Bertrand Berry', 'Reggie Swinton', 'Nick Harper', 'Snoop Minnis', 'Dante Hall', 'Stephen Neal', 'Jimmy Kleinsasser']   # shown under this name, not the latest one (2026-12-25)
+SAMEPOS = {'Dante Hall', 'Stephen Neal', 'Jimmy Kleinsasser', 'Jon Condo', 'Zak Keasey'}   # same player id, listed at two positions (2026-12-25)
 POSG = {'LB': 'F', 'DL': 'F', 'QB': 'Q'}   # edge rushers are listed both ways
 holes = []
 col = lambda p: {c for c in p[4] if C[c][0] == 'col'}
@@ -64,12 +67,12 @@ for gid, es in ent.items():
     es = [i for i in sorted(es) if i not in holes]
     if len(es) < 2 or any(len(who[i]) > 1 for i in es): continue
     grp = {POSG.get(P[i][2], P[i][2]) for i in es}
-    if len(grp) > 1 and not set.intersection(*[col(P[i]) for i in es]): print('left alone (different positions):', [P[i][:3] for i in es]); continue
+    if len(grp) > 1 and not SAMEPOS & {P[i][0] for i in es} and not set.intersection(*[col(P[i]) for i in es]): print('left alone (different positions):', [P[i][:3] for i in es]); continue
     es.sort(key=lambda i: (-P[i][3], -(yrs(P[i])[-1] - yrs(P[i])[0]), -len(P[i][4]))); k = P[es[0]]; rest = [P[i] for i in es[1:]]
-    last = max([k] + rest, key=lambda p: (yrs(p)[-1], len(p[4]))); name, pos = last[0], last[2] if yrs(last)[-1] - yrs(last)[0] >= 1 else k[2]
+    last = max([k] + rest, key=lambda p: (yrs(p)[-1], len(p[4]))); shown = next((p for p in [k] + rest if p[0] in BEST), last); name, pos = shown[0], last[2] if yrs(last)[-1] - yrs(last)[0] >= 1 else k[2]
     al = [a for p in [k] + rest for a in [p[0]] + (p[5].split(' / ') if len(p) > 5 and p[5] else [])]
     y = [y for p in [k] + rest for y in yrs(p)]; print('merge', ' + '.join(f'{p[0]} ({p[1]}, {p[2]})' for p in [k] + rest), '->', name, span(min(y), max(y)))
-    drop = ('letter', 'word', 'first', 'suffix', 'hyph', 'allit'); keepname = {c for c in last[4] if C[c][0] in drop}
+    drop = ('letter', 'word', 'first', 'suffix', 'hyph', 'allit'); keepname = {c for c in shown[4] if C[c][0] in drop}
     k[4] = sorted({c for p in [k] + rest for c in p[4] if C[c][0] not in drop} | keepname); k[0], k[1], k[2] = name, span(min(y), max(y)), pos; k[3] = max([k[3]] + [p[3] for p in rest] + [int(max(y) - min(y) >= 2)])
     al = [a for a in dict.fromkeys(al) if a != name]
     if al:

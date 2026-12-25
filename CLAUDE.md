@@ -54,9 +54,23 @@ secrets, passwords or anyone's email address.
 - Questions 2-6 come from `earlyPick` (since the 2026-12-24 daily, `FRESH_DAY`): any friendly, well-known category, picked by kind first. Each category
   gets its turn one day in 5 (one in 3 in small subjects and Movies, `resting`), so the first questions differ from day to day. Jersey numbers wait until question 4.
 - Movies starts easier (Connor 2026-12-23): its openers and questions 2-6 come only from the well-known names in `FRIENDLY` / `FRIENDLY_MORE`, not from `op`.
+- Movies asks mostly about the movies themselves, with actors mixed in (Connor 2026-12-24), from the 2026-12-26 daily (`MOVIE_DAY`): an actor question at most once
+  every 5 (`CAST_GAP`), openers from `MOVIE_OPEN`, extra easy questions from `MOVIE_MORE`. Facts and 2,800 added films: `scripts/movies/` (README there). They sit at the end of
+  `data/movies.json` (films from `p0` on, categories from the first `mset` on); `dropMovies` hides them before that day and can be deleted after it.
 - Two-fact questions ("played quarterback and won a Super Bowl", type `duo`) are made in the browser by `addDuos` from pairs of facts in the data file
   (`DUOS` lists which kinds pair up). They are not in `data/*.json`, so fix the underlying fact and they follow. Avoid pairs that can be misread (title + decade).
+- Playoff questions by year (Connor 2026-12-24), from the 2026-12-26 daily (`POST_DAY`): types `post` (2000 on, can come early) and `postold` (before 2000, asked later). Built by
+  `scripts/playoffs.py` (sources and what counts are at its top): run it after each postseason, then update `SP` sizes. Basketball starts in 2002 (no open source before that);
+  football asks "was on a playoff team" through 2012 and "played in the playoffs" from 2013, when snap counts start. `dropPost` can be deleted after Dec 26, 2026.
+- Baseball asks no college question before question 30 and never opens with one (Connor 2026-12-24: nobody knows where MLB players went to college). `LATE_COL`,
+  `COLLEGE_Q` and `tooSoon` in `index.html`; from the 2026-12-25 daily (`COLLEGE_DAY`), Unlimited and multiplayer too. Its daily opens with a team every day.
 - Changing the picking rules changes puzzles people are in the middle of: gate changes on a future day number, as `FRESH_DAY` does.
+
+- Dec 25, 2026 only: `XMAS` in `index.html` replaces every subject's opener with a Christmas question (Connor 2026-12-24). Categories of type `holiday` have no tier, so
+  they are never asked anywhere else. Answers and sources: `scripts/verify/fixes/2026-12-25/`. `christmas.js` is the Christmas look (lights, snow, hat, banner); it turns
+  itself off after Sunday Dec 27, 2026 and can be deleted with its script tags after that.
+
+- Dec 25, 2026 only: everything is free (Connor 2026-12-24). `bkFreeDay` in `config.js` opens Unlimited and State Lines to everyone by the visitor's own date, hides the $5 buttons and marks nobody as paid. After that day it does nothing and can be deleted.
 
 ## Scoring
 - No points in the chain games (Connor 2026-12-23): the score is the chain length, and that's all players see. The saved `points` / `pts` fields hold the chain length and drive the ranks, so keep them. State Lines keeps its own points.
