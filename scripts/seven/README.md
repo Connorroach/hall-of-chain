@@ -1,0 +1,22 @@
+# Seven Straight
+
+One game, ten versions (`/seven-straight`, then `#football`, `#basketball` ...). `seven-straight.js` holds each version's name, story, scene and
+marker path in `V`. Rounds are in `data/seven/<category>.json`.
+
+- Rebuild: `python3 scripts/seven/build.py [category ...]` reads `data/<category>.json`. Run it after a data update. It must print no `CHECK` lines.
+- Football comes from `football.py` (13 rounds, its own hand lists plus `sb_qbs.txt` and `round1.csv`, first-rounders since 1980 from nflverse). The other nine have 4 rounds each in `build.py`.
+- Test: `NODE_PATH=$(npm root -g) node scripts/seven/test.js /tmp [category ...]` plays every round to the win, tries the trap, misses and the clock.
+
+## Connor's rules for a round
+- Seven questions, broad to narrow, each with fewer answers than the one before. Question 7 has one or two answers.
+- Question 6 baits people into spending those names: every answer to 7 also fits 6.
+- Late questions are niche but simple: one well-known fact few people fit. Don't stack conditions, and don't step through one stat (17, then 18, then 20).
+- Question 7 has to be true on its own: check that nobody outside question 6 fits it too.
+
+## Checked on 2026-12-25 (re-check these each season)
+Wikipedia: Hart, Norris, Vezina, Conn Smythe, 500-goal scorers, first overall NHL picks, NBA MVP, Finals MVP, career assists, 40-40 club (Pete Crow-Armstrong joined in 2026),
+60-homer seasons, Cy Young winners, Premier League Golden Boot, both Ballon d'Or lists, World Cup final scorers, FedEx Cup, Olympic golf, highest-grossing films.
+Billboard Hot 100 history (utdata/rwd-billboard-data): 12+ No. 1 hits, No. 1 Christmas songs, artists who held the whole top five or top 10.
+
+## Percentages
+`drive_answers.sql` (repo root) has to be run once in Supabase. Until then the results page shows no percentages. A round's count starts over when its questions change.

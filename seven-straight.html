@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Straight – Answer Seven in a Row to Win | Hall of Chain</title>
+<meta name="description" content="Seven Straight is a free trivia game from Hall of Chain. Seven questions, each harder than the last, and no name twice. Drive for a touchdown, beat the buzzer or climb the charts in ten categories.">
+<link rel="canonical" href="https://www.hallofchaingame.com/seven-straight">
+<meta name="theme-color" content="#101611">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hall of Chain">
+<meta property="og:title" content="Seven Straight – Answer Seven in a Row to Win"><meta property="og:description" content="Seven questions, each harder than the last, and no name twice. Ten categories, each with its own game.">
+<meta property="og:url" content="https://www.hallofchaingame.com/seven-straight"><meta property="og:image" content="https://www.hallofchaingame.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hall of Chain">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Seven Straight","url":"https://www.hallofchaingame.com/seven-straight","description":"A free trivia game. Seven questions, each harder than the last, and no name can be used twice.","genre":["Trivia game"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","playMode":"https://schema.org/SinglePlayer","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://www.hallofchaingame.com/#org","name":"Hall of Chain","url":"https://www.hallofchaingame.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:wght@700&family=Bungee&family=Inter:wght@400;600;800&family=Limelight&family=Luckiest+Guy&family=Playfair+Display:wght@800&family=Righteous&family=Roboto+Slab:wght@800&family=Saira+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="seven-straight.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head><body>
+<header class="top wrap"><a class="brand" href="/">Hall of <b>Chain</b></a><nav><a id="tocat" href="/" hidden></a><a href="/seven-straight" id="toall" hidden>All versions</a><a id="tohome" href="/#more">More games</a></nav></header>
+<main id="hub" class="wrap"><h1>Seven Straight</h1><p class="sub">Seven questions, each harder than the last. The final one has only one or two right answers, and you can’t use the same name twice. Pick a category.</p><div id="tiles"></div></main>
+<div id="game" hidden>
+<div id="board"><div class="wrap"><h1 id="name"></h1>
+<div class="stat"><span class="num" id="down"></span><small id="downl"></small></div>
+<div class="stat"><span class="num" id="spot"></span><small id="spotl"></small></div>
+<div class="stat"><span class="num" id="clock">25</span><small>Clock</small></div></div></div>
+<div id="field" role="img"><svg id="turf" viewBox="0 0 1200 260" preserveAspectRatio="xMinYMid slice"></svg><div id="call" role="status"></div></div>
+<main class="wrap body">
+<section id="start"><h2 id="story"></h2><ul class="rules" id="rules"></ul><button class="go" id="hike" disabled>Loading</button></section>
+<section id="play" hidden>
+<div class="meta"><span id="pn"></span><span id="downs"></span></div>
+<p id="q"></p><p id="count"></p>
+<div id="entry"><input id="ans" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="list"><ul id="list" role="listbox"></ul></div>
+<p id="msg" role="status"></p><p id="used"></p>
+<div class="row"><button id="quit">Give up and show answers</button></div></section>
+<section id="end" hidden><h2 id="et"></h2><p id="es"></p>
+<div class="row"><button class="go" id="next"></button><button id="again">Try this one again</button><button id="copy">Copy result</button></div>
+<p id="crowdnote"></p>
+<ol class="log" id="log"></ol></section>
+<section id="drives"><p>Pick a round</p><div id="chips"></div></section>
+</main></div>
+<script src="christmas.js"></script><script src="config.js"></script><script src="track.js"></script><script src="seven-straight.js"></script>
+</body></html>
