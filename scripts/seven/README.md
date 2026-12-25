@@ -19,4 +19,4 @@ Wikipedia: Hart, Norris, Vezina, Conn Smythe, 500-goal scorers, first overall NH
 Billboard Hot 100 history (utdata/rwd-billboard-data): 12+ No. 1 hits, No. 1 Christmas songs, artists who held the whole top five or top 10.
 
 ## Percentages
-`drive_answers.sql` (repo root) has to be run once in Supabase. Until then the results page shows no percentages. A round's count starts over when its questions change.
+`drive_answers.sql` (repo root) was run in Supabase on 2026-12-25. A question shows percentages once 5 people have answered it. A round's count starts over when its questions change.
