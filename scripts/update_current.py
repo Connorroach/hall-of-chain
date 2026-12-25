@@ -34,7 +34,7 @@ POSTEAM = {'football': {'QB': 'played quarterback for', 'RB': 'played running ba
 CODE = {'football': 'nfl', 'basketball': 'nba', 'hockey': 'nhl', 'baseball': 'mlb'}
 
 SPELL = {'Ronald Holland II': 'Ron Holland', 'Tyron Guerrero': 'Tayron Guerrero', 'José A. Ferrer': 'Jose Ferrer', 'Louis Varland': 'Louie Varland', 'Matthew Boyd': 'Matt Boyd',
-         'Michael Soroka': 'Mike Soroka', 'Jacob Latz': 'Jake Latz', 'Guillo Zuñiga': 'Guillermo Zuniga'}   # source spelling -> ours
+         'Michael Soroka': 'Mike Soroka', 'Jacob Latz': 'Jake Latz', 'Guillo Zuñiga': 'Guillermo Zuniga', 'Samuel Poulin': 'Sam Poulin'}   # source spelling -> ours
 class Sport:
     def __init__(s, repo, sport, season):
         s.path = f'{repo}/data/{sport}.json'; s.sport = sport; s.season = season
@@ -68,6 +68,10 @@ class Sport:
     def span(s, p):
         a, b = s.years(p)
         if b < s.season: p[1] = f'{a}–{s.season}'; s.n['span'] += 1; print(f'{s.sport} span {p[0]} to {s.season}'); s.add(p, f'played in the {s.season // 10 * 10}s')
+    def tenure(s, p, n):
+        """n = seasons he has played, this one included; an earlier name of the same franchise is not a second team"""
+        if n >= 15: s.add(p, 'played 15 or more seasons')
+        if n >= 8 and len({FRANCHISE.get(s.sport, {}).get(t, t) for t in s.teams(p)}) == 1: s.add(p, 'spent 8+ seasons and his whole career with one team')
     def teams(s, p): return {s.cats[c][1].replace('played for the ', '') for c in p[4] if s.cats[c][0] == 'team'}
     def team(s, p, nick):
         had = s.teams(p); new = nick not in had
@@ -122,6 +126,10 @@ def football(repo, dry):
         by[gid] = p; s.span(p)
         for tm in g.team.dropna().unique(): s.team(p, ns['nick'](tm, NFL_SEASON))
         for n in pd.to_numeric(g.jersey_number, errors='coerce').dropna().unique(): s.add(p, f'wore #{int(n)}')
+    # seasons played, from the yearly rosters (2004 on is enough for anyone active now)
+    old = pd.concat(many(lambda y: rd(f'rosters/roster_{y}.csv')[['season', 'gsis_id', 'status']], range(2004, NFL_SEASON), 4)); old = old[~old.status.isin(['CUT', 'DEV', 'RET'])]
+    seas = old.groupby('gsis_id').season.nunique()
+    for gid, p in by.items(): s.tenure(p, int(seas.get(gid, 0)) + 1)
     q = re.search(r'STATQ = (\[.*?\])\nSTAT', t, re.S).group(1)
     for col, thr, l in eval(q):
         for gid in st.loc[pd.to_numeric(st[col], errors='coerce') >= thr, 'player_id'].dropna() if col in st else []:
@@ -150,7 +158,8 @@ def basketball(repo, dry):
             p = s.new(nm, pos, L, y, ht=inches(x.height) if x else None, wt=digits(x.weight) if x else None); by[a] = p; upd_nba(s, p, g)
     # career marks for players whose whole career (2002-03 on) is in the box scores
     act = {a: p for a, p in by.items() if s.years(p)[0] >= 2002 and s.years(p)[1] - s.years(p)[0] >= 5}
-    z = pd.concat(many(lambda y: box(y, c=cols), range(2003, NBA_SEASON + 1), 4)); z = z[(z.season_type == 2) & z.athlete_id.isin(act)]
+    z = pd.concat(many(lambda y: box(y, c=cols), range(2003, NBA_SEASON + 1), 4)); z = z[(z.season_type == 2) & z.athlete_id.isin(act) & (z.minutes.fillna(0) > 0)]
+    for a, n in z.groupby('athlete_id').season.nunique().items(): s.tenure(act[a], int(n))
     t = z.groupby('athlete_id')[cols[5:]].sum()
     for col, thr, l in [('points', 20000, 'scored 20,000+ career points'), ('points', 10000, 'scored 10,000+ career points'), ('rebounds', 10000, 'grabbed 10,000+ career rebounds'),
                         ('assists', 5000, 'had 5,000+ career assists'), ('three_point_field_goals_made', 1500, 'made 1,500+ career threes'), ('blocks', 1500, 'had 1,500+ career blocks'), ('steals', 1500, 'had 1,500+ career steals')]:
@@ -191,6 +200,7 @@ def hockey(repo, dry):
         for ab in played[pid]: s.team(p, nick[ab])
         if j.get('sweaterNumber') and j.get('currentTeamAbbrev') in played[pid]: s.add(p, f"wore #{j['sweaterNumber']}")
         if s.season - b >= 40: s.add(p, 'played at age 40 or older')
+        s.tenure(p, len({x['season'] for x in j.get('seasonTotals', []) if x.get('leagueAbbrev') == 'NHL' and x.get('gameTypeId') == 2 and x.get('gamesPlayed')}))
     s.save(dry)
 
 MGR_SPELL = {'Tony Lovullo': 'Torey Lovullo', 'Joey Espada': 'Joe Espada', 'Skip Schumacher': 'Skip Schumaker'}   # Retrosheet spelling -> ours
