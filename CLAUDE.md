@@ -56,6 +56,9 @@ secrets, passwords or anyone's email address.
 - Movies starts easier (Connor 2026-12-23): its openers and questions 2-6 come only from the well-known names in `FRIENDLY` / `FRIENDLY_MORE`, not from `op`.
 - Two-fact questions ("played quarterback and won a Super Bowl", type `duo`) are made in the browser by `addDuos` from pairs of facts in the data file
   (`DUOS` lists which kinds pair up). They are not in `data/*.json`, so fix the underlying fact and they follow. Avoid pairs that can be misread (title + decade).
+- Playoff questions by year (Connor 2026-12-24), from the 2026-12-26 daily (`POST_DAY`): types `post` (2000 on, can come early) and `postold` (before 2000, asked later). Built by
+  `scripts/playoffs.py` (sources and what counts are at its top): run it after each postseason, then update `SP` sizes. Basketball starts in 2002 (no open source before that);
+  football asks "was on a playoff team" through 2012 and "played in the playoffs" from 2013, when snap counts start. `dropPost` can be deleted after Dec 26, 2026.
 - Baseball asks no college question before question 30 and never opens with one (Connor 2026-12-24: nobody knows where MLB players went to college). `LATE_COL`,
   `COLLEGE_Q` and `tooSoon` in `index.html`; from the 2026-12-25 daily (`COLLEGE_DAY`), Unlimited and multiplayer too. Its daily opens with a team every day.
 - Changing the picking rules changes puzzles people are in the middle of: gate changes on a future day number, as `FRESH_DAY` does.
