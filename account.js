@@ -271,14 +271,13 @@ body[data-s=hockey] .acct-b{color:#fff}
     return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${EBADGES.length}</span></h3><div class="badges">${EBADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`
 ; };
   // where you finished in each Endless daily (everyone who played that day, signed in or not; needs rankings.sql)
-  const byFinish = (a, b) => a.rank / a.n - b.rank / b.n || a.rank - b.rank || (a.day < b.day ? 1 : -1);
   const finishes = async (sp, es) => { const out = [];
     await Promise.all(es.slice(0, 30).map(async r => { try {
       const res = await fetch(C.supabaseUrl + '/rest/v1/rpc/day_results', { method: 'POST', headers: { apikey: C.supabaseKey, Authorization: 'Bearer ' + C.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ d: r.day, s: sp, l: 'endless' }) });
       if (!res.ok) return; const rows = await res.json(); if (!Array.isArray(rows) || !rows.length) return;
       const pts = rows.map(x => +x.points || 0); if (!pts.includes(r.points)) pts.push(r.points);
       out.push({ day: r.day, points: r.points, rank: 1 + pts.filter(p => p > r.points).length, n: pts.length }); } catch (e) {} }));
-    return out.sort(byFinish); };
+    return out.sort((a, b) => a.rank / a.n - b.rank / b.n || a.rank - b.rank || (a.day < b.day ? 1 : -1)); };
   const badgesHTML = (rs, st, deep) => { const got = BADGES.map(b => b[3](rs, st, deep)), n = got.filter(Boolean).length;
     return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${BADGES.length}</span></h3><div class="badges">${BADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`; };
 
@@ -287,7 +286,7 @@ body[data-s=hockey] .acct-b{color:#fff}
   async function loadWorld(sp) {
     const box = $('world'); if (!box) return;
     let r; try { r = await sb.rpc('world_endless', { s: sp }); } catch (e) { return; }
-    if ($('world') !== box || r.error || !Array.isArray(r.data) || !r.data.length) return;   // another subject was picked, or keep what's there
+    if (!$('world') || r.error || !Array.isArray(r.data) || !r.data.length) { box.innerHTML = ''; return; }
     const top = r.data.filter(x => x.rank <= 10 || x.me).slice(0, 11);
     box.innerHTML = `<h3>All-time world leaderboard</h3><p class="small" style="margin:-4px 0 8px">The best ${esc(A.SP[sp].name.toLowerCase())} games ever, not just today’s. Each player’s longest run counts once${r.data.some(x => !x.username) ? ', signed in or not' : ''}.</p><table><tr><th>#</th><th>Player</th><th class="n">Longest run</th></tr>${top.map((x, i) => `${x.me && x.rank > 11 && i ? '<tr><td colspan="3" class="small">…</td></tr>' : ''}<tr class="${x.me ? 'you' : ''}"><td>${x.rank === 1 ? '👑' : i < 10 ? x.rank : '–'}</td><td class="notc">${x.username ? esc(x.username) : '<span style="color:var(--mute)">Guest</span>'}${x.me ? ' (you)' : ''}</td><td class="n">${x.best}</td></tr>`).join('')}</table>`;
   }
@@ -379,23 +378,15 @@ body[data-s=hockey] .acct-b{color:#fff}
         <h3>Nichest answers</h3><p class="small" style="margin:-4px 0 8px">Your deepest cuts: the least-known players you named, compared with everyone who fit that category.</p><div id="bestans"><p class="small">Loading…</p></div>
         <h3>Recent games</h3><table><tr><th>Date</th><th>Mode</th><th>Result</th></tr>${rs.slice(0, 15).map(r => `<tr><td>${fmt(r.day)}</td><td>${r.level === 'endless' ? 'Daily' : esc(M[r.level] ? (A.LVN ? A.LVN(sp, r.level) : M[r.level].name) : r.level)}</td><td>${r.level === 'endless' ? `Chain of ${r.points}` : r.won ? `<span class="w">Won</span> in ${r.moves}` : `${r.moves} answer${r.moves === 1 ? '' : 's'}`}</td></tr>`).join('')}</table>`;
       // rank by longest run among everyone, signed in or not (needs world_everyone.sql), else hides
-      const loadRank = again => sb.rpc('endless_rank', { s: sp }).then(({ data, error }) => { const r = Array.isArray(data) ? data[0] : data, box = $('rank'); if (cur !== sp || !box) return;
-        if (error || !r) { if (!again) box.remove(); return; }
+      sb.rpc('endless_rank', { s: sp }).then(({ data, error }) => { const r = Array.isArray(data) ? data[0] : data, box = $('rank'); if (cur !== sp || !box) return;
+        if (error || !r) { box.remove(); return; }
         const top = Math.max(1, Math.round(r.rank / r.players * 100));
-        box.innerHTML = `<b>${r.rank == 1 ? '#1' : `Top ${top}%`}</b><span><strong>Your all-time rank</strong>Among all ${esc(SP[sp].name.toLowerCase())} players<br>Based on your best daily game ever: a chain of ${Number(r.best)}</span>`; }).catch(() => { const box = $('rank'); if (box && !again) box.remove(); });
-      loadRank();
+        box.innerHTML = `<b>${r.rank == 1 ? '#1' : `Top ${top}%`}</b><span><strong>Your all-time rank</strong>Among all ${esc(SP[sp].name.toLowerCase())} players<br>Based on your best daily game ever: a chain of ${Number(r.best)}</span>`; }).catch(() => { const box = $('rank'); if (box) box.remove(); });
       loadFriends(sp); loadWorld(sp);
       let fin = [], deep = 0;
-      const drawFins = f => { fin = f; if (cur !== sp || !$('fins')) return;
+      finishes(sp, es).then(f => { fin = f; if (cur !== sp || !$('fins')) return;
         $('fins').innerHTML = f.length ? `<table><tr><th>Date</th><th class="n">Chain</th><th class="n">Finish</th></tr>${f.slice(0, 5).map(x => `<tr><td>${x.rank === 1 ? '👑 ' : x.rank === 2 ? '🥈 ' : x.rank === 3 ? '🥉 ' : ''}${fmt(x.day)}</td><td class="n">${x.points}</td><td class="n"><b>${x.rank === 1 ? 'Best of the day' : `Top ${Math.max(1, Math.round(x.rank / x.n * 100))}%`}</b></td></tr>`).join('')}</table>` : '<p class="small">Your best daily finishes will show up here.</p>';
-        if ($('badges')) $('badges').innerHTML = ebadgesHTML(es, cl, st, deep, fin); };
-      const today = es.filter(r => r.day === A.todayKey()), here = $('fins');
-      finishes(sp, es).then(f => { drawFins(f);
-        if (cur !== sp || $('fins') !== here) return;
-        live(sp, async () => { if ($('fins') !== here) return false;
-          const [now] = await Promise.all([today.length ? finishes(sp, today) : [], loadRank(true), loadWorld(sp)]);   // only today's finish can still change
-          if ($('fins') !== here) return false;
-          if (now.length) drawFins([...fin.filter(x => x.day !== now[0].day), ...now].sort(byFinish)); }); });
+        if ($('badges')) $('badges').innerHTML = ebadgesHTML(es, cl, st, deep, fin); });
       const all = [], used = new Map();
       for (const r of rs) { if (!r.game) continue; let a = null; try { a = await A.answersOf(r.game); } catch (e) {} (a || []).forEach(x => { used.set(x[0], (used.get(x[0]) || 0) + 1); if (x[4] >= 5) all.push({ n: x[0], c: x[1], p: x[2], q: x[3], m: x[4], day: r.day, lv: r.level }); }); }
       if (cur !== sp || !$('bestans')) return;
@@ -454,29 +445,7 @@ body[data-s=hockey] .acct-b{color:#fff}
   }
   // leaderboards on the results page: rows of {rank, username, best, me}, or null when not available
   const rowsOf = async (fn, args) => { if (!on) return null; try { const { data, error } = await sb.rpc(fn, args); return !error && Array.isArray(data) ? data : null; } catch (e) { return null; } };
-  const board = (sp, all, day) => all ? rowsOf('world_endless', { s: sp }) : rowsOf('day_board', { d: day || A.todayKey(), s: sp, dev: window.bkPid || null });  // day_board.sql
-  // ---------- live stats (Connor 2026-12-24: "updated to the second") ----------
-  // Calls redraw() about a second after anyone finishes a daily in this subject (track.js sends the message), when the tab is
-  // opened again, and every 30 seconds in case a message was missed. redraw returns false once its page is gone. One at a time.
-  let liveStop = null;
-  function live(sp, redraw) {
-    if (liveStop) liveStop();
-    if (!on) return;
-    let timer = null, busy = false, again = false, off = false, last = 0, gap = 1000;
-    const run = async () => { timer = null;
-      if (off) return; if (document.hidden || busy) { again = true; return; }
-      busy = true; again = false; gap = Date.now() - last < 15000 ? Math.min(10000, gap * 1.5) : 1000; last = Date.now();   // a rush of finishes slows it to one reload per 10 seconds
-      let keep = true; try { keep = await redraw(); } catch (e) {}
-      busy = false; if (keep === false) stop(); else if (again) soon(); };
-    const soon = () => { if (!off && !timer) timer = setTimeout(run, Math.max(1000, last + gap - Date.now())); };
-    const wake = () => { if (!document.hidden) soon(); };
-    const ch = sb.channel('live-' + sp).on('broadcast', { event: 'finish' }, soon); ch.subscribe();
-    const beat = setInterval(() => { if (!document.hidden) soon(); }, 30000);
-    const stop = () => { if (off) return; off = true; clearTimeout(timer); clearInterval(beat); if (liveStop === stop) liveStop = null;
-      document.removeEventListener('visibilitychange', wake); window.removeEventListener('hashchange', stop); sb.removeChannel(ch).catch(() => {}); };
-    document.addEventListener('visibilitychange', wake); window.addEventListener('hashchange', stop);
-    liveStop = stop;
-  }
+  const board = (sp, all) => all ? rowsOf('world_endless', { s: sp }) : rowsOf('day_board', { d: A.todayKey(), s: sp, dev: window.bkPid || null });  // day_board.sql
   function noRank(el) {
     if (!on) { el.textContent = 'Player rankings are coming soon.'; return; }
     if (session) { el.textContent = 'Saved to your account.'; return; }
@@ -585,7 +554,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     };
     showIt();
   }
-  window.bkAccount = { init, page, gameDone, noRank, board, live, room, paid, buy, feedback };
+  window.bkAccount = { init, page, gameDone, noRank, board, room, paid, buy, feedback };
 })();
 // pick up new versions of the site: when someone goes back to the home page and the site has been updated since they opened it, reload
 (() => {
