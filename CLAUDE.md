@@ -54,6 +54,9 @@ secrets, passwords or anyone's email address.
 - Questions 2-6 come from `earlyPick` (since the 2026-12-24 daily, `FRESH_DAY`): any friendly, well-known category, picked by kind first. Each category
   gets its turn one day in 5 (one in 3 in small subjects and Movies, `resting`), so the first questions differ from day to day. Jersey numbers wait until question 4.
 - Movies starts easier (Connor 2026-12-23): its openers and questions 2-6 come only from the well-known names in `FRIENDLY` / `FRIENDLY_MORE`, not from `op`.
+- Movies asks mostly about the movies themselves, with actors mixed in (Connor 2026-12-24), from the 2026-12-26 daily (`MOVIE_DAY`): an actor question at most once
+  every 5 (`CAST_GAP`), openers from `MOVIE_OPEN`, extra easy questions from `MOVIE_MORE`. Facts and 2,800 added films: `scripts/movies/` (README there). They sit at the end of
+  `data/movies.json` (films from `p0` on, categories from the first `mset` on); `dropMovies` hides them before that day and can be deleted after it.
 - Two-fact questions ("played quarterback and won a Super Bowl", type `duo`) are made in the browser by `addDuos` from pairs of facts in the data file
   (`DUOS` lists which kinds pair up). They are not in `data/*.json`, so fix the underlying fact and they follow. Avoid pairs that can be misread (title + decade).
 - Playoff questions by year (Connor 2026-12-24), from the 2026-12-26 daily (`POST_DAY`): types `post` (2000 on, can come early) and `postold` (before 2000, asked later). Built by
