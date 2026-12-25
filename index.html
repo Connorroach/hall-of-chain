@@ -422,7 +422,7 @@ const SP = {
     blurb:'Marvel, DC and more: teams, creators, debuts, powers and the actors who played them.'},
   movies:{name:'Movies',lg:'Movies',grp:'pop',file:'data/movies.json',size:983134,em:'\u{1F3AC}',noun:'movie',nouns:'movies',art:'a',who:'that',all:'movie',ph:'Start typing a movie title',
     blurb:'Thousands of well-known films: directors, stars, Oscars, franchises and studios.'},
-  music:{name:'Music',lg:'Music',grp:'pop',file:'data/music.json',size:525772,em:'\u{1F3B5}',noun:'artist',nouns:'artists',art:'an',who:'who',all:'artist',ph:'Start typing an artist or band',
+  music:{name:'Music',lg:'Music',grp:'pop',file:'data/music.json',size:486474,em:'\u{1F3B5}',noun:'artist',nouns:'artists',art:'an',who:'who',all:'artist',ph:'Start typing an artist or band',
     blurb:'Singers, rappers and bands: genres, labels, Grammys, hometowns and bandmates.'}
 };
 SP.geo = {name:'Geography',lg:'Geography',grp:'pop',file:'data/geo.json',size:27037,em:'\u{1F30D}',noun:'country',nouns:'countries',art:'a',who:'that',all:'country',ph:'Start typing a country',
@@ -506,6 +506,7 @@ const VARIETY_DAY = 2;  // 2026-12-18 (Connor: make it live for today's puzzles)
 const FRESH_DAY = 8;  // 2026-12-24 (Connor: "the first 5 questions are the same every day"): first daily with rotating early questions and two-fact questions
 const COLLEGE_DAY = 9, COLLEGE_Q = 30;  // 2026-12-25 (Connor: "no one knows where [MLB] players went to college"): from this daily on, baseball never opens with a college and only asks one from question 30
 const POST_DAY = 10;  // 2026-12-26 (Connor: "name a player that played in the playoffs of [year]"): first day with playoff questions. 'post' = 2000 on, 'postold' = before (asked later in a chain)
+const MUSIC_DAY = 10;  // 2026-12-26: first daily with the cleaned-up artist list (see load)
 const MOVIE_DAY = 10;  // 2026-12-26 (Connor 2026-12-24: "change it from actors to actual movies", then "keep actor questions mixed in"): from this daily on Movies asks mostly about the movies themselves
 const CAST_GAP = 5;    // ... with an actor question at most once every 5 questions
 const LATE_COL = {baseball:1};  // subjects that hold college questions back
@@ -568,8 +569,11 @@ function dropMovies(j){
 }
 const DATA = {};
 async function load(sp, onp){
-  if (DATA[sp]) return DATA[sp];
-  const res = await fetch(SP[sp].file);
+  // Connor 2026-12-25: each artist once, no "featured artist" questions. The cleaned-up list starts with the Dec 26 daily, so chains people are in the middle of
+  // keep their numbers. music-dec25.json, MUSIC_DAY and these lines can go after that day
+  const oldMusic = sp==='music' && dayNo() < MUSIC_DAY;
+  if (DATA[sp] && (sp!=='music' || DATA[sp].oldMusic===oldMusic)) return DATA[sp];
+  const res = await fetch(oldMusic ? 'data/music-dec25.json' : SP[sp].file);
   let text;
   if (res.body && res.body.getReader){
     const rd = res.body.getReader(), parts=[]; let got=0;
@@ -589,7 +593,7 @@ async function load(sp, onp){
   const lastYr = P.map(p=>{ const m = String(p[1]).match(/\d{4}/g); return m ? +m[m.length-1] : 2026; });
   const old = new Uint8Array(C); for (let c=0;c<C;c++){ let n=0, mod=0; for (const q of members[c]) if (P[q][3]){ n++; if (lastYr[q] >= ERA) mod++; } old[c] = n && mod*2 < n ? 1 : 0; }
   if (j.noera) old.fill(0);
-  return DATA[sp] = {sp,P,pc,type,label,members,ncount,nm,C,C0,op:j.op,old,duo};
+  return DATA[sp] = {sp,oldMusic,P,pc,type,label,members,ncount,nm,C,C0,op:j.op,old,duo};
 }
 
 // ---------- engine ----------
@@ -1137,7 +1141,7 @@ function play(){
     <aside class="side"><div class="sart">${ART[G.sp]}</div><h3>Your chain</h3>${chainHTML()}</aside>
   </div></div>`;
   const q=$('q'), sug=$('sug'); let hits=[], hl=0;
-  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals&&D!==DATA.soccer?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${esc(D.P[i][2])} · ${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0);
+  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals&&D!==DATA.soccer&&D!==DATA.music?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${D===DATA.music?'':esc(D.P[i][2])+' · '}${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0);
  };
   tapSug(sug, answer);
   q.oninput=()=>{
@@ -1772,7 +1776,7 @@ function tapSug(sug, pick){
 }
 function searchBox(q, sug, D, pick){
   let hits=[], hl=0;
-  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals&&D!==DATA.soccer?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${esc(D.P[i][2])} · ${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0);
+  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals&&D!==DATA.soccer&&D!==DATA.music?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${D===DATA.music?'':esc(D.P[i][2])+' · '}${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0);
  };
   tapSug(sug, pick);
   q.oninput=()=>{ const t=norm(q.value); hl=0; if(t.length<2){hits=[];return draw()}

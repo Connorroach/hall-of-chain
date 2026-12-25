@@ -65,6 +65,9 @@ secrets, passwords or anyone's email address.
 - Playoff questions by year (Connor 2026-12-24), from the 2026-12-26 daily (`POST_DAY`): types `post` (2000 on, can come early) and `postold` (before 2000, asked later). Built by
   `scripts/playoffs.py` (sources and what counts are at its top): run it after each postseason, then update `SP` sizes. Basketball starts in 2002 (no open source before that);
   football asks "was on a playoff team" through 2012 and "played in the playoffs" from 2013, when snap counts start. `dropPost` can be deleted after Dec 26, 2026.
+- Music lists each artist once (Connor 2026-12-25), from the 2026-12-26 daily (`MUSIC_DAY`): no "X & Y" or "X feat. Y" entries, but a singer and their own band stay separate (Tom Petty / Tom Petty And The
+  Heartbreakers) and so do real duos. No "featured artist" questions, and no song titles next to names. Merges and the lists behind them: `scripts/verify/fixes/2026-12-25-music-artists.py`
+  (run after `2026-12-22-music-credits.py` on a rebuild). `data/music-dec25.json` is the old list for the Dec 25 daily only and can be deleted after it.
 - Baseball asks no college question before question 30 and never opens with one (Connor 2026-12-24: nobody knows where MLB players went to college). `LATE_COL`,
   `COLLEGE_Q` and `tooSoon` in `index.html`; from the 2026-12-25 daily (`COLLEGE_DAY`), Unlimited and multiplayer too. Its daily opens with a team every day.
 - Changing the picking rules changes puzzles people are in the middle of: gate changes on a future day number, as `FRESH_DAY` does.
