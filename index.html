@@ -504,8 +504,12 @@ const rankOf = t => { const i = LV.order.findIndex(g=>g.includes(t)); return i<0
 let LV = MODES.veteran;
 const VARIETY_DAY = 2;  // 2026-12-18 (Connor: make it live for today's puzzles): first daily with the per-game question shuffle (earlier dailies stay as played)
 const FRESH_DAY = 8;  // 2026-12-24 (Connor: "the first 5 questions are the same every day"): first daily with rotating early questions and two-fact questions
+const COLLEGE_DAY = 9, COLLEGE_Q = 30;  // 2026-12-25 (Connor: "no one knows where [MLB] players went to college"): from this daily on, baseball never opens with a college and only asks one from question 30
+const LATE_COL = {baseball:1};  // subjects that hold college questions back
+// is category c a college question that is too early to ask? qi = 0-based question number
+const tooSoon = (D, c, qi) => !!LATE_COL[D.sp] && D.type[c]==='col' && qi < COLLEGE_Q - 1;
 // a game's mode settings; Hall of Fame tunes how much the computer knows per puzzle so every puzzle can be won
-const lvFor = g => { let m = MODES[g.lv] || MODES.hof; if (m.by && m.by[g.sp]) m = {...m, ...m.by[g.sp]}; if (typeof LVNAMES !== 'undefined' && LVNAMES[g.sp]) m = {...m, name: LVN(g.sp, g.lv), hofk: g.lv === 'hof'}; m = {...m, ks: g.seed && !(g.mode==='daily' && g.day < VARIETY_DAY) ? hash('k'+g.seed) : 0, vd: g.mode==='daily' ? (g.day >= FRESH_DAY ? g.day : null) : (g.seed||0) % 9973}; return g.cap != null && g.cap !== m.cap ? {...m, cap: g.cap} : m; };  // by: per-sport tuning; ks: per-game variety seed (dailies before VARIETY_DAY keep their old questions)
+const lvFor = g => { let m = MODES[g.lv] || MODES.hof; if (m.by && m.by[g.sp]) m = {...m, ...m.by[g.sp]}; if (typeof LVNAMES !== 'undefined' && LVNAMES[g.sp]) m = {...m, name: LVN(g.sp, g.lv), hofk: g.lv === 'hof'}; m = {...m, ks: g.seed && !(g.mode==='daily' && g.day < VARIETY_DAY) ? hash('k'+g.seed) : 0, vd: g.mode==='daily' ? (g.day >= FRESH_DAY ? g.day : null) : (g.seed||0) % 9973, lateCol: !!g.lateCol}; return g.cap != null && g.cap !== m.cap ? {...m, cap: g.cap} : m; };  // by: per-sport tuning; ks: per-game variety seed (dailies before VARIETY_DAY keep their old questions)
 const setG = g => { G = g; LV = lvFor(g); return g; };
 const PAY_URL = ''; // paste a Stripe Payment Link here to switch on the $5 unlock
 const LAUNCH = Date.UTC(2026,11,16);
@@ -676,7 +680,7 @@ function earlyPick(D, pool, rem, asked, qi, R){
 // next question after you name p (qi = 0-based question number). Asks about p when it can, else a fresh category.
 function endlessPick(D, p, usedC, rem, qi, seed){
   const st = rampAt(qi), R = rng(seed), all = [], tgt = st.tiers[0], want = Math.log(endTarget(D, qi));
-  for (const c of D.P[p][4]){ const t = TIER[D.type[c]]; if (!t || usedC.has(c) || rem[c] < 1 || (LV.vd == null && D.type[c] === 'duo') || (HOME[D.type[c]] && !st.home) || nearUsed(D, c, usedC)) continue; all.push(c); }
+  for (const c of D.P[p][4]){ const t = TIER[D.type[c]]; if (!t || usedC.has(c) || rem[c] < 1 || (LV.vd == null && D.type[c] === 'duo') || (HOME[D.type[c]] && !st.home) || (LV.lateCol && tooSoon(D, c, qi)) || nearUsed(D, c, usedC)) continue; all.push(c); }
   const pool = all.some(c=>!D.old[c]) ? all.filter(c=>!D.old[c]) : all;
   const dist = c => { const t = TIER[D.type[c]]; return st.tiers.includes(t) ? 0 : Math.min(...st.tiers.map(x=>Math.abs(x-t))) + ((st.up ? t < tgt : t > tgt) ? .5 : 0); };
   // variety (Connor 2026-12-19: "4 played for this team and that team in a row"): question families asked in the last
@@ -694,7 +698,7 @@ function endlessPick(D, p, usedC, rem, qi, seed){
   }
   let ok = []; const need = Math.max(3, Math.min(50, Math.round(endTarget(D, qi))));
   for (const pass of [0,1]){ for (let c=0;c<D.C;c++){ const t = TIER[D.type[c]];
-      if (!t || D.type[c]==='duo' || usedC.has(c) || D.old[c] || (HOME[D.type[c]] && !st.home) || recent.has(famOf(D, c))) continue;
+      if (!t || D.type[c]==='duo' || usedC.has(c) || D.old[c] || (HOME[D.type[c]] && !st.home) || (LV.lateCol && tooSoon(D, c, qi)) || recent.has(famOf(D, c))) continue;
       if (pass ? (t<=3 && rem[c]>=5) : (st.tiers.includes(t) && rem[c]>=need)) if (!nearUsed(D, c, usedC)) ok.push(c); }
     if (ok.length) break; }
   return ok.length ? {c: ok[Math.floor(R()*ok.length)], fresh:true} : null;
@@ -751,7 +755,8 @@ function startCat(D, seed, day, lv){
   const xm = xmasCat(D, day); if (xm != null) return xm;
   if (FRIENDLY[D.sp] && (day == null || day >= FRESH_DAY)){ const O = FRIENDLY[D.sp].map(l=>D.label.indexOf(l)).filter(c=>c>=0);
     return O[day == null ? Math.floor(rng(seed)()*O.length) : (day - FRESH_DAY) % O.length]; }
-  const T = openers(D,'team'), C = openers(D,'col');
+  const T = openers(D,'team'), late = LATE_COL[D.sp] && (day == null || day >= COLLEGE_DAY), C = late ? [] : openers(D,'col');
+  if (late && day != null && lv==='endless') return T[(day*2 + day%2) % T.length];  // even days keep their team, odd days get one of the teams in between
   if (day == null){ const all=T.concat(C); return all[Math.floor(rng(seed)()*all.length)]; }
   // Connor 2026-12-19: each difficulty gets its own opener (people reused one name for all four).
   // Rookie + Veteran open with a team, All-Pro + Hall of Fame with a college (hockey: four different teams). Same for everyone.
@@ -765,7 +770,7 @@ function startCat(D, seed, day, lv){
 function newGame(sp, mode, lv){
   const D = DATA[sp];
   const seed = mode==='daily' ? hash(sp+todayKey()) : (Math.random()*4e9)>>>0;
-  const g = {sp, mode, lv, seed, day: dayNo(), start:0, ask:0, chain:[],  misses:[], score:0, over:false, won:false, from:null};
+  const g = {sp, mode, lv, seed, day: dayNo(), start:0, ask:0, chain:[],  misses:[], score:0, over:false, won:false, from:null, lateCol: !!LATE_COL[sp] && (mode!=='daily' || dayNo() >= COLLEGE_DAY)};  // lateCol is saved with the game, so a chain started before the change keeps its questions
   LV = lvFor(g);
   g.start = g.ask = startCat(D, seed, mode==='daily' ? g.day : null, lv);
   if (mode !== 'daily') { const today = startCat(D, 0, g.day, lv); for (let k=1; g.start===today && k<50; k++) g.start = g.ask = startCat(D, seed+k, null, lv); }
@@ -1616,11 +1621,11 @@ const mpAlive = st => st.pl.map((p,i)=>p[2]?-1:i).filter(i=>i>=0);
 function mpNext(st, from){ const n = st.pl.length; for (let k=1;k<=n;k++){ const i=(from+k)%n; if(!st.pl[i][2]) return i; } return -1; }
 function mpPickable(D, st, p){
   const uc = new Set(st.uc), up = new Set(st.up);
-  return D.P[p][4].filter(c=>{ if (uc.has(c) || !TIER[D.type[c]] || D.type[c]==='duo') return false; for (const q of D.members[c]) if (!up.has(q) && D.P[q][3]) return true; return false; })
+  return D.P[p][4].filter(c=>{ if (uc.has(c) || !TIER[D.type[c]] || D.type[c]==='duo' || tooSoon(D, c, st.uc.length)) return false; for (const q of D.members[c]) if (!up.has(q) && D.P[q][3]) return true; return false; })
     .sort((a,b)=>MPORD[TIER[D.type[a]]]-MPORD[TIER[D.type[b]]] || D.ncount[a]-D.ncount[b]);
 }
 function mpFresh(D, st){
-  const uc = new Set(st.uc), ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!uc.has(c)&&t&&t<=2&&D.type[c]!=='duo'&&D.ncount[c]>=25) ok.push(c); }
+  const uc = new Set(st.uc), ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!uc.has(c)&&t&&t<=2&&D.type[c]!=='duo'&&!tooSoon(D, c, st.uc.length)&&D.ncount[c]>=25) ok.push(c); }
   return ok[Math.floor(Math.random()*ok.length)];
 }
 function mpApply(peer, mv){   // host only: referee one move
@@ -1660,7 +1665,7 @@ function mpMove(k, v){
 function mpBegin(){
   const st = MP.st, D = DATA[MP.sp];
   if (st.pl.length < 2) return;
-  const T = openers(D,'team'), C = openers(D,'col'), all = T.concat(C);
+  const T = openers(D,'team'), C = LATE_COL[D.sp] ? [] : openers(D,'col'), all = T.concat(C);
   st.pl.forEach(p=>p[2]=0);
   Object.assign(st, { ph:'play', tn:0, sg:'n', ask: all[Math.floor(Math.random()*all.length)], cur:-1, uc:[], up:[], ch:[], win:-1, ev:'', dl: Date.now()+MP_TIME+3000 });
   st.uc.push(st.ask); MP.seen = {}; mpPeers().forEach(p=>{ const mv=p.presence&&p.presence.mv; if(mv&&typeof mv.n==='number') MP.seen[p.peer]=mv.n; });
