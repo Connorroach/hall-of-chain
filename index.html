@@ -261,7 +261,7 @@ body[data-s=soccer] .cat{letter-spacing:.015em}
 .field input:focus{border-color:var(--acc);outline:none}
 .sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.35);display:none}
 .sug.on{display:block}
-.sug button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:11px 14px;border:0;background:none;color:var(--cardink);cursor:pointer;min-height:44px}
+.sug button{touch-action:manipulation;display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:11px 14px;border:0;background:none;color:var(--cardink);cursor:pointer;min-height:44px}
 .sug button.hl,.sug button:hover{background:rgba(127,127,127,.18)}
 .sug small{margin-left:auto;color:var(--mute);white-space:nowrap}
 .msg{min-height:26px;margin-top:10px;font-weight:600}
@@ -1141,7 +1141,7 @@ function play(){
     <aside class="side"><div class="sart">${ART[G.sp]}</div><h3>Your chain</h3>${chainHTML()}</aside>
   </div></div>`;
   const q=$('q'), sug=$('sug'); let hits=[], hl=0;
-  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals&&D!==DATA.soccer&&D!==DATA.music?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${D===DATA.music?'':esc(D.P[i][2])+' · '}${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0);
+  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals&&D!==DATA.soccer&&D!==DATA.music?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${D===DATA.music?'':esc(D.P[i][2])+' · '}${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0); sugFit(q, sug);
  };
   tapSug(sug, answer);
   q.oninput=()=>{
@@ -1155,7 +1155,7 @@ function play(){
     else if(e.key==='Enter'&&hits.length){answer(hits[hl]);e.preventDefault()}
     else if(e.key==='Escape'){hits=[];draw()}
   };
-  q.onblur=()=>setTimeout(()=>sug.classList.remove('on'),150);
+  sugField(q, sug, ()=>hits.length);
   q.focus({preventScroll:true}); showTimer();
   const run = () => {
     const left = Math.max(0, TIME - (Date.now() - G.ts)/1000);
@@ -1763,6 +1763,20 @@ function mpRender(){
   mpClock();
 }
 function mpMsg(t){ const m=$('msg'); if(m){ m.className='msg bad'; m.textContent=t; } const q=$('q'); if(q){ q.value=''; q.focus(); } }
+// Phones: closing the keyboard (Done, or a tap beside the list) used to blur the box and hide the list
+// 150 ms later, so the tap that followed hit nothing. Now the list stays until a tap lands outside the
+// answer box, comes back when the box is focused again, and scrolls up so it isn't under the keyboard.
+function sugField(q, sug, n){
+  q.onfocus=()=>{ if (n()) { sug.classList.add('on'); sugFit(q, sug); } };
+  q.onblur=null;
+}
+document.addEventListener('pointerdown', e=>{ document.querySelectorAll('.sug.on').forEach(s=>{ if (!s.parentNode.contains(e.target)) s.classList.remove('on'); }); }, true);
+function sugFit(q, sug){
+  const vv=window.visualViewport; if (!vv || !sug.classList.contains('on')) return;
+  requestAnimationFrame(()=>{ const r=sug.getBoundingClientRect(), over=r.bottom-(vv.offsetTop+vv.height)+8;
+    const room=q.getBoundingClientRect().top-vv.offsetTop-8; if (over>0 && room>0) window.scrollBy(0, Math.min(over, room)); });
+}
+if (window.visualViewport) visualViewport.addEventListener('resize', ()=>{ const s=document.querySelector('.sug.on'), q=$('q'); if (s && q && document.activeElement===q) sugFit(q, s); });
 // Dropdown taps: lock in the row the finger first touched (iOS can redraw or shift the list before the
 // emulated mousedown arrives, which picked the wrong row or nothing), keep the keyboard up, pick once.
 function tapSug(sug, pick){
@@ -1776,14 +1790,14 @@ function tapSug(sug, pick){
 }
 function searchBox(q, sug, D, pick){
   let hits=[], hl=0;
-  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals&&D!==DATA.soccer&&D!==DATA.music?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${D===DATA.music?'':esc(D.P[i][2])+' · '}${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0);
+  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals&&D!==DATA.soccer&&D!==DATA.music?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${D===DATA.music?'':esc(D.P[i][2])+' · '}${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0); sugFit(q, sug);
  };
   tapSug(sug, pick);
   q.oninput=()=>{ const t=norm(q.value); hl=0; if(t.length<2){hits=[];return draw()}
     hits=findPlayers(D, t); draw(); };
   q.onkeydown=e=>{ if(e.key==='ArrowDown'){hl=Math.min(hl+1,hits.length-1);draw();e.preventDefault()} else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);draw();e.preventDefault()}
     else if(e.key==='Enter'&&hits.length){pick(hits[hl]);e.preventDefault()} else if(e.key==='Escape'){hits=[];draw()} };
-  q.onblur=()=>setTimeout(()=>sug.classList.remove('on'),150); q.focus({preventScroll:true});
+  sugField(q, sug, ()=>hits.length); q.focus({preventScroll:true});
 }
 
 // ---------- player search with typo tolerance ("autocorrect") ----------
