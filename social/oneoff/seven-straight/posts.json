@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-26-seven-straight",
+ "games": [
+  {
+   "id": "seven-announcement",
+   "reel": "oneoff/seven-straight/announcement.mp4",
+   "cover": "oneoff/seven-straight/announcement-cover.jpg",
+   "caption": "New game mode in every category 🚨\n\nIt's called Seven Straight. 7 questions, no repeat answers allowed. Think you can win?\n\nDrive for the touchdown, beat the buzzer, walk the red carpet or fly around the world. There's a version for football, basketball, baseball, hockey, soccer, golf, superheroes, movies, music, animals and geography.\n\nFree at hallofchaingame.com (link in bio).\n\nWhich one are you playing first? 👇\n\n#trivia #sportstrivia #dailygame #ballknowledge #nfl #nba #moviequiz #hallofchain",
+   "line": "New game mode in every category 🚨",
+   "x": "New game mode in every category 🚨"
+  },
+  {
+   "id": "seven-football",
+   "reel": "oneoff/seven-straight/football.mp4",
+   "cover": "oneoff/seven-straight/football-cover.jpg",
+   "caption": "Two running backs have rushed for 2,000 yards and won the Super Bowl in the same season. We already used Saquon 🏈\n\nWho's the other one? 👇\n\nThis is Touchdown Drive, the football version of our new game mode, Seven Straight. 7 questions, no repeat answers allowed.\n\nFree at hallofchaingame.com (link in bio).\n\n#nfl #nfltrivia #football #ballknowledge #sportstrivia #hallofchain",
+   "line": "Two running backs have rushed for 2,000 yards and won the Super Bowl in the same season. We already used Saquon 🏈",
+   "x": "Two running backs have rushed for 2,000 yards and won the Super Bowl in the same season. We already used Saquon 🏈"
+  },
+  {
+   "id": "seven-movies",
+   "reel": "oneoff/seven-straight/movies.mp4",
+   "cover": "oneoff/seven-straight/movies-cover.jpg",
+   "caption": "Two Toy Story movies won the Oscar for Best Animated Feature. We already used Toy Story 3 🎬\n\nWhat's the other one? 👇\n\nThis is Red Carpet, the movie version of our new game mode, Seven Straight. 7 questions, no repeat answers allowed.\n\nFree at hallofchaingame.com (link in bio).\n\n#movies #movietrivia #moviequiz #pixar #trivia #hallofchain",
+   "line": "Two Toy Story movies won the Oscar for Best Animated Feature. We already used Toy Story 3 🎬",
+   "x": "Two Toy Story movies won the Oscar for Best Animated Feature. We already used Toy Story 3 🎬"
+  }
+ ],
+ "order": [
+  "seven-announcement",
+  "seven-football",
+  "seven-movies"
+ ]
+}
