@@ -1,4 +1,4 @@
-// Seven Straight (/seven-straight): one game, ten versions. The page alone is the list of versions; #football, #basketball ... play one.
+// Seven Straight (/seven-straight): one game, a version per category. The page alone is the list of versions; #football, #basketball ... play one.
 // Rounds come from data/seven/<category>.json (scripts/seven/build.py). Percentages need drive_answers.sql in Supabase; without it they stay hidden.
 {
 const $=id=>document.getElementById(id), SECS=25, ORD=['1st','2nd','3rd','4th'], T=260;
@@ -9,7 +9,7 @@ const text=(x,y,t,size,fill='#fff',o='')=>`<text x="${x}" y="${y}" text-anchor="
 const man=(x,y,c,h,dir)=>`<g transform="translate(${x} ${y})"><ellipse cx="3" cy="4" rx="7" ry="12" fill="#0003"/><ellipse rx="7" ry="12" fill="${c}"/><circle cx="${dir*2}" r="6.5" fill="${h}"/></g>`;
 const guards=(list,c,h)=>list.map(([x,y])=>man(x,y,c,h,-1)).join('');
 
-// ---------- the ten versions ----------
+// ---------- the versions ----------
 // pos: where the marker stands before question 1 and after each right answer. at: what the scoreboard says there. art: the scene. ball: the marker.
 const V={
 football:{name:'Touchdown Drive',tab:'Football',bg:'#0d2414',acc:'#ff6a13',on:'#1a0d00',disp:"'Saira Condensed'",noun:'player',
@@ -102,6 +102,21 @@ music:{name:'Number One Hit',tab:'Music',bg:'#0e0e20',acc:'#1ed760',on:'#06230f'
     return s+H.map((y,i)=>rect(32+i*144,y,128,T-y,i===7?'#1ed760':['#5a35d6','#6a3bdc','#7b41e0','#9446dc','#b04bd0','#cc4fb8','#e2559a'][i])+text(96+i*144,Math.min(y+34,252),N[i],28,i===7?'#06230f':'#fff')).join('')+'<path d="M1076 26l10 8 12-14 12 14 10-8-4 0z" fill="none"/>'},
   ball:'<circle r="15" fill="#111" stroke="#fff" stroke-width="2"/><circle r="9" fill="none" stroke="#555"/><circle r="5" fill="#1ed760"/><circle r="1.5" fill="#111"/>'},
 
+geo:{name:'Around the World',tab:'Geography',bg:'#08203a',acc:'#ffb703',on:'#1d1300',disp:"'Lilita One'",noun:'country',nouns:'countries',that:true,
+  tag:'One plane. Seven stops to get home.',story:'You bet you could fly all the way around the world. Seven stops and you’re home.',move:'Every right answer flies you to the next stop. The seventh gets you home.',
+  go:'Take off',round:'Flight',unit:'question',atl:'You’re over',at:['New York','London','Paris','Cairo','Delhi','Tokyo','Sydney','Home'],pos:[[80,120],[232,84],[384,66],[536,96],[688,70],[840,88],[980,72],[1118,150]],
+  win:'You made it around the world!',won:'You flew all the way around the world and won the bet.',lose:'You lose the bet.',last:'heading home',bad:'Turbulence.',out:'Grounded',stuffed:'Stuck at the last gate',end:'🌍',
+  art(){let s=rect(0,0,1200,T,'#79c4ea')+rep(9,i=>{const x=60+i*142,y=26+(i*37)%54;return`<path d="M${x} ${y}q4-14 20-12 10-14 26-4 18-2 18 16z" fill="#fff" opacity=".85"/>`})+rect(0,206,1200,54,'#2b7fb8')+'<path d="M0 206q150-20 560 0H0zM470 206q200-26 420 0zM860 206q180-22 340 0z" fill="#5fae5b"/>'+rect(0,204,1200,8,'#5fae5b');
+    s+=[[20,96],[44,66],[72,112],[98,82]].map(([x,h],i)=>rect(x,206-h,22,h,['#51627a','#3f4f66'][i%2])).join('')+'<path d="M55 140l0-26" stroke="#3f4f66" stroke-width="4"/>';
+    s+=rect(218,112,28,94,'#b98a4a')+'<path d="M214 112h36l-18-30z" fill="#7a5a2c"/><circle cx="232" cy="130" r="10" fill="#fff" stroke="#3a2a12" stroke-width="2"/><path d="M232 130v-7M232 130h5" stroke="#3a2a12" stroke-width="2"/>';
+    s+='<path d="M384 78l7 60 22 68h-15q-14-26-28 0h-15l22-68z" fill="#6b5344"/><path d="M370 140h28M364 164h40" stroke="#c9b09c" stroke-width="4"/>';
+    s+='<path d="M470 206l56-76 56 76z" fill="#dcb364"/><path d="M526 130l56 76h-30z" fill="#b98f45"/><path d="M556 206l36-48 36 48z" fill="#e6c27c"/>';
+    s+='<path d="M640 206v-44h96v44z" fill="#f6f1e6"/><path d="M660 164q-4-36 28-50 32 14 28 50z" fill="#fff"/><path d="M688 114v-14" stroke="#c9a94c" stroke-width="3"/><path d="M678 206v-22q10-14 20 0v22z" fill="#8aa0b4"/>'+[632,738].map(x=>rect(x,130,7,76,'#f6f1e6')).join('');
+    s+=[0,1,2].map(i=>`<path d="M${800+i*7} ${182-i*26}h${80-i*14}l-10-13h${-60+i*14}z" fill="#c4242e"/>`+rect(816+i*4,182-i*26,48-i*8,14,'#f6e7d2')).join('')+rect(816,196,48,10,'#f6e7d2');
+    s+='<path d="M926 206q4-52 40-58-10 28-4 58zM958 206q6-60 44-64-12 34-6 64zM992 206q8-44 40-50-10 26-6 50z" fill="#fff" stroke="#b9c7d2" stroke-width="2"/>'+rect(918,200,122,8,'#c9b09c');
+    return s+'<path d="M1074 170l44-34 44 34z" fill="#c4242e"/>'+rect(1084,170,68,36,'#fff2d6')+rect(1110,180,16,26,'#7a4a24')+'<path d="M80 120Q160 70 232 84T384 66 536 96 688 70 840 88 980 72 1118 150" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 10"/>'},
+  ball:'<path d="M-24-2L-32-14h7l11 11zM-26 0Q0-9 24-3q8 3 0 6Q0 8-26 5z" fill="#fff" stroke="#24405c" stroke-width="1.5"/><path d="M4 0L-12 16h8L14 2z" fill="#ffb703" stroke="#24405c" stroke-width="1.5"/>'},
+
 animals:{name:'Great Migration',tab:'Animals',bg:'#0f2a1a',acc:'#f4a261',on:'#2a1303',disp:"'Luckiest Guy'",noun:'animal',that:true,
   tag:'Lead the herd across to water.',story:'The dry season is here. Lead your herd across the plains to water.',move:'Every right answer moves the herd along. The seventh gets them to the water.',
   go:'Move out',round:'Trek',unit:'question',atl:'The herd is at',at:['Dry plains','Thorn trees','Rocky hill','Lion country','Tall grass','The river','Last ridge','The water'],pos:[[70,180],[210,170],[370,186],[530,172],[690,184],[830,172],[960,182],[1070,186]],
@@ -132,11 +147,11 @@ async function open(id){
   clearInterval(tick);g=null;k=id;v=V[id];theme(document.body,v);$('hub').hidden=true;$('game').hidden=false;$('toall').hidden=$('tocat').hidden=false;$('tohome').hidden=true;$('tocat').href='/#'+id;$('tocat').textContent=v.tab;
   document.title=`${v.name} – ${v.tab} Trivia, Seven Straight | Hall of Chain`;
   $('name').textContent=v.name;$('spotl').textContent=v.atl;$('downl').textContent=v.downs?'Down':'Misses left';$('story').textContent=v.story;$('field').setAttribute('aria-label',v.name+': the picture shows how far you have come');
-  $('rules').innerHTML=[v.move,`Each question fits fewer ${v.noun}s than the last. The final one has only one or two right answers.`,`<b>You can’t use the same ${v.noun} twice</b>, so think about who you’ll need at the end.`.replace('who you',v.noun==='movie'||v.noun==='animal'?'which ones you':'who you'),
+  $('rules').innerHTML=[v.move,`Each question fits fewer ${v.nouns||v.noun+'s'} than the last. The final one has only one or two right answers.`,`<b>You can’t use the same ${v.noun} twice</b>, so think about who you’ll need at the end.`.replace('who you',v.that?'which ones you':'who you'),
     v.downs?'A wrong name or a run-out clock costs a down. Four on one play and you turn it over. A right answer resets you to 1st down.':'A wrong answer or a run-out clock is a miss. Four misses on one question and it’s over. A right answer gives you all four back.'].map(t=>`<li>${t}</li>`).join('');
   $('ans').placeholder=`Name ${/^[aeiou]/.test(v.noun)?'an':'a'} ${v.noun}`;$('ans').setAttribute('aria-label',$('ans').placeholder);
   $('turf').innerHTML=v.art()+(v.crew?`<g class="mv follow">${v.crew()}</g>`:'')+`<g id="ball">${v.ball}</g>`;
-  const s=get('s7:'+id,{});done=s.done||{};cur=s.cur||0;DR=[];$('chips').replaceChildren();show('start');hud(0,0);$('clock').textContent=SECS;place(0);scrollTo(0,0);$('hike').disabled=true;$('hike').textContent=`Loading ${v.noun}s`;
+  const s=get('s7:'+id,{});done=s.done||{};cur=s.cur||0;DR=[];$('chips').replaceChildren();show('start');hud(0,0);$('clock').textContent=SECS;place(0);scrollTo(0,0);$('hike').disabled=true;$('hike').textContent=`Loading ${v.nouns||v.noun+'s'}`;
   try{cache[id]=cache[id]||await fetch(`data/seven/${id}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){if(k===id)$('hike').textContent='Couldn’t load. Refresh the page';return}
   if(k!==id||!v)return;
   P=cache[id].players;DR=cache[id].rounds;KEY=P.map(p=>norm(p[0]));ALT=P.map(p=>p[3]?norm(p[3]):'');SAME=new Map();KEY.forEach((x,i)=>{SAME.has(x)?SAME.get(x).push(i):SAME.set(x,[i])});
@@ -231,6 +246,8 @@ $('next').addEventListener('click',()=>pick((cur+1)%DR.length));
 $('quit').addEventListener('click',()=>g&&!g.over&&!g.busy&&finish(v.out,'You gave it up.'));
 $('copy').addEventListener('click',async()=>{const t=`${v.name} ${cur+1}: ${g.n===7?v.win:g.n+' of 7'}\n${'🟩'.repeat(g.n)}${g.n<7?'🟥'+'⬜'.repeat(6-g.n):v.end}\nhallofchaingame.com/seven-straight#${k}`;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Couldn’t copy'}setTimeout(()=>$('copy').textContent='Copy result',1600)});
 $('toall').addEventListener('click',e=>{e.preventDefault();location.hash=''});
+// before it opens (config.js): only the opening time, then the page starts by itself
+const wait=()=>{$('hub').querySelector('.sub').textContent='Opens tonight at midnight ET. A new game mode for every category: 7 questions, no repeat answers allowed.';const f=()=>window.bkSevenOpen()?location.reload():setTimeout(f,Math.min(6e4,Math.max(500,window.bkSevenAt-Date.now())));f()};
 const route=()=>{const h=location.hash.slice(1);Object.hasOwn(V,h)?open(h):hub()};
-addEventListener('hashchange',route);route();
+if(window.bkSevenOpen&&!window.bkSevenOpen())wait();else{addEventListener('hashchange',route);route()}
 }

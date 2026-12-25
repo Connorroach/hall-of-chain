@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the 7-question games (Seven Straight, /seven-straight) into data/seven/<subject>.json from data/<subject>.json.
-Usage (from the repo root): python3 scripts/seven/build.py [subject ...]     (no subject = all ten)
+Usage (from the repo root): python3 scripts/seven/build.py [subject ...]     (no subject = all of them)
 Each round is 7 questions, broad to narrow. Questions 1-5 mostly use the category texts of the data file, 6 and 7 are short
 hand lists checked against the sources in README.md. Question 7 has one or two answers, all of them also right for question 6."""
 import json,sys,os,re,collections,subprocess,tempfile
@@ -9,8 +9,8 @@ os.makedirs(OUT,exist_ok=True)
 
 def one(q):
     "'were a rapper' -> 'was a rapper': rounds are written in the plural, the page asks 'Name a player who was ...'"
-    B={'were':'was','are':'is','have':'has','live':'lives','eat':'eats','play':'plays'}
-    q=re.sub(r'^(were|are|have|live|eat|play) ',lambda m:B[m[1]]+' ',q); q=re.sub(r'\b(and) (were|are|have|live) ',lambda m:'and '+B[m[2]]+' ',q)
+    B={'were':'was','are':'is','have':'has','live':'lives','eat':'eats','share':'shares','use':'uses','play':'plays'}
+    q=re.sub(r'^(were|are|have|live|eat|play|share|use) ',lambda m:B[m[1]]+' ',q); q=re.sub(r'\b(and) (were|are|have|live) ',lambda m:'and '+B[m[2]]+' ',q)
     return q.replace("weren't","wasn't").replace(', were ',', was ')
 
 class Sub:
@@ -225,6 +225,19 @@ def animals():
       ('eat mostly insects, ants or termites',h('eats mostly insects (or ants and termites)')),('have quills or spines',h('has quills or spines')),('are a spiny mammal that lays eggs',w('Echidna')))
     s.write()
 
-ALL=['football','basketball','baseball','hockey','soccer','golf','heroes','movies','music','animals']
+def geo():
+    s=Sub('geo'); h,w=s.has,s.who
+    s.add('inside',('are in Africa',h('is in Africa')),('are in Europe',h('is in Europe')),('are landlocked',h('is landlocked (no coastline)')),('are a monarchy',h('is a monarchy (has a king, queen, emperor, sultan or similar)')),
+      ('are one of the 10 smallest countries in the world',h('is one of the smallest countries in the world')),('are completely surrounded by one other country',w('Lesotho','San Marino','Vatican City')),('are completely surrounded by Italy',w('San Marino','Vatican City')))
+    s.add('stan',('are in Asia',h('is in Asia')),('are landlocked',h('is landlocked (no coastline)')),('have more than 100 million people',h('has more than 100 million people')),('share a border with China',h('borders China')),
+      ('are one of the 10 biggest countries by area',h('is one of the 10 biggest countries by area')),('have a name ending in -stan',h('has a name ending in -stan')),('have a name ending in -stan and an ocean coastline',w('Pakistan')))
+    s.add('cuphost',('have English as an official language',h('has English as an official language')),('are in Europe',h('is in Europe')),('use the euro',h('uses the euro')),('have hosted the FIFA World Cup',h('has hosted the FIFA World Cup')),
+      ('have hosted the Winter Olympics',h('has hosted the Winter Olympics')),('have hosted the men’s World Cup more than once',w('Mexico','Italy','France','Germany','Brazil','United States')),('have hosted the men’s World Cup three times',w('Mexico')))
+    s.add('andes',('have a name ending in -ia',h('has a name ending in -ia')),('use a currency called the dollar',h('uses a currency called the dollar')),('have Spanish as an official language',h('has Spanish as an official language')),
+      ('have a capital named after the country',h('has a capital named after the country (like Mexico City)')),('are crossed by the equator',h('is crossed by the equator')),('have part of the Andes',h('has part of the Andes')),
+      ('have part of the Andes and are named after a person',w('Colombia','Bolivia')))
+    s.write()
+
+ALL=['football','basketball','baseball','hockey','soccer','golf','heroes','movies','music','geo','animals']
 for n in sys.argv[1:] or ALL: globals()[n]()
 ids=[r['id'] for f in os.listdir(OUT) for r in json.load(open(f'{OUT}/{f}'))['rounds']]; assert len(ids)==len(set(ids)),'round ids must be unique'
