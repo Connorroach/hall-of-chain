@@ -2,11 +2,12 @@ name: Daily social posts
 
 on:
   schedule:
-    # 13:43 UTC = 7:43 AM Central in winter: ~15 min to build, first post ~8 AM, then every 3 hours (5 a day)
-    - cron: '43 13 * * *'
+    # 08:00 UTC = 2 AM Central. GitHub has been starting this ~6 hours late, so it lands near 8 AM.
+    # If it starts on time, posting waits for 8 AM Central (START_LOCAL), then every 3 hours (5 a day).
+    - cron: '0 8 * * *'
     # backups in case GitHub drops the first one (schedules are best-effort); a backup stops if today's already ran
-    - cron: '17 14 * * *'
-    - cron: '47 14 * * *'
+    - cron: '30 8 * * *'
+    - cron: '0 9 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -128,6 +129,8 @@ jobs:
           DRY_RUN: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) && '0' || '1' }}
           GAP_HOURS: ${{ inputs.gap_hours || '3' }}
           PICK: ${{ inputs.pick || 'top5' }}
+          START_LOCAL: ${{ github.event_name == 'schedule' && '08:00' || '' }}
+          START_TZ: America/Chicago
           PLATFORMS: ${{ inputs.platforms || 'twitter,instagram,tiktok' }}
           KINDS: ${{ inputs.kinds || 'daily,win,loss' }}
           LIMIT: ${{ inputs.limit || '5' }}
