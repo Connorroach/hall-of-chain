@@ -1,0 +1,370 @@
+# Hand-checked fixes, daily check for 2026-12-26 and 2026-12-27
+movies | + | Spider-Man: Homecoming | stars Chris Evans | in the cast (voice and small parts count)
+movies | + | Thor: The Dark World | stars Chris Evans | in the cast (voice and small parts count)
+movies | + | Free Guy | stars Chris Evans | in the cast (voice and small parts count)
+movies | + | Don't Look Up | stars Chris Evans | in the cast (voice and small parts count)
+movies | + | Night at the Museum | stars Rami Malek | in the cast (voice and small parts count)
+movies | + | Night at the Museum: Battle of the Smithsonian | stars Rami Malek | in the cast (voice and small parts count)
+movies | + | Night at the Museum: Secret of the Tomb | stars Rami Malek | in the cast (voice and small parts count)
+movies | + | Need for Speed | stars Rami Malek | in the cast (voice and small parts count)
+movies | + | Larry Crowne | stars Rami Malek | in the cast (voice and small parts count)
+movies | + | The Twilight Saga: Breaking Dawn – Part 2 | stars Rami Malek | in the cast (voice and small parts count)
+movies | + | The Master | stars Rami Malek | in the cast (voice and small parts count)
+movies | + | Battleship | stars Rami Malek | in the cast (voice and small parts count)
+movies | + | Amsterdam | stars Rami Malek | in the cast (voice and small parts count)
+movies | + | Oldboy (2013) | stars Rami Malek | in the cast (voice and small parts count)
+movies | + | Reds | stars Jack Nicholson | in the cast (voice and small parts count)
+movies | + | Broadcast News | stars Jack Nicholson | in the cast (voice and small parts count)
+movies | + | The Last Tycoon | stars Jack Nicholson | in the cast (voice and small parts count)
+movies | + | Get Shorty | stars Dennis Farina | in the cast (voice and small parts count)
+movies | + | Code of Silence | stars Dennis Farina | in the cast (voice and small parts count)
+movies | + | Reindeer Games | stars Dennis Farina | in the cast (voice and small parts count)
+movies | + | The Holiday | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | The Ghost Writer | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | How the West Was Won | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | Wall Street: Money Never Sleeps | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | The Misfits | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | How to Steal a Million | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | Mackenna's Gold | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | The Deep | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | Keeping the Faith | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | The Godfather Part III | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | Mystic River | stars Eli Wallach | in the cast (voice and small parts count)
+movies | + | Tomorrow Never Dies | stars Gerard Butler | in the cast (voice and small parts count)
+movies | + | Movie 43 | stars Gerard Butler | in the cast (voice and small parts count)
+movies | + | The Ugly Truth | stars Gerard Butler | in the cast (voice and small parts count)
+movies | + | How to Train Your Dragon: The Hidden World | stars Gerard Butler | in the cast (voice and small parts count)
+movies | + | The Lion King II: Simba's Pride | stars James Earl Jones | in the cast (voice and small parts count)
+movies | + | Star Wars: Episode III – Revenge of the Sith | stars James Earl Jones | in the cast (voice and small parts count)
+movies | + | Fantasia 2000 | stars James Earl Jones | in the cast (voice and small parts count)
+movies | + | Robots | stars James Earl Jones | in the cast (voice and small parts count)
+movies | + | Judge Dredd | stars James Earl Jones | in the cast (voice and small parts count)
+movies | + | Click | stars James Earl Jones | in the cast (voice and small parts count)
+movies | + | Friday Night Lights | stars Amber Heard | in the cast (voice and small parts count)
+movies | + | North Country | stars Amber Heard | in the cast (voice and small parts count)
+movies | + | Alpha Dog | stars Amber Heard | in the cast (voice and small parts count)
+movies | + | Criminal | stars Amber Heard | in the cast (voice and small parts count)
+movies | + | The Royal Tenenbaums | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | Witness | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | Maverick | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | The Rainmaker (1997) | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | Escape from Alcatraz | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | The Prince of Egypt | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | Antz | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | 2012 | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | Jumanji: The Next Level | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | The Dead Don't Die | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | Monster Trucks | stars Danny Glover | in the cast (voice and small parts count)
+movies | + | They Shoot Horses, Don't They? | stars Bruce Dern | in the cast (voice and small parts count)
+movies | + | Marnie | stars Bruce Dern | in the cast (voice and small parts count)
+movies | + | Hang 'Em High | stars Bruce Dern | in the cast (voice and small parts count)
+movies | + | The Hateful Eight | stars Bruce Dern | in the cast (voice and small parts count)
+movies | + | Once Upon a Time in Hollywood | stars Bruce Dern | in the cast (voice and small parts count)
+movies | + | Monster (2003) | stars Bruce Dern | in the cast (voice and small parts count)
+movies | + | The Haunting (1999) | stars Bruce Dern | in the cast (voice and small parts count)
+movies | + | Small Soldiers | stars Bruce Dern | in the cast (voice and small parts count)
+movies | + | Little Women (1994) | stars Christian Bale | in the cast (voice and small parts count)
+movies | + | The Portrait of a Lady | stars Christian Bale | in the cast (voice and small parts count)
+movies | + | Captain Corelli's Mandolin | stars Christian Bale | in the cast (voice and small parts count)
+movies | + | Howl's Moving Castle | stars Christian Bale | in the cast (voice and small parts count)
+movies | + | Turbo | stars Ben Schwartz | in the cast (voice and small parts count)
+movies | + | The Walk | stars Ben Schwartz | in the cast (voice and small parts count)
+movies | + | Everybody's Fine | stars Ben Schwartz | in the cast (voice and small parts count)
+movies | + | The Interview | stars Ben Schwartz | in the cast (voice and small parts count)
+movies | + | The Other Guys | stars Ben Schwartz | in the cast (voice and small parts count)
+movies | + | Dune (2021) | stars Jason Momoa | in the cast (voice and small parts count)
+movies | + | Batman v Superman: Dawn of Justice | stars Jason Momoa | in the cast (voice and small parts count)
+movies | + | Zack Snyder's Justice League | stars Jason Momoa | in the cast (voice and small parts count)
+movies | + | Bullet to the Head | stars Jason Momoa | in the cast (voice and small parts count)
+movies | + | The Lego Movie 2: The Second Part | stars Jason Momoa | in the cast (voice and small parts count)
+movies | + | The Flash | stars Jason Momoa | in the cast (voice and small parts count)
+movies | + | Ant-Man | stars Michael Douglas | in the cast (voice and small parts count)
+movies | + | Ant-Man and the Wasp: Quantumania | stars Michael Douglas | in the cast (voice and small parts count)
+movies | + | Avengers: Endgame | stars Michael Douglas | in the cast (voice and small parts count)
+movies | + | Haywire | stars Michael Douglas | in the cast (voice and small parts count)
+movies | + | Chicago | stars Dominic West | in the cast (voice and small parts count)
+movies | + | Mona Lisa Smile | stars Dominic West | in the cast (voice and small parts count)
+movies | + | 28 Days | stars Dominic West | in the cast (voice and small parts count)
+movies | + | John Carter | stars Dominic West | in the cast (voice and small parts count)
+movies | + | Finding Dory | stars Dominic West | in the cast (voice and small parts count)
+movies | + | Downton Abbey: A New Era | stars Dominic West | in the cast (voice and small parts count)
+movies | + | Star Wars: Episode I – The Phantom Menace | stars Dominic West | in the cast (voice and small parts count)
+movies | + | Crash (2005) | stars Thandie Newton | in the cast (voice and small parts count)
+movies | + | Beloved | stars Thandie Newton | in the cast (voice and small parts count)
+movies | + | Interview with the Vampire | stars Thandie Newton | in the cast (voice and small parts count)
+movies | + | Reminiscence | stars Thandie Newton | in the cast (voice and small parts count)
+movies | + | W. | stars Thandie Newton | in the cast (voice and small parts count)
+movies | + | Chicken Run: Dawn of the Nugget | stars Thandie Newton | in the cast (voice and small parts count)
+movies | + | Jefferson in Paris | stars Thandie Newton | in the cast (voice and small parts count)
+movies | + | Anaconda (2025) | stars Thandie Newton | in the cast (voice and small parts count)
+movies | + | Half of a Yellow Sun | stars Thandie Newton | in the cast (voice and small parts count)
+movies | + | The Dark Knight Rises | stars Liam Neeson | in the cast (voice and small parts count)
+movies | + | The Bounty | stars Liam Neeson | in the cast (voice and small parts count)
+movies | + | Husbands and Wives | stars Liam Neeson | in the cast (voice and small parts count)
+movies | + | Anchorman 2: The Legend Continues | stars Liam Neeson | in the cast (voice and small parts count)
+movies | + | Daddy's Home 2 | stars Liam Neeson | in the cast (voice and small parts count)
+movies | + | Star Wars: The Rise of Skywalker | stars Liam Neeson | in the cast (voice and small parts count)
+movies | + | Star Wars: Episode II – Attack of the Clones | stars Liam Neeson | in the cast (voice and small parts count)
+movies | + | Cars | stars Tom Hanks | in the cast (voice and small parts count)
+movies | + | The Simpsons Movie | stars Tom Hanks | in the cast (voice and small parts count)
+movies | + | Borat Subsequent Moviefilm | stars Tom Hanks | in the cast (voice and small parts count)
+movies | + | Mystic Pizza | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Geronimo: An American Legend | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | EuroTrip | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Confessions of a Dangerous Mind | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Jersey Girl | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Jay and Silent Bob Strike Back | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Interstellar | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Thor: Ragnarok | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Thor: Love and Thunder | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Deadpool 2 | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Unsane | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | No Sudden Move | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Jay and Silent Bob Reboot | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Che | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Finding Forrester | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | IF | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Inside Job | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Chasing Amy | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | The Majestic | stars Matt Damon | in the cast (voice and small parts count)
+movies | + | Don Jon | stars Anne Hathaway | in the cast (voice and small parts count)
+movies | + | Up | has talking animals in it | an animal talks in it
+movies | + | Enchanted | has talking animals in it | an animal talks in it
+movies | + | Disenchanted | has talking animals in it | an animal talks in it
+movies | + | Coraline | has talking animals in it | an animal talks in it
+movies | + | Kiki's Delivery Service | has talking animals in it | an animal talks in it
+movies | + | Bedknobs and Broomsticks | has talking animals in it | an animal talks in it
+movies | + | The Sword in the Stone | has talking animals in it | an animal talks in it
+movies | + | Aladdin (1992) | has talking animals in it | an animal talks in it
+movies | + | Aladdin (2019) | has talking animals in it | an animal talks in it
+movies | + | The Muppet Movie | has talking animals in it | an animal talks in it
+movies | + | The Muppets | has talking animals in it | an animal talks in it
+movies | + | Muppets Most Wanted | has talking animals in it | an animal talks in it
+movies | + | Muppet Treasure Island | has talking animals in it | an animal talks in it
+movies | + | The Muppet Christmas Carol | has talking animals in it | an animal talks in it
+movies | + | Muppets from Space | has talking animals in it | an animal talks in it
+movies | + | The Great Muppet Caper | has talking animals in it | an animal talks in it
+movies | + | The Golden Compass | has talking animals in it | an animal talks in it
+movies | + | Guardians of the Galaxy | has talking animals in it | an animal talks in it
+movies | + | Guardians of the Galaxy Vol. 2 | has talking animals in it | an animal talks in it
+movies | + | Guardians of the Galaxy Vol. 3 | has talking animals in it | an animal talks in it
+movies | + | Planet of the Apes (1968) | has talking animals in it | an animal talks in it
+movies | + | Planet of the Apes (2001) | has talking animals in it | an animal talks in it
+movies | + | Beneath the Planet of the Apes | has talking animals in it | an animal talks in it
+movies | + | Escape from the Planet of the Apes | has talking animals in it | an animal talks in it
+movies | + | Conquest of the Planet of the Apes | has talking animals in it | an animal talks in it
+movies | + | Battle for the Planet of the Apes | has talking animals in it | an animal talks in it
+movies | + | Rise of the Planet of the Apes | has talking animals in it | an animal talks in it
+movies | + | Dawn of the Planet of the Apes | has talking animals in it | an animal talks in it
+movies | + | War for the Planet of the Apes | has talking animals in it | an animal talks in it
+movies | + | Kingdom of the Planet of the Apes | has talking animals in it | an animal talks in it
+movies | + | Kubo and the Two Strings | has talking animals in it | an animal talks in it
+movies | + | Spirited Away | has talking animals in it | an animal talks in it
+movies | + | Hoodwinked! | has talking animals in it | an animal talks in it
+movies | + | Fritz the Cat | has talking animals in it | an animal talks in it
+movies | + | The Cat in the Hat (2003) | has talking animals in it | an animal talks in it
+movies | + | The Cat in the Hat (2026) | has talking animals in it | an animal talks in it
+movies | + | Dr. Seuss' Horton Hears a Who! | has talking animals in it | an animal talks in it
+movies | + | Song of the South | has talking animals in it | an animal talks in it
+movies | + | Mary Poppins | has talking animals in it | an animal talks in it
+movies | + | Return to Oz | has talking animals in it | an animal talks in it
+movies | + | The Wizard of Oz | has talking animals in it | an animal talks in it
+movies | + | The Wiz | has talking animals in it | an animal talks in it
+movies | + | Space Buddies | has talking animals in it | an animal talks in it
+movies | + | Snow Buddies | has talking animals in it | an animal talks in it
+movies | + | Look Who's Talking Now! | has talking animals in it | an animal talks in it
+movies | + | Spider-Man: Into the Spider-Verse | has talking animals in it | an animal talks in it
+movies | + | Looney Tunes: Back in Action | has talking animals in it | an animal talks in it
+movies | + | The Three Caballeros | has talking animals in it | an animal talks in it
+movies | + | Saludos Amigos | has talking animals in it | an animal talks in it
+movies | + | The Adventures of Ichabod and Mr. Toad | has talking animals in it | an animal talks in it
+movies | + | Guillermo del Toro's Pinocchio | has talking animals in it | an animal talks in it
+movies | + | James and the Giant Peach | has talking animals in it | an animal talks in it
+movies | + | Vivo | has talking animals in it | an animal talks in it
+movies | + | Chip 'n Dale: Rescue Rangers | has talking animals in it | an animal talks in it
+movies | + | The Boy and the Heron | has talking animals in it | an animal talks in it
+movies | + | Porco Rosso | has talking animals in it | an animal talks in it
+movies | + | Princess Mononoke | has talking animals in it | an animal talks in it
+movies | + | Teenage Mutant Ninja Turtles: Mutant Mayhem | has talking animals in it | an animal talks in it
+movies | + | TMNT | has talking animals in it | an animal talks in it
+movies | + | Teenage Mutant Ninja Turtles II: The Secret of the Ooze | has talking animals in it | an animal talks in it
+movies | + | Teenage Mutant Ninja Turtles III | has talking animals in it | an animal talks in it
+movies | + | Teenage Mutant Ninja Turtles: Out of the Shadows | has talking animals in it | an animal talks in it
+movies | + | Alice Through the Looking Glass | has talking animals in it | an animal talks in it
+movies | + | The Land Before Time II: The Great Valley Adventure | has talking animals in it | an animal talks in it
+movies | + | Back to the Outback | has talking animals in it | an animal talks in it
+movies | + | The Sheep Detectives | has talking animals in it | an animal talks in it
+movies | + | Fun and Fancy Free | has talking animals in it | an animal talks in it
+movies | + | The Fox and the Hound 2 | has talking animals in it | an animal talks in it
+movies | + | Tarzan II | has talking animals in it | an animal talks in it
+movies | + | Alpha and Omega | has talking animals in it | an animal talks in it
+movies | + | Free Birds | has talking animals in it | an animal talks in it
+movies | + | The Last Unicorn | has talking animals in it | an animal talks in it
+movies | + | Rugrats Go Wild | has talking animals in it | an animal talks in it
+movies | + | The Wild Thornberrys Movie | has talking animals in it | an animal talks in it
+movies | + | Paw Patrol: The Movie | has talking animals in it | an animal talks in it
+movies | + | PAW Patrol: The Mighty Movie | has talking animals in it | an animal talks in it
+movies | + | Scoob! | has talking animals in it | an animal talks in it
+movies | + | Scooby-Doo on Zombie Island | has talking animals in it | an animal talks in it
+movies | + | Scooby-Doo! and the Witch's Ghost | has talking animals in it | an animal talks in it
+movies | + | Happily N'Ever After | has talking animals in it | an animal talks in it
+movies | + | Mickey's Christmas Carol | has talking animals in it | an animal talks in it
+movies | + | Mickey's Once Upon a Christmas | has talking animals in it | an animal talks in it
+movies | + | Mickey's Twice Upon a Christmas | has talking animals in it | an animal talks in it
+movies | + | An Extremely Goofy Movie | has talking animals in it | an animal talks in it
+movies | + | Space Chimps | has talking animals in it | an animal talks in it
+movies | + | The Ant Bully | has talking animals in it | an animal talks in it
+movies | + | Valiant | has talking animals in it | an animal talks in it
+movies | + | The Pebble and the Penguin | has talking animals in it | an animal talks in it
+movies | + | Epic | has talking animals in it | an animal talks in it
+movies | + | Wonder Park | has talking animals in it | an animal talks in it
+movies | + | A Dog's Journey | has talking animals in it | an animal talks in it
+movies | + | A Dog's Way Home | has talking animals in it | an animal talks in it
+movies | + | Anastasia (1997) | has talking animals in it | an animal talks in it
+movies | + | Ender's Game | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Dark Star | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Dune: Part Three | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Rebel Moon | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Transformers One | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Wing Commander | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Soldier | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Lockout | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Space Buddies | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Voyagers | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Chaos Walking | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | The Hitchhiker's Guide to the Galaxy | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | The Midnight Sky | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Saturn 3 | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Mickey 17 | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | The Mandalorian and Grogu | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Star Wars Holiday Special | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Battle for Terra (2007) | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Battle for Terra (2009) | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Planet of the Apes (2001) | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Stargate | takes place mostly in space or on another planet | set mostly in space or on another planet
+movies | + | Sky High | takes place at a high school | set mostly at a high school
+movies | + | Mr. Holland's Opus | takes place at a high school | set mostly at a high school
+movies | + | Fame (1980) | takes place at a high school | set mostly at a high school
+movies | + | Fame (2009) | takes place at a high school | set mostly at a high school
+movies | + | Grease 2 | takes place at a high school | set mostly at a high school
+movies | + | High School Musical | takes place at a high school | set mostly at a high school
+movies | + | Dead Poets Society | takes place at a high school | set mostly at a high school
+movies | + | October Sky | takes place at a high school | set mostly at a high school
+movies | + | Saved! | takes place at a high school | set mostly at a high school
+movies | + | Fist Fight | takes place at a high school | set mostly at a high school
+movies | + | The Kissing Booth | takes place at a high school | set mostly at a high school
+movies | + | The Holdovers | takes place at a high school | set mostly at a high school
+movies | + | School Ties | takes place at a high school | set mostly at a high school
+movies | + | Bring It On: All or Nothing | takes place at a high school | set mostly at a high school
+movies | + | Teen Witch | takes place at a high school | set mostly at a high school
+movies | + | The Rage: Carrie 2 | takes place at a high school | set mostly at a high school
+movies | + | All the Right Moves | takes place at a high school | set mostly at a high school
+movies | + | Lucas | takes place at a high school | set mostly at a high school
+movies | + | Up the Down Staircase | takes place at a high school | set mostly at a high school
+movies | + | The Fallout | takes place at a high school | set mostly at a high school
+movies | + | Batman (serial) | is based on DC comics | DC characters
+movies | + | Batman Beyond: Return of the Joker | is based on DC comics | DC characters
+movies | + | Batman & Mr. Freeze: SubZero | is based on DC comics | DC characters
+movies | + | Dolittle | has a dragon in it | has a dragon
+movies | + | Sucker Punch | has a dragon in it | has a dragon
+movies | + | Shazam! Fury of the Gods | has a dragon in it | has a dragon
+movies | + | Dragonball Evolution | has a dragon in it | has a dragon
+movies | + | The Pagemaster | has a dragon in it | has a dragon
+movies | + | Willow | has a dragon in it | has a dragon
+movies | + | Beastly | has witches or wizards in it | has a witch or wizard
+movies | + | Big Fish | has witches or wizards in it | has a witch or wizard
+movies | + | Shazam! | has witches or wizards in it | has a witch or wizard
+movies | + | Shazam! Fury of the Gods | has witches or wizards in it | has a witch or wizard
+movies | + | The Covenant | has witches or wizards in it | has a witch or wizard
+movies | + | The Brothers Grimm | has witches or wizards in it | has a witch or wizard
+movies | + | Enchanted | has witches or wizards in it | has a witch or wizard
+movies | + | Fear Street Part Three: 1666 | has witches or wizards in it | has a witch or wizard
+movies | + | Dragonslayer | has witches or wizards in it | has a witch or wizard
+movies | + | The Smurfs | has witches or wizards in it | has a witch or wizard
+movies | + | Your Highness | has witches or wizards in it | has a witch or wizard
+movies | + | The Last Unicorn | has witches or wizards in it | has a witch or wizard
+movies | + | Maleficent: Mistress of Evil | has witches or wizards in it | has a witch or wizard
+movies | + | The School for Good and Evil | has witches or wizards in it | has a witch or wizard
+movies | + | Blue Is the Warmest Colour | is three hours long or more | 180 minutes or more
+movies | + | Heaven's Gate | is three hours long or more | 180 minutes or more
+movies | + | The Fall of the Roman Empire | is three hours long or more | 180 minutes or more
+movies | + | Nicholas and Alexandra | is three hours long or more | 180 minutes or more
+movies | - | Homeward Bound | has talking animals in it | 1923 silent drama, not the 1993 film
+movies | - | Austin Powers: The Spy Who Shagged Me | takes place mostly in space or on another planet | set mostly on Earth
+movies | - | Home (2015) | takes place mostly in space or on another planet | set mostly on Earth
+movies | - | Independence Day: Resurgence | takes place mostly in space or on another planet | set mostly on Earth
+movies | - | Looney Tunes: Back in Action | takes place mostly in space or on another planet | set mostly on Earth
+movies | - | Men in Black 3 | takes place mostly in space or on another planet | set mostly on Earth
+movies | - | Muppets from Space | takes place mostly in space or on another planet | set mostly on Earth
+movies | - | Species II | takes place mostly in space or on another planet | set mostly on Earth
+movies | - | Watchmen | takes place mostly in space or on another planet | set mostly on Earth
+movies | - | The Adventures of Baron Munchausen | takes place mostly in space or on another planet | set mostly on Earth
+movies | - | The Tale of the Princess Kaguya | takes place mostly in space or on another planet | set mostly on Earth
+movies | - | Sunshine (1999) | takes place mostly in space or on another planet | another film of the same name is the space one
+movies | - | Supernova (2020) | takes place mostly in space or on another planet | another film of the same name is the space one
+movies | - | Life (1999) | takes place mostly in space or on another planet | another film of the same name is the space one
+movies | - | Total Recall (2012) | takes place mostly in space or on another planet | another film of the same name is the space one
+movies | - | The Invitation (2015) | is a vampire movie | the 2022 film is the vampire one
+movies | - | Warlock | has witches or wizards in it | 1959 western
+movies | + | This Boy's Life | has "Boy" in the title | possessive of the word, as a player would answer
+movies | + | A Hard Day's Night | has "Day" in the title | possessive of the word, as a player would answer
+movies | + | All the King's Men (2006) | has "King" in the title | possessive of the word, as a player would answer
+movies | + | All the King's Men (1949) | has "King" in the title | possessive of the word, as a player would answer
+movies | + | The King's Man | has "King" in the title | possessive of the word, as a player would answer
+movies | + | The King's Speech | has "King" in the title | possessive of the word, as a player would answer
+movies | + | Raiders of the Lost Ark: The IMAX Experience | has "Lost" in the title | possessive of the word, as a player would answer
+movies | + | Pirates of the Caribbean: Dead Man's Chest | has "Man" in the title | possessive of the word, as a player would answer
+movies | + | Dead Man's Wire | has "Man" in the title | possessive of the word, as a player would answer
+movies | + | Monster's Ball | has "Monster" in the title | possessive of the word, as a player would answer
+movies | + | A Midsummer Night's Sex Comedy | has "Night" in the title | possessive of the word, as a player would answer
+movies | + | A Midsummer Night's Dream (1935) | has "Night" in the title | possessive of the word, as a player would answer
+movies | + | The World's End | has "World" in the title | possessive of the word, as a player would answer
+movies | + | Pirates of the Caribbean: At World's End | has "World" in the title | possessive of the word, as a player would answer
+movies | + | The Mandalorian and Grogu | is part of the Star Wars franchise | Star Wars film / special
+movies | + | Star Wars Holiday Special | is part of the Star Wars franchise | Star Wars film / special
+heroes | + | Silver Surfer | has been a member of the Defenders | Defenders comics or series
+heroes | + | Jessica Jones | has been a member of the Defenders | Defenders comics or series
+heroes | + | Hawkeye | has been a member of the Defenders | Defenders comics or series
+heroes | + | Cloak | has been a member of the Defenders | Defenders comics or series
+heroes | - | Adam Strange | first appeared in the 1980s | first seen in Showcase #17, 1958
+heroes | + | Adam Strange | first appeared in the 1950s | Showcase #17, 1958
+heroes | + | Robin (Jason Todd) | first appeared in the 1980s | 1983 / Watchmen 1986
+heroes | + | Ozymandias | first appeared in the 1980s | 1983 / Watchmen 1986
+heroes | - | Captain Planet | is a Marvel character | from the Turner cartoon, not Marvel
+heroes | + | Destroyer | is a Thor villain | Journey into Mystery #118
+heroes | + | Blizzard (Donald Gill) | controls ice or cold | ice suit
+heroes | + | Deathstroke | has been on the Suicide Squad | New Suicide Squad, 2014
+heroes | + | King Shark | has appeared in an animated TV series | Justice League Unlimited / Harley Quinn
+heroes | + | Captain Boomerang | has appeared in an animated TV series | Justice League Unlimited / Harley Quinn
+heroes | + | Vixen | has appeared in an animated TV series | Justice League Unlimited / Harley Quinn
+heroes | + | Rick Flag | has appeared in an animated TV series | Justice League Unlimited / Harley Quinn
+heroes | + | Killer Frost | has appeared in an animated TV series | Justice League Unlimited / Harley Quinn
+heroes | + | Nightwing | has been a member of the Outsiders | 2003 and 2007 teams
+heroes | + | Batgirl (Cassandra Cain) | has been a member of the Outsiders | 2003 and 2007 teams
+heroes | + | Cyborg Superman | has "Super" in their name | name
+heroes | + | Phantom Girl | has been a member of the Legion of Super-Heroes | Legion members
+heroes | + | Shadow Lass | has been a member of the Legion of Super-Heroes | Legion members
+heroes | + | Zatanna | has been played by a real actor in a live-action movie or show | Smallville / The New Mutants
+heroes | + | Magik | has been played by a real actor in a live-action movie or show | Smallville / The New Mutants
+basketball | + | Bob McAdoo | played for coach Bill Guthridge | UNC, assistant from 1967, head coach 1997-2000
+basketball | + | Charlie Scott | played for coach Bill Guthridge | UNC, assistant from 1967, head coach 1997-2000
+basketball | + | Joseph Forte | played for coach Bill Guthridge | UNC, assistant from 1967, head coach 1997-2000
+basketball | + | Makhtar N'Diaye | played for coach Bill Guthridge | UNC, assistant from 1967, head coach 1997-2000
+basketball | + | Bobby Jones (1976–1985) | won Sixth Man of the Year | 1982-83, the first winner
+golf | + | Tommy Aaron | went to Florida | Florida Gators
+golf | + | Doug Sanders | went to Florida | Florida Gators
+golf | + | Frank Beard | went to Florida | Florida Gators
+golf | + | Dan Sikes | went to Florida | Florida Gators
+golf | + | Dave Ragan | went to Florida | Florida Gators
+golf | + | Steve Melnyk | went to Florida | Florida Gators
+golf | + | Laurie Hammer | went to Florida | Florida Gators
+golf | + | Woody Blackburn | went to Florida | Florida Gators
+golf | + | Pat Bates | went to Florida | Florida Gators
+golf | + | David Peoples | went to Florida | Florida Gators
+golf | + | Bubba Watson | went to Georgia | Georgia Bulldogs
+golf | + | Allen Miller | went to Georgia | Georgia Bulldogs
+golf | + | Peter Persons | went to Georgia | Georgia Bulldogs
+golf | + | Dicky Thompson | went to Georgia | Georgia Bulldogs
+golf | + | Tommy Valentine | went to Georgia | Georgia Bulldogs
+animals | + | Guinea pig | is native to South America | from the Andes
+music | + | Amil | has been on a Hot 100 song with Ja Rule | Can I Get A... (1998)
