@@ -4316,12 +4316,10 @@ Star Trek	2009
 Dune	1984
 Star Trek Into Darkness	2013
 Thor: Love and Thunder	2022
-Watchmen	2009
 Guardians of the Galaxy Vol. 3	2023
 Star Trek: First Contact	1996
 Passengers	2016
 Star Trek: The Motion Picture	1979
-Looney Tunes: Back in Action	2003
 Star Trek II: The Wrath of Khan	1982
 Jupiter Ascending	2015
 Starship Troopers	1997
@@ -4336,7 +4334,6 @@ Star Trek: Insurrection	1998
 Doom	2005
 Sunshine	2007
 Serenity	2005
-Independence Day: Resurgence	2016
 Moon	2009
 Barbarella	1968
 Event Horizon	1997
@@ -4366,7 +4363,6 @@ Treasure Planet	2002
 WALL-E	2008
 Star Wars: The Clone Wars	2008
 Guardians of the Galaxy	2014
-Home	2015
 Rogue One: A Star Wars Story	2016
 Guardians of the Galaxy Vol. 2	2017
 Thor: Ragnarok	2017
@@ -4379,11 +4375,9 @@ Aliens	1986
 Alien 3	1992
 Star Trek Generations	1994
 Alien Resurrection	1997
-Austin Powers: The Spy Who Shagged Me	1999
 Zathura	2005
 Avatar	2009
 Star Wars: Episode I – The Phantom Menace 3D	2012
-Men in Black 3	2012
 Prometheus	2012
 Star Wars: The Force Awakens	2015
 Alien: Covenant	2017
@@ -4406,7 +4400,6 @@ The Chronicles of Riddick	2004
 Planet 51	2009
 Mars Needs Moms	2011
 John Carter	2012
-Total Recall	2012
 Riddick	2013
 Gravity	2013
 The Martian	2015
@@ -4417,25 +4410,39 @@ The Last Starfighter	1984
 A Trip to the Moon	1902
 Spaceman	2024
 High Life	2018
-Muppets from Space	1999
 Marooned	1969
 Destination Moon	1950
 Santa Claus Conquers the Martians	1964
 Solaris	1972
-The Tale of the Princess Kaguya	2013
-The Adventures of Baron Munchausen	1988
 2010: The Year We Make Contact	1984
-Sunshine	1999
 Caravan of Courage: An Ewok Adventure	1984
-Species II	1998
 Ewoks: The Battle for Endor	1985
 Europa Report	2013
-Supernova	2020
 Leprechaun 4: In Space	1997
-Life	1999
 Space Chimps	2008
 Stowaway	2021
 The Angry Red Planet	1959
+Ender's Game	2013
+Dark Star	1974
+Dune: Part Three	2026
+Rebel Moon	2023
+Transformers One	2024
+Wing Commander	1999
+Soldier	1998
+Lockout	2012
+Space Buddies	2009
+Voyagers	2021
+Chaos Walking	2021
+The Hitchhiker's Guide to the Galaxy	2005
+The Midnight Sky	2020
+Saturn 3	1980
+Mickey 17	2025
+The Mandalorian and Grogu	2026
+Star Wars Holiday Special	1978
+Battle for Terra	2007
+Battle for Terra	2009
+Planet of the Apes	2001
+Stargate	1994
 
 = takes place mostly on a ship, boat or submarine	mset
 Captain Phillips	2013
@@ -5174,6 +5181,26 @@ Summer School	1987
 Whatever It Takes	2000
 My Bodyguard	1980
 High School	1954
+Sky High	2005
+Mr. Holland's Opus	1995
+Fame	1980
+Fame	2009
+Grease 2	1982
+High School Musical	2006
+Dead Poets Society	1989
+October Sky	1999
+Saved!	2004
+Fist Fight	2017
+The Kissing Booth	2018
+The Holdovers	2023
+School Ties	1992
+Bring It On: All or Nothing	2006
+Teen Witch	1989
+The Rage: Carrie 2	1999
+All the Right Moves	1983
+Lucas	1986
+Up the Down Staircase	1967
+The Fallout	2021
 
 = is a romantic comedy	mabout
 Roman Holiday	1953
@@ -6189,7 +6216,6 @@ Near Dark	1987
 Stay Alive	2006
 House of Frankenstein	1944
 Cirque du Freak: The Vampire's Assistant	2009
-The Invitation	2015
 Thirst	2009
 Blood Red Sky	2021
 The Invitation	2022
@@ -7139,7 +7165,6 @@ The Lord of the Rings: The War of the Rohirrim	2024
 Suspiria	1977
 Hocus Pocus 2	2022
 Black Sunday	1960
-Warlock	1959
 Book of Shadows: Blair Witch 2	2000
 Return to Oz	1985
 The Autopsy of Jane Doe	2016
@@ -7150,6 +7175,20 @@ Scooby-Doo! and the Witch's Ghost	1999
 Halloweentown	1998
 The Love Witch	2016
 Teen Witch	1989
+Beastly	2011
+Big Fish	2003
+Shazam!	2019
+Shazam! Fury of the Gods	2023
+The Covenant	2006
+The Brothers Grimm	2005
+Enchanted	2007
+Fear Street Part Three: 1666	2021
+Dragonslayer	1981
+The Smurfs	2011
+Your Highness	2011
+The Last Unicorn	1982
+Maleficent: Mistress of Evil	2019
+The School for Good and Evil	2022
 
 = is about a serial killer	mabout
 The Silence of the Lambs	1991
@@ -8614,7 +8653,99 @@ The Adventures of Milo and Otis	1986
 Animal Farm	1999
 Show Dogs	2018
 Theodore Rex	1995
-Homeward Bound	1923
+Up	2009
+Enchanted	2007
+Disenchanted	2022
+Coraline	2009
+Kiki's Delivery Service	1989
+Bedknobs and Broomsticks	1971
+The Sword in the Stone	1963
+Aladdin	1992
+Aladdin	2019
+The Muppet Movie	1979
+The Muppets	2011
+Muppets Most Wanted	2014
+Muppet Treasure Island	1996
+The Muppet Christmas Carol	1992
+Muppets from Space	1999
+The Great Muppet Caper	1981
+The Golden Compass	2007
+Guardians of the Galaxy	2014
+Guardians of the Galaxy Vol. 2	2017
+Guardians of the Galaxy Vol. 3	2023
+Planet of the Apes	1968
+Planet of the Apes	2001
+Beneath the Planet of the Apes	1970
+Escape from the Planet of the Apes	1971
+Conquest of the Planet of the Apes	1972
+Battle for the Planet of the Apes	1973
+Rise of the Planet of the Apes	2011
+Dawn of the Planet of the Apes	2014
+War for the Planet of the Apes	2017
+Kingdom of the Planet of the Apes	2024
+Kubo and the Two Strings	2016
+Spirited Away	2001
+Hoodwinked!	2006
+Fritz the Cat	1972
+The Cat in the Hat	2003
+The Cat in the Hat	2026
+Dr. Seuss' Horton Hears a Who!	2008
+Song of the South	1946
+Mary Poppins	1964
+Return to Oz	1985
+The Wizard of Oz	1939
+The Wiz	1978
+Space Buddies	2009
+Snow Buddies	2008
+Look Who's Talking Now!	1993
+Spider-Man: Into the Spider-Verse	2018
+Looney Tunes: Back in Action	2003
+The Three Caballeros	1944
+Saludos Amigos	1942
+The Adventures of Ichabod and Mr. Toad	1949
+Guillermo del Toro's Pinocchio	2022
+James and the Giant Peach	1996
+Vivo	2021
+Chip 'n Dale: Rescue Rangers	2022
+The Boy and the Heron	2023
+Porco Rosso	1992
+Princess Mononoke	1997
+Teenage Mutant Ninja Turtles: Mutant Mayhem	2023
+TMNT	2007
+Teenage Mutant Ninja Turtles II: The Secret of the Ooze	1991
+Teenage Mutant Ninja Turtles III	1993
+Teenage Mutant Ninja Turtles: Out of the Shadows	2016
+Alice Through the Looking Glass	2016
+The Land Before Time II: The Great Valley Adventure	1994
+Back to the Outback	2021
+The Sheep Detectives	2026
+Fun and Fancy Free	1947
+The Fox and the Hound 2	2006
+Tarzan II	2005
+Alpha and Omega	2010
+Free Birds	2013
+The Last Unicorn	1982
+Rugrats Go Wild	2003
+The Wild Thornberrys Movie	2002
+Paw Patrol: The Movie	2021
+PAW Patrol: The Mighty Movie	2023
+Scoob!	2020
+Scooby-Doo on Zombie Island	1998
+Scooby-Doo! and the Witch's Ghost	1999
+Happily N'Ever After	2006
+Mickey's Christmas Carol	1983
+Mickey's Once Upon a Christmas	1999
+Mickey's Twice Upon a Christmas	2004
+An Extremely Goofy Movie	2000
+Space Chimps	2008
+The Ant Bully	2006
+Valiant	2005
+The Pebble and the Penguin	1995
+Epic	2013
+Wonder Park	2019
+A Dog's Journey	2019
+A Dog's Way Home	2019
+Anastasia	1997
 
 = is about toys, dolls or puppets that come to life	mabout
 Barbie	2023
@@ -8860,6 +8991,12 @@ Jabberwocky	1977
 My Father's Dragon	2022
 The Wonderful World of the Brothers Grimm	1962
 Dragon Rider	2020
+Dolittle	2020
+Sucker Punch	2011
+Shazam! Fury of the Gods	2023
+Dragonball Evolution	2009
+The Pagemaster	1994
+Willow	1988
 
 = is about a hitman or assassin	mabout
 Léon: The Professional	1994
@@ -9985,6 +10122,9 @@ Swamp Thing	1982
 Merry Little Batman	2023
 The Kitchen	2019
 The Return of Swamp Thing	1989
+Batman (serial)	1943
+Batman Beyond: Return of the Joker	2000
+Batman & Mr. Freeze: SubZero	1998
 
 = has music by John Williams	composer
 Schindler's List	1993
@@ -11342,3 +11482,7 @@ Hawaii	1966
 Batman (serial)	1943
 Gods and Generals	2003
 Gettysburg	1993
+Blue Is the Warmest Colour	2013
+Heaven's Gate	1980
+The Fall of the Roman Empire	1964
+Nicholas and Alexandra	1971

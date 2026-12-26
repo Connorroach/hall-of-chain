@@ -137,5 +137,10 @@ OUT = {
 }
 
 OUT['has music by John Williams'] = "Paranormal Activity: The Marked Ones|The Killers|The Damned United"
+# found by the daily check of 2026-12-26/27
+for _q, _t in {'has talking animals in it': "Homeward Bound'23",
+               'takes place mostly in space or on another planet': "Austin Powers: The Spy Who Shagged Me|Home'15|Independence Day: Resurgence|Looney Tunes: Back in Action|Men in Black 3|Muppets from Space|Species II|Watchmen|The Adventures of Baron Munchausen|The Tale of the Princess Kaguya|Sunshine'99|Supernova'20|Life'99|Total Recall'12",
+               'is a vampire movie': "The Invitation'15", 'has witches or wizards in it': "Warlock'59"}.items():
+    OUT[_q] = OUT[_q] + '|' + _t if _q in OUT else _t
 # films that share a title with a hand-listed film but not its story
 SAME_NAME = set("""Bad Boys'83|Twilight'98|Passengers'08|Serenity'19|Underworld'27|Crossroads'86|Legend'15|Prey'19|The Avengers'98|Darkest Hour'11|The Darkest Hour'11|Gladiator'92|The Wild'14|Damsel'18|The Karate Kid'10|Robin Hood'18|Hustle'19|The Patriot'28|Puss in Boots'88|Mr. & Mrs. Smith'41|Black Widow'87|Heaven Can Wait'43|Bird'24|Michael'96|Frozen'10|Child's Play'72|Anastasia'56|Death Wish'18|The Magnificent Seven'16""".split('|'))
