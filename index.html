@@ -1820,9 +1820,10 @@ function findPlayers(D, t, lastOnly){
   const yrs=i=>{const s=String(D.P[i][1]), m=s.match(/\d{4}/g); return m && !s.startsWith('College') ? +m[m.length-1]-+m[0] : -1};  // current college players sort last
   const pop=(i,j)=>(D.P[j][3]-D.P[i][3])||(yrs(j)-yrs(i));
   const a=[],b=[],c=[];
-  for (let i=0;i<D.nm.length;i++){const n=D.nm[i]; if(!n.includes(t))continue; if(n.startsWith(t))a.push(i); else if(n.includes(' '+t))b.push(i); else c.push(i); if(a.length>40)break;}
+  for (let i=0;i<D.nm.length;i++){const n=D.nm[i]; if(!n.includes(t))continue; if(n.startsWith(t))a.push(i); else if(n.includes(' '+t))b.push(i); else c.push(i); if(a.length>40&&b.length>40)break;}
+  // one word ("olsen") matches first or last names alike, best known first, so Greg Olsen isn't pushed below Olsen Pierre
   // soccer's file is sorted best known first, so "messi" lists Lionel before players whose first name starts with it
-  const exact=(D===DATA.soccer||D.byFame ? [...[...a,...b].sort((i,j)=>i-j),...c.sort(pop)] : [...a.sort(pop),...b.sort(pop),...c.sort(pop)]).slice(0,8);
+  const exact=(D===DATA.soccer||D.byFame ? [...[...a,...b].sort((i,j)=>i-j),...c.sort(pop)] : (t.includes(' ') ? [...a.sort(pop),...b.sort(pop)] : [...a,...b].sort(pop)).concat(c.sort(pop))).slice(0,8);
   if (exact.length>=8 || t.replace(/ /g,'').length<4) return exact;
   // fuzzy: every typed word must be close to a word in the name (or its start, like Steph for Stephen)
   if (!D.nmt) { D.nmt = D.nm.map(n=>n.split(' ')); D.nmj = D.nm.map(n=>n.replace(/ /g,'')); }
