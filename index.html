@@ -148,7 +148,7 @@ footer{color:#97a39a;font-size:13px;text-align:center;padding:26px 16px 40px}
 /* welcome page link to the More games page, the page itself, and the Dec 22 announcement */
 .morel{display:flex;align-items:center;gap:18px;margin-top:14px;padding:14px 20px;border-radius:18px;background:linear-gradient(100deg,#1f2a21,#2b1a0e);border:2px solid #ff6a13;color:#fff;text-decoration:none;transition:transform .15s}
 .morel:hover{transform:translateY(-3px)}
-.morel .mart{display:flex;align-items:center;gap:12px;flex:none}.morel svg{width:92px;height:58px}
+.morel .mart{display:flex;flex:none}.morel svg{width:76px;height:76px}
 .morel .mtx{flex:1;min-width:0}.morel b{display:block;font:400 28px/1.05 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em}.morel .mtx span{color:#b9c4bb;font-size:14px}
 .morel i{font:800 26px/1 Inter,sans-serif;color:#ff6a13}
 svg.usmap path{fill:#3d4d41;stroke:#101611;stroke-width:.6}svg.usmap path.on{fill:#ff6a13}
@@ -162,7 +162,7 @@ svg.usmap path{fill:#3d4d41;stroke:#101611;stroke-width:.6}svg.usmap path.on{fil
 .intro22{margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding:18px 24px;border-radius:18px;background:linear-gradient(100deg,#ffd23f,#ff8a2b);color:#1a0d00}
 .intro22 p{margin:0;font:800 13px/1.3 Inter,sans-serif}.intro22 h2{margin:2px 0 4px;font:400 clamp(32px,5vw,46px)/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.03em}.intro22 span{font-size:15px;font-weight:600}
 .intro22 .ibtn{display:flex;flex-wrap:wrap;gap:8px}.intro22 .btn{background:#101611;color:#fff;text-decoration:none}
-@media(max-width:560px){.morel{gap:12px;padding:12px 14px}.morel .mart svg.usmap{display:none}.morel svg{width:60px;height:38px}.morel b{font-size:24px}.morel .mtx span{font-size:13px}.mpic{height:150px}.intro22{padding:14px 16px}.intro22 .ibtn{width:100%}.intro22 .btn{flex:1;text-align:center;padding-inline:8px}}
+@media(max-width:560px){.morel{gap:12px;padding:12px 14px}.morel svg{width:58px;height:58px}.morel b{font-size:24px}.morel .mtx span{font-size:13px}.mpic{height:150px}.intro22{padding:14px 16px}.intro22 .ibtn{width:100%}.intro22 .btn{flex:1;text-align:center;padding-inline:8px}}
 .slpromo div{flex:1;min-width:0}
 .slpromo b{display:flex;align-items:center;gap:8px;white-space:nowrap;font:800 26px/1 'Saira Condensed',Impact,sans-serif;text-transform:uppercase}
 .slpromo small{display:inline-block;flex:none;padding:2px 8px;border-radius:999px;background:#ffd23f;color:#1a0d00;font:800 11px/1.5 Inter,sans-serif;text-transform:uppercase;vertical-align:middle}
@@ -917,6 +917,8 @@ const ABOUT = $('about'); if (ABOUT) ABOUT.remove();
 // announcement at the top of the welcome page (Connor 2026-12-25): Seven Straight is coming on Dec 25, then "just launched" through Dec 26. Sits under the Christmas banner.
 const introHTML = () => { const open = sevenOpen(), xmas = window.bkXmas ? window.bkXmas.banner() : ''; if (todayKey() > '2026-12-26') return xmas;
   return xmas + `<section class="intro22" aria-label="New game mode"><div><p>${open ? 'Just launched' : 'Coming tonight at midnight ET'}</p><h2>A new game mode for every category!</h2><span>Seven Straight: 7 questions, no repeat answers allowed. Think you can win?</span></div>${open ? '<div class="ibtn"><a class="btn" href="/seven-straight">Play Seven Straight</a></div>' : ''}</section>`; };
+// More games logo (Connor 2026-12-27): four game tiles, on the welcome page's link
+const MGART = `<svg class="mglogo" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="46" height="46" rx="11" fill="#ff6a13"/><g transform="translate(25 25) rotate(0) scale(1)"><g transform="translate(0 0) rotate(0) scale(0.82)"><path fill="#fff" d="M-7-11c1 4 3 5.500 7 5.500s6-1.500 7-5.500h5l8 6-5 8-4-2.500V12h-22V.5l-4 2.500-5-8 8-6z"/></g></g><rect x="52" y="2" width="46" height="46" rx="11" fill="#ffd23f"/><g transform="translate(75 25) rotate(0) scale(1)"><path fill="#101611" d="M-10-14h20v6L1 14h-8L2-7h-12z"/></g><rect x="2" y="52" width="46" height="46" rx="11" fill="#f3f6f2"/><g transform="translate(25 75) rotate(0) scale(1)"><path fill="#ff6a13" d="M-13-12H2a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-8l-5 5V3h-2a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4z"/><path fill="#ffd23f" stroke="#f3f6f2" stroke-width="2" d="M-2-4h15a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-2v5l-5-5h-8a4 4 0 0 1-4-4V0a4 4 0 0 1 4-4z"/></g><rect x="52" y="52" width="46" height="46" rx="11" fill="#3d5a46"/><g transform="translate(75 75) rotate(0) scale(1)"><path fill="#ffd23f" d="M0.0 -13.0L3.5 -3.9L13.3 -3.3L5.7 2.9L8.2 12.3L0.0 7.0L-8.2 12.3L-5.7 2.9L-13.3 -3.3L-3.5 -3.9z"/></g></svg>`;
 // More games page (#more): every game that isn't a chain game. A new one needs a card here and its name on the welcome page's link.
 function moreGames(){
   document.body.dataset.s = 'home';
@@ -937,7 +939,7 @@ function welcome(){
     <div class="whero"><svg class="wmark" aria-hidden="true"><use href="#hocmark"/></svg><div><p class="wkick">Welcome to</p><h1 class="wm"><span>Hall</span> <i>of</i> <span class="gold">Chain</span></h1></div></div>
     <p class="wsub">Name one, then keep naming someone who fits. Every answer gets harder. How far can you go?</p>
     <div class="wcats">${cats.map(([k,n,pn,ac,fn,art,st])=>`<a class="wcat${k==='sports'?' wsp':''}" href="#${k}" style="--wp:${pn};--wa:${ac}"><div class="wart">${art}</div><div class="wtx"><h2 style="font-family:${fn},sans-serif">${n}</h2><span class="st">${st}</span></div></a>`).join('')}</div>
-    <a class="morel" href="#more"><span class="mart">${SLART}${sevenOpen()?S7ART:SPART}</span><span class="mtx"><b>More games to play</b><span>Journeyman, ${sevenOpen()?'Seven Straight, ':''}Same Page, Same Athlete and State Lines</span></span><i aria-hidden="true">&rarr;</i></a>
+    <a class="morel" href="#more"><span class="mart">${MGART}</span><span class="mtx"><b>More games to play</b><span>Journeyman, ${sevenOpen()?'Seven Straight, ':''}Same Page, Same Athlete and State Lines</span></span><i aria-hidden="true">&rarr;</i></a>
     <div class="wact"><button class="btn" id="wsign" hidden>Sign In</button><span class="small" id="wsignt" hidden>Save your streaks and see your rank</span></div>
     ${socialsHTML()}
   </div><footer>${fbLink()?`<div>${fbLink()}</div>`:''}<div style="margin-top:8px"><a href="#credits">Credits</a> · <a href="/privacy">Privacy</a></div></footer></div>`;
