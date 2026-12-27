@@ -1,0 +1,28 @@
+/* The site menu (nav.js): the same button and list of games on every page */
+.menub{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;margin:0;padding:0 14px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.menub:hover{background:rgba(127,127,127,.25)}
+.menub svg{width:18px;height:18px;flex:none}
+.top>.menub{color:#fff;border-color:rgba(255,255,255,.35)}.top>.menub:hover{border-color:#ffd23f;color:#ffd23f;background:none}
+.navr{display:flex;align-items:center;gap:8px}
+.navr a.homeb,.navr a.homeb:hover{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid currentColor;color:inherit;opacity:1;font:700 14px/1 Inter,system-ui,sans-serif;text-decoration:none}
+.navr a.homeb:hover{background:rgba(127,127,127,.25)}
+.navr a.homeb svg{width:18px;height:18px}
+@media(max-width:560px){.menub{padding:0 10px}.menub span,.navr .homeb span{display:none}.navr a.homeb,.navr a.homeb:hover{padding:0 10px}}
+#sitemenu{box-sizing:border-box;position:fixed;inset:0 0 auto auto;margin:0;width:min(560px,100vw);max-width:none;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:calc(14px + env(safe-area-inset-top)) 20px 22px;border:0;border-radius:0 0 0 20px;background:#101611;color:#f3f6f2;font:16px/1.35 Inter,system-ui,sans-serif;text-align:left;box-shadow:0 20px 60px #000a}
+#sitemenu::backdrop{background:rgba(0,0,0,.6)}
+#sitemenu *{box-sizing:border-box}
+#sitemenu .smtop{display:flex;align-items:center;gap:8px}
+#sitemenu .smtop a,#sitemenu .smx{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#sitemenu .smx{margin-left:auto;width:44px;padding:0;border-color:transparent}
+#sitemenu .smx svg{width:22px;height:22px}
+#sitemenu h2{margin:18px 0 8px;padding:0;color:#ffd23f;font:800 15px/1.2 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+#sitemenu .smg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#sitemenu .smg a{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:7px 12px;border-radius:10px;background:#1d2820;border:1.5px solid transparent;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+#sitemenu .smg small{font-weight:600;font-size:12.5px;color:#7fe0a6}
+#sitemenu .sml a{display:block;padding:10px 12px;border-radius:10px;border:1.5px solid transparent;color:#fff;text-decoration:none}
+#sitemenu .sml b{font-weight:700;font-size:16px}#sitemenu .sml small{display:block;color:#b9c4bb;font-size:14px;margin-top:2px}
+#sitemenu .smg a:hover,#sitemenu .sml a:hover,#sitemenu .smtop a:hover,#sitemenu .smx:hover{background:#2c3b30}
+#sitemenu a[aria-current]{border-color:#ff6a13}
+#sitemenu .smf{display:flex;gap:18px;margin-top:10px;padding:0 12px}#sitemenu .smf a{padding:8px 0;color:#b9c4bb;font-size:14px}
+.menub:focus-visible,#sitemenu :focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+@media(max-width:560px){#sitemenu{border-radius:0 0 20px 20px;padding-inline:14px}#sitemenu .smg a{padding-inline:10px;font-size:14.5px}}

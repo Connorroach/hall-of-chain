@@ -72,3 +72,5 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd2
 [hidden]{display:none!important}
 @media(max-width:480px){#board h1{font-size:18px}#board .num{font-size:15px}#board .wrap{gap:8px}#field{height:200px}.top nav{gap:0 14px;font-size:14px}.brand{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:480px){.top #tocat{display:none}.top nav{align-items:center;gap:4px 12px;flex-wrap:nowrap}}
+.top nav{align-items:center}
