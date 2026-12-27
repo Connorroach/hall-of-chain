@@ -138,13 +138,13 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const theme=(e,x)=>{for(const n of['bg','acc','on','disp'])e.style.setProperty('--'+n,x[n])};
 
 function hub(){
-  clearInterval(tick);g=null;v=null;document.body.removeAttribute('style');$('game').hidden=true;$('hub').hidden=false;$('toall').hidden=$('tocat').hidden=true;$('tohome').hidden=false;document.title='Seven Straight – Answer Seven in a Row to Win | Hall of Chain';
+  clearInterval(tick);g=null;v=null;document.body.removeAttribute('style');$('game').hidden=true;$('hub').hidden=false;$('toall').hidden=$('tocat').hidden=true;document.title='Seven Straight – Answer Seven in a Row to Win | Hall of Chain';
   $('tiles').replaceChildren(...Object.entries(V).map(([id,x])=>{const a=document.createElement('a'),d=Object.values(get('s7:'+id,{}).done||{}).filter(n=>n===7).length;a.className='tile';a.href='#'+id;theme(a,x);
     const mx=x.wrapX?600:x.pos[7][0]-150,b=x.pos[5];a.innerHTML=`<svg viewBox="${Math.min(Math.max(mx-290,0),620)} 10 580 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${x.art().replace(/<path class="mv follow"[^>]*>/,'')}<g transform="translate(${b[0]} ${b[1]})">${x.ball}</g></svg><div><em>${x.tab}</em><b>${x.name}</b><span>${x.tag}</span>${d?`<span>${d} won so far</span>`:''}</div>`;return a}));
 }
 
 async function open(id){
-  clearInterval(tick);g=null;k=id;v=V[id];theme(document.body,v);$('hub').hidden=true;$('game').hidden=false;$('toall').hidden=$('tocat').hidden=false;$('tohome').hidden=true;$('tocat').href='/#'+id;$('tocat').textContent=v.tab;
+  clearInterval(tick);g=null;k=id;v=V[id];theme(document.body,v);$('hub').hidden=true;$('game').hidden=false;$('toall').hidden=$('tocat').hidden=false;$('tocat').href='/#'+id;$('tocat').textContent=v.tab;
   document.title=`${v.name} – ${v.tab} Trivia, Seven Straight | Hall of Chain`;
   $('name').textContent=v.name;$('spotl').textContent=v.atl;$('downl').textContent=v.downs?'Down':'Misses left';$('story').textContent=v.story;$('field').setAttribute('aria-label',v.name+': the picture shows how far you have come');
   $('rules').innerHTML=[v.move,`Each question fits fewer ${v.nouns||v.noun+'s'} than the last. The final one has only one or two right answers.`,`<b>You can’t use the same ${v.noun} twice</b>, so think about who you’ll need at the end.`.replace('who you',v.that?'which ones you':'who you'),

@@ -17,6 +17,8 @@ secrets, passwords or anyone's email address.
   (`#football` is Touchdown Drive, `#basketball` Buzzer Beater ...), linked from each category's page (`S7` in `index.html`). Rounds and Connor's rules for writing them: `scripts/seven/README.md`.
 - Journeyman (`/journeyman` → `journeyman.html` + `.js` + `.css`): fifth game, free (Connor 2026-12-27). Guess the player from their career path. One puzzle a day per sport
   (football, basketball, baseball, hockey, soccer), four rounds that get harder; the rounds are only ever called Round 1 to Round 4 and the difficulty is never named. Daily only, no practice. Data, rules and rebuild: `scripts/journeyman/README.md`.
+- Site menu (`nav.js` + `nav.css`, Connor 2026-12-27): one Menu button in every page's header, listing every subject and game. A new game or subject needs a line in the lists at the top of `nav.js`; a new page needs the
+  two files and a `<button data-menu>` in its header. The sports page (`#sports`) shows the sports first and the other games under them; each sport's page starts with links to the other sports (`SPNAV`).
 - More games page: `/#more` (`moreGames()` in `index.html`) lists the games that aren't chain games, linked from the welcome page. Add new non-chain games there.
 - Static site, no build step. Every push to `main` auto-deploys on Vercel (Hobby plan).
 
@@ -85,6 +87,8 @@ secrets, passwords or anyone's email address.
 
 - Shares (Connor 2026-12-27): the shared text and picture show the first two answers, the last one and the question that ended the chain. The link is `/vs?<sport>-<daily number, 0 = unlimited>-<score>[-<username>]`
   (`vsURL`, `vsOf`, `vsHTML` in `index.html`; `vs.html` starts the game through `landing.js`). It opens that sport's daily with the friend's score to beat, kept in the browser until midnight.
+
+- After a daily chain of 5 or fewer (`SHORT_CHAIN`), the results page first suggests an easier game (`easyHTML`): Journeyman, then Same Athlete once today's Journeyman is done; Same Page outside sports. The other games are there for people who aren't as good at the chain game (Connor 2026-12-27).
 
 ## Data sources
 nflverse, sportsdataverse, hoopR, cfbfastR (ESPN college rosters), Lahman, Retrosheet, Chadwick, NHL API (`api-web.nhle.com`), Wikidata, Wikipedia.
