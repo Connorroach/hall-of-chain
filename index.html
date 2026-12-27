@@ -308,6 +308,9 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .runs .n{text-align:right;white-space:nowrap}
 .runs .you td{font-weight:800;background:color-mix(in srgb,var(--acc) 18%,transparent)}
 .runs p{margin:12px 0 0;text-align:center}
+.vsbox{max-width:720px;margin:0 auto 16px;padding:20px 18px;border:2px solid var(--acc);border-radius:16px;background:var(--panel);color:var(--cardink);text-align:center}
+.vsbox h2{margin:0 0 6px;font-size:30px;line-height:1.15;overflow-wrap:anywhere}.vsbox p{margin:0;font-size:15px}.vsbox .btn{margin-top:14px}
+.vsres{margin:14px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--acc);text-align:center;font-weight:800;font-size:18px;overflow-wrap:anywhere}
 .missed{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04)}
 .missed .mq{font-size:15px;margin-bottom:8px}
 .missed .ma{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
@@ -970,12 +973,25 @@ async function sportPage(sp){
 
 const ENDDESC = 'There’s no winning, just how far you can go. It starts easy, and every question is a little harder than the last.';
 const ENDRULES = `<div><b>Harder every answer</b>Starts easy, then digs deeper with every player you name</div><div><b>Your score</b>is how many answers you chain together. Longest chain wins the day</div>`;
+// challenge links (/vs?football-12-14-name): opens that sport's daily with a friend's score to beat. Kept until midnight, so a refresh or finishing the game still knows it.
+{ const m = /^\/vs(\.html)?$/.test(location.pathname) && /^\?([a-z]+)-(\d{1,5})-(\d{1,4})(?:-([A-Za-z0-9_]{1,20}))?(?:&|$)/.exec(location.search);
+  if (m && SP[m[1]]) store.set('vs:'+m[1], {day:+m[2], n:+m[3], who:m[4]||'', on:todayKey()}); }
+const vsOf = sp => { const v = store.get('vs:'+sp, null); return v && v.on===todayKey() ? v : null; };
+const vsWho = v => v.who ? esc(v.who) : 'Your friend';
+function vsHTML(sp, saved){
+  const v = vsOf(sp); if (!v) return '';
+  const nm = SP[sp].name.toLowerCase(), me = saved && saved.over ? saved.chain.length : null, same = v.day===dayNo()+1;
+  const h = me != null ? vsLine(v, me) : v.n ? `${vsWho(v)} got ${v.n}. Beat it.` : `${vsWho(v)} got stuck on the first question.`;
+  const p = me != null ? 'New puzzles unlock at midnight.' : same ? `Same ${nm} puzzle, same first question. 25 seconds an answer.` : v.day ? `That was on ${nm} #${v.day}. Today’s puzzle is new, so go set a better score.` : `That was an unlimited ${nm} game. Try to top it on today’s puzzle.`;
+  return `<section class="vsbox notc" aria-label="Challenge"><h2>${h}</h2><p>${p}</p>${me != null ? '' : `<button class="btn big" id="vsgo">${saved && saved.chain && saved.chain.length ? 'Keep going' : 'Take the challenge'}</button>`}</section>`;
+}
+const vsLine = (v, n) => n > v.n ? `You beat ${v.who ? esc(v.who) : 'your friend'}, ${n} to ${v.n}!` : n === v.n ? `You tied ${v.who ? esc(v.who) : 'your friend'} at ${n}.` : `${vsWho(v)} still leads, ${v.n} to ${n}.`;
 function intro(sp, lv){
   if (!LVS(sp).includes(lv)) lv = LVS(sp)[0];
   const D = DATA[sp], g = newGame(sp,'daily',lv), M = MODES[lv];
   const saved = store.get(`daily:${sp}:${lv}:${todayKey()}`, null);
   const st = l => {const r=store.get(`daily:${sp}:${l}:${todayKey()}`,null); return r&&r.over?(r.won?`${(r.pts||0).toLocaleString()} pts · won`:`${(r.pts||0).toLocaleString()} pts`):r&&r.chain&&r.chain.length?'In progress':'Not played'};
-  $('main').innerHTML = `<div class="wrap"><div class="board intro">
+  $('main').innerHTML = `<div class="wrap">${vsHTML(sp, saved)}<div class="board intro">
     <span class="pill">${SP[sp].lg} · Daily #${g.day+1}</span>
     <h2 style="margin-top:12px">Today’s opener: ${ASK(sp,1)} <em style="font-style:normal;color:var(--acc)">${esc(D.label[g.start])}</em></h2>
     <p>Then Hall of Chain picks something about your ${NOUN(sp)} and you name ${sq(sp).grp?'another one that':'someone else who'} fits. Every category can only be used once. ${lv==='endless'?'See how long you can keep the chain going.':'Stump Hall of Chain in as few moves as you can.'}</p>
@@ -990,6 +1006,7 @@ function intro(sp, lv){
   $('go').onclick = async()=>{ if (saved && saved.chain){ setG(saved); return saved.over?results():play(); }
     if (MODES[lv].adapt && g.cap == null){ $('go').disabled = true; $('go').textContent = 'Setting up today’s puzzle…'; await ensurePar(g); }
     setG(g); save(); play(); };
+  if ($('vsgo')) $('vsgo').onclick = ()=> $('go').click();
   $('free').onclick = ()=> startFree(sp, lv);
   $('mpb').onclick = ()=> mpLobby(sp);
   bindLock();
@@ -997,7 +1014,7 @@ function intro(sp, lv){
 
 function lockedPage(sp){
   const res = LVS(sp).map(l=>{const r=store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}; return l==='endless' ? `<div><b>Today</b>Chain of ${r.pts||0}</div>` : `<div><b>${LVN(sp,l)}</b>${(r.pts||0).toLocaleString()} pts${r.won?' · won':''}</div>`}).join('');
-  $('main').innerHTML = `<div class="wrap"><div class="board intro locked-pg">
+  $('main').innerHTML = `<div class="wrap">${vsHTML(sp, store.get(`daily:${sp}:${LVS(sp)[0]}:${todayKey()}`, null))}<div class="board intro locked-pg">
     <div class="biglock">${LOCKSVG}</div>
     <span class="pill">${SP[sp].lg} · Daily #${dayNo()+1}</span>
     <h2 style="margin-top:12px">You’ve played ${LVS(sp).length===1?'today’s':'all four of today’s'} ${SP[sp].name.toLowerCase()} puzzle${LVS(sp).length===1?'':'s'}</h2>
@@ -1133,7 +1150,7 @@ function play(){
   $('main').innerHTML = `<div class="wrap"><div class="game">
     <div class="board">
       <div class="meta"><span class="mode">${G.mode==='daily'?`${lg} Daily #${G.day+1}`:`${lg} Unlimited`}${LV.endless?'':' · '+LV.name}</span>
-        <div class="score">${LV.endless?`<div><b>${G.chain.length}</b><small>Chain</small></div>`:`<div><b>${pointsFor(G).toLocaleString()}</b><small>Points</small></div><div><b>${G.chain.length}</b><small>Moves</small></div>`}${G.par?`<div><b>${G.par}</b><small>Fastest win</small></div>`:''}</div></div>
+        <div class="score">${LV.endless?`<div><b>${G.chain.length}</b><small>Chain</small></div>${G.mode==='daily'&&vsOf(G.sp)&&vsOf(G.sp).n?`<div><b>${vsOf(G.sp).n}</b><small>To beat</small></div>`:''}`:`<div><b>${pointsFor(G).toLocaleString()}</b><small>Points</small></div><div><b>${G.chain.length}</b><small>Moves</small></div>`}${G.par?`<div><b>${G.par}</b><small>Fastest win</small></div>`:''}</div></div>
       <p class="ask">${prev?`Hall of Chain looked at ${esc(D.P[prev.p][0])} and says:`:'Your opener:'}</p>
       <h2 class="cat">${ASK()} <em>${esc(D.label[S.ask])}</em></h2>
       ${prev?(prev.t===0?`<span class="tier">Fresh category</span><p class="because">${LV.endless?`Hall of Chain has nothing left to ask about ${esc(D.P[prev.p][0])}, so here’s a fresh one.`:`We don’t know enough about ${esc(D.P[prev.p][0])} to count that as a stump, so Hall of Chain gets a fresh category.`}</p>`:`<span class="tier">${LV.endless?endTag():`${TNAME[TIER[D.type[S.ask]]]} · ${ansPts(D,S.ask)} pts`}</span>`):`<span class="tier">${LV.endless?endTag():`${ansPts(D,S.ask)} pts`}</span>`}
@@ -1396,6 +1413,7 @@ function results(){
   const sub = LV.endless ? `${G.chain.length >= 20 ? 'That’s serious knowledge.' : G.chain.length >= 10 ? 'Nice run.' : 'Every answer makes the next question harder.'} Come back tomorrow and go further.` : `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (500 minus 20 for each of your ${G.chain.length-G.par} move${G.chain.length-G.par===1?'':'s'} over the fastest win of ${movesTxt(G.par)}).`) : '.') : '. Stump Hall of Chain next time for up to 500 bonus points.');
   $('main').innerHTML = `<div class="wrap"><div class="board result">
     <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">${LV.endless?'in a row':'points'}</small></div><div>${LV.endless?'':`<span class="pill">${LV.name}</span>`}<h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
+    ${LV.endless&&G.mode==='daily'&&vsOf(sp)?`<p class="vsres notc">${vsLine(vsOf(sp), G.chain.length)}</p>`:''}
     <div id="hist"></div>
     ${LV.endless?`<section class="runs" id="runs"><h3>Best ${esc(SP[sp].name)} Runs</h3><div class="rt" role="tablist" aria-label="Best runs"><button type="button" role="tab" id="runs-day" data-k="day" aria-controls="runsb">Today</button><button type="button" role="tab" id="runs-all" data-k="all" aria-controls="runsb">All Time</button></div><div id="runsb" role="tabpanel"></div></section>`:''}
     ${missedHTML(D)}
@@ -1459,13 +1477,20 @@ const CARD = {
 const TILE_EMOJI = {win:'🏆',red:'🤯',orange:'👀',green:'🥱',e0:'🟩',e1:'🟨',e2:'🟧',e3:'🟥'};
 const TILE_SQ = {win:'🏆',red:'🟥',orange:'🟨',green:'🟩',e0:'🟩',e1:'🟨',e2:'🟧',e3:'🟥'};
 const tileOf = s => s.q != null ? endTile(s) : s.t===9 ? 'win' : (s.n||9)<=2 ? 'red' : (s.n||9)<=4 ? 'orange' : 'green';
+// the link friends get: this sport's daily with your score to beat (day 0 = an unlimited game)
+const vsURL = () => { if (!LV.endless || /claude/.test(SHARE_URL)) return SHARE_URL;
+  const who = window.bkAccount && window.bkAccount.name && window.bkAccount.name() || '';
+  return `${SHARE_URL}vs?${G.sp}-${G.mode==='daily'?G.day+1:0}-${G.chain.length}${/^[A-Za-z0-9_]{1,20}$/.test(who)?'-'+who:''}`; };
+// the question that ended the chain, and the chain in short: first two answers and the last one
+const stuckOn = () => G.won || S.ask == null || S.ask < 0 ? '' : DATA[G.sp].label[S.ask];
+const chainShort = () => { const a = G.chain.map(s=>DATA[G.sp].P[s.p][0]); return (a.length > 3 ? [a[0], a[1], '…', a[a.length-1]] : a).join(' → '); };
 function shareText(){
   // short, Wordle-style (Connor 2026-12-18): title line, result line, emoji tiles, link
   const tiles = G.chain.map(s=>TILE_SQ[tileOf(s)]), rows = [];
   for (let i=0;i<tiles.length;i+=10) rows.push(tiles.slice(i,i+10).join(''));
   const head = `Hall of Chain ${SP[G.sp].em} ${LV.endless?SP[G.sp].name:LV.name}${G.mode==='daily'?' #'+(G.day+1):''}`;
   if (LV.endless){ const n = G.chain.length, rk = G.rk;
-    return `${head}\n🔗 ${n} in a row${rk ? `\n🏅 Beat ${rk.pct}% of players today` : ''}\n${SHARE_URL.replace(/^https:\/\//,'')}`; }
+    return [head, `🔗 ${n} in a row`, chainShort(), stuckOn() ? `❌ Stuck on: ${ASK(G.sp,1)} ${stuckOn()}. Could you?` : '', rk ? `🏅 Beat ${rk.pct}% of players today` : '', `${n ? 'Beat my '+n : 'Do better'}: ${vsURL().replace(/^https:\/\//,'')}`].filter(Boolean).join('\n'); }
   const res = LV.endless ? `Chain of ${G.chain.length}` : G.won ? `Won in ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts` : `Lost after ${movesTxt(G.chain.length)} · ${(G.pts||0).toLocaleString()} pts`;
   return `${head}\n${res}\n${rows.join('\n')}\n${SHARE_URL.replace(/^https:\/\//,'')}`;
 }
@@ -1480,6 +1505,21 @@ async function drawCard(){
   x.fillStyle = T.ink; x.font = F(64); x.fillText('HALL OF CHAIN', 190, 130);
   x.font = '600 34px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)';
   x.fillText(`${SP[G.sp].lg}${LV.endless?'':' · '+LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):' · Unlimited'}`, 192, 178);
+  // chain games: the score, the chain in short and the question that ended it, so friends have something to argue about
+  if (LV.endless){
+    const wrap = (t, w) => { const out = []; let l = ''; for (const k of t.split(' ')){ const n = l ? l+' '+k : k; if (l && x.measureText(n).width > w){ out.push(l); l = k; } else l = n; } return out.concat(l); };
+    const fit = (t, f, top, low, w, max) => { let z = top, L; do { x.font = f(z); L = wrap(t, w); z -= 3; } while (z >= low && (L.length > max || L.some(q=>x.measureText(q).width > w))); return [L, z+3]; };
+    x.textAlign = 'center'; x.fillStyle = T.acc2; x.font = F(270); x.fillText(String(G.chain.length), W/2, 480);
+    x.font = '800 40px Inter, sans-serif'; x.fillStyle = T.ink; x.fillText('IN A ROW' + (G.rk ? ` · BEAT ${G.rk.pct}% OF PLAYERS` : ''), W/2, 550);
+    let y = 640; const names = chainShort().split(' → ').map(q=>q.replace(/ /g,'\u00a0')).join(' → '), stuck = stuckOn();
+    if (names){ const [L, z] = fit(names, k=>`700 ${k}px Inter, sans-serif`, 40, 28, 900, 2); x.fillStyle = 'rgba(255,255,255,.92)'; L.forEach(q=>{ x.fillText(q, W/2, y); y += z*1.35; }); }
+    if (stuck){ const [L, z] = fit(ASK(G.sp)+' '+stuck, F, 72, 40, 840, 3), h = 120 + L.length*z*1.15, b = Math.max(y+10, 750);
+      x.fillStyle = 'rgba(0,0,0,.38)'; roundRect(x, 80, b, W-160, h, 28); x.fill(); x.fillStyle = T.acc; x.fillRect(80, b+28, 10, h-56);
+      x.font = '800 30px Inter, sans-serif'; x.fillStyle = T.acc2; x.fillText('I GOT STUCK ON', W/2, b+58);
+      x.font = F(z); x.fillStyle = '#fff'; L.forEach((q,i)=>x.fillText(q, W/2, b+58+z*1.15*(i+1))); }
+    x.fillStyle = T.ink; x.font = F(76); x.fillText(stuck ? 'Could you?' : 'Think you can beat me?', W/2, 1205);
+    x.font = '600 32px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(location.host.replace(/^www\./,'') + ' · ' + new Date().toLocaleDateString(undefined,{month:'long',day:'numeric'}), W/2, H-70);
+    return await new Promise(r => c.toBlob(r, 'image/png')); }
   // score
   x.textAlign = 'center'; x.fillStyle = T.acc2; x.font = F(300); x.fillText((LV.endless ? G.chain.length : (G.pts||0)).toLocaleString(), W/2, 560);
   x.font = '800 40px Inter, sans-serif'; x.fillStyle = T.ink; x.fillText(LV.endless ? 'IN A ROW' : 'POINTS', W/2, 625);
@@ -1488,15 +1528,6 @@ async function drawCard(){
   x.font = F(56); const bw = x.measureText(badge).width + 80;
   x.fillStyle = T.acc; roundRect(x, (W-bw)/2, 670, bw, 92, 46); x.fill();
   x.fillStyle = '#fff'; x.fillText(badge, W/2, 735);
-  // endless: stat boxes instead of tiles (Connor 2026-12-19)
-  if (LV.endless){ const rk = G.rk, st = rk ? [[`${rk.pct}%`, 'PLAYERS BEATEN']] : [], up = rk ? 0 : 130;  // no box without a rank, so the text moves up
-    const bw2 = 290, gp = 30, x00 = (W - (st.length*bw2 + (st.length-1)*gp))/2;
-    st.forEach(([v, l], i) => { const bx = x00 + i*(bw2+gp); x.fillStyle = 'rgba(0,0,0,.25)'; roundRect(x, bx, 815, bw2, 190, 24); x.fill();
-      x.fillStyle = T.acc2; x.font = F(96); x.fillText(v, bx + bw2/2, 920); x.fillStyle = T.ink; x.font = '800 28px Inter, sans-serif'; x.fillText(l, bx + bw2/2, 970); });
-    x.fillStyle = T.ink; x.font = F(70); x.fillText('Think you can beat me?', W/2, 1130 - up);
-    x.font = '600 40px Inter, sans-serif'; x.fillStyle = T.acc2; x.fillText('See how long your chain can go.', W/2, 1194 - up);
-    x.font = '600 28px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText(new Date().toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}), W/2, H-60);
-    return await new Promise(r => c.toBlob(r, 'image/png')); }
   // tiles
   const n = Math.min(G.chain.length, 40), per = Math.min(n, 10) || 1, sz = 64, gap = 14;
   const rowsN = Math.ceil(n/per), startY = 810;
@@ -1530,7 +1561,7 @@ async function bindShare(){
   $('shSms').href = `sms:${isApple?'&':'?'}body=${encodeURIComponent(text)}`;
   $('shX').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
   $('shWa').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
-  $('shFb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SHARE_URL)}&quote=${encodeURIComponent(text)}`;
+  $('shFb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(vsURL())}&quote=${encodeURIComponent(text)}`;
   let blob = null;
   try { blob = await drawCard(); const img = $('card'); if (img && blob){ img.src = URL.createObjectURL(blob); img.hidden = false; } } catch(e){}
   const file = blob ? new File([blob], 'hall-of-chain.png', {type:'image/png'}) : null;
