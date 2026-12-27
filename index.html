@@ -200,7 +200,7 @@ body[data-s=hockey] .top{background:#0f1f2e}
 .subj a.on{background:var(--acc);color:#111;border-color:var(--acc)}
 body[data-pg=""] .subj,body:not([data-pg]) .subj{display:none}  /* welcome page: no subject tabs (Connor 2026-12-20) */
 @media(min-width:900px){.homeb+nav{display:none}}
-@media(min-width:1240px){.top{flex-wrap:nowrap}.subj{flex-basis:auto;margin:0 0 0 auto}}  /* below this the subject tabs get their own row so all of them fit (Connor 2026-12-19) */
+@media(min-width:1360px){.top{flex-wrap:nowrap}.subj{flex-basis:auto;margin:0 0 0 auto}.top>.menub{order:1}}  /* below this the subject tabs get their own row so all of them fit (Connor 2026-12-19) */
 @media(max-width:480px){.subj{gap:4px}.subj a{flex:1 1 0;padding:7px 2px;font-size:12.5px}.subj a i{display:none}}
 .testbadge{display:inline-block;margin:0 auto 14px;padding:4px 10px;border-radius:999px;background:#ffd23f;color:#111;font:800 12px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 body[data-s=heroes]{--bg:#1a1446;--panel:#100c2e;--acc:#ffcc00;--acc2:#e23636;--hfont:Bangers,Impact,sans-serif;--card:#1b1650}
@@ -347,6 +347,14 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .lock p{margin:0 0 8px;color:var(--mute);font-size:15px}
 .copybox{width:100%;min-height:90px;margin-top:8px;padding:10px;border-radius:8px;font:15px Inter,sans-serif}
 .small{font-size:13px;color:var(--mute)}
+.sech{text-align:center;margin:30px 0 0;font:400 28px/1.1 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em}
+.spnav{display:flex;gap:6px;justify-content:center;margin:0 0 12px}
+.spnav a{padding:9px 16px;border-radius:999px;background:rgba(8,10,9,.82);color:#fff;font:700 14px/1.2 Inter,sans-serif;text-decoration:none;border:1.5px solid rgba(255,255,255,.2)}
+.spnav a:hover{border-color:#fff}.spnav a[aria-current]{background:var(--acc);color:#111;border-color:var(--acc)}
+#acct{min-width:0}#nav:empty{display:none}body[data-pg=""] #acct,body:not([data-pg]) #acct{margin-left:auto}
+@media(max-width:560px){.intro .mdesc{display:none}.spnav{gap:3px}.spnav a{flex:1 1 auto;padding:10px 1px;font-size:11.5px;text-align:center;letter-spacing:-.1px}.sports.six{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;margin-top:14px}.sports.six .tile svg.art{height:92px}}
+@media(max-width:400px){.top .wm{font-size:22px}.logo{gap:7px}#acct .acct-b{max-width:80px;padding:0 10px}}
+@media(max-width:380px){.top .homeb{display:none}#acct{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
 .sharebox{margin-top:16px}.sharebox img{display:block;width:100%;max-width:360px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);margin:0 0 12px}
 .shbtns{display:flex;flex-wrap:wrap;gap:8px}.shbtns .btn{text-decoration:none}
@@ -360,11 +368,12 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .mp h3{font:400 20px/1.1 var(--hfont);margin:18px 0 6px}
 .mpchain li{grid-template-columns:minmax(60px,90px) 1fr}.mpchain .n{font:800 13px/1.4 Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
+<link rel="stylesheet" href="nav.css">
 </head>
 <body data-s="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hocmark" viewBox="0 0 64 64"><defs><linearGradient id="hocg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#f2b705"/><stop offset="1" stop-color="#a86b00"/></linearGradient><clipPath id="hocc"><rect x="30" y="16" width="14" height="15"/></clipPath></defs><circle cx="32" cy="32" r="29.5" fill="#0d0d0d" stroke="url(#hocg)" stroke-width="3"/><g transform="rotate(-40 32 32)" fill="none"><rect x="8" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="8" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/><rect x="26" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="26" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/><g clip-path="url(#hocc)"><rect x="8" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="8" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/></g></g></symbol></svg>
 <header class="top"><a class="logo" href="#" aria-label="Hall of Chain home"><svg aria-hidden="true"><use href="#hocmark"/></svg><span class="wm"><span>Hall</span> <i>of</i> <span class="gold">Chain</span></span></a>
-<a class="homeb" href="#" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><nav id="nav"></nav><span id="acct"></span><div class="subj" id="subj" role="tablist" aria-label="Choose a subject"><a href="#sports" data-g="sports"><i>🏆 </i>Sports</a><a href="#heroes"><i>🦸 </i><u>Superheroes</u><s>Heroes</s></a><a href="#movies"><i>🎬 </i>Movies</a><a href="#music"><i>🎵 </i>Music</a><a href="#geo"><i>🌍 </i><u>Geography</u><s>Geo</s></a><a href="#animals"><i>🐾 </i>Animals</a></div></header>
+<a class="homeb" href="#" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><nav id="nav"></nav><span id="acct"></span><button type="button" class="menub" data-menu aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Menu</span></button><div class="subj" id="subj" role="tablist" aria-label="Choose a subject"><a href="#sports" data-g="sports"><i>🏆 </i>Sports</a><a href="#heroes"><i>🦸 </i><u>Superheroes</u><s>Heroes</s></a><a href="#movies"><i>🎬 </i>Movies</a><a href="#music"><i>🎵 </i>Music</a><a href="#geo"><i>🌍 </i><u>Geography</u><s>Geo</s></a><a href="#animals"><i>🐾 </i>Animals</a></div></header>
 <main id="main"><div class="loading"><h1>Hall of Chain</h1><p>The daily sports trivia game for football, basketball, baseball, hockey, soccer and golf fans. Name a player, then keep naming someone who fits. How long can you make your chain?</p>Loading…</div></main>
 <section class="about" id="about">
 <h2>What is Hall of Chain?</h2>
@@ -401,6 +410,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="christmas.js"></script>
 <script src="config.js"></script>
+<script src="nav.js"></script>
 <script src="track.js"></script>
 <script src="account.js"></script>
 <script>
@@ -941,14 +951,13 @@ function home(){
   document.body.dataset.s = 'home';
   const res = SPORTS.map(sp=>{const L=LVS(sp),done=L.filter(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over);if (L.length===1){ const r=store.get(`daily:${sp}:${L[0]}:${todayKey()}`,null)||{}; return r.over?`Played today · chain of ${r.pts||0}`:'Today’s puzzle is live'; }return done.length===L.length?(isUnl()?'All 4 played today':'All 4 played today · come back at midnight'):done.length?`Played today: ${done.map(l=>LVN(sp,l)).join(', ')}`:'Today’s puzzle is live'});
   $('main').innerHTML = `<div class="home"><div class="wrap">
-    <div class="hero"><svg class="mark" aria-hidden="true"><use href="#hocmark"/></svg><h1 class="wm" style="justify-content:center"><span>Hall</span> <i>of</i> <span class="gold">Chain</span></h1>
-    </div>
-
+    <div class="mhead"><h1>Pick a sport</h1><p>A new puzzle in each one every day.</p></div>
+    <div class="sports six">${Object.entries(SP).filter(([k])=>!SP[k].grp).map(([k,s],i)=>`<a class="tile${allDone(k)&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${allDone(k)&&!isUnl()?`<span class="tlock" title="Today’s puzzle played">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Roboto Slab'",hockey:"'Barlow Condensed'",soccer:'Anton',golf:"'Playfair Display'"})[k]},sans-serif">${s.name}</h2><span class="st">${res[i]}</span></a>`).join('')}</div>
+    <h2 class="sech">More sports games</h2>
     ${JMPROMO()}
     ${SAPROMO}
     ${SLPROMO()}
-    <div class="sports">${Object.entries(SP).filter(([k])=>!SP[k].grp).map(([k,s],i)=>`<a class="tile${allDone(k)&&!isUnl()?' locked':''}" href="#${k}">${ART[k]}${allDone(k)&&!isUnl()?`<span class="tlock" title="Today’s puzzle played">${LOCKSVG}</span>`:''}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Roboto Slab'",hockey:"'Barlow Condensed'",soccer:'Anton',golf:"'Playfair Display'"})[k]},sans-serif">${s.name}</h2><span class="st">${res[i]}</span></a>`).join('')}</div>
-    <h2 style="text-align:center;margin:26px 0 0;font:400 28px/1.1 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em">New: Beyond Sports</h2>
+    <h2 class="sech">Beyond sports</h2>
     <div class="sports ptiles">${POP.map(k=>`<a class="tile" href="#${k}">${ART[k]}<h2 style="font-family:${({heroes:'Bangers',movies:'Limelight',music:'Righteous',geo:"'Lilita One'",animals:"'Luckiest Guy'"})[k]},sans-serif">${SP[k].name}</h2><span class="st">${(()=>{const L=LVS(k),done=L.filter(l=>(store.get(`daily:${k}:${l}:${todayKey()}`,null)||{}).over).length; return done===L.length?(L.length===1?'Played today':'All 4 played today'):done?`Played ${done} of 4 today`:'Today’s puzzle is live';})()}</span></a>`).join('')}</div>
     <div class="beta" style="max-width:640px;margin:18px auto 0;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);text-align:center;font-size:14px;line-height:1.5;color:var(--mute)"><b style="color:var(--ink,#fff)">Hall of Chain is brand new.</b> Thanks for your patience while we work out the kinks. If an answer should have counted or something looks off, please let us know. Every report helps, and we really appreciate it. We hope you love the game!${fbLink()?`<div style="margin-top:6px">${fbLink()}</div>`:''}</div>
     <div class="hero howto">
@@ -970,12 +979,14 @@ async function sportPage(sp){
 
 const ENDDESC = 'There’s no winning, just how far you can go. It starts easy, and every question is a little harder than the last.';
 const ENDRULES = `<div><b>Harder every answer</b>Starts easy, then digs deeper with every player you name</div><div><b>Your score</b>is how many answers you chain together. Longest chain wins the day</div>`;
+// the other sports, at the top of a sport's page (Connor 2026-12-27: easier to get around)
+const SPNAV = sp => sq(sp).grp ? '' : `<nav class="spnav" aria-label="Sports">${SPORTS.map(k=>`<a href="#${k}"${k===sp?' aria-current="page"':''}>${SP[k].name}</a>`).join('')}</nav>`;
 function intro(sp, lv){
   if (!LVS(sp).includes(lv)) lv = LVS(sp)[0];
   const D = DATA[sp], g = newGame(sp,'daily',lv), M = MODES[lv];
   const saved = store.get(`daily:${sp}:${lv}:${todayKey()}`, null);
   const st = l => {const r=store.get(`daily:${sp}:${l}:${todayKey()}`,null); return r&&r.over?(r.won?`${(r.pts||0).toLocaleString()} pts · won`:`${(r.pts||0).toLocaleString()} pts`):r&&r.chain&&r.chain.length?'In progress':'Not played'};
-  $('main').innerHTML = `<div class="wrap"><div class="board intro">
+  $('main').innerHTML = `<div class="wrap">${SPNAV(sp)}<div class="board intro">
     <span class="pill">${SP[sp].lg} · Daily #${g.day+1}</span>
     <h2 style="margin-top:12px">Today’s opener: ${ASK(sp,1)} <em style="font-style:normal;color:var(--acc)">${esc(D.label[g.start])}</em></h2>
     <p>Then Hall of Chain picks something about your ${NOUN(sp)} and you name ${sq(sp).grp?'another one that':'someone else who'} fits. Every category can only be used once. ${lv==='endless'?'See how long you can keep the chain going.':'Stump Hall of Chain in as few moves as you can.'}</p>
@@ -997,7 +1008,7 @@ function intro(sp, lv){
 
 function lockedPage(sp){
   const res = LVS(sp).map(l=>{const r=store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}; return l==='endless' ? `<div><b>Today</b>Chain of ${r.pts||0}</div>` : `<div><b>${LVN(sp,l)}</b>${(r.pts||0).toLocaleString()} pts${r.won?' · won':''}</div>`}).join('');
-  $('main').innerHTML = `<div class="wrap"><div class="board intro locked-pg">
+  $('main').innerHTML = `<div class="wrap">${SPNAV(sp)}<div class="board intro locked-pg">
     <div class="biglock">${LOCKSVG}</div>
     <span class="pill">${SP[sp].lg} · Daily #${dayNo()+1}</span>
     <h2 style="margin-top:12px">You’ve played ${LVS(sp).length===1?'today’s':'all four of today’s'} ${SP[sp].name.toLowerCase()} puzzle${LVS(sp).length===1?'':'s'}</h2>
