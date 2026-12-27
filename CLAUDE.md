@@ -15,6 +15,8 @@ secrets, passwords or anyone's email address.
 - Seven Straight (`/seven-straight` → `seven-straight.html` + `.js` + `.css`): fourth game, free (Connor 2026-12-25). Seven questions, broad to narrow, no name twice; one version per category
   (opens at midnight ET on Dec 26, 2026: `bkSevenOpen` in `config.js`)
   (`#football` is Touchdown Drive, `#basketball` Buzzer Beater ...), linked from each category's page (`S7` in `index.html`). Rounds and Connor's rules for writing them: `scripts/seven/README.md`.
+- Journeyman (`/journeyman` → `journeyman.html` + `.js` + `.css`): fifth game, free (Connor 2026-12-27). Guess the player from their career path. One puzzle a day per sport
+  (football, basketball, baseball, hockey, soccer), four rounds that get harder; the rounds are only ever called Round 1 to Round 4 and the difficulty is never named. Daily only, no practice. Data, rules and rebuild: `scripts/journeyman/README.md`.
 - More games page: `/#more` (`moreGames()` in `index.html`) lists the games that aren't chain games, linked from the welcome page. Add new non-chain games there.
 - Static site, no build step. Every push to `main` auto-deploys on Vercel (Hobby plan).
 
