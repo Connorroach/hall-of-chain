@@ -554,7 +554,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     };
     showIt();
   }
-  window.bkAccount = { init, page, gameDone, noRank, board, room, paid, buy, feedback };
+  window.bkAccount = { name: () => session && profile && profile.username || '', init, page, gameDone, noRank, board, room, paid, buy, feedback };
 })();
 // pick up new versions of the site: when someone goes back to the home page and the site has been updated since they opened it, reload
 (() => {

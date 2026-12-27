@@ -85,6 +85,11 @@ secrets, passwords or anyone's email address.
 ## Scoring
 - No points in the chain games (Connor 2026-12-23): the score is the chain length, and that's all players see. The saved `points` / `pts` fields hold the chain length and drive the ranks, so keep them. State Lines keeps its own points.
 
+- Shares (Connor 2026-12-27): the shared text and picture show the first two answers, the last one and the question that ended the chain. The link is `/vs?<sport>-<daily number, 0 = unlimited>-<score>[-<username>]`
+  (`vsURL`, `vsOf`, `vsHTML` in `index.html`; `vs.html` starts the game through `landing.js`). It opens that sport's daily with the friend's score to beat, kept in the browser until midnight.
+
+- After a daily chain of 5 or fewer (`SHORT_CHAIN`), the results page first suggests an easier game (`easyHTML`): Journeyman, then Same Athlete once today's Journeyman is done; Same Page outside sports. The other games are there for people who aren't as good at the chain game (Connor 2026-12-27).
+
 ## Data sources
 nflverse, sportsdataverse, hoopR, cfbfastR (ESPN college rosters), Lahman, Retrosheet, Chadwick, NHL API (`api-web.nhle.com`), Wikidata, Wikipedia.
 Since 2026-12-22 no answers rest on copies of Sports Reference or on MLB's API (Connor asked to replace both): every fact from them was re-checked
