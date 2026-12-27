@@ -1,5 +1,5 @@
 """Shared pieces of the Journeyman builders."""
-import json,re,collections,random,os,unicodedata
+import json,re,collections,random,os,datetime,unicodedata
 def norm(s):
     s=unicodedata.normalize('NFKD',s.replace('ø','o').replace('ł','l').replace('đ','d')).encode('ascii','ignore').decode().lower()
     return re.sub(r'[^a-z]','',re.sub(r'\b(jr|sr|ii|iii|iv|v)\b\.?','',s))
@@ -22,7 +22,10 @@ def merge(st):
         if o and o[-1][0]==k and o[-1][3]==l:o[-1][2]=b
         else:o.append([k,a,b,l])
     return o
-def text(st):return ','.join(f"{k}|{a}-{b}{'L' if l else ''}" for k,a,b,l in st)
+YEAR=datetime.date.today().year
+def text(st):
+    """a stint that ended during the current season never shows a year that hasn't come yet"""
+    return ','.join(f"{k}|{a}-{b if b=='now' else min(b,YEAR)}{'L' if l else ''}" for k,a,b,l in st)
 def finish(sport,everyone,answers,outdir,orderdir,sizes,cap=10):
     """everyone: {id: (fame, name, position, path text, other name)}; answers: {id: hint}.
     The order of the daily rounds is frozen in orderdir: a rebuild keeps it, refreshes the paths and adds new answers at the end."""
