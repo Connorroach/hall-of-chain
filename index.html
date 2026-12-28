@@ -261,9 +261,17 @@ body[data-s=soccer] .cat{letter-spacing:.015em}
 .field input:focus{border-color:var(--acc);outline:none}
 .sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.35);display:none}
 .sug.on{display:block;overscroll-behavior:contain}
-/* phones: while typing, the header scrolls away so the question has the room above the keyboard (Connor 2026-12-28) */
-@media(pointer:coarse){body:has(#q:focus) .top{position:relative}body:has(#q:focus) main{padding-bottom:50vh}}
-@media(pointer:coarse) and (max-height:620px){.board:has(#q:focus) .tier{display:none}.board:has(#q:focus) .timer{margin-top:8px}}
+/* phones, during a game: a slim header and tight board, so question, timer, answer box and names all fit above the
+   keyboard with the page at the top. Nothing here may depend on focus: that made the page jump (Connor 2026-12-28) */
+@media(pointer:coarse) and (max-width:600px){
+body:has(.game) .top .subj,.game .ask,.game .cat~.tier{display:none}
+body:has(.game) .top{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}
+body:has(.game) main .wrap{padding-top:8px}
+.game .board{padding:10px 14px}.game .meta{margin:0;align-items:center}.game .meta .score>div{display:flex!important;flex-direction:row;align-items:baseline;gap:5px}.game .meta .score :is(b,small){display:inline;margin:0;font-size:14px;line-height:1.2}.game .meta .score b{font-size:20px}.game .cat{font-size:25px;margin-top:6px}
+.game .timer{margin-top:8px}.game .secs{font-size:30px}.game .timer+.field{margin-top:6px}.game .field input{min-height:50px;scroll-margin:0}
+}
+@media(pointer:coarse) and (max-width:600px) and (max-height:620px){body:has(.game) .top,.game .meta{display:none}.game .cat{font-size:23px;margin-top:0}}   /* iPhone SE size */
+@media(pointer:coarse) and (max-width:600px){.game .cat.lng{font-size:20px}}
 .sug button{touch-action:manipulation;display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:11px 14px;border:0;background:none;color:var(--cardink);cursor:pointer;min-height:44px}
 .sug button.hl,.sug button:hover{background:rgba(127,127,127,.18)}
 .sug small{margin-left:auto;color:var(--mute);white-space:nowrap}
@@ -1176,12 +1184,12 @@ function play(){
   if (!G.ts || G.tsFor !== G.chain.length) { G.ts = Date.now(); G.tsFor = G.chain.length; save(); }
   const lg = SP[G.sp].lg;
   const prev = G.chain.length ? G.chain[G.chain.length-1] : null;
-  $('main').innerHTML = `<div class="wrap"><div class="game">
+  swapBoard(`<div class="wrap"><div class="game">
     <div class="board">
       <div class="meta"><span class="mode">${G.mode==='daily'?`${lg} Daily #${G.day+1}`:`${lg} Unlimited`}${LV.endless?'':' · '+LV.name}</span>
         <div class="score">${LV.endless?`<div><b>${G.chain.length}</b><small>Chain</small></div>${G.mode==='daily'&&vsOf(G.sp)&&vsOf(G.sp).n?`<div><b>${vsOf(G.sp).n}</b><small>To beat</small></div>`:''}`:`<div><b>${pointsFor(G).toLocaleString()}</b><small>Points</small></div><div><b>${G.chain.length}</b><small>Moves</small></div>`}${G.par?`<div><b>${G.par}</b><small>Fastest win</small></div>`:''}</div></div>
       <p class="ask">${prev?`Hall of Chain looked at ${esc(D.P[prev.p][0])} and says:`:'Your opener:'}</p>
-      <h2 class="cat">${ASK()} <em>${esc(D.label[S.ask])}</em></h2>
+      <h2 class="cat${D.label[S.ask].length>32?' lng':''}">${ASK()} <em>${esc(D.label[S.ask])}</em></h2>
       ${prev?(prev.t===0?`<span class="tier">Fresh category</span><p class="because">${LV.endless?`Hall of Chain has nothing left to ask about ${esc(D.P[prev.p][0])}, so here’s a fresh one.`:`We don’t know enough about ${esc(D.P[prev.p][0])} to count that as a stump, so Hall of Chain gets a fresh category.`}</p>`:`<span class="tier">${LV.endless?endTag():`${TNAME[TIER[D.type[S.ask]]]} · ${ansPts(D,S.ask)} pts`}</span>`):`<span class="tier">${LV.endless?endTag():`${ansPts(D,S.ask)} pts`}</span>`}
       ${G.lv==='rookie'?`<p class="because">${D.members[S.ask].filter(x=>D.P[x][3]&&!S.usedP.has(x)).length} well-known ${NOUNS()} in our records fit.</p>`:''}
       ${TIMER}
@@ -1190,7 +1198,7 @@ function play(){
       <div class="row"><button class="btn ghost" id="quit">I’m stuck, end game</button></div>
     </div>
     <aside class="side"><div class="sart">${ART[G.sp]}</div><h3>Your chain</h3>${chainHTML()}</aside>
-  </div></div>`;
+  </div></div>`);
   const q=$('q'), sug=$('sug'); let hits=[], hl=0;
   const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}${D.P[i][5]&&D!==DATA.animals&&D!==DATA.soccer&&D!==DATA.music?` <small>(${esc(D.P[i][5])})</small>`:''}${D===DATA.animals?'':`<small>${D===DATA.music?'':esc(D.P[i][2])+' · '}${esc(D.P[i][1])}</small>`}</button>`).join(''); sug.classList.toggle('on', hits.length>0); sugFit(q, sug);
  };
@@ -1207,7 +1215,7 @@ function play(){
     else if(e.key==='Escape'){hits=[];draw()}
   };
   sugField(q, sug, ()=>hits.length);
-  q.focus({preventScroll:true}); showTimer(); askFit(q, sug);
+  if (document.activeElement!==q) q.focus({preventScroll:true}); showTimer(); askFit(q, sug);
   const run = () => {
     const left = Math.max(0, TIME - (Date.now() - G.ts)/1000);
     if (!$('cbar')) return stopClock();
@@ -1838,30 +1846,33 @@ function sugField(q, sug, n){
   q.onblur=null;
 }
 document.addEventListener('pointerdown', e=>{ document.querySelectorAll('.sug.on').forEach(s=>{ if (!s.parentNode.contains(e.target)) s.classList.remove('on'); }); }, true);
-// Phones: with the keyboard open only a strip of the page shows. Keep the question, timer and answer box in it
-// together (Connor 2026-12-28: "I have to scroll up to see the next question"): a new question goes to the top of
-// the strip, and the name list scrolls inside whatever room is left instead of pushing the question off screen.
+// The name list gets the room between the answer box and the keyboard and scrolls inside it. The page itself only moves
+// when the question is above the screen or there isn't room for two names (Connor 2026-12-28).
 function askFit(q, sug){
   const cat=document.querySelector('.board .cat'); if (!cat) return;
   const vv=window.visualViewport, vt=vv?vv.offsetTop:0, vb=vt+(vv?vv.height:innerHeight), hd=document.querySelector('.top');
-  const top=Math.max(vt, hd && getComputedStyle(hd).position==='sticky' ? hd.getBoundingClientRect().bottom : 0) + 10;
+  const top=Math.max(vt, hd ? hd.getBoundingClientRect().bottom : 0) + 6;
   const at=cat.getBoundingClientRect().top - top, on=!!sug && sug.classList.contains('on');
-  if (sug){ sug.style.maxHeight=''; sug.style.overflowY=''; }
-  let d = at<0 ? at : 0;
-  if (q){
-    const end=q.getBoundingClientRect().bottom + (on ? Math.min(sug.offsetHeight, 142) + 14 : 40) - vb;   // three names, or the message line
-    if (typing(q) && vb-vt<560) d = at;
-    else if (end>d) d = Math.max(d, Math.min(end, at));
-    if (on) d = Math.max(d, q.getBoundingClientRect().bottom + 106 - vb);   // long question on a small phone: still show two names
-  }
+  const over=q ? q.getBoundingClientRect().bottom + (on ? 102 : 8) - vb : 0;
+  const d=over>0 ? over : at<0 ? Math.max(at, over) : 0;
   if (Math.abs(d)>1) window.scrollBy(0, d);
   if (!on) return;
-  const room=Math.max(88, vb - sug.getBoundingClientRect().top - 8);
-  if (sug.offsetHeight>room){ sug.style.maxHeight=room+'px'; sug.style.overflowY='auto'; }
+  sug.style.overflowY='auto'; sug.style.maxHeight=Math.max(88, vb - q.getBoundingClientRect().bottom - 14)+'px';
   const hl=sug.querySelector('.hl'); if (hl) sug.scrollTop = Math.max(0, hl.offsetTop + hl.offsetHeight - sug.clientHeight);
 }
-const typing = q => document.activeElement===q && matchMedia('(pointer:coarse)').matches;
-function sugFit(q, sug){ if (sug.classList.contains('on')) requestAnimationFrame(()=>{ if (sug.isConnected) askFit(q, sug); }); }
+function sugFit(q, sug){ if (sug.classList.contains('on')) askFit(q, sug); }
+// next question: swap everything around the answer box but keep the box itself, so the phone keyboard never closes and reopens
+function swapBoard(html){
+  const old=$('main').querySelector('.game .board:not(.mp)'), q=$('q'), t=document.createElement('template'); t.innerHTML=html;
+  if (!old || !q || !old.contains(q)) { $('main').innerHTML=html; return; }
+  const nb=t.content.querySelector('.board'), nq=nb.querySelector('#q'), nf=nq.parentNode, f=q.parentNode;
+  q.value=''; q.placeholder=nq.placeholder; $('sug').replaceWith(nf.querySelector('#sug'));
+  while (f.previousSibling) f.previousSibling.remove();
+  while (f.nextSibling) f.nextSibling.remove();
+  while (nb.firstChild!==nf) f.before(nb.firstChild);
+  while (nf.nextSibling) old.append(nf.nextSibling);
+  $('main').querySelector('.game .side').replaceWith(t.content.querySelector('.side'));
+}
 if (window.visualViewport) visualViewport.addEventListener('resize', ()=>{ const q=$('q'); if (q && document.activeElement===q) askFit(q, $('sug')); });
 // Dropdown taps: lock in the row the finger first touched (iOS can redraw or shift the list before the
 // emulated mousedown arrives, which picked the wrong row or nothing), keep the keyboard up, pick once.
