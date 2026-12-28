@@ -74,6 +74,8 @@ secrets, passwords or anyone's email address.
   (run after `2026-12-22-music-credits.py` on a rebuild). `data/music-dec25.json` is the old list for the Dec 25 daily only and can be deleted after it.
 - Baseball asks no college question before question 30 and never opens with one (Connor 2026-12-24: nobody knows where MLB players went to college). `LATE_COL`,
   `COLLEGE_Q` and `tooSoon` in `index.html`; from the 2026-12-25 daily (`COLLEGE_DAY`), Unlimited and multiplayer too. Its daily opens with a team every day.
+- Coach and manager questions wait until question 15, and hometown / birthplace questions (state, province or country) until question 30, in every sport (Connor 2026-12-28).
+  `HOLD` and `heldBack` in `index.html`; from the 2026-12-29 daily (`HOLD_DAY`), Unlimited and multiplayer too. Golf's "is from" and soccer's national teams are not held back.
 - Changing the picking rules changes puzzles people are in the middle of: gate changes on a future day number, as `FRESH_DAY` does.
 
 - Dec 25, 2026 only: `XMAS` in `index.html` replaces every subject's opener with a Christmas question (Connor 2026-12-24). Categories of type `holiday` have no tier, so
