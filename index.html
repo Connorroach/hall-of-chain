@@ -260,7 +260,10 @@ body[data-s=soccer] .cat{letter-spacing:.015em}
 .field input{width:100%;min-height:56px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:rgba(127,127,127,.08);color:var(--cardink);font-size:18px}
 .field input:focus{border-color:var(--acc);outline:none}
 .sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.35);display:none}
-.sug.on{display:block}
+.sug.on{display:block;overscroll-behavior:contain}
+/* phones: while typing, the header scrolls away so the question has the room above the keyboard (Connor 2026-12-28) */
+@media(pointer:coarse){body:has(#q:focus) .top{position:relative}body:has(#q:focus) main{padding-bottom:50vh}}
+@media(pointer:coarse) and (max-height:620px){.board:has(#q:focus) .tier{display:none}.board:has(#q:focus) .timer{margin-top:8px}}
 .sug button{touch-action:manipulation;display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:11px 14px;border:0;background:none;color:var(--cardink);cursor:pointer;min-height:44px}
 .sug button.hl,.sug button:hover{background:rgba(127,127,127,.18)}
 .sug small{margin-left:auto;color:var(--mute);white-space:nowrap}
@@ -1204,7 +1207,7 @@ function play(){
     else if(e.key==='Escape'){hits=[];draw()}
   };
   sugField(q, sug, ()=>hits.length);
-  q.focus({preventScroll:true}); showTimer();
+  q.focus({preventScroll:true}); showTimer(); askFit(q, sug);
   const run = () => {
     const left = Math.max(0, TIME - (Date.now() - G.ts)/1000);
     if (!$('cbar')) return stopClock();
@@ -1251,7 +1254,7 @@ function miss(text, rep){
   G.misses.push(1); save();
   const m=$('msg'); m.className='msg bad'; m.textContent = text;
   if (rep && canFeedback()){ const b=document.createElement('button'); b.className='repb notc'; b.textContent='Think it should count? Tell us'; b.onclick=()=>{ sendFeedback(Object.assign({sport:G.sp, level:G.lv, day:todayKey()}, rep)); b.replaceWith(Object.assign(document.createElement('span'),{className:'repok',textContent:'Thanks! We’ll check it and reply.'})); const q=$('q'); q&&q.focus(); }; m.append(' ', b); }
-  const q=$('q'); q.value=''; q.focus();
+  const q=$('q'), sg=$('sug'); q.value=''; sg.classList.remove('on'); q.focus({preventScroll:true}); askFit(q, sg);
 }
 
 // best answers for each step, and the easiest route to a win
@@ -1429,6 +1432,7 @@ function bindRuns(sp, ready, mine, best){
   show('day');
 }
 function results(){
+  if ($('q')) window.scrollTo(0,0);   // straight from a question: start the results at the top
   stopClock();
   const D = DATA[G.sp], sp=G.sp, lg=SP[sp].lg; LV = lvFor(G); S = derive(G);
   { const p0 = pointsFor(G); if (G.pts !== p0){ G.pts = p0; G.score = scoreOf(G); save(); } }
@@ -1822,23 +1826,43 @@ function mpRender(){
     if (!D.pc[i].has(st.ask)) return mpMsg(`Our records don’t show that ${D.P[i][0]} ${D.label[st.ask]}. Try again.`);
     $('q').disabled = true; mpMove('name', i);
   });
+  if (mine) askFit($('q'), $('sug'));
   mpClock();
 }
-function mpMsg(t){ const m=$('msg'); if(m){ m.className='msg bad'; m.textContent=t; } const q=$('q'); if(q){ q.value=''; q.focus(); } }
+function mpMsg(t){ const m=$('msg'); if(m){ m.className='msg bad'; m.textContent=t; } const q=$('q'); if(q){ const sg=$('sug'); q.value=''; sg.classList.remove('on'); q.focus({preventScroll:true}); askFit(q, sg); } }
 // Phones: closing the keyboard (Done, or a tap beside the list) used to blur the box and hide the list
 // 150 ms later, so the tap that followed hit nothing. Now the list stays until a tap lands outside the
-// answer box, comes back when the box is focused again, and scrolls up so it isn't under the keyboard.
+// answer box, comes back when the box is focused again, and stays above the keyboard (askFit).
 function sugField(q, sug, n){
   q.onfocus=()=>{ if (n()) { sug.classList.add('on'); sugFit(q, sug); } };
   q.onblur=null;
 }
 document.addEventListener('pointerdown', e=>{ document.querySelectorAll('.sug.on').forEach(s=>{ if (!s.parentNode.contains(e.target)) s.classList.remove('on'); }); }, true);
-function sugFit(q, sug){
-  const vv=window.visualViewport; if (!vv || !sug.classList.contains('on')) return;
-  requestAnimationFrame(()=>{ const r=sug.getBoundingClientRect(), over=r.bottom-(vv.offsetTop+vv.height)+8;
-    const room=q.getBoundingClientRect().top-vv.offsetTop-8; if (over>0 && room>0) window.scrollBy(0, Math.min(over, room)); });
+// Phones: with the keyboard open only a strip of the page shows. Keep the question, timer and answer box in it
+// together (Connor 2026-12-28: "I have to scroll up to see the next question"): a new question goes to the top of
+// the strip, and the name list scrolls inside whatever room is left instead of pushing the question off screen.
+function askFit(q, sug){
+  const cat=document.querySelector('.board .cat'); if (!cat) return;
+  const vv=window.visualViewport, vt=vv?vv.offsetTop:0, vb=vt+(vv?vv.height:innerHeight), hd=document.querySelector('.top');
+  const top=Math.max(vt, hd && getComputedStyle(hd).position==='sticky' ? hd.getBoundingClientRect().bottom : 0) + 10;
+  const at=cat.getBoundingClientRect().top - top, on=!!sug && sug.classList.contains('on');
+  if (sug){ sug.style.maxHeight=''; sug.style.overflowY=''; }
+  let d = at<0 ? at : 0;
+  if (q){
+    const end=q.getBoundingClientRect().bottom + (on ? Math.min(sug.offsetHeight, 142) + 14 : 40) - vb;   // three names, or the message line
+    if (typing(q) && vb-vt<560) d = at;
+    else if (end>d) d = Math.max(d, Math.min(end, at));
+    if (on) d = Math.max(d, q.getBoundingClientRect().bottom + 106 - vb);   // long question on a small phone: still show two names
+  }
+  if (Math.abs(d)>1) window.scrollBy(0, d);
+  if (!on) return;
+  const room=Math.max(88, vb - sug.getBoundingClientRect().top - 8);
+  if (sug.offsetHeight>room){ sug.style.maxHeight=room+'px'; sug.style.overflowY='auto'; }
+  const hl=sug.querySelector('.hl'); if (hl) sug.scrollTop = Math.max(0, hl.offsetTop + hl.offsetHeight - sug.clientHeight);
 }
-if (window.visualViewport) visualViewport.addEventListener('resize', ()=>{ const s=document.querySelector('.sug.on'), q=$('q'); if (s && q && document.activeElement===q) sugFit(q, s); });
+const typing = q => document.activeElement===q && matchMedia('(pointer:coarse)').matches;
+function sugFit(q, sug){ if (sug.classList.contains('on')) requestAnimationFrame(()=>{ if (sug.isConnected) askFit(q, sug); }); }
+if (window.visualViewport) visualViewport.addEventListener('resize', ()=>{ const q=$('q'); if (q && document.activeElement===q) askFit(q, $('sug')); });
 // Dropdown taps: lock in the row the finger first touched (iOS can redraw or shift the list before the
 // emulated mousedown arrives, which picked the wrong row or nothing), keep the keyboard up, pick once.
 function tapSug(sug, pick){
