@@ -3,7 +3,7 @@ name: Daily social posts
 on:
   schedule:
     # 08:00 UTC = 2 AM Central. GitHub has been starting this ~6 hours late, so it lands near 8 AM.
-    # If it starts on time, posting waits for 8 AM Central (START_LOCAL), then every 3 hours (5 a day).
+    # If it starts on time, posting waits for 8 AM Central (START_LOCAL), then every 6 hours (3 a day: teaser, loss, win).
     - cron: '0 8 * * *'
     # backups in case GitHub drops the first one (schedules are best-effort); a backup stops if today's already ran
     - cron: '30 8 * * *'
@@ -21,7 +21,7 @@ on:
       limit:
         description: 'Most posts this run (one an hour)'
         type: string
-        default: '5'
+        default: '3'
       pick:
         description: 'top5 = 5 strongest, one per game; all = every reel in hourly order'
         type: string
@@ -33,7 +33,7 @@ on:
       gap_hours:
         description: 'Hours between posts'
         type: string
-        default: '3'
+        default: '6'
       cancel_tiktok_photos:
         description: 'First delete still-scheduled TikTok photo posts'
         type: boolean
@@ -127,12 +127,12 @@ jobs:
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           DRY_RUN: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) && '0' || '1' }}
-          GAP_HOURS: ${{ inputs.gap_hours || '3' }}
+          GAP_HOURS: ${{ inputs.gap_hours || '6' }}
           PICK: ${{ inputs.pick || 'top5' }}
           START_LOCAL: ${{ github.event_name == 'schedule' && '08:00' || '' }}
           START_TZ: America/Chicago
           PLATFORMS: ${{ inputs.platforms || 'twitter,instagram,tiktok' }}
           KINDS: ${{ inputs.kinds || 'daily,win,loss' }}
-          LIMIT: ${{ inputs.limit || '5' }}
+          LIMIT: ${{ inputs.limit || '3' }}
           REQUEUE: ${{ inputs.cancel_all_scheduled && '1' || '0' }}
           OUT: ${{ inputs.oneoff && format('{0}/social/oneoff/{1}', github.workspace, inputs.oneoff) || '' }}
