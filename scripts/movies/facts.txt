@@ -3856,6 +3856,17 @@ The Adventures of Milo and Otis	1986
 Mr. Baseball	1992
 Dead or Alive	1999
 Tokyo Fist	1995
+John Wick: Chapter 4	2023
+Mortal Kombat	2021
+Marty Supreme	2025
+Jumper	2008
+Ghost in the Shell	1995
+Ghost in the Shell	2017
+Shin Godzilla	2016
+Monster	2023
+Snake Eyes	2021
+Midway	1976
+Midway	2019
 
 = has scenes in Mexico	mset
 Spectre	2015
@@ -3960,6 +3971,19 @@ Sharktopus	2010
 Miss Bala	2019
 Cantinflas	2014
 The Perfect Game	2009
+The Shawshank Redemption	1994
+Black Panther: Wakanda Forever	2022
+The Getaway	1972
+The Getaway	1994
+The Long Goodbye	1973
+Selena	1997
+Blow	2001
+10	1979
+The Three Burials of Melquiades Estrada	2005
+The Counselor	2013
+Bandits	2001
+Dallas Buyers Club	2013
+Rio Grande	1950
 
 = has scenes in Africa	mset
 Casablanca	1942
@@ -4606,13 +4630,12 @@ King David	1985
 The King of Kings	1927
 Risen	2016
 The Silver Chalice	1954
-Outlander	2009
 The Sign of the Cross	1932
-Prince Valiant	1954
 Paul, Apostle of Christ	2018
 David and Bathsheba	1951
 A Funny Thing Happened on the Way to the Forum	1966
 One Night with the King	2006
+Year One	2009
 
 = takes place in medieval times	mset
 Robin Hood	2010
@@ -8057,6 +8080,12 @@ Clemency	2019
 Riot in Cell Block 11	1954
 Ernest Goes to Jail	1990
 The Escapist	2008
+Escape from L.A.	1996
+The Bridge on the River Kwai	1957
+Hart's War	2002
+Rescue Dawn	2007
+The Defiant Ones	1958
+The Grand Budapest Hotel	2014
 
 = is a boxing movie	mabout
 The Fighter	2010
@@ -8361,6 +8390,9 @@ Wheelman	2017
 Born to Race	2011
 Trading Paint	2019
 Greased Lightning	1919
+Viva Las Vegas	1964
+Speedway	1968
+Taxi	2004
 
 = is about a wedding	mabout
 Mamma Mia!	2008
@@ -8773,7 +8805,6 @@ Toy Story 3	2010
 Winnie the Pooh	2011
 Toy Story 4	2019
 Lightyear	2022
-Child's Play	1972
 The Lego Batman Movie	2017
 Toy Story 5	2026
 Pinocchio	1940
@@ -8792,10 +8823,16 @@ The Indian in the Cupboard	1995
 The Adventures of Pinocchio	1996
 Mannequin	1987
 Puppet Master	1989
-Dolls	2002
 Life-Size	2000
 Demonic Toys	1992
 Mannequin Two: On the Move	1991
+Goosebumps	2015
+Goosebumps 2: Haunted Halloween	2018
+Krampus	2015
+Imaginary	2024
+Mr. Magorium's Wonder Emporium	2007
+The Tigger Movie	2000
+Pooh's Heffalump Movie	2005
 
 = is a princess or fairy tale movie	mabout
 Roman Holiday	1953
@@ -8936,11 +8973,22 @@ The Black Demon	2023
 Deep Blue Sea 3	2020
 Great White	1981
 Deep Blue Sea 2	2018
-Dangerous Animals	2005
+Dangerous Animals	2025
 The Reef	2010
 Cruel Jaws	1995
 The Requin	2022
 Ghost Shark	2013
+The Bad Guys 2	2025
+The Adventures of Sharkboy and Lavagirl in 3-D	2005
+The Adventures of Sharkboy and Lavagirl	2005
+Into the Blue	2005
+The Old Man and the Sea	1958
+Unbroken	2014
+Joe Versus the Volcano	1990
+Ace Ventura: Pet Detective	1994
+20,000 Leagues Under the Sea	1954
+The Perfect Storm	2000
+Orca	1977
 
 = has a dragon in it	mabout
 Maleficent	2014
@@ -10628,7 +10676,7 @@ Kiss of the Spider Woman	2025
 Life Is Beautiful	1997
 The Theory of Everything	2014
 The Last King of Scotland	2006
-My Left Foot	1979
+My Left Foot	1989
 Cyrano de Bergerac	1990
 Shine	1996
 Kiss of the Spider Woman	1985
@@ -10886,7 +10934,6 @@ Separate Tables	1958
 If Beale Street Could Talk	2018
 National Velvet	1944
 Pollock	2000
-Barefoot in the Park	1967
 Cactus Flower	1969
 Anthony Adverse	1936
 Shampoo	1975
@@ -10915,7 +10962,7 @@ California Suite	1978
 The Year of Living Dangerously	1982
 The Danish Girl	2015
 Zorba the Greek	1964
-My Left Foot	1979
+My Left Foot	1989
 Michael Clayton	2007
 The Fisher King	1991
 The V.I.P.s	1963
@@ -11100,11 +11147,9 @@ An Inconvenient Truth	2006
 RRR	2022
 The Thomas Crown Affair	1968
 Born Free	1966
-White Nights	1957
 Three Coins in the Fountain	1954
 White Nights	1985
 Hustle & Flow	2005
-State Fair	1933
 The Sandpiper	1965
 A Hole in the Head	1959
 Calamity Jane	1953
