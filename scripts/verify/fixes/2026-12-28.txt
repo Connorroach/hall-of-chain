@@ -1,0 +1,534 @@
+# Hand-checked fixes, daily check for 2026-12-28 and 2026-12-29
+movies | + | Tenacious D in The Pick of Destiny (2006) | stars Amy Adams | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Talladega Nights: The Ballad of Ricky Bobby (2006) | stars Amy Adams | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Underdog (2007) | stars Amy Adams | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Justice League (2017) | stars Amy Adams | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Annie Hall (1977) | stars Beverly D'Angelo | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Every Which Way but Loose (1978) | stars Beverly D'Angelo | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | High Fidelity (2000) | stars Beverly D'Angelo | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Summer Catch (2001) | stars Beverly D'Angelo | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Battle for Terra (2007) | stars Beverly D'Angelo | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The House Bunny (2008) | stars Beverly D'Angelo | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Harold & Kumar Escape from Guantanamo Bay (2008) | stars Beverly D'Angelo | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Violent Night (2022) | stars Beverly D'Angelo | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Brazil (1985) | stars Bob Hoskins | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Nixon (1995) | stars Bob Hoskins | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Maid in Manhattan (2002) | stars Bob Hoskins | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Vanity Fair (2004) | stars Bob Hoskins | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Son of the Mask (2005) | stars Bob Hoskins | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Stay (2005) | stars Bob Hoskins | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Garfield: A Tail of Two Kitties (2006) | stars Bob Hoskins | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Snow White and the Huntsman (2012) | stars Bob Hoskins | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Pat Garrett and Billy the Kid (1973) | stars Bruce Dern | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Fury (1978) | stars Daryl Hannah | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Crimes and Misdemeanors (1989) | stars Daryl Hannah | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Little Rascals (1994) | stars Daryl Hannah | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Gangs of New York (2002) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | 21 Grams (2003) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The New World (2005) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | V for Vendetta (2006) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Mission: Impossible III (2006) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Miami Vice (2006) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | War Horse (2011) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Snow White and the Huntsman (2012) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Jack the Giant Slayer (2013) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Concussion (2015) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Atomic Blonde (2017) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Mowgli: Legend of the Jungle (2018) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Vice (2018) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | White Boy Rick (2018) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Deadpool 2 (2018) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Gentlemen (2020) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Wrath of Man (2021) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Operation Fortune: Ruse de Guerre (2023) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Clayface (2026) | stars Eddie Marsan | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Robin and Marian (1976) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Alien (1979) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Chariots of Fire (1981) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Time Bandits (1981) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Naked Lunch (1991) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Mary Shelley's Frankenstein (1994) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Animal Farm (1999) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Lord of the Rings: The Fellowship of the Ring (2001) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Lord of the Rings: The Return of the King (2003) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Aviator (2004) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Hobbit: An Unexpected Journey (2012) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Hobbit: The Battle of the Five Armies (2014) | stars Ian Holm | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Ricochet (1991) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | A Few Good Men (1992) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Wayne's World 2 (1993) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Casino (1995) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | That Thing You Do! (1996) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Whole Nine Yards (2000) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | 3000 Miles to Graceland (2001) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Wedding Planner (2001) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Santa Clause 2 (2002) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Santa Clause 3: The Escape Clause (2006) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Big Year (2011) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | War Dogs (2016) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Front Runner (2018) | stars Kevin Pollak | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Inglourious Basterds (2009) | stars Léa Seydoux | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Robin Hood (2010) | stars Léa Seydoux | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Midnight in Paris (2011) | stars Léa Seydoux | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Mission: Impossible – Ghost Protocol (2011) | stars Léa Seydoux | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Beauty and the Beast (2014) | stars Léa Seydoux | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Lobster (2015) | stars Léa Seydoux | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | It's Only the End of the World (2016) | stars Léa Seydoux | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Dune: Part Two (2024) | stars Léa Seydoux | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Field of Dreams (1989) | stars Matt Damon | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Graduate (1967) | stars Richard Dreyfuss | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Postcards from the Edge (1990) | stars Richard Dreyfuss | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Paranoia (2013) | stars Richard Dreyfuss | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Polar (2019) | stars Richard Dreyfuss | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Marty Supreme (2025) | stars Robert Pattinson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Ragtime (1981) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Coming to America (1988) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Sea of Love (1989) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Do the Right Thing (1989) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Goodfellas (1990) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Patriot Games (1992) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Jurassic Park (1993) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | True Romance (1993) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Out of Sight (1998) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Star Wars: Episode I – The Phantom Menace (1999) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Deep Blue Sea (1999) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Star Wars: Episode II – Attack of the Clones (2002) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | xXx (2002) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Kill Bill: Volume 2 (2004) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Iron Man (2008) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Star Wars: The Clone Wars (2008) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Astro Boy (2009) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Inglourious Basterds (2009) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Other Guys (2010) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Iron Man 2 (2010) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Captain America: The First Avenger (2011) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Thor (2011) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Avengers (2012) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Turbo (2013) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Captain America: The Winter Soldier (2014) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Barely Lethal (2015) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Avengers: Age of Ultron (2015) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Miss Peregrine's Home for Peculiar Children (2016) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Avengers: Infinity War (2018) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Star Wars: The Rise of Skywalker (2019) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Avengers: Endgame (2019) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | Paws of Fury: The Legend of Hank (2022) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | + | The Garfield Movie (2024) | stars Samuel L. Jackson | in the cast (Wikipedia film list; voice and small parts count)
+movies | - | The Butler (2013) | stars Liam Neeson | not in the film
+movies | - | State Fair (1933) | won the Best Original Song Oscar | the 1945 film won
+movies | - | White Nights (1957) | won the Best Original Song Oscar | the 1985 film won
+movies | - | French Connection II (1975) | won at least one Oscar | not an Oscar winner (the original or another film won)
+movies | - | Barefoot in the Park (1967) | won at least one Oscar | not an Oscar winner (the original or another film won)
+movies | - | Miracle on 34th Street (1994) | won at least one Oscar | not an Oscar winner (the original or another film won)
+movies | - | Barefoot in the Park (1967) | won the Best Supporting Actress Oscar | Mildred Natwick was only nominated
+movies | + | The Road Warrior (1981) | is part of the Mad Max franchise | Mad Max 2
+movies | = | The Road Warrior | Mad Max 2 | original title
+movies | = | The Road Warrior | Mad Max 2: The Road Warrior | original title
+movies | + | Project Power (2020) | is a superhero movie | superhero film
+movies | + | PAW Patrol: The Mighty Movie | is a superhero movie | superhero film
+movies | + | Batman: Mystery of the Batwoman (2003) | is a superhero movie | superhero film
+movies | + | Zack Snyder's Justice League (2021) | was made or released by Warner Bros. | Warner Bros.
+movies | + | V for Vendetta (2006) | is a sci-fi movie | science fiction
+movies | + | I Am Legend (2007) | is a sci-fi movie | science fiction
+movies | + | Mad Max: Fury Road (2015) | is a sci-fi movie | science fiction
+movies | + | The Road Warrior (1981) | is a sci-fi movie | science fiction
+movies | + | Godzilla (2014) | is a sci-fi movie | science fiction
+movies | + | Godzilla: King of the Monsters (2019) | is a sci-fi movie | science fiction
+movies | + | Godzilla vs. Kong (2021) | is a sci-fi movie | science fiction
+movies | + | Green Lantern (2011) | is a sci-fi movie | science fiction
+movies | + | Superman (1978) | is a sci-fi movie | science fiction
+movies | + | Superman II (1980) | is a sci-fi movie | science fiction
+movies | + | Superman II (1981) | is a sci-fi movie | science fiction
+movies | + | Superman III (1983) | is a sci-fi movie | science fiction
+movies | + | Superman IV: The Quest for Peace (1987) | is a sci-fi movie | science fiction
+movies | + | Superman Returns (2006) | is a sci-fi movie | science fiction
+movies | + | Superman (2025) | is a sci-fi movie | science fiction
+movies | + | Supergirl (2026) | is a sci-fi movie | science fiction
+movies | + | Man of Steel (2013) | is a sci-fi movie | science fiction
+movies | + | Justice League (2017) | is a sci-fi movie | science fiction
+movies | + | Zack Snyder's Justice League (2021) | is a sci-fi movie | science fiction
+movies | + | The Flash (2023) | is a sci-fi movie | science fiction
+movies | + | Blue Beetle (2023) | is a sci-fi movie | science fiction
+movies | + | Journey to the Center of the Earth (2008) | is a sci-fi movie | science fiction
+movies | + | Journey 2: The Mysterious Island (2012) | is a sci-fi movie | science fiction
+movies | + | A Clockwork Orange (1971) | is a sci-fi movie | science fiction
+movies | + | The Omega Man (1971) | is a sci-fi movie | science fiction
+movies | + | The Postman (1997) | is a sci-fi movie | science fiction
+movies | + | The Fountain (2006) | is a sci-fi movie | science fiction
+movies | + | The Book of Eli (2010) | is a sci-fi movie | science fiction
+movies | + | The Box (2009) | is a sci-fi movie | science fiction
+movies | + | Firefox (1982) | is a sci-fi movie | science fiction
+movies | + | Star Wars (1977) | is a sci-fi movie | science fiction
+movies | + | The Empire Strikes Back (1980) | is a sci-fi movie | science fiction
+movies | + | Return of the Jedi (1983) | is a sci-fi movie | science fiction
+movies | + | Star Wars: Episode I – The Phantom Menace (1999) | is a sci-fi movie | science fiction
+movies | + | Star Wars: Episode II – Attack of the Clones (2002) | is a sci-fi movie | science fiction
+movies | + | Star Wars: Episode III – Revenge of the Sith (2005) | is a sci-fi movie | science fiction
+movies | + | Star Wars: The Clone Wars (2008) | is a sci-fi movie | science fiction
+movies | + | Avatar (2009) | is a sci-fi movie | science fiction
+movies | + | Avatar: The Way of Water (2022) | is a sci-fi movie | science fiction
+movies | + | Avatar: Fire and Ash (2025) | is a sci-fi movie | science fiction
+movies | + | Planet of the Apes (1968) | is a sci-fi movie | science fiction
+movies | + | Planet of the Apes (2001) | is a sci-fi movie | science fiction
+movies | + | Rise of the Planet of the Apes (2011) | is a sci-fi movie | science fiction
+movies | + | Dawn of the Planet of the Apes (2014) | is a sci-fi movie | science fiction
+movies | + | War for the Planet of the Apes (2017) | is a sci-fi movie | science fiction
+movies | + | Kingdom of the Planet of the Apes (2024) | is a sci-fi movie | science fiction
+movies | + | The Abyss (1989) | is a sci-fi movie | science fiction
+movies | + | I, Robot (2004) | is a sci-fi movie | science fiction
+movies | + | The Fly (1986) | is a sci-fi movie | science fiction
+movies | + | In Time (2011) | is a sci-fi movie | science fiction
+movies | + | The Maze Runner (2014) | is a sci-fi movie | science fiction
+movies | + | Maze Runner: The Scorch Trials (2015) | is a sci-fi movie | science fiction
+movies | + | Maze Runner: The Death Cure (2018) | is a sci-fi movie | science fiction
+movies | + | Alita: Battle Angel (2019) | is a sci-fi movie | science fiction
+movies | + | The Day After Tomorrow (2004) | is a sci-fi movie | science fiction
+movies | + | The Day the Earth Stood Still (1951) | is a sci-fi movie | science fiction
+movies | + | The Day the Earth Stood Still (2008) | is a sci-fi movie | science fiction
+movies | + | Independence Day (1996) | is a sci-fi movie | science fiction
+movies | + | Independence Day: Resurgence (2016) | is a sci-fi movie | science fiction
+movies | + | Predator (1987) | is a sci-fi movie | science fiction
+movies | + | Predator 2 (1990) | is a sci-fi movie | science fiction
+movies | + | Predators (2010) | is a sci-fi movie | science fiction
+movies | + | The Predator (2018) | is a sci-fi movie | science fiction
+movies | + | Predator: Badlands (2025) | is a sci-fi movie | science fiction
+movies | + | Alien vs. Predator (2004) | is a sci-fi movie | science fiction
+movies | + | Aliens vs. Predator: Requiem (2007) | is a sci-fi movie | science fiction
+movies | + | Alien (1979) | is a sci-fi movie | science fiction
+movies | + | Aliens (1986) | is a sci-fi movie | science fiction
+movies | + | Alien 3 (1992) | is a sci-fi movie | science fiction
+movies | + | Alien Resurrection (1997) | is a sci-fi movie | science fiction
+movies | + | Prometheus (2012) | is a sci-fi movie | science fiction
+movies | + | Alien: Covenant (2017) | is a sci-fi movie | science fiction
+movies | + | Alien: Romulus (2024) | is a sci-fi movie | science fiction
+movies | + | Chronicle (2012) | is a sci-fi movie | science fiction
+movies | + | Minority Report (2002) | is a sci-fi movie | science fiction
+movies | + | The Martian (2015) | is a sci-fi movie | science fiction
+movies | + | Jumper (2008) | is a sci-fi movie | science fiction
+movies | + | Strange Days (1995) | is a sci-fi movie | science fiction
+movies | + | Titan A.E. (2000) | is a sci-fi movie | science fiction
+movies | + | Cocoon (1985) | is a sci-fi movie | science fiction
+movies | + | Solaris (2002) | is a sci-fi movie | science fiction
+movies | + | Damnation Alley (1977) | is a sci-fi movie | science fiction
+movies | + | The X-Files (1998) | is a sci-fi movie | science fiction
+movies | + | Fantastic Voyage (1966) | is a sci-fi movie | science fiction
+movies | + | X-Men (2000) | is a sci-fi movie | science fiction
+movies | + | X2: X-Men United (2003) | is a sci-fi movie | science fiction
+movies | + | X-Men: The Last Stand (2006) | is a sci-fi movie | science fiction
+movies | + | X-Men Origins: Wolverine (2009) | is a sci-fi movie | science fiction
+movies | + | X-Men: First Class (2011) | is a sci-fi movie | science fiction
+movies | + | X-Men: Days of Future Past (2014) | is a sci-fi movie | science fiction
+movies | + | X-Men: Apocalypse (2016) | is a sci-fi movie | science fiction
+movies | + | Logan (2017) | is a sci-fi movie | science fiction
+movies | + | Dark Phoenix (2019) | is a sci-fi movie | science fiction
+movies | + | Fantastic Four (2005) | is a sci-fi movie | science fiction
+movies | + | Fantastic Four: Rise of the Silver Surfer (2007) | is a sci-fi movie | science fiction
+movies | + | Fantastic Four (2015) | is a sci-fi movie | science fiction
+movies | + | No One Will Save You (2023) | is a sci-fi movie | science fiction
+movies | + | Star Wars (1977) | is an adventure movie | adventure film
+movies | + | The Empire Strikes Back (1980) | is an adventure movie | adventure film
+movies | + | Return of the Jedi (1983) | is an adventure movie | adventure film
+movies | + | Star Wars: Episode I – The Phantom Menace (1999) | is an adventure movie | adventure film
+movies | + | Star Wars: Episode II – Attack of the Clones (2002) | is an adventure movie | adventure film
+movies | + | Star Wars: Episode III – Revenge of the Sith (2005) | is an adventure movie | adventure film
+movies | + | Star Wars: The Clone Wars (2008) | is an adventure movie | adventure film
+movies | + | Avatar (2009) | is an adventure movie | adventure film
+movies | + | Avatar: The Way of Water (2022) | is an adventure movie | adventure film
+movies | + | Planet of the Apes (1968) | is an adventure movie | adventure film
+movies | + | Kingdom of the Planet of the Apes (2024) | is an adventure movie | adventure film
+movies | + | Eragon (2006) | is an adventure movie | adventure film
+movies | + | Percy Jackson & the Olympians: The Lightning Thief (2010) | is an adventure movie | adventure film
+movies | + | The Maze Runner (2014) | is an adventure movie | adventure film
+movies | + | Maze Runner: The Scorch Trials (2015) | is an adventure movie | adventure film
+movies | + | Maze Runner: The Death Cure (2018) | is an adventure movie | adventure film
+movies | + | Night at the Museum (2006) | is an adventure movie | adventure film
+movies | + | Night at the Museum: Battle of the Smithsonian (2009) | is an adventure movie | adventure film
+movies | + | Night at the Museum: Secret of the Tomb (2014) | is an adventure movie | adventure film
+movies | + | Jumper (2008) | is an adventure movie | adventure film
+movies | + | Big Trouble in Little China (1986) | is an adventure movie | adventure film
+movies | + | The Abyss (1989) | is an adventure movie | adventure film
+movies | + | Turbo (2013) | is an adventure movie | adventure film
+movies | + | Mr. Peabody & Sherman (2014) | is an adventure movie | adventure film
+movies | + | Rio 2 (2014) | is an adventure movie | adventure film
+movies | + | How to Train Your Dragon 2 (2014) | is an adventure movie | adventure film
+movies | + | Penguins of Madagascar (2014) | is an adventure movie | adventure film
+movies | + | Home (2015) | is an adventure movie | adventure film
+movies | + | Kung Fu Panda 3 (2016) | is an adventure movie | adventure film
+movies | + | Trolls (2016) | is an adventure movie | adventure film
+movies | + | The Peanuts Movie (2015) | is an adventure movie | adventure film
+movies | + | Spies in Disguise (2019) | is an adventure movie | adventure film
+movies | + | The Ice Age Adventures of Buck Wild (2022) | is an adventure movie | adventure film
+movies | + | Titan A.E. (2000) | is an adventure movie | adventure film
+movies | + | Anastasia (1997) | is an adventure movie | adventure film
+movies | + | The League of Extraordinary Gentlemen (2003) | is an adventure movie | adventure film
+movies | + | Master and Commander: The Far Side of the World (2003) | is an adventure movie | adventure film
+movies | + | Kingdom of Heaven (2005) | is an adventure movie | adventure film
+movies | + | Exodus: Gods and Kings (2014) | is an adventure movie | adventure film
+movies | + | The Book of Life (2014) | is an adventure movie | adventure film
+movies | + | The Martian (2015) | is an adventure movie | adventure film
+movies | + | The Revenant (2015) | is an adventure movie | adventure film
+movies | + | Fantastic Mr. Fox (2009) | is an adventure movie | adventure film
+movies | + | The A-Team (2010) | is an adventure movie | adventure film
+movies | + | The Kid Who Would Be King (2019) | is an adventure movie | adventure film
+movies | + | Pathfinder (2007) | is an adventure movie | adventure film
+movies | + | Assassin's Creed (2016) | is an adventure movie | adventure film
+movies | + | Dragonball Evolution (2009) | is an adventure movie | adventure film
+movies | + | Alita: Battle Angel (2019) | is an adventure movie | adventure film
+movies | - | Kiss of Death (1947) | is an adventure movie | film noir, not an adventure
+movies | + | The Shawshank Redemption (1994) | has scenes in Mexico | checked by hand
+movies | + | Black Panther: Wakanda Forever (2022) | has scenes in Mexico | checked by hand
+movies | + | The Getaway (1972) | has scenes in Mexico | checked by hand
+movies | + | The Getaway (1994) | has scenes in Mexico | checked by hand
+movies | + | The Long Goodbye (1973) | has scenes in Mexico | checked by hand
+movies | + | Selena (1997) | has scenes in Mexico | checked by hand
+movies | + | Blow (2001) | has scenes in Mexico | checked by hand
+movies | + | 10 (1979) | has scenes in Mexico | checked by hand
+movies | + | The Three Burials of Melquiades Estrada (2005) | has scenes in Mexico | checked by hand
+movies | + | The Counselor (2013) | has scenes in Mexico | checked by hand
+movies | + | Bandits (2001) | has scenes in Mexico | checked by hand
+movies | + | Dallas Buyers Club (2013) | has scenes in Mexico | checked by hand
+movies | + | Rio Grande (1950) | has scenes in Mexico | checked by hand
+movies | + | John Wick: Chapter 4 (2023) | has scenes in Japan | checked by hand
+movies | + | Mortal Kombat (2021) | has scenes in Japan | checked by hand
+movies | + | Marty Supreme (2025) | has scenes in Japan | checked by hand
+movies | + | Jumper (2008) | has scenes in Japan | checked by hand
+movies | + | Ghost in the Shell (1995) | has scenes in Japan | checked by hand
+movies | + | Ghost in the Shell (2017) | has scenes in Japan | checked by hand
+movies | + | Shin Godzilla (2016) | has scenes in Japan | checked by hand
+movies | + | Monster (2023) | has scenes in Japan | checked by hand
+movies | + | Snake Eyes (2021) | has scenes in Japan | checked by hand
+movies | + | Midway (1976) | has scenes in Japan | checked by hand
+movies | + | Midway (2019) | has scenes in Japan | checked by hand
+movies | + | The Bad Guys 2 (2025) | has a shark in it | checked by hand
+movies | + | The Adventures of Sharkboy and Lavagirl in 3-D (2005) | has a shark in it | checked by hand
+movies | + | The Adventures of Sharkboy and Lavagirl (2005) | has a shark in it | checked by hand
+movies | + | Into the Blue (2005) | has a shark in it | checked by hand
+movies | + | The Old Man and the Sea (1958) | has a shark in it | checked by hand
+movies | + | Unbroken (2014) | has a shark in it | checked by hand
+movies | + | Joe Versus the Volcano (1990) | has a shark in it | checked by hand
+movies | + | Ace Ventura: Pet Detective (1994) | has a shark in it | checked by hand
+movies | + | 20,000 Leagues Under the Sea (1954) | has a shark in it | checked by hand
+movies | + | The Perfect Storm (2000) | has a shark in it | checked by hand
+movies | + | Orca (1977) | has a shark in it | checked by hand
+movies | + | Goosebumps (2015) | is about toys, dolls or puppets that come to life | checked by hand
+movies | + | Goosebumps 2: Haunted Halloween (2018) | is about toys, dolls or puppets that come to life | checked by hand
+movies | + | Krampus (2015) | is about toys, dolls or puppets that come to life | checked by hand
+movies | + | Imaginary (2024) | is about toys, dolls or puppets that come to life | checked by hand
+movies | + | Mr. Magorium's Wonder Emporium (2007) | is about toys, dolls or puppets that come to life | checked by hand
+movies | + | The Tigger Movie (2000) | is about toys, dolls or puppets that come to life | checked by hand
+movies | + | Pooh's Heffalump Movie (2005) | is about toys, dolls or puppets that come to life | checked by hand
+movies | + | Escape from L.A. (1996) | is about a prison or a prison break | checked by hand
+movies | + | The Bridge on the River Kwai (1957) | is about a prison or a prison break | checked by hand
+movies | + | Hart's War (2002) | is about a prison or a prison break | checked by hand
+movies | + | Rescue Dawn (2007) | is about a prison or a prison break | checked by hand
+movies | + | The Defiant Ones (1958) | is about a prison or a prison break | checked by hand
+movies | + | The Grand Budapest Hotel (2014) | is about a prison or a prison break | checked by hand
+movies | + | Viva Las Vegas (1964) | is about racing or fast cars | checked by hand
+movies | + | Speedway (1968) | is about racing or fast cars | checked by hand
+movies | + | Taxi (2004) | is about racing or fast cars | checked by hand
+movies | + | Year One (2009) | takes place in ancient times (Rome, Greece, Egypt or the Bible) | checked by hand
+movies | - | Child's Play (1972) | is about toys, dolls or puppets that come to life | a different story with the same or a similar name
+movies | - | Dolls (2002) | is about toys, dolls or puppets that come to life | a different story with the same or a similar name
+movies | - | Outlander (2009) | takes place in ancient times (Rome, Greece, Egypt or the Bible) | a different story with the same or a similar name
+movies | - | Prince Valiant (1954) | takes place in ancient times (Rome, Greece, Egypt or the Bible) | a different story with the same or a similar name
+heroes | + | Colossus | has appeared in an animated TV series | has been in an animated series
+heroes | + | Shadowcat | has appeared in an animated TV series | has been in an animated series
+heroes | + | Havok | has appeared in an animated TV series | has been in an animated series
+heroes | + | Polaris | has appeared in an animated TV series | has been in an animated series
+heroes | + | Angel | has appeared in an animated TV series | has been in an animated series
+heroes | + | Dazzler | has appeared in an animated TV series | has been in an animated series
+heroes | + | Longshot | has appeared in an animated TV series | has been in an animated series
+heroes | + | Northstar | has appeared in an animated TV series | has been in an animated series
+heroes | + | Aurora | has appeared in an animated TV series | has been in an animated series
+heroes | + | X-23 | has appeared in an animated TV series | has been in an animated series
+heroes | + | Cannonball | has appeared in an animated TV series | has been in an animated series
+heroes | + | Sunspot | has appeared in an animated TV series | has been in an animated series
+heroes | + | Domino | has appeared in an animated TV series | has been in an animated series
+heroes | + | Namor | has appeared in an animated TV series | has been in an animated series
+heroes | + | Thunderbird | has appeared in an animated TV series | has been in an animated series
+heroes | + | Legion | has appeared in an animated TV series | has been in an animated series
+heroes | + | Boom-Boom | has appeared in an animated TV series | has been in an animated series
+heroes | + | Phoenix | has appeared in an animated TV series | has been in an animated series
+heroes | + | Changeling | has appeared in an animated TV series | has been in an animated series
+heroes | + | Toad | has appeared in an animated TV series | has been in an animated series
+heroes | + | Blob | has appeared in an animated TV series | has been in an animated series
+heroes | + | Quicksilver | has appeared in an animated TV series | has been in an animated series
+heroes | + | Scarlet Witch | has appeared in an animated TV series | has been in an animated series
+heroes | + | Lady Deathstrike | has appeared in an animated TV series | has been in an animated series
+heroes | + | Deadpool | has appeared in an animated TV series | has been in an animated series
+heroes | + | Moon Knight | has appeared in an animated TV series | has been in an animated series
+heroes | + | Iron Fist | has appeared in an animated TV series | has been in an animated series
+heroes | + | Nick Fury | has appeared in an animated TV series | has been in an animated series
+heroes | + | She-Hulk | has appeared in an animated TV series | has been in an animated series
+heroes | + | A-Bomb | has appeared in an animated TV series | has been in an animated series
+heroes | + | Skaar | has appeared in an animated TV series | has been in an animated series
+heroes | + | Leader | has appeared in an animated TV series | has been in an animated series
+heroes | + | Abomination | has appeared in an animated TV series | has been in an animated series
+heroes | + | Absorbing Man | has appeared in an animated TV series | has been in an animated series
+heroes | + | Mandarin | has appeared in an animated TV series | has been in an animated series
+heroes | + | MODOK | has appeared in an animated TV series | has been in an animated series
+heroes | + | Dormammu | has appeared in an animated TV series | has been in an animated series
+heroes | + | Sasquatch | has appeared in an animated TV series | has been in an animated series
+heroes | + | Wonder Man | has appeared in an animated TV series | has been in an animated series
+heroes | + | Tigra | has appeared in an animated TV series | has been in an animated series
+heroes | + | Mockingbird | has appeared in an animated TV series | has been in an animated series
+heroes | + | Crossbones | has appeared in an animated TV series | has been in an animated series
+heroes | + | Ant-Man (Scott Lang) | has appeared in an animated TV series | has been in an animated series
+heroes | + | Black Bolt | has appeared in an animated TV series | has been in an animated series
+heroes | + | Medusa | has appeared in an animated TV series | has been in an animated series
+heroes | + | Crystal | has appeared in an animated TV series | has been in an animated series
+heroes | + | Triton | has appeared in an animated TV series | has been in an animated series
+heroes | + | Annihilus | has appeared in an animated TV series | has been in an animated series
+heroes | + | Ego | has appeared in an animated TV series | has been in an animated series
+heroes | + | Odin | has appeared in an animated TV series | has been in an animated series
+heroes | + | Sif | has appeared in an animated TV series | has been in an animated series
+heroes | + | Hela | has appeared in an animated TV series | has been in an animated series
+heroes | + | Heimdall | has appeared in an animated TV series | has been in an animated series
+heroes | + | Black Lightning | has appeared in an animated TV series | has been in an animated series
+heroes | + | Doctor Fate | has appeared in an animated TV series | has been in an animated series
+heroes | + | Big Barda | has appeared in an animated TV series | has been in an animated series
+heroes | + | Mister Miracle | has appeared in an animated TV series | has been in an animated series
+heroes | + | Orion | has appeared in an animated TV series | has been in an animated series
+heroes | + | Lobo | has appeared in an animated TV series | has been in an animated series
+heroes | + | Kilowog | has appeared in an animated TV series | has been in an animated series
+heroes | + | Parademon | has appeared in an animated TV series | has been in an animated series
+heroes | + | Steppenwolf | has appeared in an animated TV series | has been in an animated series
+heroes | + | Abin Sur | has appeared in an animated TV series | has been in an animated series
+heroes | + | Krypto | has appeared in an animated TV series | has been in an animated series
+heroes | + | Etrigan | has appeared in an animated TV series | has been in an animated series
+heroes | + | Swamp Thing | has appeared in an animated TV series | has been in an animated series
+heroes | + | Steel | has appeared in an animated TV series | has been in an animated series
+heroes | + | Solomon Grundy | has appeared in an animated TV series | has been in an animated series
+heroes | + | Giganta | has appeared in an animated TV series | has been in an animated series
+heroes | + | Elongated Man | has appeared in an animated TV series | has been in an animated series
+heroes | + | Plastic Man | has appeared in an animated TV series | has been in an animated series
+heroes | + | Hawk | has appeared in an animated TV series | has been in an animated series
+heroes | + | Deadman | has appeared in an animated TV series | has been in an animated series
+heroes | + | Mera | has appeared in an animated TV series | has been in an animated series
+heroes | + | Ocean Master | has appeared in an animated TV series | has been in an animated series
+heroes | + | Brainiac 5 | has appeared in an animated TV series | has been in an animated series
+heroes | + | Phantom Girl | has appeared in an animated TV series | has been in an animated series
+heroes | + | Lightning Lad | has appeared in an animated TV series | has been in an animated series
+heroes | + | Triplicate Girl | has appeared in an animated TV series | has been in an animated series
+heroes | + | Firestorm | has appeared in an animated TV series | has been in an animated series
+heroes | + | Jessica Cruz | has appeared in an animated TV series | has been in an animated series
+heroes | + | Stargirl | has appeared in an animated TV series | has been in an animated series
+heroes | + | Speedy | has appeared in an animated TV series | has been in an animated series
+heroes | + | Bushido | has appeared in an animated TV series | has been in an animated series
+heroes | + | Ben 10 | has appeared in an animated TV series | has been in an animated series
+heroes | + | Kevin 11 | has appeared in an animated TV series | has been in an animated series
+heroes | + | Leonardo | has appeared in an animated TV series | has been in an animated series
+heroes | + | Donatello | has appeared in an animated TV series | has been in an animated series
+heroes | + | Michelangelo | has appeared in an animated TV series | has been in an animated series
+heroes | + | Raphael | has appeared in an animated TV series | has been in an animated series
+heroes | + | Captain Planet | has appeared in an animated TV series | has been in an animated series
+heroes | + | Space Ghost | has appeared in an animated TV series | has been in an animated series
+heroes | + | Spawn | has appeared in an animated TV series | has been in an animated series
+heroes | + | Professor Zoom | has appeared in an animated TV series | has been in an animated series
+heroes | + | Heat Wave | has appeared in an animated TV series | has been in an animated series
+heroes | + | Clock King | has appeared in an animated TV series | has been in an animated series
+heroes | + | Mister Mxyzptlk | has appeared in an animated TV series | has been in an animated series
+heroes | + | Maxima | has appeared in an animated TV series | has been in an animated series
+heroes | + | Amazo | has appeared in an animated TV series | has been in an animated series
+heroes | + | Hydro-Man | has appeared in an animated TV series | has been in an animated series
+heroes | + | Spider-Gwen | has appeared in an animated TV series | has been in an animated series
+heroes | + | Ms Marvel | has appeared in an animated TV series | has been in an animated series
+heroes | + | Sabretooth | has been one of the X-Men | comics roster
+heroes | + | Firestar | has been one of the X-Men | comics roster
+heroes | + | Synch | has been one of the X-Men | comics roster
+heroes | + | Frenzy | has been one of the X-Men | comics roster
+heroes | + | Wolverine | has been a member of X-Force | comics roster
+heroes | + | X-23 | has been a member of X-Force | comics roster
+heroes | + | Psylocke | has been a member of X-Force | comics roster
+heroes | + | Wolfsbane | has been a member of X-Force | comics roster
+heroes | + | Colossus | has been a member of X-Force | comics roster
+heroes | + | Forge | has been a member of X-Force | comics roster
+heroes | + | Vanisher | has been a member of X-Force | comics roster
+heroes | + | Jean Grey | has been a member of X-Force | comics roster
+heroes | + | Beast | has been a member of X-Force | comics roster
+heroes | + | Sage | has been a member of X-Force | comics roster
+heroes | + | Captain Marvel | has been a member of Alpha Flight | led the team in 2016
+heroes | + | Shadowcat | has been a member of the Hellfire Club | Red Queen (Marauders, 2019)
+heroes | + | Indigo | has been a member of the Outsiders | 2003 roster
+heroes | + | Miss Martian | is an alien (not from Earth) | born on another world
+heroes | + | Metron | is an alien (not from Earth) | born on another world
+heroes | + | Phantom Girl | is an alien (not from Earth) | born on another world
+heroes | + | Brainiac 5 | is an alien (not from Earth) | born on another world
+heroes | + | Maxima | is an alien (not from Earth) | born on another world
+heroes | + | Chameleon | is an alien (not from Earth) | born on another world
+heroes | + | Gladiator | is an alien (not from Earth) | born on another world
+heroes | + | Watcher | is an alien (not from Earth) | born on another world
+heroes | + | Warlock | is an alien (not from Earth) | born on another world
+heroes | + | Magus | is an alien (not from Earth) | born on another world
+heroes | + | Firelord | is an alien (not from Earth) | born on another world
+heroes | + | Air-Walker | is an alien (not from Earth) | born on another world
+basketball | + | Nic Claxton | played for coach Tom Crean | played for Crean at Georgia / Indiana
+basketball | + | Juwan Morgan | played for coach Tom Crean | played for Crean at Georgia / Indiana
+basketball | + | Mateen Cleaves | played for coach Tom Crean | Crean was an assistant at Michigan State 1995-99
+basketball | + | Morris Peterson | played for coach Tom Crean | Crean was an assistant at Michigan State 1995-99
+basketball | + | Charlie Bell | played for coach Tom Crean | Crean was an assistant at Michigan State 1995-99
+soccer | - | Enzo Zidane | played for Juventus | only in the youth teams as a child
+soccer | - | Enzo Zidane | played midfield for Juventus | only in the youth teams as a child
+soccer | - | Enzo Zidane | played for both Juventus and Real Madrid | only in the youth teams as a child
+animals | + | Kingfisher | is native to Europe | wild range
+animals | + | Sparrow | is native to Europe | wild range
+animals | + | Crow | is native to Europe | wild range
+animals | + | Pigeon | is native to Europe | wild range
+animals | + | Seagull | is native to Europe | wild range
+animals | + | Arctic tern | is native to Europe | wild range
+animals | + | Arctic fox | is native to Europe | wild range
+animals | + | Hamster | is native to Europe | wild range
+animals | + | Mouse | is native to Europe | wild range
+animals | + | Viper | is native to Europe | wild range
+animals | + | Sparrow | is native to Asia | wild range
+animals | + | Crow | is native to Asia | wild range
+animals | + | Pigeon | is native to Asia | wild range
+animals | + | Seagull | is native to Asia | wild range
+animals | + | Arctic fox | is native to Asia | wild range
+animals | + | Hamster | is native to Asia | wild range
+animals | + | Mouse | is native to Asia | wild range
+animals | + | Rat | is native to Asia | wild range
+animals | + | Viper | is native to Asia | wild range
+animals | + | Sparrow | is native to Africa | wild range
+animals | + | Crow | is native to Africa | wild range
+animals | + | Pigeon | is native to Africa | wild range
+animals | + | Seagull | is native to Africa | wild range
+animals | + | Sparrow | is native to North or Central America | wild range
+animals | + | Seagull | is native to North or Central America | wild range
+animals | + | Arctic tern | is native to North or Central America | wild range
+animals | + | Arctic fox | is native to North or Central America | wild range
+animals | + | Kingfisher | is native to North or Central America | wild range
+animals | + | Sparrow | is native to the United States | wild range
+animals | + | Seagull | is native to the United States | wild range
+animals | + | Arctic tern | is native to the United States | wild range
+animals | + | Arctic fox | is native to the United States | wild range
+animals | + | Kingfisher | is native to the United States | wild range
+animals | + | Crow | is native to Australia | wild range
+animals | + | Seagull | is native to Australia | wild range
+animals | + | Kingfisher | is native to South America | wild range
+animals | + | Sparrow | is native to South America | wild range
+animals | + | Seagull | is native to South America | wild range
+baseball | + | Elon Hogsett | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | General Crowder | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Jimmie DeShong | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Tillie Walker | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Tris Speaker | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Vibert Clarke | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Albert Youngblood | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Bobby LaMotte | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Davy Dunkle | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | George Carey | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Howard Wilson | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Jake Atz | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Jim Mullen | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Joe Martina | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | John O'Neill | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | John Perrine | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Mark Filley | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Rabbit Robinson | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Ralph Miller (1921) | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Spence Harris | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Warren Shanabrook | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | William Starr | played for the Twins | 1901-60 Senators (Lahman)
+baseball | + | Bill Hallman (1901–1907) | played for the Orioles | 1901 Milwaukee Brewers (Lahman)
+baseball | + | George Hogreiver | played for the Orioles | 1901 Milwaukee Brewers (Lahman)
