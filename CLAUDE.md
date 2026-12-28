@@ -19,7 +19,7 @@ secrets, passwords or anyone's email address.
   (football, basketball, baseball, hockey, soccer), four rounds that get harder; the rounds are only ever called Round 1 to Round 4 and the difficulty is never named. Daily only, no practice. Data, rules and rebuild: `scripts/journeyman/README.md`.
 - Site menu (`nav.js` + `nav.css`, Connor 2026-12-27): one Menu button in every page's header, listing every subject and game. A new game or subject needs a line in the lists at the top of `nav.js`; a new page needs the
   two files and a `<button data-menu>` in its header. The sports page (`#sports`) shows the sports first and the other games under them; each sport's page starts with links to the other sports (`SPNAV`).
-- Home page (`welcome()` in `index.html`, Connor 2026-12-28): a row for every game, so nobody has to open another page to find one. Subjects come from `SP`; a new non-chain game needs a line in `GAMES`.
+- Home page (`welcome()` in `index.html`, Connor 2026-12-28): one button per game, all visible without opening another page. Daily Chains is a single button that opens `/#chains` (`chainsPage()`), where you pick a subject (from `SP`). A new non-chain game needs a line in `GAMES`.
 - More games page: `/#more` (`moreGames()` in `index.html`) lists the games that aren't chain games. The home page no longer links to it, but old links still work. Add new non-chain games there too.
 - Static site, no build step. Every push to `main` auto-deploys on Vercel (Hobby plan).
 
