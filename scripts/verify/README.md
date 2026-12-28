@@ -50,4 +50,4 @@ Fixes: `fixes/2026-12-22-open-sources.py` (mostly two players with the same name
 of a music act (Jay Z / JAY-Z) the same collaborators. Safe to re-run after any change to teams or music credits.
 
 - `mlb_wikidata_colleges.py <repo>`: adds colleges a baseball player attended even without playing there (Jeter / Michigan) from Wikidata P69; unique names only. Re-run after a baseball rebuild.
-- `assistant_coaches.py` now also counts college assistant jobs before 2004 (one-college players whose last college season falls in the stint).
+- `assistant_coaches.py` now also counts college assistant jobs before 2004 (one-college players whose last college season falls in the stint, or the season before that too if they were drafted; `college_coaches.py` uses the same two seasons, Connor 2026-12-28: Bernie Kosar / Howard Schnellenberger).
