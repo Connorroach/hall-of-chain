@@ -1,7 +1,7 @@
 """Adds assistant/coordinator jobs to football's "played for coach X" (Connor 2026-12-20: assistants count for every coach).
 Stints: coaches/stints_football.txt (from coach_stints.py, Wikipedia infoboxes).
 NFL jobs: a player counts when nflverse rosters put him on that franchise in a season the coach was on its staff.
-College jobs: 2004 on via cfbfastR rosters (like college_coaches.py); before 2004 a one-college player counts when the season before his NFL start is in the stint.
+College jobs: 2004 on via cfbfastR rosters (like college_coaches.py); before 2004 a one-college player counts when the season before his NFL start is in the stint (or, if drafted, the one before that).
 NFL players count only in weeks they were active (2002 on). Only adds answers, never removes. Usage: python3 assistant_coaches.py <repo> [--dry]"""
 import csv, json, os, re, sys, urllib.request, collections
 sys.path.insert(0, os.path.dirname(__file__)); from src import norm
@@ -102,7 +102,7 @@ for l in open(os.path.join(os.path.dirname(__file__), 'coaches/stints_football.t
             if sum(1 for c in p[4] if C[c][0] == 'col') != 1: continue
             y = yrs(p); dy = [int(C[c][1][-4:]) for c in p[4] if C[c][0] == 'dyear']
             nfl0 = dy[0] if dy else (y[0] if y else None)
-            if not nfl0 or not (a <= nfl0 - 1 <= min(b, 2003)): continue
+            if not nfl0 or not any(a <= q <= min(b, 2003) for q in ((nfl0 - 1, nfl0 - 2) if dy else (nfl0 - 1,))): continue   # drafted: the last two seasons are sure
             ci = ci or coach_cat(coach)
             if ci not in p[4]: p[4].append(ci); p[4].sort(); adds[coach] += 1; log.append(f'{p[0]} | {sch} {nfl0 - 1} (pre-2004) | {coach} ({role})')
     if b < 2004: continue

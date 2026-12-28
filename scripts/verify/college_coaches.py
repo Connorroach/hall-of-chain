@@ -1,8 +1,8 @@
 """Adds college head coaches to football's "played for coach X" questions (Connor 2026-12-20: Ezekiel Elliott played for
 Urban Meyer at Ohio State). Coach stints: coaches/college_football.txt.
 2004 on: college rosters (sportsdataverse cfbfastR-data, from ESPN) say which seasons a player was on the team.
-Before that, a player counts only when the coach led his school for all four seasons before the player reached the NFL
-(and the player went to one college), so coaching changes never give a wrong answer.
+Before that, a drafted player who went to one college counts when the coach was there in either of the two seasons before the draft;
+an undrafted one only when the coach led his school for all four seasons before he reached the NFL.
 Usage: python3 college_coaches.py <repo> [--dry]   (downloads rosters into $CACHE/cfb)"""
 import csv, json, os, re, sys, urllib.request, collections
 sys.path.insert(0, os.path.dirname(__file__)); from src import norm
@@ -52,7 +52,9 @@ for p in P:
         for coach, a, b in stints[sch]:
             ok = any(a <= s <= b for s in ss)
             if not ok and not ss and nfl0 and nfl0 <= 2008 and len(cols) == 1:
-                ok = a <= nfl0 - 4 and nfl0 - 1 <= b   # no roster: coach there all four years before the NFL
+                # no roster: he was surely there the season before the draft and the one before that (Connor 2026-12-28: Bernie Kosar, drafted
+                # 1985, played for Howard Schnellenberger in 1983). Without a draft year his first NFL season may be late, so all four years.
+                ok = any(a <= s <= b for s in (nfl0 - 1, nfl0 - 2)) if dy else a <= nfl0 - 4 and nfl0 - 1 <= b
             if ok:
                 ci = coach_cat(coach)
                 if ci not in p[4]: p[4].append(ci); p[4].sort(); adds[coach] += 1; n += 1; log.append(f'{p[0]} ({p[1]}) | {sch} | {coach}')
