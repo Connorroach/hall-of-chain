@@ -82,6 +82,7 @@ svg.map{width:100%;height:auto;display:block}
 <script src="config.js"></script>
 <link rel="stylesheet" href="nav.css"><script src="nav.js"></script>
 <script src="track.js"></script>
+<script src="streak.js"></script>
 <script>
 // Members only: same Supabase account + profiles.paid flag as the $5 Unlimited unlock on the main game.
 window.SL_HOME = '/';
@@ -242,6 +243,7 @@ async function drawCard(){
 function end(){
  const right=S.res.filter(r=>r.ok).length;
  app.innerHTML=head()+`<h1>Final <span>Score</span></h1><div class="score">${S.pts}</div><p class="sub">${right} of ${Q} states · Daily #${N}</p>
+ <div id="streak"></div>
  <div class="mapbox">${mapSVG(null)}</div>
  <ul class="list">${P.map((q,i)=>`<li><span>${q.s} · ${TYPES[q.t].tag}</span><b class="${S.res[i].ok?'ok':'no'}">${S.res[i].ok?S.res[i].a+' +'+S.res[i].p:'Missed'}</b></li>`).join('')}</ul>
  <h2 class="prompt" style="margin-top:22px">Share your score</h2>
@@ -255,6 +257,7 @@ function end(){
  <button class="btn ghost" id="shCopy">Copy</button></div>
  <p class="foot" id="copied" role="status">For Instagram or TikTok, tap Save image and post the picture.</p>
  <p class="foot">New states at midnight. <span id="cd"></span></p>`;
+ window.bkStreak&&window.bkStreak.show($('#streak'));
  bindShare();
  const cd=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d;const e=$('#cd');if(e)e.textContent=`Next one in ${Math.floor(m/36e5)}h ${Math.floor(m/6e4)%60}m.`};cd();setInterval(cd,30000);
 }

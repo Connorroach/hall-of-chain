@@ -210,7 +210,7 @@ function finish(t,why){
     a('n',i+1);const got=g.used[i],names=l=>l.map(x=>P[x][0]).join(', '),n=p.a.length;
     a(got!==undefined?'you':'you miss',got!==undefined?P[got][0]:i===g.n?'Stopped here':'Never got there');
     a('',`${cap(p.q)}. `+(n<=20?`${n===1?'Only answer':'All answers'}: ${names(p.a)}`:`${n.toLocaleString()} answers, like ${names(p.a.filter(x=>x!==got).slice(0,5))}`));const c=document.createElement('div');c.className='crowd';li.append(c);return li}));
-  crowd(g);chips();show('end');scrollTo({top:0})
+  window.bkStreak&&window.bkStreak.show($('streak'));crowd(g);chips();show('end');scrollTo({top:0})
 }
 
 // ---------- what everyone answered (percentages only, never how many people played) ----------
