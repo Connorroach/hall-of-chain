@@ -433,7 +433,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 const SP = {
   football:{name:'Football',lg:'NFL',file:'data/football.json',size:5475683,em:'\u{1F3C8}',ball:'football',
     blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
-  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:780689,em:'\u{1F3C0}',ball:'basketball',
+  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:781213,em:'\u{1F3C0}',ball:'basketball',
     blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
   baseball:{name:'Baseball',lg:'MLB',file:'data/baseball.json',size:2953451,em:'⚾',ball:'baseball',
     blurb:'Every MLB player since 1871, through the 2026 rookies: teams, managers, awards, stats, birthplaces.'},
@@ -537,8 +537,12 @@ const CAST_GAP = 5;    // ... with an actor question at most once every 5 questi
 const LATE_COL = {baseball:1};  // subjects that hold college questions back
 // is category c a college question that is too early to ask? qi = 0-based question number
 const tooSoon = (D, c, qi) => !!LATE_COL[D.sp] && D.type[c]==='col' && qi < COLLEGE_Q - 1;
+const HOLD_DAY = 13;  // 2026-12-29 (Connor 2026-12-28: coaches "around 15-20", hometowns "around 30"): first daily that holds these kinds of question back
+const HOLD = {coach:15, hstate:30, bplace:30, bprov:30};  // first question number each kind can be asked at, in every subject
+// is category c (or either half of a two-fact question) a kind that is held back until later than question qi (0-based)?
+const heldBack = (D, c, qi) => (D.duo && D.duo.get(c) || [c]).some(x=>qi < (HOLD[D.type[x]]||0) - 1);
 // a game's mode settings; Hall of Fame tunes how much the computer knows per puzzle so every puzzle can be won
-const lvFor = g => { let m = MODES[g.lv] || MODES.hof; if (m.by && m.by[g.sp]) m = {...m, ...m.by[g.sp]}; if (typeof LVNAMES !== 'undefined' && LVNAMES[g.sp]) m = {...m, name: LVN(g.sp, g.lv), hofk: g.lv === 'hof'}; m = {...m, ks: g.seed && !(g.mode==='daily' && g.day < VARIETY_DAY) ? hash('k'+g.seed) : 0, vd: g.mode==='daily' ? (g.day >= FRESH_DAY ? g.day : null) : (g.seed||0) % 9973, lateCol: !!g.lateCol, few: !!g.few}; return g.cap != null && g.cap !== m.cap ? {...m, cap: g.cap} : m; };  // by: per-sport tuning; ks: per-game variety seed (dailies before VARIETY_DAY keep their old questions)
+const lvFor = g => { let m = MODES[g.lv] || MODES.hof; if (m.by && m.by[g.sp]) m = {...m, ...m.by[g.sp]}; if (typeof LVNAMES !== 'undefined' && LVNAMES[g.sp]) m = {...m, name: LVN(g.sp, g.lv), hofk: g.lv === 'hof'}; m = {...m, ks: g.seed && !(g.mode==='daily' && g.day < VARIETY_DAY) ? hash('k'+g.seed) : 0, vd: g.mode==='daily' ? (g.day >= FRESH_DAY ? g.day : null) : (g.seed||0) % 9973, lateCol: !!g.lateCol, hold: !!g.hold, few: !!g.few}; return g.cap != null && g.cap !== m.cap ? {...m, cap: g.cap} : m; };  // by: per-sport tuning; ks: per-game variety seed (dailies before VARIETY_DAY keep their old questions)
 const setG = g => { G = g; LV = lvFor(g); return g; };
 const PAY_URL = ''; // paste a Stripe Payment Link here to switch on the $5 unlock
 const LAUNCH = Date.UTC(2026,11,16);
@@ -729,7 +733,7 @@ const isCast = (D, c) => D.type[c]==='cast' || !!(D.duo && D.duo.has(c) && D.duo
 function endlessPick(D, p, usedC, rem, qi, seed){
   const st = rampAt(qi), R = rng(seed), all = [], tgt = st.tiers[0], want = Math.log(endTarget(D, qi));
   const noCast = c => LV.few && isCast(D, c) && [...usedC].slice(1-CAST_GAP).some(u=>isCast(D, u));
-  for (const c of D.P[p][4]){ const t = TIER[D.type[c]]; if (!t || usedC.has(c) || rem[c] < 1 || noCast(c) || (LV.vd == null && D.type[c] === 'duo') || (HOME[D.type[c]] && !st.home) || (LV.lateCol && tooSoon(D, c, qi)) || nearUsed(D, c, usedC)) continue; all.push(c); }
+  for (const c of D.P[p][4]){ const t = TIER[D.type[c]]; if (!t || usedC.has(c) || rem[c] < 1 || noCast(c) || (LV.vd == null && D.type[c] === 'duo') || (HOME[D.type[c]] && !st.home) || (LV.lateCol && tooSoon(D, c, qi)) || (LV.hold && heldBack(D, c, qi)) || nearUsed(D, c, usedC)) continue; all.push(c); }
   const pool = all.some(c=>!D.old[c]) ? all.filter(c=>!D.old[c]) : all;
   const dist = c => { const t = TIER[D.type[c]]; return st.tiers.includes(t) ? 0 : Math.min(...st.tiers.map(x=>Math.abs(x-t))) + ((st.up ? t < tgt : t > tgt) ? .5 : 0); };
   // variety (Connor 2026-12-19: "4 played for this team and that team in a row"): question families asked in the last
@@ -747,7 +751,7 @@ function endlessPick(D, p, usedC, rem, qi, seed){
   }
   let ok = []; const need = Math.max(3, Math.min(50, Math.round(endTarget(D, qi))));
   for (const pass of [0,1]){ for (let c=0;c<D.C;c++){ const t = TIER[D.type[c]];
-      if (!t || D.type[c]==='duo' || usedC.has(c) || D.old[c] || (HOME[D.type[c]] && !st.home) || (LV.lateCol && tooSoon(D, c, qi)) || noCast(c) || recent.has(famOf(D, c))) continue;
+      if (!t || D.type[c]==='duo' || usedC.has(c) || D.old[c] || (HOME[D.type[c]] && !st.home) || (LV.lateCol && tooSoon(D, c, qi)) || (LV.hold && heldBack(D, c, qi)) || noCast(c) || recent.has(famOf(D, c))) continue;
       if (pass ? (t<=3 && rem[c]>=5) : (st.tiers.includes(t) && rem[c]>=need)) if (!nearUsed(D, c, usedC)) ok.push(c); }
     if (ok.length) break; }
   return ok.length ? {c: ok[Math.floor(R()*ok.length)], fresh:true} : null;
@@ -819,7 +823,7 @@ function startCat(D, seed, day, lv){
 function newGame(sp, mode, lv){
   const D = DATA[sp];
   const seed = mode==='daily' ? hash(sp+todayKey()) : (Math.random()*4e9)>>>0;
-  const g = {sp, mode, lv, seed, day: dayNo(), start:0, ask:0, chain:[],  misses:[], score:0, over:false, won:false, from:null, lateCol: !!LATE_COL[sp] && (mode!=='daily' || dayNo() >= COLLEGE_DAY), few: sp==='movies' && dayNo() >= MOVIE_DAY};  // lateCol and few are saved with the game, so a chain started before the change keeps its questions
+  const g = {sp, mode, lv, seed, day: dayNo(), start:0, ask:0, chain:[],  misses:[], score:0, over:false, won:false, from:null, lateCol: !!LATE_COL[sp] && (mode!=='daily' || dayNo() >= COLLEGE_DAY), hold: mode!=='daily' || dayNo() >= HOLD_DAY, few: sp==='movies' && dayNo() >= MOVIE_DAY};  // lateCol, hold and few are saved with the game, so a chain started before the change keeps its questions
   LV = lvFor(g);
   g.start = g.ask = startCat(D, seed, mode==='daily' ? g.day : null, lv);
   if (mode !== 'daily') { const today = startCat(D, 0, g.day, lv); for (let k=1; g.start===today && k<50; k++) g.start = g.ask = startCat(D, seed+k, null, lv); }
@@ -1740,11 +1744,11 @@ const mpAlive = st => st.pl.map((p,i)=>p[2]?-1:i).filter(i=>i>=0);
 function mpNext(st, from){ const n = st.pl.length; for (let k=1;k<=n;k++){ const i=(from+k)%n; if(!st.pl[i][2]) return i; } return -1; }
 function mpPickable(D, st, p){
   const uc = new Set(st.uc), up = new Set(st.up);
-  return D.P[p][4].filter(c=>{ if (uc.has(c) || !TIER[D.type[c]] || D.type[c]==='duo' || tooSoon(D, c, st.uc.length)) return false; for (const q of D.members[c]) if (!up.has(q) && D.P[q][3]) return true; return false; })
+  return D.P[p][4].filter(c=>{ if (uc.has(c) || !TIER[D.type[c]] || D.type[c]==='duo' || tooSoon(D, c, st.uc.length) || heldBack(D, c, st.uc.length)) return false; for (const q of D.members[c]) if (!up.has(q) && D.P[q][3]) return true; return false; })
     .sort((a,b)=>MPORD[TIER[D.type[a]]]-MPORD[TIER[D.type[b]]] || D.ncount[a]-D.ncount[b]);
 }
 function mpFresh(D, st){
-  const uc = new Set(st.uc), ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!uc.has(c)&&t&&t<=2&&D.type[c]!=='duo'&&!tooSoon(D, c, st.uc.length)&&D.ncount[c]>=25) ok.push(c); }
+  const uc = new Set(st.uc), ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!uc.has(c)&&t&&t<=2&&D.type[c]!=='duo'&&!tooSoon(D, c, st.uc.length)&&!heldBack(D, c, st.uc.length)&&D.ncount[c]>=25) ok.push(c); }
   return ok[Math.floor(Math.random()*ok.length)];
 }
 function mpApply(peer, mv){   // host only: referee one move
