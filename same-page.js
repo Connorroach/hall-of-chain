@@ -88,6 +88,7 @@ async function result(){
  app.innerHTML=`<div class="top"><span>${gameLabel()}</span><span>${rnd(n)}</span></div>
  <h1>${win?T.won:'Not <span>yet</span>'}</h1><p class="sub">${win?`${T.both} in ${rnd(n)}.`:`You stopped after ${rnd(n)} without a match.`}</p>
  ${pair(last,win?'win':'')}${common(last)}
+ <div id="streak"></div>
  <div class="row">${win?'':'<button class="btn" id="on">Keep going</button>'}<button class="btn ${win?'':'ghost'}" id="again">${win?'Play again':'New game'}</button></div>
  ${s?`<div class="stats"><span><b>${s.best}</b>Best</span><span><b>${(s.sum/s.n).toFixed(1)}</b>Average</span><span><b>${s.n}</b>Matches</span></div>`:''}
  <h2 class="ask">Share it</h2>
@@ -95,6 +96,7 @@ async function result(){
  <h2 class="ask">Every round</h2>${hist(G.rounds)}
  <details><summary>Check the computer’s locks</summary>${FAIR}<ul class="chk" id="chk"></ul><p>To check one yourself, put the text in quotes into any SHA-256 tool. You will get the same code.</p></details>
  <p class="foot">${G.daily?'A new daily game comes out at midnight. ':''}Score is the number of rounds, so lower is better.</p>`;
+ window.bkStreak&&window.bkStreak.show($('#streak'));
  if(!win)$('#on').onclick=()=>{G.done=null;save();play()};
  $('#again').onclick=()=>{store.set('free',null);start(false)};
  const t=shareText(),E=encodeURIComponent(t);$('#shSms').href=`sms:${/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'&':'?'}body=${E}`;$('#shX').href='https://twitter.com/intent/tweet?text='+E;

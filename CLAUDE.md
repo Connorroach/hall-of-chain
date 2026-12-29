@@ -91,6 +91,9 @@ secrets, passwords or anyone's email address.
 - Shares (Connor 2026-12-27): the shared text and picture show the first two answers, the last one and the question that ended the chain. The link is `/vs?<sport>-<daily number, 0 = unlimited>-<score>[-<username>]`
   (`vsURL`, `vsOf`, `vsHTML` in `index.html`; `vs.html` starts the game through `landing.js`). It opens that sport's daily with the friend's score to beat, kept in the browser until midnight.
 
+- Daily streak (Connor 2026-12-29): `streak.js` shows the streak box when any game ends, signed in or not. One streak for the whole site: any finished daily puzzle counts for that day (Seven Straight, unlimited and free play don't).
+  A new daily game needs a line in its `GAMES` list, a `<div id="streak">` on its results and a `bkStreak.show()` call.
+
 - After a daily chain of 5 or fewer (`SHORT_CHAIN`), the results page first suggests an easier game (`easyHTML`): Journeyman, then Same Athlete once today's Journeyman is done; Same Page outside sports. The other games are there for people who aren't as good at the chain game (Connor 2026-12-27).
 
 ## Data sources

@@ -69,7 +69,7 @@ function draw(){
     $('dn').textContent=z.p[0];$('next').hidden=all;$('next').textContent=`Go to round ${far+1}`;
   }
   $('sum').hidden=!all;
-  if(all){const nx=KEYS.find(k=>!over(k));$('sh').textContent=`${wins(run)} of 4 today`;$('sq').textContent=nx?'New puzzle at midnight.':'That’s every sport. New puzzles at midnight.';$('other').hidden=!nx;if(nx){$('other').textContent=`Play ${SPORT[nx].toLowerCase()}`;$('other').href='#'+nx}}
+  if(all){window.bkStreak&&window.bkStreak.show($('streak'));const nx=KEYS.find(k=>!over(k));$('sh').textContent=`${wins(run)} of 4 today`;$('sq').textContent=nx?'New puzzle at midnight.':'That’s every sport. New puzzles at midnight.';$('other').hidden=!nx;if(nx){$('other').textContent=`Play ${SPORT[nx].toLowerCase()}`;$('other').href='#'+nx}}
 }
 const say=(t,c)=>{$('msg').textContent=t;$('msg').className=c||''};
 const clear=()=>{$('ans').value='';hits=[];show();say('')};

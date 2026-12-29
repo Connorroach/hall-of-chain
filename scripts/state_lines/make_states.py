@@ -20,6 +20,7 @@ if site:
 <script src="config.js"></script>
 <link rel="stylesheet" href="nav.css"><script src="nav.js"></script>
 <script src="track.js"></script>
+<script src="streak.js"></script>
 <script>
 // Members only: same Supabase account + profiles.paid flag as the $5 Unlimited unlock on the main game.
 window.SL_HOME = '/';

@@ -336,7 +336,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 .route{display:grid;gap:8px}
 .route div{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:baseline}
 .route b{font:400 18px/1 var(--hfont);color:var(--acc)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin-top:22px}
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;text-align:center;margin-top:22px}
 .stats b{display:block;font:400 28px/1.1 var(--hfont);color:var(--acc)}
 .stats span{font-size:12px;color:var(--mute)}
 .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
@@ -427,6 +427,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <script src="config.js"></script>
 <script src="nav.js"></script>
 <script src="track.js"></script>
+<script src="streak.js"></script>
 <script src="account.js"></script>
 <script>
 {
@@ -1470,6 +1471,7 @@ function results(){
   const sub = LV.endless ? `${G.chain.length >= 20 ? 'That’s serious knowledge.' : G.chain.length >= 10 ? 'Nice run.' : 'Every answer makes the next question harder.'} Come back tomorrow and go further.` : `${ap.toLocaleString()} for your ${G.chain.length} answer${G.chain.length===1?'':'s'}` + (G.won ? ` + ${wb.toLocaleString()} win bonus` + (G.par ? (G.chain.length<=G.par ? ' (fastest possible win, full bonus).' : ` (500 minus 20 for each of your ${G.chain.length-G.par} move${G.chain.length-G.par===1?'':'s'} over the fastest win of ${movesTxt(G.par)}).`) : '.') : '. Stump Hall of Chain next time for up to 500 bonus points.');
   $('main').innerHTML = `<div class="wrap"><div class="board result">
     <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">${LV.endless?'in a row':'points'}</small></div><div>${LV.endless?'':`<span class="pill">${LV.name}</span>`}<h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
+    <div id="streak"></div>
     ${LV.endless&&G.mode==='daily'&&vsOf(sp)?`<p class="vsres notc">${vsLine(vsOf(sp), G.chain.length)}</p>`:''}
     <div id="hist"></div>
     ${LV.endless?`<section class="runs" id="runs"><h3>Best ${esc(SP[sp].name)} Runs</h3><div class="rt" role="tablist" aria-label="Best runs"><button type="button" role="tab" id="runs-day" data-k="day" aria-controls="runsb">Today</button><button type="button" role="tab" id="runs-all" data-k="all" aria-controls="runsb">All Time</button></div><div id="runsb" role="tabpanel"></div></section>`:''}
@@ -1477,7 +1479,7 @@ function results(){
     ${LV.endless&&G.chain.length?`<h3>All your answers</h3><ol class="chain allans">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="why">${esc(ASK())} ${esc(D.label[s.c])}</div><div class="who">${esc(D.P[s.p][0])}</div></div></li>`).join('')}</ol>`:''}
     ${easyHTML(sp)}${G.mode==='daily'?nextHTML(sp, G.lv):''}
     ${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">${sq(sp).grp?'Other subjects':'Other sports'}</a></div>
-    ${G.mode==='daily'?`<div class="stats"><div><b>${st.played}</b><span>Played</span></div>${LV.endless?'':`<div><b>${st.wins}</b><span>Wins</span></div>`}<div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.best==null?'—':st.best.toLocaleString()}</b><span>${LV.endless?'Best chain':'Best score'}</span></div></div>`:''}
+    ${G.mode==='daily'?`<div class="stats"><div><b>${st.played}</b><span>Played</span></div>${LV.endless?'':`<div><b>${st.wins}</b><span>Wins</span></div>`}<div><b>${st.best==null?'—':st.best.toLocaleString()}</b><span>${LV.endless?'Best chain':'Best score'}</span></div></div>`:''}
     ${LV.endless?'':`<h3>Fastest win</h3><div class="route" id="route"><p class="small">Working it out…</p></div>
     <h3>Best answers at each step</h3><ul class="best">${S.steps.map((s,i)=>{
       const b = bestFor(D, s.ask, new Set(s.usedC), new Set(s.usedP), remAt(G,i));
@@ -1485,6 +1487,7 @@ function results(){
     ${G.mode==='daily'?lockHTML():''}
     ${fbLink()?`<p style="text-align:center;margin-top:18px">${fbLink()}</p>`:''}
   </div></div>`;
+  if (window.bkStreak) window.bkStreak.show($('streak'));
   bindShare(); bindNext();
   if ($('again')) $('again').onclick = ()=> startFree(sp, G.lv);
   if ($('free')) $('free').onclick = ()=>{ if(isUnl()){ startFree(sp, G.lv); } else { const l=$('lock'); l&&l.scrollIntoView({behavior:'smooth',block:'center'}); } };
