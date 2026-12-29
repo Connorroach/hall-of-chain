@@ -11,7 +11,7 @@ secrets, passwords or anyone's email address.
   superheroes, movies, music, geography, animals.
 - State Lines (`/states` → `states.html`): second game, US map trivia, 10 questions a day, paid members only.
 - Same Page (`/same-page` → `same-page.html`): third game, free. You and the computer say one word each until you both say the same one.
-  Same Athlete (`/same-athlete` → `same-athlete.html`) is the sports version, linked from the sports page. Both run on `same-page.js` + `same-page.css` (README in `scripts/same_page/`).
+  Same Athlete (`/same-athlete` → `same-athlete.html`) is the sports version, linked from the sports page; who you can pick is `data/same-athlete.json` + `same-athlete-more.json`. Both run on `same-page.js` + `same-page.css` (README in `scripts/same_page/`).
 - Seven Straight (`/seven-straight` → `seven-straight.html` + `.js` + `.css`): fourth game, free (Connor 2026-12-25). Seven questions, broad to narrow, no name twice; one version per category
   (opens at midnight ET on Dec 26, 2026: `bkSevenOpen` in `config.js`)
   (`#football` is Touchdown Drive, `#basketball` Buzzer Beater ...), linked from each category's page (`S7` in `index.html`). Rounds and Connor's rules for writing them: `scripts/seven/README.md`.

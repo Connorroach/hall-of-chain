@@ -32,6 +32,13 @@ Source: ConceptNet Numberbatch 19.08 (CC BY-SA 4.0), so these two data files are
     python3 wikidata_fame.py /tmp/fame
     python3 build_athletes.py /tmp/fame ../../data
 
+- `data/same-athlete-more.json` (Connor 2026-12-29: too many people were missing): about 130,000 more athletes the player can pick, loaded behind the page. Everyone else in the
+  football (current college players too), basketball, baseball, hockey and golf files, about 18,000 more soccer players, and tennis, boxing, UFC, WWE, racing, WNBA, softball
+  and Olympic sports from Wikidata. The computer never names them, so adding people here can't change a daily game. Fact numbers point into `same-athlete.json`,
+  so rebuild it after that file, or any time a sport's data gains players. People who aren't athletes go in `NOT_ATHLETES` in `athletes_hand.py`:
+
+      python3 wikidata_others.py /tmp/others.json      # Wikidata limits how fast you can ask: run it again if it stops
+      python3 add_more.py /tmp/fame /tmp/others.json ../../data
 - `athletes_hand.py` holds the hand-made parts: stars of other sports (tennis, boxing, Olympics, WNBA...), the best-known names in each sport,
   team towns (with past towns, so a Brooklyn Dodger counts for New York City), all-time greats. Add new stars there.
 - The daily's first athlete comes from `OPENERS` in the page. Add to the end only, and use names exactly as the data spells them.
