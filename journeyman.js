@@ -93,13 +93,31 @@ function search(){
   show();if(q.length>2&&!hits.length)say('No player found by that name.','bad');
 }
 function show(){
-  $('list').replaceChildren(...hits.map((i,n)=>{const p=P[i],e=li(p[0],DUP.has(p[0])?`${p[1]}, from ${p[2].match(/\|(\d+)/)[1]}`:'');e.id='o'+n;e.setAttribute('role','option');e.setAttribute('aria-selected',n===sel);e.onpointerdown=v=>v.preventDefault();e.onclick=()=>guess(i);return e}));
+  $('list').replaceChildren(...hits.map((i,n)=>{const p=P[i],e=li(p[0],DUP.has(p[0])?`${p[1]}, from ${p[2].match(/\|(\d+)/)[1]}`:'');e.id='o'+n;e.setAttribute('role','option');e.setAttribute('aria-selected',n===sel);e.dataset.i=i;e.onclick=()=>guess(i);return e}));
   $('ans').setAttribute('aria-expanded',!!hits.length);
   if(hits.length)$('ans').setAttribute('aria-activedescendant','o'+sel);else $('ans').removeAttribute('aria-activedescendant');
+  fit();
   const c=$('list').children[sel];if(c){const b=$('list');if(c.offsetTop<b.scrollTop)b.scrollTop=c.offsetTop;else if(c.offsetTop+c.offsetHeight>b.scrollTop+b.clientHeight)b.scrollTop=c.offsetTop+c.offsetHeight-b.clientHeight}
 }
-$('ans').oninput=search;$('ans').onblur=()=>{hits=[];show()};$('ans').onfocus=()=>{if($('ans').value)search()};
-$('ans').onkeydown=e=>{if(!hits.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:hits.length-1))%hits.length;show()}else if(e.key==='Enter'){e.preventDefault();guess(hits[sel])}else if(e.key==='Escape'){hits=[];show()}};
+$('ans').oninput=search;$('ans').onfocus=()=>{if($('ans').value&&!hits.length)search()};
+// Phones: closing the keyboard takes the focus off the box, so losing focus must not hide the names (a tap then hit nothing, or the
+// hint button under them). They stay until a tap lands outside, and a tap picks the name the finger first touched. Same idea as tapSug in index.html.
+document.addEventListener('pointerdown',e=>{if(hits.length&&!$('entry').contains(e.target)){hits=[];show()}},true);
+{let t=null;const L=$('list');
+L.addEventListener('touchstart',e=>{const b=e.target.closest('li'),p=e.touches[0];t=b&&e.touches.length===1?{i:+b.dataset.i,x:p.clientX,y:p.clientY}:null},{passive:true});
+L.addEventListener('touchmove',e=>{const p=e.touches[0];if(t&&Math.hypot(p.clientX-t.x,p.clientY-t.y)>12)t=null},{passive:true});
+L.addEventListener('touchcancel',()=>{t=null});
+L.addEventListener('touchend',e=>{if(!t)return;const i=t.i;t=null;e.preventDefault();guess(i)});
+L.addEventListener('mousedown',e=>e.preventDefault())}
+// the names get the room between the box and the keyboard; the page only moves when fewer than about three would show
+function fit(){
+  const L=$('list');if(!hits.length)return;
+  const v=window.visualViewport,top=v?v.offsetTop:0,end=top+(v?v.height:innerHeight),q=$('ans').getBoundingClientRect(),need=Math.min(L.scrollHeight,150)+14;
+  const d=Math.min(q.bottom+need-end,q.top-top-8);if(d>1)scrollBy(0,d);
+  L.style.maxHeight=Math.max(96,Math.min(300,end-$('ans').getBoundingClientRect().bottom-14))+'px';
+}
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+$('ans').onkeydown=e=>{if(!hits.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:hits.length-1))%hits.length;show()}else if(e.key==='Enter'){e.preventDefault();guess(hits[sel])}else if(e.key==='Escape'||e.key==='Tab'){hits=[];show()}};
 $('hint').onclick=()=>{if(newDay())return;clear();miss({},G().g.length===MAX-1?'':'Hint added.')};
 $('give').onclick=()=>{if(newDay())return;begun();G().end='loss';clear();ended();save();draw()};
 $('steps').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){R().cur=+b.dataset.i;clear();save();draw()}};
