@@ -185,3 +185,16 @@ MOVED = {
  ('hockey', 'Avalanche'): [(1995, 'Quebec')], ('hockey', 'Stars'): [(1993, 'Minnesota')], ('hockey', 'Coyotes'): [(1996, 'Winnipeg')], ('hockey', 'Flames'): [(1980, 'Atlanta')],
 }
 TWO_SPORTS = {'Bo Jackson': ('NFL', 'MLB'), 'Deion Sanders': ('NFL', 'MLB'), 'Jim Thorpe': ('NFL', 'MLB', 'Track')}
+
+# for add_more.py: people Wikidata calls athletes who are known for something else, and second names of athletes listed above
+NOT_ATHLETES = '''George W. Bush|Jacques Rogge|Roland Garros|Rahul Bose|Jacques Chaban-Delmas|Sitiveni Rabuka|Anne McClain|Jean-Baptiste Charcot|Henry Ford|James Dean|Albert II, Prince of Monaco|Gene Hackman|Michael Fassbender|Felix Baumgartner
+Roberto Rossellini|Eric Bana|Dean Martin|Bob Hope|Dolph Lundgren|Mickey Rourke|Jack Palance|Roy Scheider|Victor McLaglen|Bo Diddley|George VI|Samuel Beckett|Nawaz Sharif|Alec Douglas-Home|Frederick, Prince of Wales
+Junius Richard Jayewardene|Keith Mitchell|Douglas Bader|John Montagu, 4th Earl of Sandwich|C. Aubrey Smith|Kamisese Mara|Haruki Murakami|Sunita Williams|Urho Kekkonen|Valdas Adamkus|Joseph Campbell|Nicholas Sparks|Joschka Fischer
+Fridtjof Nansen|Thylacine|George S. Patton|João Havelange|Konstantinos Stephanopoulos|Katherine Langford|Timothy Olyphant|Thomas Kretschmann|Charles Rolls|IShowSpeed|Bart Simpson|David Arquette|Stephen Amell|Andy Kaufman|Tommy Lister Jr.
+Dragan Đokanović|Andrew Tate|Jason David Frank|William G. Morgan|Veronica Guerin|Maria Mitchell|Vera Wang|Sara Canning|Ivana Trump|Vanessa-Mae|Aga Khan IV|Jason Lee|Patrick Fugit|Austin Amelio|Sunny Suljic|Kathryn Newton|Kelly Rohrbach
+Jeanne Carmen|Muggsy Bogues|Elisabeth Hasselbeck|Manoel de Oliveira|Gustaf V of Sweden|Sakis Rouvas|John Turner|Jean-Louis Trintignant|Paul-Henri Spaak|Pete Conrad|Ed White|Redfoo|Pompeu Fabra|Bertha Benz|Michael Shermer|Kevin Federline
+George Wallace|Cody Simpson|James Brolin|Lino Ventura|Michael Landon|Nevil Shute|Joe Jackson|John Jacob Astor IV|Rustam Minnikhanov|Lorenzo Lamas|Eunice Kennedy Shriver|Giovanni Agnelli|Ajith Kumar|Jack Warden|Walter Salles
+Robert Carradine|Sigfrid Edström|Willie Dixon|Lio Tipton|Barbara Barrie|Rodolphe Seeldrayers|Francis Younghusband|Kirk Kerkorian|Human Torch|Aaron Kwok|Perry Christie|Kiran Bedi|John Lundvik|Andris Kulbergs|Max Mosley
+Luca Cordero di Montezemolo|Berry Gordy|Steve-O|Glenn Curtiss|Henri Farman|Paul Walter Hauser|Amy Deasismont|Gordon Cooper|Steve Fossett|Louis Renault|Bernie Ecclestone|Andy Murray Bartoli|Heinrich Harrer|Charlene, Princess of Monaco|Tiger Shark|Virginia Farmer|Damir Džumhur'''.replace('\n', '|').split('|')
+RENAME = {'Niki pls': 'Niki Lauda'}   # names Wikidata had wrong on the day
+SAME_PERSON = ['Dwayne Johnson', 'Steve Austin', 'Stone Cold', 'Olivia Dunne', 'Floyd Mayweather Jr.', 'Bruce Jenner', 'Sunisa Lee', 'Canelo Álvarez', 'Saúl Álvarez', 'Apolo Anton Ohno']

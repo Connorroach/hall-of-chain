@@ -21,12 +21,32 @@
 // the computer's first athlete of the daily game, one per day in this order. Add new ones at the end only.
 const OPENERS="Shaquille O'Neal|Tom Brady|Serena Williams|Ken Griffey Jr.|Tiger Woods|Wayne Gretzky|Allen Iverson|Usain Bolt|Peyton Manning|Mike Tyson|Derek Jeter|Lionel Messi|Stephen Curry|Barry Sanders|Simone Biles|David Ortiz|Charles Barkley|Rob Gronkowski|Sidney Crosby|Muhammad Ali|Kobe Bryant|Randy Moss|Shohei Ohtani|Caitlin Clark|Joe Montana|Tony Hawk|Larry Bird|Aaron Judge|Travis Kelce|Rafael Nadal|Dwyane Wade|Barry Bonds|Michael Phelps|Walter Payton|David Beckham|Kevin Garnett|Deion Sanders|Alex Ovechkin|Babe Ruth|Conor McGregor|Magic Johnson|Brett Favre|Mia Hamm|Phil Mickelson|Scottie Pippen|Jerry Rice|Jackie Robinson|John Cena|Kevin Durant|Emmitt Smith|Roger Federer|Alex Rodriguez|Yao Ming|Bo Jackson|Mario Lemieux|Danica Patrick|Dirk Nowitzki|Ray Lewis|Cristiano Ronaldo|Mike Trout".split('|');
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-let P=[],ix=new Map(),F=[],W=[],STARS=[];
+let P=[],ix=new Map(),F=[],W=[],STARS=[],MORE=0; // MORE: 0 still loading, 1 loaded, 2 failed
 // built by scripts/same_page/build_athletes.py: every athlete as [name, sport, years, fame, star?, facts, other name], most famous first
 async function load(){
  const d=await fetch('data/same-athlete.json').then(r=>{if(!r.ok)throw 0;return r.json()});F=d.facts;W=d.w;
  P=d.p.map(([n,sp,y,f,star,facts,alt])=>({n,sp,y,f,pop:(.3+f)**1.7,star,facts,set:new Set(facts),k:clean(n),alt:alt?clean(alt):'',a:+y.slice(0,4)||0,b:+y.slice(5)||0}));
  ix=new Map(P.map(p=>[p.n,p]));STARS=P.filter(p=>p.star);
+ const more=loadMore();
+ // a saved game may hold someone from the second file: wait for it then
+ const said=['d'+DAY,'free'].flatMap(k=>((store.get(k)||{}).rounds||[]).map(r=>r.you));
+ if(said.some(n=>!ix.has(n))){await more;if(said.some(n=>!ix.has(n)))throw 0}
+}
+// everyone else (scripts/same_page/add_more.py), loaded behind the page. The computer never picks from these, so they can't change its answers.
+async function loadMore(){
+ MORE=0;
+ try{
+  const d=await fetch('data/same-athlete-more.json').then(r=>{if(!r.ok)throw 0;return r.json()}),id=new Map(F.map((f,i)=>[f.join('|'),i]));
+  const add=d.p.map(([n,sp,y,f,facts,alt])=>{
+   const a=+y.slice(0,4)||0,b=+y.slice(5)||0,soc=sp==='Soccer',x=['first|the name '+n.split(' ')[0],'sport|'+(sp==='WNBA'?'NBA':sp)];
+   if(sp==='WNBA')x.push('misc|WNBA');
+   if(a)for(let e=Math.floor(Math.max(a,1870)/10)*10;e<=b;e+=10)if(Math.min(b,e+9)-Math.max(a,e)>=2)x.push('era|'+e+'s');
+   if(a&&(soc?a>2009:b>=2026))x.push('misc|active today');
+   const all=facts.concat(x.map(k=>id.get(k)).filter(i=>i!==undefined));
+   return{n,sp,y:soc?'':y,f,pop:0,star:0,facts:all,s:null,get set(){return this.s||(this.s=new Set(all))},k:clean(n),alt:alt?clean(alt):'',a:soc?0:a,b:soc?0:b}});
+  P=P.concat(add).sort((x,y)=>y.f-x.f);for(const p of add)ix.set(p.n,p);MORE=1;
+  const i=document.querySelector('#in');if(i&&i.value&&i.oninput)i.oninput();
+ }catch(e){MORE=2}
 }
 const shared=(a,b)=>a.facts.filter(f=>b.set.has(f)).sort((x,y)=>W[y]-W[x]);
 // how strongly two athletes are linked: their rarest shared facts count most, and being on a team at the same time counts extra
@@ -47,13 +67,14 @@ const list=(a,b,n)=>{const s=shared(a,b),good=s.filter(f=>!dull(f)).sort((x,y)=>
 const heat=(a,b)=>{const t=link(ix.get(a),ix.get(b));return t>=HOT?2:t>=WARM?1:0};
 const HOT=8,WARM=3;
 function suggest(text){
- const v=clean(text);if(v.length<2)return[];const pre=[],mid=[];
+ const v=clean(text);if(v.length<2)return[];const pre=[],mid=[],by=p=>p.f-((' '+p.k).includes(' '+v)?0:.3); // a match on a full or other name only goes lower
+
  for(const p of P){if(p.k.startsWith(v)||p.alt.startsWith(v)&&p.alt)pre.push(p);else if((' '+p.k).includes(' '+v)||p.alt&&(' '+p.alt).includes(' '+v))mid.push(p);if(pre.length+mid.length>=60)break}
- return pre.concat(mid).sort((a,b)=>b.f-a.f).slice(0,8).map(p=>({w:p.n,sub:p.sp+(p.y?' · '+p.y.replace('-','–').replace('–2026','–'):'')}));
+ return pre.concat(mid).sort((a,b)=>by(b)-by(a)).slice(0,8).map(p=>({w:p.n,sub:p.sp+(p.y?' · '+p.y.replace('-','–').replace('–2026','–'):'')}));
 }
 const esc_=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const GAME={key:'sa1',name:['Same','Athlete'],path:'/same-athlete',launch:Date.UTC(2026,11,22),open:OPENERS,track:'athletes',load,same:(a,b)=>a===b,connect,heat,suggest,
- read(text){const v=clean(text);if(!v)return{bad:'Type a name first.'};const p=ix.get(text)||P.find(p=>p.k===v||p.alt===v);return p?{w:p.n}:{bad:'Pick a name from the list as you type.'}},
+ read(text){const v=clean(text);if(!v)return{bad:'Type a name first.'};const p=ix.get(text)||P.find(p=>p.k===v||p.alt===v);return p?{w:p.n}:{bad:MORE===1?'Pick a name from the list as you type.':MORE?(loadMore(),'Some names didn’t load. Trying again, so give it a few seconds.'):'Still loading every athlete. Try that name again in a few seconds.'}},
  common(a,b){const c=list(ix.get(a),ix.get(b),3);return c.length?`<b>In common:</b> ${esc_(c.join(', '))}`:'<b>In common:</b> not much. Get creative.'},
  why(a,b,c){const p=ix.get(c),x=list(ix.get(a),p,2),y=list(ix.get(b),p,2);return`<b>Why ${esc_(c)}?</b> ${esc_(a)}: ${esc_(x.join(', ')||'a hunch')}. ${esc_(b)}: ${esc_(y.join(', ')||'a hunch')}.`},
  t:{sub:'Name the same athlete as the computer.',many:'athletes',first:'Name any athlete',ask:'Who connects them?',label:'Your athlete',hint1:'Any athlete…',hint:'Name an athlete…',fresh:'Try someone new.',
