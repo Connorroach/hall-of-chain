@@ -48,8 +48,9 @@ def path(w):
 if __name__=='__main__':
     every={};ans={};why=collections.Counter();other=collections.Counter()
     POS={'GK':'Goalkeeper','DF':'Defender','MF':'Midfielder','FW':'Forward'}
-    for r,p in enumerate(D['players'][:2600]):
-        w=W.get(p[0]);st=path(w) if w else None
+    for r,p in enumerate(D['players']):
+        if p[3]!=1:continue
+        w=W.get(p[0]+'|'+p[1]);st=path(w) if w else None
         if not st:why['no clear career box']+=1;continue
         by=re.search(r'\d{4}',p[1]);bw=re.search(r'birth[ _-]date[^\n]*?\|\s*(\d{4})\s*\|',w,re.I)
         if not by or not bw or by.group()!=bw[1]:why['birth year unclear']+=1;continue
@@ -67,4 +68,4 @@ if __name__=='__main__':
         n=t('natl');b=re.sub('^played for the | national team.*','',n[0]) if n else None
         if b:ans[r]='National team: '+b
         else:why['no national team']+=1
-    print(why);print(other.most_common(150));finish('soccer',every,ans,OUT,ORD,(70,120,150,180))
+    print(why);print(other.most_common(150));finish('soccer',every,ans,OUT,ORD,(70,120,150,180),keep=3000)

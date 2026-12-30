@@ -26,9 +26,12 @@ YEAR=datetime.date.today().year
 def text(st):
     """a stint that ended during the current season never shows a year that hasn't come yet"""
     return ','.join(f"{k}|{a}-{b if b=='now' else min(b,YEAR)}{'L' if l else ''}" for k,a,b,l in st)
-def finish(sport,everyone,answers,outdir,orderdir,sizes,cap=10):
-    """everyone: {id: (fame, name, position, path text, other name)}; answers: {id: hint}.
-    The order of the daily rounds is frozen in orderdir: a rebuild keeps it, refreshes the paths and adds new answers at the end."""
+HERE=os.path.dirname(os.path.abspath(__file__))
+def finish(sport,everyone,answers,outdir,orderdir,sizes,cap=10,keep=None):
+    """everyone: {id: (fame, name, position, path text, other name)}; answers: {id: hint}. legends/<sport>.json (legends.py) adds the older stars.
+    The order of the daily rounds is frozen in orderdir: a rebuild keeps it and refreshes the paths. New answers as well known as a round's players go at its end."""
+    f=f'{HERE}/legends/{sport}.json';leg=json.load(open(f)) if os.path.exists(f) else {}
+    for i,(fame,n,pos,path,h) in leg.items():everyone[i]=(fame,n,pos,path,None);answers[i]=h
     ids=sorted(everyone,key=lambda i:(-everyone[i][0],str(i)));ix={str(i):n for n,i in enumerate(ids)}
     cnt=collections.Counter(everyone[i][3] for i in ids)
     good=[i for i in ids if i in answers and cnt[everyone[i][3]]==1 and 2<=everyone[i][3].count(',')+1<=cap]
@@ -37,11 +40,23 @@ def finish(sport,everyone,answers,outdir,orderdir,sizes,cap=10):
         order=[];a=0
         for k,n in enumerate(sizes):
             x=[str(i) for i in good[a:a+n]];a+=n;random.Random(f'{sport}{k}').shuffle(x);order.append(x)
-        json.dump(order,open(f,'w'),separators=(',',':'))
-    hint={str(k):v for k,v in answers.items()};old={}
+    else:
+        used={i for x in order for i in x};low=[sorted(everyone[ids[ix[i]]][0] for i in x if i in ix)[max(0,len(x)//20)] for x in order];new=[[] for _ in order]
+        for i in good:
+            k=next((k for k,v in enumerate(low) if everyone[i][0]>=v),None)
+            if str(i) not in used and k is not None:new[k].append(str(i))
+        for k,x in enumerate(new):random.Random(f'{sport}{k}+').shuffle(x);order[k]+=x
+        if any(new):print('added at the end of the rounds',[len(x) for x in new]);[print('   ',k+1,[everyone[ids[ix[i]]][1] for i in x]) for k,x in enumerate(new)]
+    json.dump(order,open(f,'w'),separators=(',',':'))
+    if keep:   # everyone past the best-known `keep` goes in <sport>-more.json (more.py) unless they are an answer
+        a={i for x in order for i in x};ids=[i for n,i in enumerate(ids) if n<keep or str(i) in a];ix={str(i):n for n,i in enumerate(ids)}
+    hint={str(k):v for k,v in answers.items()};miss=[i for x in order for i in x if i not in ix or i not in hint]
+    f=f'{HERE}/../../data/journeyman/{sport}.json'   # a frozen player who fails a check this time keeps the hint he had
+    if os.path.exists(f):
+        o=json.load(open(f));h0={(o['p'][a][0],o['p'][a][2].split(',')[0].split('-')[0]):h for x in o['r'] for a,h in x if h}
+        for i in miss:
+            if i in ix:v=everyone[ids[ix[i]]];hint[i]=h0.get((v[1],v[3].split(',')[0].split('-')[0]),'')
     P=[[everyone[i][1],everyone[i][2],everyone[i][3]]+([everyone[i][4]] if everyone[i][4] else []) for i in ids]
-    miss=[i for x in order for i in x if i not in ix or i not in hint]
     if miss:print('CHECK: in the frozen order but no longer pass',[(i,P[ix[i]][:3] if i in ix else None) for i in miss])
     json.dump({'p':P,'r':[[[ix[i],hint.get(i,'')] for i in x if i in ix] for x in order]},open(f'{outdir}/{sport}.json','w'),ensure_ascii=False,separators=(',',':'))
     print(sport,len(P),'players,',len(good),'usable,',[len(x) for x in order],os.path.getsize(f'{outdir}/{sport}.json'))
-    for x in order:print('  ',[P[ix[i]][0]+' '+P[ix[i]][2] for i in x[:7] if i in ix])
