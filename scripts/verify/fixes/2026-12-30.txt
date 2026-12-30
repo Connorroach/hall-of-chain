@@ -1,0 +1,548 @@
+# Hand-checked fixes, daily check for 2026-12-30 and 2026-12-31
+movies | + | Body of Lies (2008) | stars Annabelle Wallis | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | X-Men: First Class (2011) | stars Annabelle Wallis | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Annabelle: Creation (2017) | stars Annabelle Wallis | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Ghost Town (2008) | stars Annabelle Wallis | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Indecent Proposal (1993) | stars Billy Connolly | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Pocahontas (1995) | stars Billy Connolly | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Muppet Treasure Island (1996) | stars Billy Connolly | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Beverly Hills Ninja (1997) | stars Billy Connolly | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Boondock Saints (1999) | stars Billy Connolly | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Timeline (2003) | stars Billy Connolly | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Lemony Snicket's A Series of Unfortunate Events (2004) | stars Billy Connolly | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Gulliver's Travels (2010) | stars Billy Connolly | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Hobbit: The Battle of the Five Armies (2014) | stars Billy Connolly | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Being John Malkovich (1999) | stars Brad Pitt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Confessions of a Dangerous Mind (2002) | stars Brad Pitt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | 12 Years a Slave (2013) | stars Brad Pitt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Deadpool 2 (2018) | stars Brad Pitt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Thin Red Line (1998) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Sleepers (1996) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Romeo + Juliet (1996) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Perfect Storm (2000) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Basic (2003) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Day After Tomorrow (2004) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Hollywoodland (2006) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Firehouse Dog (2007) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Trespass (2011) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Silver Linings Playbook (2012) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Before I Wake (2016) | stars Dash Mihok | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Fast & Furious (2009) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Date Night (2010) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Knight and Day (2010) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Fast Five (2011) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Fast & Furious 6 (2013) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Furious 7 (2015) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Triple 9 (2016) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Batman v Superman: Dawn of Justice (2016) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Death on the Nile (2022) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Fast X (2023) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Shazam! Fury of the Gods (2023) | stars Gal Gadot | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | South Park: Bigger, Longer & Uncut (1999) | stars George Clooney | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Spy Kids (2001) | stars George Clooney | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Spy Kids 3-D: Game Over (2003) | stars George Clooney | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Morning Glory (2010) | stars George Clooney | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Flash (2023) | stars George Clooney | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | IF (2024) | stars George Clooney | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Apocalypse Now (1979) | stars Harrison Ford | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Anchorman 2: The Legend Continues (2013) | stars Harrison Ford | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Expendables 3 (2014) | stars Harrison Ford | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Secret Life of Pets 2 (2019) | stars Harrison Ford | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Star Wars: The Rise of Skywalker (2019) | stars Harrison Ford | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | In the Mouth of Madness (1995) | stars Hayden Christensen | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Virgin Suicides (1999) | stars Hayden Christensen | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Star Wars: The Rise of Skywalker (2019) | stars Hayden Christensen | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | A Man for All Seasons (1966) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | History of the World: Part I (1981) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Plague Dogs (1982) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Black Cauldron (1985) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Spaceballs (1987) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Even Cowgirls Get the Blues (1994) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Thumbelina (1994) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Dead Man (1995) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Tigger Movie (2000) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Captain Corelli's Mandolin (2001) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Dogville (2004) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Hellboy (2004) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Valiant (2005) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Perfume: The Story of a Murderer (2006) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Indiana Jones and the Kingdom of the Crystal Skull (2008) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Hellboy II: The Golden Army (2008) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | A Turtle's Tale: Sammy's Adventures (2010) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Harry Potter and the Deathly Hallows – Part 1 (2010) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Harry Potter and the Deathly Hallows – Part 2 (2011) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Immortals (2011) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Snowpiercer (2014) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Hercules (2014) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Harry Potter and the Sorcerer's Stone (2001) | stars John Hurt | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | American Outlaws (2001) | stars Kathy Bates | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Rumor Has It (2005) | stars Kathy Bates | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Golden Compass (2007) | stars Kathy Bates | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Remains of the Day (1993) | stars Lena Headey | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Mortal Instruments: City of Bones (2013) | stars Lena Headey | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Pride and Prejudice and Zombies (2016) | stars Lena Headey | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | DC League of Super-Pets (2022) | stars Lena Headey | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Anchorman 2: The Legend Continues (2013) | stars Marion Cotillard | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Little Prince (2015) | stars Marion Cotillard | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Dolittle (2020) | stars Marion Cotillard | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Species (1995) | stars Michelle Williams | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | But I'm a Cheerleader (1999) | stars Michelle Williams | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | I'm Not There (2007) | stars Michelle Williams | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Sherlock Holmes: A Game of Shadows (2011) | stars Rachel McAdams | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Little Prince (2015) | stars Rachel McAdams | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Spy Kids 3-D: Game Over (2003) | stars Salma Hayek | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Grown Ups (2010) | stars Salma Hayek | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Savages (2012) | stars Salma Hayek | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Grown Ups 2 (2013) | stars Salma Hayek | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Sausage Party (2016) | stars Salma Hayek | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Eternals (2021) | stars Salma Hayek | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | House of Gucci (2021) | stars Salma Hayek | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | The Faculty (1998) | stars Salma Hayek | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Across the Universe (2007) | stars Salma Hayek | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Traffic (2000) | stars Salma Hayek | in the cast (Wikipedia film list; voice and cameo parts count)
+movies | + | Halloween (2007) | is a horror movie | slasher movies are horror movies
+movies | + | Sweeney Todd: The Demon Barber of Fleet Street (2007) | is a horror movie | slasher movies are horror movies
+movies | + | A Nightmare on Elm Street (2010) | is a horror movie | slasher movies are horror movies
+movies | + | Friday the 13th (1980) | is a horror movie | slasher movies are horror movies
+movies | + | Scream 4 (2011) | is a horror movie | slasher movies are horror movies
+movies | + | Child's Play (1988) | is a horror movie | slasher movies are horror movies
+movies | + | A Nightmare on Elm Street 3: Dream Warriors (1987) | is a horror movie | slasher movies are horror movies
+movies | + | Friday the 13th Part 2 (1981) | is a horror movie | slasher movies are horror movies
+movies | + | Friday the 13th Part III (1982) | is a horror movie | slasher movies are horror movies
+movies | + | Scream VI (2023) | is a horror movie | slasher movies are horror movies
+movies | + | A Nightmare on Elm Street 2: Freddy's Revenge (1985) | is a horror movie | slasher movies are horror movies
+movies | + | Scream (2022) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween II (1981) | is a horror movie | slasher movies are horror movies
+movies | + | Friday the 13th: The Final Chapter (1984) | is a horror movie | slasher movies are horror movies
+movies | + | Friday the 13th (2009) | is a horror movie | slasher movies are horror movies
+movies | + | Child's Play 2 (1990) | is a horror movie | slasher movies are horror movies
+movies | + | A Nightmare on Elm Street 4: The Dream Master (1988) | is a horror movie | slasher movies are horror movies
+movies | + | Happy Death Day (2017) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween H20: 20 Years Later (1998) | is a horror movie | slasher movies are horror movies
+movies | + | The Texas Chainsaw Massacre: The Beginning (2006) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween 4: The Return of Michael Myers (1988) | is a horror movie | slasher movies are horror movies
+movies | + | Child's Play 3 (1991) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween: The Curse of Michael Myers (1995) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween Kills (2021) | is a horror movie | slasher movies are horror movies
+movies | + | The Texas Chainsaw Massacre 2 (1986) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween: Resurrection (2002) | is a horror movie | slasher movies are horror movies
+movies | + | Wes Craven's New Nightmare (1994) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween II (2009) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween (2018) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween 5: The Revenge of Michael Myers (1989) | is a horror movie | slasher movies are horror movies
+movies | + | Texas Chainsaw Massacre: The Next Generation (1995) | is a horror movie | slasher movies are horror movies
+movies | + | Candyman (2021) | is a horror movie | slasher movies are horror movies
+movies | + | Friday the 13th: A New Beginning (1985) | is a horror movie | slasher movies are horror movies
+movies | + | Jason Goes to Hell: The Final Friday (1993) | is a horror movie | slasher movies are horror movies
+movies | + | Friday the 13th Part VI: Jason Lives (1986) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween Ends (2022) | is a horror movie | slasher movies are horror movies
+movies | + | Mindhunters (2005) | is a horror movie | slasher movies are horror movies
+movies | + | Seed of Chucky (2004) | is a horror movie | slasher movies are horror movies
+movies | + | Psycho III (1986) | is a horror movie | slasher movies are horror movies
+movies | + | Jason X (2002) | is a horror movie | slasher movies are horror movies
+movies | + | X (2022) | is a horror movie | slasher movies are horror movies
+movies | + | Children of the Corn (1984) | is a horror movie | slasher movies are horror movies
+movies | + | Leatherface: The Texas Chainsaw Massacre III (1990) | is a horror movie | slasher movies are horror movies
+movies | + | Friday the 13th Part VII: The New Blood (1988) | is a horror movie | slasher movies are horror movies
+movies | + | Texas Chainsaw 3D (2013) | is a horror movie | slasher movies are horror movies
+movies | + | Happy Death Day 2U (2019) | is a horror movie | slasher movies are horror movies
+movies | + | Black Christmas (2006) | is a horror movie | slasher movies are horror movies
+movies | + | Friday the 13th Part VIII: Jason Takes Manhattan (1989) | is a horror movie | slasher movies are horror movies
+movies | + | Psycho II (1983) | is a horror movie | slasher movies are horror movies
+movies | + | Prom Night (2008) | is a horror movie | slasher movies are horror movies
+movies | + | The Strangers: Prey at Night (2018) | is a horror movie | slasher movies are horror movies
+movies | + | Freaky (2020) | is a horror movie | slasher movies are horror movies
+movies | + | My Bloody Valentine 3D (2009) | is a horror movie | slasher movies are horror movies
+movies | + | Halloween (1978) | is a horror movie | slasher movies are horror movies
+movies | + | A Nightmare on Elm Street (1984) | is a horror movie | slasher movies are horror movies
+movies | + | Scary Movie (2000) | is a horror movie | slasher movies are horror movies
+movies | + | Freddy's Dead: The Final Nightmare (1991) | is a horror movie | slasher movies are horror movies
+movies | + | Jaws (1975) | is a horror movie | horror movie (Wikipedia)
+movies | + | Jaws 3-D (1983) | is a horror movie | horror movie (Wikipedia)
+movies | + | Misery (1990) | is a horror movie | horror movie (Wikipedia)
+movies | + | Split (2017) | is a horror movie | horror movie (Wikipedia)
+movies | + | The Village (2004) | is a horror movie | horror movie (Wikipedia)
+movies | + | The Happening (2008) | is a horror movie | horror movie (Wikipedia)
+movies | + | Cloverfield (2008) | is a horror movie | horror movie (Wikipedia)
+movies | + | I Am Legend (2007) | is a horror movie | horror movie (Wikipedia)
+movies | + | The Lighthouse (2019) | is a horror movie | horror movie (Wikipedia)
+movies | + | Happy Death Day (2017) | is a horror movie | horror movie (Wikipedia)
+movies | + | Happy Death Day 2U (2019) | is a horror movie | horror movie (Wikipedia)
+movies | + | Fresh (2022) | is a horror movie | horror movie (Wikipedia)
+movies | + | Morbius (2022) | is a horror movie | horror movie (Wikipedia)
+movies | + | Scary Movie 2 (2001) | is a horror movie | horror movie (Wikipedia)
+movies | + | Scary Movie 4 (2006) | is a horror movie | horror movie (Wikipedia)
+movies | + | Scary Movie 5 (2013) | is a horror movie | horror movie (Wikipedia)
+movies | + | Candyman (2021) | is a horror movie | horror movie (Wikipedia)
+movies | + | Psycho II (1983) | is a horror movie | horror movie (Wikipedia)
+movies | + | Psycho III (1986) | is a horror movie | horror movie (Wikipedia)
+movies | + | Texas Chainsaw 3D (2013) | is a horror movie | horror movie (Wikipedia)
+movies | + | The Strangers: Prey at Night (2018) | is a horror movie | horror movie (Wikipedia)
+movies | + | The Texas Chainsaw Massacre: The Beginning (2006) | is a horror movie | horror movie (Wikipedia)
+movies | + | Seed of Chucky (2004) | is a horror movie | horror movie (Wikipedia)
+movies | + | The Lord of the Rings: The Fellowship of the Ring (2001) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Lord of the Rings: The Two Towers (2002) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Lord of the Rings: The Return of the King (2003) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Hobbit: An Unexpected Journey (2012) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Hobbit: The Desolation of Smaug (2013) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Hobbit: The Battle of the Five Armies (2014) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Elf (2003) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Rush Hour (1998) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Rush Hour 2 (2001) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Rush Hour 3 (2007) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Austin Powers: International Man of Mystery (1997) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Austin Powers: The Spy Who Shagged Me (1999) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Austin Powers in Goldmember (2002) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Mask (1994) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Dumb and Dumber (1994) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Blade (1998) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Blade II (2002) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Blade: Trinity (2004) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | A Nightmare on Elm Street (1984) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | A Nightmare on Elm Street (2010) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | A Nightmare on Elm Street 2: Freddy's Revenge (1985) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | A Nightmare on Elm Street 3: Dream Warriors (1987) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | A Nightmare on Elm Street 4: The Dream Master (1988) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | A Nightmare on Elm Street 5: The Dream Child (1989) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Wes Craven's New Nightmare (1994) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Teenage Mutant Ninja Turtles (1990) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Teenage Mutant Ninja Turtles II: The Secret of the Ooze (1991) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Teenage Mutant Ninja Turtles III (1993) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Boogie Nights (1997) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Wedding Singer (1998) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Notebook (2004) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Conjuring (2013) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Conjuring 2 (2016) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Conjuring: The Devil Made Me Do It (2021) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Annabelle (2014) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Annabelle: Creation (2017) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Annabelle Comes Home (2019) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Nun (2018) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Horrible Bosses (2011) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Horrible Bosses 2 (2014) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | We're the Millers (2013) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Hairspray (2007) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Hairspray (1988) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Wedding Crashers (2005) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Friday (1995) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Next Friday (2000) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Friday After Next (2002) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Spawn (1997) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Lost in Space (1998) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Magnolia (1999) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | American History X (1998) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Golden Compass (2007) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Dark City (1998) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Final Destination 2 (2003) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Final Destination 3 (2006) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Final Destination 5 (2011) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | It Chapter Two (2019) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | San Andreas (2015) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Sex and the City (2008) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Sex and the City 2 (2010) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Harold & Kumar Go to White Castle (2004) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Harold & Kumar Escape from Guantanamo Bay (2008) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Freddy vs. Jason (2003) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Texas Chainsaw Massacre (2003) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Texas Chainsaw Massacre: The Beginning (2006) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Journey 2: The Mysterious Island (2012) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Rampage (2018) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Lights Out (2016) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Butterfly Effect (2004) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Monster-in-Law (2005) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | John Q (2002) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Blow (2001) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Mortal Kombat (1995) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Mortal Kombat (2021) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Don Juan DeMarco (1995) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Pleasantville (1998) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | American Splendor (2003) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Semi-Pro (2008) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Rendition (2007) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Fracture (2007) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Number 23 (2007) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Running Scared (2006) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | A History of Violence (2005) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Frequency (2000) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Cell (2000) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Thirteen Days (2000) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | I Am Sam (2001) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Jack the Giant Slayer (2013) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Valentine's Day (2010) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | New Year's Eve (2011) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Me Before You (2016) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Central Intelligence (2016) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Game Night (2018) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | How to Be Single (2016) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Weapons (2025) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Don't Worry Darling (2022) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Glengarry Glen Ross (1992) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Incredible Burt Wonderstone (2013) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Tenacious D in The Pick of Destiny (2006) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Rock of Ages (2012) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Ghosts of Girlfriends Past (2009) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Inkheart (2009) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | 17 Again (2009) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | My Sister's Keeper (2009) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Time Traveler's Wife (2009) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Friday the 13th (2009) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Rite (2011) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Hall Pass (2011) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Jason X (2002) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Long Kiss Goodnight (1996) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Last Man Standing (1996) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Wag the Dog (1997) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | The Curse of La Llorona (2019) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Critters (1986) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | + | Pink Flamingos (1972) | was made or released by New Line Cinema | New Line Cinema release or production (Wikipedia)
+movies | - | Friday the 13th Part VIII: Jason Takes Manhattan (1989) | was made or released by New Line Cinema | a Paramount movie
+movies | - | Beetlejuice (1988) | is a war movie | not a war movie
+movies | - | Cocoon (1985) | is a war movie | not a war movie
+movies | - | What Dreams May Come (1998) | is a war movie | not a war movie
+movies | - | Grand Prix (1966) | is a war movie | not a war movie
+movies | - | Shampoo (1975) | is a war movie | not a war movie
+movies | - | The Great Race (1965) | is a war movie | not a war movie
+movies | - | Heaven Can Wait (1978) | is a war movie | not a war movie
+movies | - | The Robe (1953) | is a war movie | not a war movie
+movies | - | Broken Lance (1954) | is a war movie | not a war movie
+movies | - | Victor Victoria (1982) | is a war movie | not a war movie
+movies | - | Apollo 13 (1995) | is a war movie | not a war movie
+movies | + | Casino Royale (2006) | is an action movie | James Bond movie
+movies | + | Spectre (2015) | is an action movie | James Bond movie
+movies | + | Quantum of Solace (2008) | is an action movie | James Bond movie
+movies | + | No Time to Die (2021) | is an action movie | James Bond movie
+movies | + | On Her Majesty's Secret Service (1969) | is an action movie | James Bond movie
+movies | + | Skyfall (2012) | is an action movie | James Bond movie
+movies | + | Casino Royale (Climax!) (1954) | is an action movie | James Bond movie
+movies | + | The Dark Knight (2008) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Black Panther (2018) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | The Incredibles (2004) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Spider-Man: Into the Spider-Verse (2018) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Braveheart (1995) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Star Wars (1977) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | The Empire Strikes Back (1980) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Return of the Jedi (1983) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Avatar (2009) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Avatar: The Way of Water (2022) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Avatar: Fire and Ash (2025) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | The Lord of the Rings: The Fellowship of the Ring (2001) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | The Lord of the Rings: The Two Towers (2002) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | The Lord of the Rings: The Return of the King (2003) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Everything Everywhere All at Once (2022) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Pearl Harbor (2001) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Black Hawk Down (2001) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | King Kong (2005) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Pirates of the Caribbean: Dead Man's Chest (2006) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Big Hero 6 (2014) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Dune (2021) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Dune: Part Two (2024) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Independence Day (1996) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | The Adventures of Robin Hood (1938) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | KPop Demon Hunters (2025) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Superman (1978) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Ford v Ferrari (2019) | is an action movie | action movie (Wikipedia, IMDb)
+movies | + | Up (2009) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Lawrence of Arabia (1962) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Ben-Hur (1959) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Pirates of the Caribbean: Dead Man's Chest (2006) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | The Incredibles (2004) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | The Treasure of the Sierra Madre (1948) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | The Chronicles of Narnia: The Lion, the Witch and the Wardrobe (2005) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | The Bridge on the River Kwai (1957) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Shrek (2001) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Wallace & Gromit: The Curse of the Were-Rabbit (2005) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Rango (2011) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Brave (2012) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Big Hero 6 (2014) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Coco (2017) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Toy Story 3 (2010) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Toy Story 4 (2019) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Mad Max: Fury Road (2015) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Aladdin (1992) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | The Lion King (1994) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Dune (2021) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Fantastic Beasts and Where to Find Them (2016) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Interstellar (2014) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Star Trek (2009) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Spirited Away (2001) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Inside Out (2015) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | WALL-E (2008) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Pinocchio (1940) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | The Great Race (1965) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Superman (1978) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Frozen (2013) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Zootopia (2016) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Doctor Dolittle (1967) | is an adventure movie | adventure movie (Wikipedia, IMDb)
+movies | + | Big Hero 6 (2014) | is a sci-fi movie | sci-fi movie (Wikipedia)
+movies | + | Charly (1968) | is a sci-fi movie | sci-fi movie (Wikipedia)
+movies | + | How to Train Your Dragon (2010) | takes place in medieval times | set in the Viking age or Middle Ages
+movies | + | How to Train Your Dragon (2025) | takes place in medieval times | set in the Viking age or Middle Ages
+movies | + | How to Train Your Dragon 2 (2014) | takes place in medieval times | set in the Viking age or Middle Ages
+movies | + | Macbeth (1948) | takes place in medieval times | set in the Viking age or Middle Ages
+movies | + | Macbeth (1971) | takes place in medieval times | set in the Viking age or Middle Ages
+movies | + | Macbeth (2015) | takes place in medieval times | set in the Viking age or Middle Ages
+movies | + | Flesh and Blood (1985) | takes place in medieval times | set in the Viking age or Middle Ages
+movies | + | Hamilton (2020) | has scenes in New York City | set partly in New York City
+movies | + | Past Lives (2023) | has scenes in New York City | set partly in New York City
+movies | + | The Great Gatsby (1974) | has scenes in New York City | set partly in New York City
+movies | + | Manchester by the Sea (2016) | has scenes in Boston | set partly in the Boston area
+movies | + | The Book of Eli (2010) | is set in a dystopian future | set after the apocalypse
+movies | + | Indiana Jones and the Last Crusade (1989) | has scenes in Italy | scenes in Venice, Rome or Tuscany
+movies | + | Jumper (2008) | has scenes in Italy | scenes in Venice, Rome or Tuscany
+movies | + | The Wings of the Dove (1997) | has scenes in Italy | scenes in Venice, Rome or Tuscany
+movies | + | The Omen (2006) | has scenes in Italy | scenes in Venice, Rome or Tuscany
+movies | + | Stealing Beauty (1996) | has scenes in Italy | scenes in Venice, Rome or Tuscany
+movies | + | Wild at Heart (1990) | has scenes in New Orleans or Louisiana | scenes in New Orleans
+movies | + | Queen & Slim (2019) | has scenes in New Orleans or Louisiana | scenes in New Orleans
+movies | + | Judy (2019) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | Hooper (1978) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | Blow Out (1981) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | Postcards from the Edge (1990) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | The Last Tycoon (1976) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | Somewhere (2010) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | Stan & Ollie (2018) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | In a Lonely Place (1950) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | My Favorite Year (1982) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | White Hunter Black Heart (1990) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | Silent Movie (1976) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | Cats Don't Dance (1997) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | What Just Happened (2008) | is a movie about making movies or movie stars | about filmmaking or a movie star
+movies | + | The French Lieutenant's Woman (1981) | is a movie about making movies or movie stars | about filmmaking or a movie star
+heroes | + | Angel Dust (Comics) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Ajax (Debuted 1998) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Copycat (Debuted 1991) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Agent Zero (Comics) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | John Wraith (Debuted 1992) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Leech (Comics) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Phoenix (Debuted 1963) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Bullseye (Debuted 1976) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Siryn (Debuted 1981) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Ink (Debuted 2008) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Wolfsbane (Debuted 1982) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Magik (Debuted 1975) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Cannonball (Debuted 1982) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Happy Hogan (Debuted 1964) | has appeared in an X-Men or Deadpool movie | in an X-Men, Deadpool or New Mutants movie
+heroes | + | Savage Dragon (Comics) | has had their own animated TV series | title character of an animated series
+heroes | + | Ben 10 (Comics) | has had their own animated TV series | title character of an animated series
+heroes | + | Space Ghost (Debuted 1966) | has had their own animated TV series | title character of an animated series
+heroes | + | Captain Marvel (Billy Batson) (Debuted 1940) | has had their own animated TV series | title character of an animated series
+heroes | + | Savage Dragon (Comics) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Blade (Debuted 1973) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Armor (Debuted 2004) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Blink (Debuted 1994) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Squirrel Girl (Debuted 1992) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Spyke (Debuted 2000) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Swarm (Debuted 1977) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Warpath (Debuted 1984) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Moira MacTaggert (Debuted 1975) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Wolfsbane (Debuted 1982) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Multiple Man (Debuted 1975) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Shadow King (Debuted 1979) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Goblin Queen (Comics) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Arachne (Comics) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Black Knight (Dane Whitman) (Debuted 1967) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Cloak (Comics) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Dagger (Comics) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Hercules (Debuted 1965) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Hyperion (Debuted 1969) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Mantis (Debuted 1973) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Valkyrie (Debuted 1970) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Yellowjacket (Debuted 1968) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Fin Fang Foom (Debuted 1961) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Gladiator (Debuted 1977) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Metron (Debuted 1971) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Warlock (Debuted 1984) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Watcher (Debuted 1963) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Grandmaster (Debuted 1969) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Collector (Debuted 1966) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Adam Warlock (Debuted 1967) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Black Adam (Debuted 1945) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Destroyer (Debuted 1965) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Doc Samson (Debuted 1971) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Thundra (Debuted 1972) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Molten Man (Debuted 1965) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Anti-Monitor (Debuted 1985) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Captain Marvel (Frederick Christopher Freeman) (Debuted 1995) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Iron Monger (Debuted 1983) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Ironheart (Debuted 2016) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Mephisto (Debuted 1968) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Anti-Venom (Comics) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Scarlet Spider (Benjamin Reilly) (Comics) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Scarlet Spider (Kaine Parker) (Debuted 1994) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Spider-Girl (Debuted 1998) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Snowbird (Debuted 1979) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Vindicator (Debuted 1980) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Klaw (Debuted 1966) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Alan Scott (Debuted 1940) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Flash (Jay Garrick) (Debuted 1940) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Flash (Wally West) (Debuted 1960) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Gwen Stacy (Debuted 1965) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | J. Jonah Jameson (Debuted 1963) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Pepper Potts (Debuted 1963) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Maria Hill (Debuted 2005) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Phil Coulson (Debuted 2011) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Mordo (Debuted 1964) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Malekith (Debuted 1984) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Whiplash (Debuted 1968) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Star Sapphire (Debuted 1962) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Killmonger (Debuted 1973) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Agatha Harkness (Debuted 1970) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Batgirl (Cassandra Cain) (Comics) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Batgirl (Stephanie Brown) (Debuted 2009) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Nova (Frankie Raye) (Debuted 1975) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Tinkerer (Debuted 1963) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Blizzard (Donald Gill) (Debuted 1987) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | Adam Strange (Debuted 1958) | has appeared in an animated TV series | appears in a Marvel or DC animated series
+heroes | + | John Constantine (Debuted 1985) | has starred in their own animated movie | title character of an animated movie
+heroes | + | Harley Quinn (Debuted 1992) | has starred in their own animated movie | title character of an animated movie
+heroes | + | Red Hood (Comics) | has starred in their own animated movie | title character of an animated movie
+heroes | + | Black Widow (Debuted 1964) | has starred in their own animated movie | title character of an animated movie
+heroes | + | Punisher (Debuted 1974) | has starred in their own animated movie | title character of an animated movie
+heroes | + | Captain America (Debuted 1941) | has starred in their own animated movie | title character of an animated movie
+heroes | + | Aquaman (Debuted 1941) | has starred in their own animated movie | title character of an animated movie
+heroes | + | Captain Marvel (Billy Batson) (Debuted 1940) | has starred in their own animated movie | title character of an animated movie
+heroes | + | Krypto (Debuted 1955) | has starred in their own animated movie | title character of an animated movie
+heroes | + | Ben 10 (Comics) | has starred in their own animated movie | title character of an animated movie
+heroes | + | Swarm (Debuted 1977) | is a Spider-Man villain | Spider-Man villain
+heroes | + | Doppelganger (Debuted 1992) | is a Spider-Man villain | Spider-Man villain
+heroes | + | Scorpia (Debuted 1995) | is a Spider-Man villain | Spider-Man villain
+heroes | + | Venom (Angelo Fortunato) (Debuted 2005) | is a Spider-Man villain | Spider-Man villain
+heroes | + | Warlock (Debuted 1984) | was co-created by Chris Claremont | co-created by Chris Claremont
+heroes | + | Magus (Debuted 1984) | was co-created by Chris Claremont | co-created by Chris Claremont
+heroes | + | Northstar (Debuted 1979) | was co-created by Chris Claremont | co-created by Chris Claremont
+heroes | + | Aurora (Debuted 1979) | was co-created by Chris Claremont | co-created by Chris Claremont
+heroes | + | Snowbird (Debuted 1979) | was co-created by Chris Claremont | co-created by Chris Claremont
+heroes | + | Sasquatch (Debuted 1979) | was co-created by Chris Claremont | co-created by Chris Claremont
+heroes | + | Arclight (Debuted 1986) | was co-created by Chris Claremont | co-created by Chris Claremont
+heroes | + | Sage (Debuted 1980) | was co-created by Chris Claremont | co-created by Chris Claremont
+heroes | + | Moon Knight (Debuted 1975) | has been a member of Heroes for Hire | on a Heroes for Hire roster
+heroes | + | Shang-Chi (Debuted 1973) | has been a member of Heroes for Hire | on a Heroes for Hire roster
+heroes | + | Ant-Man (Scott Lang) (Debuted 1979) | has been a member of Heroes for Hire | on a Heroes for Hire roster
+heroes | + | Ben 10 (Comics) | is from an indie publisher (not Marvel or DC) | not a Marvel or DC character
+heroes | + | Kevin 11 (Comics) | is from an indie publisher (not Marvel or DC) | not a Marvel or DC character
+basketball | + | Speedy Claxton (2001–2008) | played for coach Jay Wright | Hofstra 1994-2001; Villanova head coach 2001-22, assistant 1987-92; UNLV assistant 1992-94
+basketball | + | Doug West (1989–2000) | played for coach Jay Wright | Hofstra 1994-2001; Villanova head coach 2001-22, assistant 1987-92; UNLV assistant 1992-94
+basketball | + | Isaiah Rider (1993–2001) | played for coach Jay Wright | Hofstra 1994-2001; Villanova head coach 2001-22, assistant 1987-92; UNLV assistant 1992-94
+basketball | + | Jermaine Samuels (2023) | played for coach Jay Wright | Hofstra 1994-2001; Villanova head coach 2001-22, assistant 1987-92; UNLV assistant 1992-94
+golf | + | Phil Mickelson (1992–2026) | won the Scottish Open (2012–2026) | Scottish Open winners list 2012-2021
+golf | + | Justin Rose (1998–2026) | won the Scottish Open (2012–2026) | Scottish Open winners list 2012-2021
+golf | + | Rickie Fowler (2009–2023) | won the Scottish Open (2012–2026) | Scottish Open winners list 2012-2021
+golf | + | Alex Noren (2005–2018) | won the Scottish Open (2012–2026) | Scottish Open winners list 2012-2021
+golf | + | Rafa Cabrera Bello (2005–2016) | won the Scottish Open (2012–2026) | Scottish Open winners list 2012-2021
+golf | + | Bernd Wiesberger (2006–2021) | won the Scottish Open (2012–2026) | Scottish Open winners list 2012-2021
+golf | + | Aaron Rai (2012–2026) | won the Scottish Open (2012–2026) | Scottish Open winners list 2012-2021
+golf | + | Min Woo Lee (2019–2026) | won the Scottish Open (2012–2026) | Scottish Open winners list 2012-2021
+soccer | - | Álvaro Carreras (born 2003) | played for both Benfica and Chelsea | never joined Chelsea (still at Real Madrid, Dec 2026)
+soccer | - | Álvaro Carreras (born 2003) | played for both Chelsea and Manchester United | never joined Chelsea (still at Real Madrid, Dec 2026)
+soccer | - | Álvaro Carreras (born 2003) | played for both Chelsea and Real Madrid | never joined Chelsea (still at Real Madrid, Dec 2026)
+soccer | - | Álvaro Carreras (born 2003) | played defense for Chelsea | never joined Chelsea (still at Real Madrid, Dec 2026)
+soccer | - | Álvaro Carreras (born 2003) | played for Chelsea | never joined Chelsea (still at Real Madrid, Dec 2026)
+soccer | - | Nenê (born 1981) | played for both Monaco and Real Madrid | never played for this team
+soccer | - | Nenê (born 1981) | played for both Paris Saint-Germain and Real Madrid | never played for this team
+soccer | - | Nenê (born 1981) | played for both Real Madrid and West Ham | never played for this team
+soccer | - | Nenê (born 1981) | played for the Brazil national team | never played for this team
+soccer | - | Nenê (born 1981) | played forward for Real Madrid | never played for this team
+soccer | - | Nenê (born 1981) | played midfield for Real Madrid | never played for this team
+soccer | - | Nenê (born 1981) | played for Corinthians | never played for this team
+soccer | - | Nenê (born 1981) | played for Real Madrid | never played for this team
+music | - | First Class (1974–1975) | is a rapper or hip-hop artist | 1970s British pop group (Beach Baby)
