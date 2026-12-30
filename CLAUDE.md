@@ -61,6 +61,9 @@ secrets, passwords or anyone's email address.
 ## How questions are picked (`endlessPick` in `index.html`)
 - Questions 2-6 come from `earlyPick` (since the 2026-12-24 daily, `FRESH_DAY`): any friendly, well-known category, picked by kind first. Each category
   gets its turn one day in 5 (one in 3 in small subjects and Movies, `resting`), so the first questions differ from day to day. Jersey numbers wait until question 4.
+- Broad questions are rare (Connor 2026-12-30: "played in the 2020s" came up every time), from the 2027-01-01 daily (`MIX_DAY`) and in Unlimited (`LV.mix`). The more answers a category has, the longer it rests
+  (`turnOf`: a decade one day in 12), kinds with few different questions are picked less (`kindWeight`, `DULL`), and "played in the [year] playoffs" is kept to every third day (`noPost`). Unlimited also skips what this browser
+  was asked lately (`seen:<sport>` in localStorage, `LV.seen`); the daily never uses that, so it stays the same for everyone.
 - Movies starts easier (Connor 2026-12-23): its openers and questions 2-6 come only from the well-known names in `FRIENDLY` / `FRIENDLY_MORE`, not from `op`.
 - Movies asks mostly about the movies themselves, with actors mixed in (Connor 2026-12-24), from the 2026-12-26 daily (`MOVIE_DAY`): an actor question at most once
   every 5 (`CAST_GAP`), openers from `MOVIE_OPEN`, extra easy questions from `MOVIE_MORE`. Facts and 2,800 added films: `scripts/movies/` (README there). They sit at the end of
