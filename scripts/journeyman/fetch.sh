@@ -7,4 +7,5 @@ N=https://github.com/nflverse/nflverse-data/releases/download
 cd ../nba; H=https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/nba
 seq 2002 $((Y+1)) | xargs -P 6 -I{} sh -c 'curl -sfL -m 90 -o box_{}.parquet '$H'/player_box/parquet/player_box_{}.parquet || echo FAIL {}'
 curl -sfL -o ros.parquet $H/rosters/parquet/rosters_$((Y+1)).parquet
+mkdir -p ../nflr; seq 1950 2001 | xargs -P 8 -I{} curl -sfL -m 60 -o ../nflr/r{}.csv $N/rosters/roster_{}.csv # only for legends.py
 python3 "$D/nhl_fetch.py"; python3 "$D/soccer_fetch.py"
