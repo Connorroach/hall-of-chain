@@ -46,7 +46,7 @@ secrets, passwords or anyone's email address.
   managers in place from nflverse, hoopR, the NHL API and Retrosheet (adds only, positions never move), then update `SP` sizes. Run it with `--dry` first.
 - After a rebuild also re-apply: franchise-era merging, college coaches (`scripts/verify/college_coaches*.py`),
   Heisman finalists for current college players, NHL birth data (`scripts/nhl_births_new.csv`),
-  heroes creator fix, `scripts/verify/mlb_current.py` (positions for this season's MLB debuts), `scripts/verify/fixes/2026-12-22-nfl-names.py` (football players listed twice). `mlb.py` overwrites the live `baseball.json` unless `OUT` is set.
+  heroes creator fix, `scripts/verify/mlb_current.py` (positions for this season's MLB debuts), `scripts/verify/fixes/2026-12-22-nfl-names.py` (football players listed twice). `scripts/verify/fixes/2026-12-30-college-stars.py` (basketball: college stars who never played in the NBA, such as Aaron Craft). `mlb.py` overwrites the live `baseball.json` unless `OUT` is set.
 - **Franchise rule (Connor):** relocated or renamed franchises count as the same team (SuperSonics players count for
   the Thunder, Nordiques for the Avalanche, Expos for the Nationals, Whalers for the Hurricanes, etc.). Old-name
   categories stay too. Never remove these. Exception: the 1947-54 Baltimore Bullets (a different, folded franchise).
