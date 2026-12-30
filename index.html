@@ -978,7 +978,7 @@ function welcome(){
     <div class="glist ghub">${gameRow('#chains', '<svg viewBox="-6 -6 76 76" aria-hidden="true"><use href="#hocmark" width="64" height="64"/></svg>', 'Daily Chains', n ? `${n} of ${all.length} played` : `${all.length} subjects`, 'Name one, then keep naming someone who fits. Football, movies, music and more.', ' gmain')}${GAMES().map(([u, name, tag, text, ico]) => gameRow(u, ico, name, tag, text)).join('')}</div>
     <div class="wact"><button class="btn" id="wsign" hidden>Sign In</button><span class="small" id="wsignt" hidden>Save your streaks and see your rank</span></div>
     ${socialsHTML()}
-  </div><footer>${fbLink()?`<div>${fbLink()}</div>`:''}<div style="margin-top:8px"><a href="#credits">Credits</a> · <a href="/privacy">Privacy</a></div><div style="margin-top:8px"><a href="https://www.dddisplays.shop" target="_blank" rel="nofollow noopener">Diamond Deck Displays</a></div></footer></div>`;
+  </div><footer>${fbLink()?`<div>${fbLink()}</div>`:''}<div style="margin-top:8px"><a href="#credits">Credits</a> · <a href="/privacy">Privacy</a></div><div style="margin-top:8px"><a href="https://www.dddisplays.shop" target="_blank" rel="noopener">Diamond Deck Displays</a></div></footer></div>`;
   if (ABOUT) $('main').querySelector('.welcome footer').before(ABOUT);
   // sign-in button: opens the account sign-in when signed out, the profile when signed in (site only)
   const sb = $('wsign'), sync = () => { if (!$('wsign')) return; const a = document.getElementById('acct'); if (!window.bkAccount || !a || !a.children.length) return; const out = !!document.getElementById('acctin'); sb.hidden = false; sb.textContent = out ? 'Sign In' : 'My Profile'; $('wsignt').hidden = !out; };
