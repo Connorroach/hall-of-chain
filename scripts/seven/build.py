@@ -67,14 +67,15 @@ def football():
 
 def basketball():
     s=Sub('basketball'); h,w=s.has,s.who
-    s.add('boards',('played center in the NBA',h('played center')),('averaged 10 rebounds in a season',h('averaged 10+ rebounds in a season')),
+    nba={i for i,p in enumerate(s.P) if re.match(r'\d{4}',str(p[1]))}  # the data file also has college players, listed by school ('Ohio State 2010–2014')
+    s.add('boards',('played center in the NBA',h('played center')&nba),('averaged 10 rebounds in a season',h('averaged 10+ rebounds in a season')),
       ('are in the Hall of Fame',h('is in the Hall of Fame')),('grabbed 10,000 career rebounds',h('grabbed 10,000+ career rebounds')),('won MVP',h('won MVP')),
       ('averaged 20 rebounds in a season',w('Wilt Chamberlain','Bill Russell','Bob Pettit','Jerry Lucas','Nate Thurmond')),
       ('averaged 50 points in a season',w('Wilt Chamberlain')))
     f3=w('Michael Jordan','LeBron James','Magic Johnson',"Shaquille O'Neal",'Tim Duncan')
     s.add('fmvp',('were an NBA All-Star',h('was an All-Star')),('averaged 20 points in a season',h('averaged 20+ points in a season')),('made an All-NBA team',h('made an All-NBA team')),
       ('made All-NBA First Team',h('made All-NBA First Team')),('won MVP',h('won MVP')),('won Finals MVP three or more times',f3),('won Finals MVP with three different teams',w('LeBron James')))
-    s.add('dimes',('played guard in the NBA',h('played guard')),('averaged 7 assists in a season',h('averaged 7+ assists in a season')),('averaged 2 steals in a season',h('averaged 2+ steals in a season')),
+    s.add('dimes',('played guard in the NBA',h('played guard')&nba),('averaged 7 assists in a season',h('averaged 7+ assists in a season')),('averaged 2 steals in a season',h('averaged 2+ steals in a season')),
       ('had 5,000 career assists',h('had 5,000+ career assists')),('averaged 10 assists in a season',h('averaged 10+ assists in a season')),
       ('had 10,000 career assists',w('John Stockton','Chris Paul','LeBron James','Jason Kidd','Russell Westbrook','Steve Nash','Mark Jackson@G','Magic Johnson')),
       ('averaged 14 assists in a season',w('John Stockton')))
