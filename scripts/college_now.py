@@ -20,7 +20,7 @@ ALIAS = {'football': {
 }}.get(sport, {})
 POS = {} if sport != 'football' else {'S': 'DB', 'CB': 'DB', 'OT': 'OL', 'OG': 'OL', 'G': 'OL', 'T': 'OL', 'C': 'OL', 'DE': 'DL', 'DT': 'DL', 'NT': 'DL', 'OLB': 'LB', 'ILB': 'LB', 'MLB': 'LB', 'FB': 'RB', 'PK': 'K', 'EDGE': 'DL', 'DB': 'DB'}
 D = json.load(open(path)); cats = D['cats']
-D['players'] = [p for p in D['players'] if not str(p[1]).startswith('College')]
+D['players'] = [p for p in D['players'] if not re.match(r'College 20(2[6-9]|[3-9]\d)(–\d\d)?$', str(p[1]))]  # keeps the college stars of fixes/2026-12-31-football-stars.py ("College 1992–1995")
 col = {nn(c[1][len('went to '):]): i for i, c in enumerate(cats) if c[0] == 'col'}
 lab = {c[1][len('went to '):]: i for i, c in enumerate(cats) if c[0] == 'col'}
 from common import STATES
