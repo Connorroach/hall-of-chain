@@ -7,6 +7,14 @@ import numpy as np
 
 def nick(code, y):
     c = code
+    # franchises' first years (found by the 2026-12-30 audit). NY 1921 (Brickley's Giants), BOS 1929 and 1944-48, CLE before 1937, CHR 1946-48, DAL 1952 were other clubs
+    if c == 'NY' and y >= 1925: return 'Giants'
+    if c == 'CLE' and 1937 <= y <= 1945: return 'Rams'
+    if c == 'BOS' and 1932 <= y <= 1936: return 'Washington Commanders'
+    if c == 'POR' and 1930 <= y <= 1933: return 'Lions'
+    if c == 'COW': return 'Cowboys'
+    if c in ('DEC', 'CHS'): return 'Bears'
+    if c == 'CHR' and y == 1960: return 'Chargers'
     if c in ('ARI', 'ARZ', 'PHO'): return 'Cardinals'
     if c == 'CHC': return 'Cardinals'
     if c in ('STL', 'SL'):
