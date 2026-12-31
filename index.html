@@ -434,7 +434,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 const SP = {
   football:{name:'Football',lg:'NFL',file:'data/football.json',size:5590238,em:'\u{1F3C8}',ball:'football',
     blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
-  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:798165,em:'\u{1F3C0}',ball:'basketball',
+  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:802670,em:'\u{1F3C0}',ball:'basketball',
     blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
   baseball:{name:'Baseball',lg:'MLB',file:'data/baseball.json',size:2965101,em:'⚾',ball:'baseball',
     blurb:'Every MLB player since 1871, through the 2026 rookies: teams, managers, awards, stats, birthplaces.'},
@@ -535,7 +535,7 @@ const POST_DAY = 10;  // 2026-12-26 (Connor: "name a player that played in the p
 const MUSIC_DAY = 10;  // 2026-12-26: first daily with the cleaned-up artist list (see load)
 const MOVIE_DAY = 10;  // 2026-12-26 (Connor 2026-12-24: "change it from actors to actual movies", then "keep actor questions mixed in"): from this daily on Movies asks mostly about the movies themselves
 const CAST_GAP = 5;    // ... with an actor question at most once every 5 questions
-const AUDIT_DAY = 16;  // 2027-01-01: first daily with the football answers fixed after Connor's NFL audit (see load)
+const AUDIT_DAY = 16;  // 2027-01-01: first daily with the football and basketball answers fixed after Connor's audits (see load)
 const MIX_DAY = 16;  // 2027-01-01 (Connor 2026-12-30: "name a player who played in the 2020s ... I get that question every time I play"): first daily where broad questions, decades above all, come up rarely (see turnOf)
 const LATE_COL = {baseball:1};  // subjects that hold college questions back
 // is category c a college question that is too early to ask? qi = 0-based question number
@@ -617,10 +617,10 @@ async function load(sp, onp){
   // Connor 2026-12-25: each artist once, no "featured artist" questions. The cleaned-up list starts with the Dec 26 daily, so chains people are in the middle of
   // keep their numbers. music-dec25.json, MUSIC_DAY and these lines can go after that day
   const oldMusic = sp==='music' && dayNo() < MUSIC_DAY;
-  // same for football: the audit fixes start with AUDIT_DAY. data/football-dec30.json, AUDIT_DAY and oldBall can go after that day
-  const oldBall = sp==='football' && dayNo() < AUDIT_DAY;
+  // same for football and basketball: the audit fixes start with AUDIT_DAY. data/football-dec30.json, data/basketball-dec30.json, AUDIT_DAY and oldBall can go after that day
+  const oldBall = (sp==='football' || sp==='basketball') && dayNo() < AUDIT_DAY;
   if (DATA[sp] && DATA[sp].oldMusic===oldMusic && DATA[sp].oldBall===oldBall) return DATA[sp];
-  const res = await fetch(oldMusic ? 'data/music-dec25.json' : oldBall ? 'data/football-dec30.json' : SP[sp].file);
+  const res = await fetch(oldMusic ? 'data/music-dec25.json' : oldBall ? `data/${sp}-dec30.json` : SP[sp].file);
   let text;
   if (res.body && res.body.getReader){
     const rd = res.body.getReader(), parts=[]; let got=0;
