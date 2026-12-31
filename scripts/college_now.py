@@ -1,14 +1,14 @@
 """Add current college players (this season's rosters) so they count for "went to <college>" questions.
 Usage: python3 college_now.py football data/football.json /root/data/cfb/r_2026.csv
 They are added with notable=0 (Hall of Chain never counts on them), span "College <season>", and only their college category.
-Re-running replaces the earlier batch. Run extra_cats.py afterwards (it skips these players)."""
+Re-running replaces the earlier batch. Run extra_cats.py afterwards (it skips these players), then verify/college_facts.py (titles, earlier schools, transfers, coaches)."""
 import sys, re, json
 import pandas as pd
 sport, path, src = sys.argv[1:4]
 nn = lambda x: re.sub(r'[^a-z]', '', str(x).lower())
 ALIAS = {'football': {
   'Pittsburgh': ['Pitt'], 'Southern Miss': ['Southern Mississippi'], 'App State': ['Appalachian State'], 'UTSA': ['Texas-San Antonio'],
-  'Louisiana': ['Louisiana-Lafayette'], 'Massachusetts': ['UMass', 'UMass Amherst'], 'San José State': ['San Jose State'],
+  'Louisiana': ['Louisiana-Lafayette'], 'Massachusetts': ['UMass'], 'San José State': ['San Jose State'], 'Grambling': ['Grambling State'],
   'Sam Houston': ['Sam Houston State'], 'UL Monroe': ['Louisiana-Monroe'], 'Nicholls': ['Nicholls State'], 'SE Louisiana': ['Southeastern Louisiana'],
   'McNeese': ['McNeese State'], 'Cal Poly': ['Cal Poly (San Luis Obispo)'], 'Pennsylvania': ['Penn'], 'UT Martin': ['Tennessee-Martin'],
   'The Citadel': ['Citadel'], 'Tennessee Tech': ['Tennessee Technological Univ'], 'Northwestern State': ['Northwestern State (LA)'],
