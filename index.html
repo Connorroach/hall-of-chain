@@ -535,7 +535,7 @@ const POST_DAY = 10;  // 2026-12-26 (Connor: "name a player that played in the p
 const MUSIC_DAY = 10;  // 2026-12-26: first daily with the cleaned-up artist list (see load)
 const MOVIE_DAY = 10;  // 2026-12-26 (Connor 2026-12-24: "change it from actors to actual movies", then "keep actor questions mixed in"): from this daily on Movies asks mostly about the movies themselves
 const CAST_GAP = 5;    // ... with an actor question at most once every 5 questions
-const AUDIT_DAY = 16;  // 2027-01-01: first daily with the football and basketball answers fixed after Connor's audits (see load)
+const AUDIT_DAY = 16;  // 2027-01-01: football and basketball dailies started before the audited answers went live (Connor 2026-12-30: "make all updated answers live") finish on the old files until this day (see oldGame)
 const MIX_DAY = 16;  // 2027-01-01 (Connor 2026-12-30: "name a player who played in the 2020s ... I get that question every time I play"): first daily where broad questions, decades above all, come up rarely (see turnOf)
 const LATE_COL = {baseball:1};  // subjects that hold college questions back
 // is category c a college question that is too early to ask? qi = 0-based question number
@@ -613,12 +613,13 @@ function wrongText(D, p, c){
   if (no.length && !D.P[p][4].some(x=>D.type[x]==='team') && !parts.some(x=>COLLEGE_FACT.has(D.type[x]) && !D.pc[p].has(x))) return `${name} never played an official snap in the NFL. Try again.`;
   return `Our records don’t show that ${name} ${D.label[c]}. Try again.`;
 }
-async function load(sp, onp){
+// a daily chain started on the old football / basketball answers: its players and questions are saved by number, and the numbers moved, so only that chain keeps the old file.
+// Everything else, Unlimited and multiplayer included, uses the audited answers. New games are marked g.av. oldGame, oldBall, av, AUDIT_DAY and data/*-dec30.json can go after AUDIT_DAY
+const oldGame = g => !!g && (g.sp==='football' || g.sp==='basketball') && g.day < AUDIT_DAY && !g.av && !!(g.chain && g.chain.length);
+async function load(sp, onp, oldBall=false){
   // Connor 2026-12-25: each artist once, no "featured artist" questions. The cleaned-up list starts with the Dec 26 daily, so chains people are in the middle of
   // keep their numbers. music-dec25.json, MUSIC_DAY and these lines can go after that day
   const oldMusic = sp==='music' && dayNo() < MUSIC_DAY;
-  // same for football and basketball: the audit fixes start with AUDIT_DAY. data/football-dec30.json, data/basketball-dec30.json, AUDIT_DAY and oldBall can go after that day
-  const oldBall = (sp==='football' || sp==='basketball') && dayNo() < AUDIT_DAY;
   if (DATA[sp] && DATA[sp].oldMusic===oldMusic && DATA[sp].oldBall===oldBall) return DATA[sp];
   const res = await fetch(oldMusic ? 'data/music-dec25.json' : oldBall ? `data/${sp}-dec30.json` : SP[sp].file);
   let text;
@@ -869,7 +870,7 @@ function sawQ(D, c){
 function newGame(sp, mode, lv){
   const D = DATA[sp];
   const seed = mode==='daily' ? hash(sp+todayKey()) : (Math.random()*4e9)>>>0;
-  const g = {sp, mode, lv, seed, day: dayNo(), start:0, ask:0, chain:[],  misses:[], score:0, over:false, won:false, from:null, lateCol: !!LATE_COL[sp] && (mode!=='daily' || dayNo() >= COLLEGE_DAY), hold: mode!=='daily' || dayNo() >= HOLD_DAY, few: sp==='movies' && dayNo() >= MOVIE_DAY, mix: mode!=='daily' || dayNo() >= MIX_DAY, seen: mode==='daily' ? [] : seenOf(sp).slice(-Math.min(90, Math.round((D.C0||D.C)/3)))};  // lateCol, hold, few and mix are saved with the game, so a chain started before the change keeps its questions
+  const g = {sp, mode, lv, seed, av:1, day: dayNo(), start:0, ask:0, chain:[],  misses:[], score:0, over:false, won:false, from:null, lateCol: !!LATE_COL[sp] && (mode!=='daily' || dayNo() >= COLLEGE_DAY), hold: mode!=='daily' || dayNo() >= HOLD_DAY, few: sp==='movies' && dayNo() >= MOVIE_DAY, mix: mode!=='daily' || dayNo() >= MIX_DAY, seen: mode==='daily' ? [] : seenOf(sp).slice(-Math.min(90, Math.round((D.C0||D.C)/3)))};  // lateCol, hold, few and mix are saved with the game, so a chain started before the change keeps its questions
   LV = lvFor(g);
   g.start = g.ask = startCat(D, seed, mode==='daily' ? g.day : null, lv);
   if (mode !== 'daily') { const today = startCat(D, 0, g.day, lv); const old = new Set(g.seen); for (let k=1; (g.start===today || (k<25 && old.has(D.label[g.start]))) && k<50; k++) g.start = g.ask = startCat(D, seed+k, null, lv); }
@@ -1094,7 +1095,10 @@ function intro(sp, lv){
   </div>${S7PROMO(sp)}${JMPROMO(sp)}</div>`;
   document.querySelectorAll('.mode-b').forEach(b=>b.onclick=()=>{store.set('lastlv',b.dataset.l); intro(sp,b.dataset.l)});
   ensurePar(g).then(r=>{ const el=$('parnote'); if(el) el.textContent = r.n ? `Today’s fastest win: ${movesTxt(r.n)}.` : 'Nobody has found a win today yet.'; });
-  $('go').onclick = async()=>{ if (saved && saved.chain){ setG(saved); return saved.over?results():play(); }
+  $('go').onclick = async()=>{ if (saved && saved.chain){
+      if (oldGame(saved)){ $('go').disabled = true; try { await load(sp, null, true); } catch(e){ $('go').disabled = false; $('go').textContent = 'Couldn’t load it. Try again'; return; } if (!$('go') || document.body.dataset.s !== sp) return; }
+      else saved.av = 1;
+      setG(saved); return saved.over?results():play(); }
     if (MODES[lv].adapt && g.cap == null){ $('go').disabled = true; $('go').textContent = 'Setting up today’s puzzle…'; await ensurePar(g); }
     setG(g); save(); play(); };
   if ($('vsgo')) $('vsgo').onclick = ()=> $('go').click();
@@ -1218,6 +1222,7 @@ function bindLock(){
 }
 function startFree(sp, lv){
   if (!isUnl()) { const l=$('lock'); if(l){l.scrollIntoView({behavior:'smooth',block:'center'}); $('buymsg').textContent='Unlimited mode needs the $5 unlock.'} else intro(sp, lv); return; }
+  if (DATA[sp].oldBall) return load(sp).then(()=>startFree(sp, lv));  // the daily just played was on the old answers
   const g = newGame(sp,'free',lv);
   if (MODES[lv].adapt){ const b=$('free'); if(b){ b.disabled=true; b.textContent='Setting up…'; } return ensurePar(g).then(()=>{ setG(g); play(); }); }
   setG(g); play();
@@ -1738,7 +1743,7 @@ function mpLobby(sp, msg){
     if (!n){ $('mpmsg').textContent='Add your name first.'; $('mpn').focus(); return; }
     store.set('mpname', n);
     if (!/^[A-Z]{4}$/.test(code)){ $('mpmsg').textContent='Room codes are 4 letters.'; return; }
-    $('mpmsg').textContent='Connecting…';
+    $('mpmsg').textContent='Connecting…'; if (DATA[sp].oldBall) await load(sp);
     const room = await getRoom();
     if (!room){ $('mpmsg').textContent='Online multiplayer is coming soon.'; return; }
     let r; try { r = await room.join(`bk-${sp}-${code.toLowerCase()}`); } catch(e){ $('mpmsg').textContent='Couldn’t open that room. Try again in a moment.'; return; }
