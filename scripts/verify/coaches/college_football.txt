@@ -120,8 +120,7 @@ James Franklin | Vanderbilt | 2011-2013
 Jim Harbaugh | Stanford | 2007-2010
 Jim Harbaugh | Michigan | 2015-2023
 David Shaw | Stanford | 2011-2022
-Bill Walsh | Stanford | 1977-1978
-Bill Walsh | Stanford | 1992-1994
+# Bill Walsh | Stanford | 1977-1978 and 1992-1994: left out until his 49ers players (1979-88) are in, or Joe Montana would be marked wrong
 Lloyd Carr | Michigan | 1995-2007
 Rich Rodriguez | Michigan | 2008-2010
 Rich Rodriguez | West Virginia | 2001-2007

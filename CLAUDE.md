@@ -54,7 +54,8 @@ secrets, passwords or anyone's email address.
 - **Coaches (Connor):** "coached by" counts assistant and coordinator jobs too, for every coach
   (for example Joe Brady counts for Joe Burrow).
 - "Drafted by" = the team that made the pick; draft-night trades are a separate category.
-- Current college players only count for college questions.
+- Current college players only count for college questions, and must count for all of them (Connor 2026-12-31: Jeremiah Smith was marked wrong for "won a college national title"). After `college_now.py`, and after each national
+  title game (add the champion to `NATCH` in `scripts/nfl.py`), run `scripts/verify/college_facts.py` (titles, earlier schools, transfers, college coaches). "Went to X and played wide receiver" counts them through `addDuos` in `index.html`.
 - Connor dislikes trivia nobody knows (birth months were removed). Superheroes: no hero/villain, gender, hair/eye questions.
 - Each new season: update champions (2026: Knicks, Hurricanes, Brewers; 2026 Heisman Jeremiah Smith), add the new
   Heisman class to `scripts/finalists.txt`, refresh `college_now.py` then `extra_cats.py`.
