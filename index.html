@@ -432,7 +432,7 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <script>
 {
 const SP = {
-  football:{name:'Football',lg:'NFL',file:'data/football.json',size:5566246,em:'\u{1F3C8}',ball:'football',
+  football:{name:'Football',lg:'NFL',file:'data/football.json',size:5590238,em:'\u{1F3C8}',ball:'football',
     blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
   basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:798165,em:'\u{1F3C0}',ball:'basketball',
     blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
@@ -535,6 +535,7 @@ const POST_DAY = 10;  // 2026-12-26 (Connor: "name a player that played in the p
 const MUSIC_DAY = 10;  // 2026-12-26: first daily with the cleaned-up artist list (see load)
 const MOVIE_DAY = 10;  // 2026-12-26 (Connor 2026-12-24: "change it from actors to actual movies", then "keep actor questions mixed in"): from this daily on Movies asks mostly about the movies themselves
 const CAST_GAP = 5;    // ... with an actor question at most once every 5 questions
+const AUDIT_DAY = 16;  // 2027-01-01: first daily with the football answers fixed after Connor's NFL audit (see load)
 const MIX_DAY = 16;  // 2027-01-01 (Connor 2026-12-30: "name a player who played in the 2020s ... I get that question every time I play"): first daily where broad questions, decades above all, come up rarely (see turnOf)
 const LATE_COL = {baseball:1};  // subjects that hold college questions back
 // is category c a college question that is too early to ask? qi = 0-based question number
@@ -585,10 +586,10 @@ function addDuos(sp, j){
   const id = new Map();
   for (const k of [...cnt.keys()].sort((x,y)=>x-y)){ const a = Math.floor(k/65536), b = k%65536; if (cnt.get(k) < min || cnt.get(k) > .75*Math.min(n[a], n[b])) continue;
     id.set(k, j.cats.length); duo.set(j.cats.length, [a, b]); j.cats.push(['duo', `${short(a)} and ${short(b)}`]); }
-  // current college players only count for college questions, so they have no position fact; "went to Ohio State and played wide receiver" is one, so they count there (Connor 2026-12-31)
+  // current college players, and players who never took an NFL snap (p[6]), only count for college questions, so they have no position fact; "went to Ohio State and played wide receiver" is one, so they count there (Connor 2026-12-31)
   const posOf = new Map(); for (const p of P) if (p[3] && p[2] && !posOf.has(p[2])){ const c = p[4].filter(c=>c<base && j.cats[c][0]==='pos'); if (c.length===1) posOf.set(p[2], c[0]); }
   for (const p of P){ const add = []; pairs(p, k=>{ const c = id.get(k); if (c != null) add.push(c); });
-    if (String(p[1]).startsWith('College') && posOf.has(p[2])) for (const c of p[4]) if (c<base && (j.cats[c][0]==='col' || j.cats[c][0]==='natty')) for (const k of [c*65536+posOf.get(p[2]), posOf.get(p[2])*65536+c]) if (id.has(k)) add.push(id.get(k));
+    if ((String(p[1]).startsWith('College') || (p[6] && !p[4].some(c=>c<base && j.cats[c][0]==='pos'))) && posOf.has(p[2])) for (const c of p[4]) if (c<base && (j.cats[c][0]==='col' || j.cats[c][0]==='natty')) for (const k of [c*65536+posOf.get(p[2]), posOf.get(p[2])*65536+c]) if (id.has(k)) add.push(id.get(k));
     if (add.length) p[4] = p[4].concat(add); }
   return duo;
 }
@@ -603,12 +604,23 @@ function dropMovies(j){
   j.cats.length = n; if (j.p0) j.players.length = j.p0; for (const p of j.players) if (p[4].some(c=>c>=n)) p[4] = p[4].filter(c=>c<n);
 }
 const DATA = {};
+// Connor 2026-12-30: practice-squad and preseason-only players don't count for a team (snap counts, 2013 on), but a guess says why. p[6] = the teams they never took a snap for (scripts/verify/nfl_facts.py)
+const COLLEGE_FACT = new Set(['col','hstate','transfer','natty','heis','dyear','dteam','dround','pick','pick1','dtrade']);
+function wrongText(D, p, c){
+  const no = (D.P[p][6]||[]).map(t=>D.label[t].replace('played for the ','')), parts = D.duo.get(c) || [c], name = D.P[p][0];
+  const t = no.find(t=>parts.some(x=>['team','both','posteam','rival','colteam'].includes(D.type[x]) && !D.pc[p].has(x) && D.label[x].includes(t)));
+  if (t) return `${name} never played an official snap for the ${t}. Try again.`;
+  if (no.length && !D.P[p][4].some(x=>D.type[x]==='team') && !parts.some(x=>COLLEGE_FACT.has(D.type[x]) && !D.pc[p].has(x))) return `${name} never played an official snap in the NFL. Try again.`;
+  return `Our records don’t show that ${name} ${D.label[c]}. Try again.`;
+}
 async function load(sp, onp){
   // Connor 2026-12-25: each artist once, no "featured artist" questions. The cleaned-up list starts with the Dec 26 daily, so chains people are in the middle of
   // keep their numbers. music-dec25.json, MUSIC_DAY and these lines can go after that day
   const oldMusic = sp==='music' && dayNo() < MUSIC_DAY;
-  if (DATA[sp] && (sp!=='music' || DATA[sp].oldMusic===oldMusic)) return DATA[sp];
-  const res = await fetch(oldMusic ? 'data/music-dec25.json' : SP[sp].file);
+  // same for football: the audit fixes start with AUDIT_DAY. data/football-dec30.json, AUDIT_DAY and oldBall can go after that day
+  const oldBall = sp==='football' && dayNo() < AUDIT_DAY;
+  if (DATA[sp] && DATA[sp].oldMusic===oldMusic && DATA[sp].oldBall===oldBall) return DATA[sp];
+  const res = await fetch(oldMusic ? 'data/music-dec25.json' : oldBall ? 'data/football-dec30.json' : SP[sp].file);
   let text;
   if (res.body && res.body.getReader){
     const rd = res.body.getReader(), parts=[]; let got=0;
@@ -628,7 +640,7 @@ async function load(sp, onp){
   const lastYr = P.map(p=>{ const m = String(p[1]).match(/\d{4}/g); return m ? +m[m.length-1] : 2026; });
   const old = new Uint8Array(C); for (let c=0;c<C;c++){ let n=0, mod=0; for (const q of members[c]) if (P[q][3]){ n++; if (lastYr[q] >= ERA) mod++; } old[c] = n && mod*2 < n ? 1 : 0; }
   if (j.noera) old.fill(0);
-  return DATA[sp] = {sp,oldMusic,P,pc,type,label,members,ncount,nm,C,C0,op:j.op,old,duo};
+  return DATA[sp] = {sp,oldMusic,oldBall,P,pc,type,label,members,ncount,nm,C,C0,op:j.op,old,duo};
 }
 
 // ---------- engine ----------
@@ -1292,7 +1304,7 @@ function answer(p){
   if (S.usedP.has(p)) return miss(`${name} is already in your chain.`);
   // two players with the same name (Antonio Gibson): use the one who fits
   if (!D.pc[p].has(S.ask)){ for (let i=0;i<D.P.length;i++) if (i!==p && D.P[i][0]===name && D.pc[i].has(S.ask) && !S.usedP.has(i)){ p = i; break; } }
-  if (!D.pc[p].has(S.ask)) return miss(`Our records don’t show that ${name} ${D.label[S.ask]}. Try again.`, {kind:'answer', player:name, category:D.label[S.ask]});
+  if (!D.pc[p].has(S.ask)) return miss(wrongText(D, p, S.ask), {kind:'answer', player:name, category:D.label[S.ask]});
   // valid
   const usedC = S.usedC, rem = Int32Array.from(S.rem);
   if (D.P[p][3]) for (const c of D.P[p][4]) rem[c]--;
@@ -1886,7 +1898,7 @@ function mpRender(){
   document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.pick').forEach(x=>x.disabled=true); mpMove('pick', +b.dataset.c); });
   if ($('q')) searchBox($('q'), $('sug'), D, i=>{
     if (st.up.includes(i)) return mpMsg(`${D.P[i][0]} has already been used.`);
-    if (!D.pc[i].has(st.ask)) return mpMsg(`Our records don’t show that ${D.P[i][0]} ${D.label[st.ask]}. Try again.`);
+    if (!D.pc[i].has(st.ask)) return mpMsg(wrongText(D, i, st.ask));
     $('q').disabled = true; mpMove('name', i);
   });
   if (mine) askFit($('q'), $('sug'));

@@ -19,7 +19,10 @@ SKIP = {('football', 'Cornell Armstrong')}   # ESPN mixes two people here
 SAME = {'football': [('Grambling', 'Grambling State'), ('UMass Amherst', 'UMass'), ('Middle Tennessee State', 'Middle Tennessee'), ('Tennessee-Chattanooga', 'Chattanooga'),
     ('North Carolina-Charlotte', 'Charlotte'), ('Stephen F. Austin State', 'Stephen F. Austin'), ('Texas State-San Marcos', 'Texas State'), ('California-Davis', 'UC Davis'),
     ('Southeast Missouri', 'Southeast Missouri State'), ('U. of Pacific', 'Pacific'), ('Northwestern State', 'Northwestern State (LA)'), ('UT Martin', 'Tennessee-Martin'),
-    ('Arkansas-Pine Bluff', 'Arkansas at Pine Bluff')], 'basketball': []}
+    ('Arkansas-Pine Bluff', 'Arkansas at Pine Bluff'), ('Bowling Green State', 'Bowling Green'), ('California, Pa.', 'California (PA)'), ('Colorado State-Pueblo', 'Colorado State (Pueblo)'),
+    ('Grand Valley', 'Grand Valley State'), ('Lenoir Rhyne', 'Lenoir-Rhyne'), ('Minn. State-Mankato', 'Minnesota State'), ('NW Missouri State', 'Northwest Missouri State'),
+    ('Pittsburg State (KS)', 'Pittsburg State'), ('Southern Utah State', 'Southern Utah'), ('Towson State', 'Towson'), ('West Chester State', 'West Chester'), ('West Texas State', 'West Texas A&M'),
+    ('Northeastern', 'Northeastern University, Mass')], 'basketball': []}
 def get(job):
     url, f = job
     if not os.path.exists(f) or os.path.getsize(f) < 1000:

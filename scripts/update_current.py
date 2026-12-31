@@ -135,6 +135,7 @@ def football(repo, dry):
         for gid in st.loc[pd.to_numeric(st[col], errors='coerce') >= thr, 'player_id'].dropna() if col in st else []:
             if gid in by: s.add(by[gid], l)
     s.save(dry)
+    if not dry: print('football: now run scripts/verify/nfl_facts.py, which takes out teams a player never took an official snap for')
 
 def basketball(repo, dry):
     import pandas as pd
