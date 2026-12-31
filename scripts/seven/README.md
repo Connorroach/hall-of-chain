@@ -5,6 +5,8 @@ marker path in `V`. Rounds are in `data/seven/<category>.json`.
 
 - Rebuild: `python3 scripts/seven/build.py [category ...]` reads `data/<category>.json`. Run it after a data update. It must print no `CHECK` lines.
 - Football comes from `football.py` (13 rounds, its own hand lists plus `sb_qbs.txt` and `round1.csv`, first-rounders since 1980 from nflverse). The others have 4 rounds each in `build.py`.
+- Football and basketball were rebuilt on 2026-12-31 after the answer audits. College players count for college questions only (Ohio State, Heisman), never for "in the NFL" or "in the NBA".
+  `osunat` in `football.py` leaves out Ohio State players who won their title at another school: check it after each national title game.
 - Test: `NODE_PATH=$(npm root -g) node scripts/seven/test.js /tmp [category ...]` plays every round to the win, tries the trap, misses and the clock.
 
 ## Connor's rules for a round
