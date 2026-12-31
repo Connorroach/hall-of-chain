@@ -54,10 +54,10 @@ secrets, passwords or anyone's email address.
 - **Snap rule, football (Connor 2026-12-30, "Everyone snap counts prove (2013 on)"):** a team a player never took an official snap for (practice squad, preseason cut) doesn't count. He stays in the list, and a guess answers
   "X never played an official snap for the Y" (`wrongText` in `index.html`, from `p[6]` in `data/football.json`). After any change to football teams or players run `scripts/verify/nfl_facts.py .` last: it applies this rule and
   adds missing teams, coaches, numbers and drafts from nflverse. Before 2013 there are no snap counts, so rosters decide. Rebuild order after that audit: `scripts/verify/fixes/2026-12-31-nfl-audit.py`, `2026-12-31-nfl-stars.py`, `nfl_facts.py`.
-  The fixes start with the 2027-01-01 daily (`AUDIT_DAY`); `data/football-dec30.json` is the old file for the day before and can be deleted with it.
+  Live since the evening of 2026-12-30 (Connor: "make all updated answers live"). Only a daily chain someone had already started keeps the old file (`oldGame` in `index.html`, `data/football-dec30.json`); both can go after 2027-01-01.
 - **Basketball audit (Connor 2026-12-30):** a pick by a team's earlier name counts for today's team too ("drafted by the Thunder" takes SuperSonics picks), and New Orleans Hornets years (2002-13) count for the Pelicans, but Charlotte's own
   players don't. A renamed team is one team for "3 or more teams". "Has a father who also played in the NBA" needs an NBA game: ABA-only or drafted-only fathers don't count. Season averages wait until the season is over.
-  ABA years count for the Nets, Nuggets, Pacers and Spurs. After a rebuild run `scripts/verify/fixes/2026-12-31-basketball-audit.py .`. It also starts with `AUDIT_DAY`; `data/basketball-dec30.json` is the old file.
+  ABA years count for the Nets, Nuggets, Pacers and Spurs. After a rebuild run `scripts/verify/fixes/2026-12-31-basketball-audit.py .`. `data/basketball-dec30.json` is the old file, used the same way as football's.
   Each June add the new draft class: year, team and pick (the 2025 and 2026 classes had no draft year until this audit).
 - **Coaches (Connor):** "coached by" counts assistant and coordinator jobs too, for every coach
   (for example Joe Brady counts for Joe Burrow).
