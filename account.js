@@ -69,6 +69,8 @@ body[data-s=hockey] .acct-b{color:#fff}
 .me .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .me .bdg{border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .me .bdg i{display:block;font-style:normal;font-size:28px;line-height:1.2}
+.bdg i .hico{width:34px;height:34px;color:var(--acc2);stroke-width:1.8;filter:drop-shadow(0 2px 6px rgba(255,210,63,.25))}
+@media(prefers-reduced-motion:no-preference){.bdg{transition:transform .2s cubic-bezier(.3,1.5,.5,1),border-color .15s}.bdg:not(.off):hover{transform:translateY(-2px);border-color:var(--acc2)}.bdg:not(.off):hover i .hico{animation:hocPop .4s ease-out}}
 .me .bdg b{display:block;font-size:14px;margin-top:4px}
 .me .bdg small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .me .bdg.off{opacity:.38;filter:grayscale(1)}
