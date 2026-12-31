@@ -67,6 +67,9 @@ secrets, passwords or anyone's email address.
 - "Drafted by" = the team that made the pick; draft-night trades are a separate category.
 - Current college players only count for college questions, and must count for all of them (Connor 2026-12-31: Jeremiah Smith was marked wrong for "won a college national title"). After `college_now.py`, and after each national
   title game (add the champion to `NATCH` in `scripts/nfl.py`), run `scripts/verify/college_facts.py` (titles, earlier schools, transfers, college coaches). "Went to X and played wide receiver" counts them through `addDuos` in `index.html`.
+- Past college players (Connor 2026-12-31: "college players are just as important"): 8,700 football and 7,600 basketball players who never went pro, for college questions only (years start with "College", notable=0).
+  Lists: `scripts/verify/college_past_football.csv` / `_basketball.csv`; after a rebuild run `scripts/verify/college_past.py .`, then the moved-teams script and `nfl_facts.py`. It also adds second names (Lew Alcindor). ESPN's old football
+  rosters list some players years too early, and 2021 repeats old teams: trust a year only if there are stats next to it.
 - Connor dislikes trivia nobody knows (birth months were removed). Superheroes: no hero/villain, gender, hair/eye questions.
 - Each new season: update champions (2026: Knicks, Hurricanes, Brewers; 2026 Heisman Jeremiah Smith), add the new
   Heisman class to `scripts/finalists.txt`, refresh `college_now.py` then `extra_cats.py`.

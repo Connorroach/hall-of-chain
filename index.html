@@ -432,9 +432,9 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 <script>
 {
 const SP = {
-  football:{name:'Football',lg:'NFL',file:'data/football.json',size:5594822,em:'\u{1F3C8}',ball:'football',
+  football:{name:'Football',lg:'NFL',file:'data/football.json',size:6146245,em:'\u{1F3C8}',ball:'football',
     blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
-  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:810497,em:'\u{1F3C0}',ball:'basketball',
+  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:1244853,em:'\u{1F3C0}',ball:'basketball',
     blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
   baseball:{name:'Baseball',lg:'MLB',file:'data/baseball.json',size:2965106,em:'⚾',ball:'baseball',
     blurb:'Every MLB player since 1871, through the 2026 rookies: teams, managers, awards, stats, birthplaces.'},
@@ -616,7 +616,7 @@ function wrongText(D, p, c){
 // a daily chain keeps the data file it was started on: its players and questions are saved by number, and an update can move the numbers. g.av = the file's version ("v" in
 // data/<sport>.json, 1 if it has none; none on games from before 2026-12-31), and OLD_FILES lists the earlier versions, oldest first. Everything else uses the newest answers.
 // To put an update live right away: copy the live file to data/<sport>-<date>.json, add it here and raise "v". Old files can go once every daily started on them is over
-const OLD_FILES = {football:['football-dec30','football-dec31'], basketball:['basketball-dec30','basketball-dec31']};
+const OLD_FILES = {football:['football-dec30','football-dec31','football-dec31b'], basketball:['basketball-dec30','basketball-dec31','basketball-dec31b']};
 const oldFile = g => { const o = g && OLD_FILES[g.sp], v = g && g.av || 0; return o && v < o.length && (v || g.day < AUDIT_DAY) && g.chain && g.chain.length ? `data/${o[v]}.json` : ''; };
 async function load(sp, onp, oldBall=''){
   // Connor 2026-12-25: each artist once, no "featured artist" questions. The cleaned-up list starts with the Dec 26 daily, so chains people are in the middle of
