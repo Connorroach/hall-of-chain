@@ -1,7 +1,6 @@
 # from stints_basketball.txt (Wikipedia, every college job incl. assistant): coach | school | season-ending years
 Adolph Rupp | Kentucky | 1931-1972
 Andy Enfield | Florida State | 2007-2011
-Andy Enfield | Florida | 2012-2013
 Andy Enfield | SMU | 2025-2027
 Andy Enfield | USC | 2014-2024
 Ben Howland | Gonzaga | 1982-1982
@@ -59,10 +58,8 @@ Buzz Williams | Marquette | 2008-2008
 Buzz Williams | Marquette | 2009-2014
 Buzz Williams | Maryland | 2026-2027
 Buzz Williams | New Orleans | 2007-2007
-Buzz Williams | Northwestern | 2000-2000
 Buzz Williams | Texas A&M | 2005-2006
 Buzz Williams | Texas A&M | 2020-2025
-Buzz Williams | Texas | 1999-1999
 Buzz Williams | Virginia Tech | 2015-2019
 Dale Brown | LSU | 1973-1997
 Dale Brown | Utah State | 1967-1971
@@ -102,7 +99,6 @@ Gene Keady | St. John's | 2011-2015
 Gene Keady | Western Kentucky | 1979-1980
 Greg McDermott | Creighton | 2011-2026
 Greg McDermott | Iowa State | 2007-2010
-Gregg Marshall | Belmont | 1988-1988
 Gregg Marshall | College of Charleston | 1989-1996
 Gregg Marshall | Marshall | 1997-1998
 Gregg Marshall | Wichita State | 2008-2020
@@ -162,7 +158,6 @@ Kelvin Sampson | Washington State | 1988-1994
 Kevin Ollie | UConn | 2011-2012
 Kevin Ollie | UConn | 2013-2018
 Larry Brown | Kansas | 1984-1988
-Larry Brown | Memphis | 2021-2021
 Larry Brown | Memphis | 2022-2022
 Larry Brown | SMU | 2013-2016
 Larry Brown | UCLA | 1980-1981
@@ -194,7 +189,6 @@ Mark Gottfried | Murray State | 1996-1998
 Mark Gottfried | NC State | 2012-2017
 Mark Gottfried | UCLA | 1988-1995
 Matt Doherty | Davidson | 1990-1992
-Matt Doherty | Florida | 2006-2006
 Matt Doherty | Kansas | 1993-1999
 Matt Doherty | Notre Dame | 2000-2000
 Matt Doherty | SMU | 2007-2012
@@ -203,7 +197,6 @@ Matt Painter | Purdue | 2005-2005
 Matt Painter | Purdue | 2006-2027
 Matt Painter | Southern Illinois | 1999-2003
 Matt Painter | Southern Illinois | 2004-2004
-Matt Painter | Washington | 1994-1994
 Mick Cronin | Cincinnati | 1997-2001
 Mick Cronin | Cincinnati | 2007-2019
 Mick Cronin | Louisville | 2002-2003
@@ -221,7 +214,6 @@ Mike Montgomery | Stanford | 1987-2004
 Nate Oats | Alabama | 2020-2027
 Nolan Richardson | Arkansas | 1986-2002
 Nolan Richardson | Tulsa | 1981-1985
-Nolan Richardson | Tulsa | 2010-2011
 Norm Stewart | Missouri | 1958-1961
 Norm Stewart | Missouri | 1968-1999
 Patrick Ewing | Georgetown | 2018-2023
@@ -250,7 +242,6 @@ Roy Williams | UNC | 2004-2021
 Scott Drew | Baylor | 2004-2027
 Scott Drew | Butler | 1992-1993
 Sean Miller | Arizona | 2010-2021
-Sean Miller | Miami | 1994-1995
 Sean Miller | NC State | 1997-2001
 Sean Miller | Pitt | 1996-1996
 Sean Miller | Texas | 2026-2027
@@ -258,7 +249,6 @@ Sean Miller | Wisconsin | 1993-1993
 Sean Miller | Xavier | 2002-2004
 Sean Miller | Xavier | 2005-2009
 Sean Miller | Xavier | 2023-2025
-Shaka Smart | California | 2000-2001
 Shaka Smart | Clemson | 2007-2008
 Shaka Smart | Florida | 2009-2009
 Shaka Smart | Marquette | 2022-2027
@@ -278,7 +268,6 @@ Thad Matta | Butler | 1998-2000
 Thad Matta | Butler | 2001-2001
 Thad Matta | Butler | 2023-2026
 Thad Matta | Indiana State | 1991-1991
-Thad Matta | Miami | 1995-1995
 Thad Matta | Miami | 1997-1997
 Thad Matta | Ohio State | 2005-2017
 Thad Matta | Xavier | 2002-2004

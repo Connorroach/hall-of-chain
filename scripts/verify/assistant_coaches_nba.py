@@ -8,7 +8,10 @@ d = json.load(open(f'{repo}/data/basketball.json'))
 gcol = {c[1][8:] for c in d['cats'] if c[0] == 'col' and c[1].startswith('went to ')}
 ALIAS = {'Pittsburgh': 'Pitt', 'Miami (FL)': 'Miami', 'UConn': 'UConn', 'Connecticut': 'UConn', 'North Carolina': 'UNC', 'Massachusetts': 'UMass',
          'Southern California': 'USC', 'Louisiana State': 'LSU', 'Brigham Young': 'BYU', 'Nevada-Las Vegas': 'UNLV', 'Texas-El Paso': 'UTEP'}
+# another school or a pro team whose name starts like one of ours: Florida Atlantic is not Florida, Miami (OH) is not Miami (FL)
+NOT = re.compile(r'Atlantic|Gulf Coast|\(OH\)|\(PA\)|Kingsville|Abbey|Jefferson|Northwestern State|Shock')
 def school(label, link):
+    if NOT.search(label): return None
     for s in (label, link):
         s = re.sub(r"\s+(men's\s+)?basketball$", '', s.strip()); s = ALIAS.get(s, s); w = s.split()
         for k in range(len(w), 0, -1):
