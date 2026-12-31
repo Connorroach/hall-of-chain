@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); fro
 repo = sys.argv[1]; dry = '--dry' in sys.argv; CACHE = os.environ.get('CACHE', '/tmp/hoc-verify')
 GH = 'https://raw.githubusercontent.com/sportsdataverse/'
 NATCH = eval(re.search(r'NATCH = (\{.*?\})', open(f'{HERE}/../nfl.py').read(), re.S).group(1))
-SKIP = {('football', 'Cornell Armstrong')}   # ESPN mixes two people here
+SKIP = {('football', 'Cornell Armstrong'), ('football', 'Brenton Cox Jr.'), ('football', 'Otis Reese'), ('football', 'Aaron Robinson'), ('football', 'Malcolm Pridgeon')}   # ESPN mixes two people, or its old rosters have him at a school in a title year when he wasn't there
 SAME = {'football': [('Grambling', 'Grambling State'), ('UMass Amherst', 'UMass'), ('Middle Tennessee State', 'Middle Tennessee'), ('Tennessee-Chattanooga', 'Chattanooga'),
     ('North Carolina-Charlotte', 'Charlotte'), ('Stephen F. Austin State', 'Stephen F. Austin'), ('Texas State-San Marcos', 'Texas State'), ('California-Davis', 'UC Davis'),
     ('Southeast Missouri', 'Southeast Missouri State'), ('U. of Pacific', 'Pacific'), ('Northwestern State', 'Northwestern State (LA)'), ('UT Martin', 'Tennessee-Martin'),
@@ -56,7 +56,8 @@ for sport, seasons in (('football', football_seasons), ('basketball', basketball
         for p in P:
             if a in p[4]: p[4] = sorted(set(p[4]) - {a} | {b}); n['school under two names'] += 1
     cols = lambda p: {C[c][1][8:] for c in p[4] if C[c][0] == 'col'}
-    now = [p for p in P if p[1].startswith('College')]; pros = [p for p in P if not p[1].startswith('College')]
+    now = [p for p in P if re.match(r'College 20(2[6-9]|[3-9]\d)(–\d\d)?$', p[1])];   # this season's players, not the past ones of college_past.py
+    pros = [p for p in P if not p[1].startswith('College')]
     S = collections.defaultdict(lambda: collections.defaultdict(set)); ids = collections.defaultdict(set)   # ESPN id -> season -> schools; name -> ids
     for i, y, t, nm in seasons(): S[i][y].add(t); ids[norm(nm)].add(i)
     last = max(y for s in S.values() for y in s)
