@@ -50,6 +50,7 @@ secrets, passwords or anyone's email address.
 - **Franchise rule (Connor):** relocated or renamed franchises count as the same team (SuperSonics players count for
   the Thunder, Nordiques for the Avalanche, Expos for the Nationals, Whalers for the Hurricanes, etc.). Old-name
   categories stay too. Never remove these. Exception: the 1947-54 Baltimore Bullets (a different, folded franchise).
+  Position + team and college + team questions follow the same rule: run `scripts/verify/fixes/2026-12-30-moved-teams.py` after any change to teams, positions or colleges.
 - **Coaches (Connor):** "coached by" counts assistant and coordinator jobs too, for every coach
   (for example Joe Brady counts for Joe Burrow).
 - "Drafted by" = the team that made the pick; draft-night trades are a separate category.
