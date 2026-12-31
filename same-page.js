@@ -33,7 +33,7 @@ async function start(daily){
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>';
 const FAIR=`<p>The computer picks using only the last two ${T.many}, before your answer box opens. It never sees yours until both are shown.</p><p>The lock code is a fingerprint of its answer. If the answer changed, the code would no longer fit. When the game ends you can see every answer next to its code.</p>`;
 const pair=(r,cls='')=>`<div class="pair ${cls}"><div class="tile you new"><small>You</small><b>${esc(r.you)}</b></div><div class="tile cpu new"><small>Computer</small><b>${esc(r.cpu)}</b></div></div>`;
-const hist=rs=>rs.length?`<ul class="hist"><li class="hd"><span></span><span>You</span><span>Computer</span><span></span></li>${rs.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<li><i>${i+1}</i><span>${esc(r.you)}</span><span>${esc(r.cpu)}</span><span class="t">${r.win?'🤝 Match':HEAT[r.heat].join(' ')}</span></li>`).join('')}</ul>`:'';
+const hist=rs=>rs.length?`<ul class="hist"><li class="hd"><span></span><span>You</span><span>Computer</span><span></span></li>${rs.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<li><i>${i+1}</i><span>${esc(r.you)}</span><span>${esc(r.cpu)}</span><span class="t">${r.win?(window.bkEmo||(x=>x))('🤝')+' Match':(window.bkEmo||(x=>x))(HEAT[r.heat][0])+' '+HEAT[r.heat][1]}</span></li>`).join('')}</ul>`:'';
 const gameLabel=()=>G.daily?`Daily #${DAY}`:'Free play';
 function play(note=''){
  const n=G.rounds.length,last=G.rounds[n-1];
@@ -104,7 +104,7 @@ async function result(){
  $('#shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('#msg').textContent='Copied. Paste it anywhere.'}catch(e){$('#msg').textContent='Your browser blocked copying here.'}};
  scrollTo(0,0);
  const ok=await Promise.all(G.rounds.map(async r=>await sha(r.seal)===r.code&&r.seal.split(':')[0]===r.cpu));
- const c=$('#chk');if(c)c.innerHTML=G.rounds.map((r,i)=>`<li>Round ${i+1}: <b>${esc(r.cpu)}</b> · code ${short(r.code)} <span class="ok">${ok[i]?'✓ Fits':'✗ Does not fit'}</span><code>“${esc(r.seal)}”</code><code>${r.code}</code></li>`).join('');
+ const c=$('#chk');if(c)c.innerHTML=G.rounds.map((r,i)=>`<li>Round ${i+1}: <b>${esc(r.cpu)}</b> · code ${short(r.code)} <span class="ok">${ok[i]?(window.bkEmo||(x=>x))('✓')+' Fits':(window.bkEmo||(x=>x))('✗')+' Does not fit'}</span><code>“${esc(r.seal)}”</code><code>${r.code}</code></li>`).join('');
 }
 function home(ready){
  const d=store.get('d'+DAY),f=store.get('free');

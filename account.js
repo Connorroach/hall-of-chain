@@ -69,6 +69,8 @@ body[data-s=hockey] .acct-b{color:#fff}
 .me .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .me .bdg{border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .me .bdg i{display:block;font-style:normal;font-size:28px;line-height:1.2}
+.bdg i .hico{width:34px;height:34px;color:var(--acc2);stroke-width:1.8;filter:drop-shadow(0 2px 6px rgba(255,210,63,.25))}
+@media(prefers-reduced-motion:no-preference){.bdg{transition:transform .2s cubic-bezier(.3,1.5,.5,1),border-color .15s}.bdg:not(.off):hover{transform:translateY(-2px);border-color:var(--acc2)}.bdg:not(.off):hover i .hico{animation:hocPop .4s ease-out}}
 .me .bdg b{display:block;font-size:14px;margin-top:4px}
 .me .bdg small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .me .bdg.off{opacity:.38;filter:grayscale(1)}
@@ -268,7 +270,7 @@ body[data-s=hockey] .acct-b{color:#fff}
     ['🕵️', 'Deepest Cut', 'Name a player deeper than 99% of those who fit', (es, st, deep) => deep >= 99],
   ];
   const ebadgesHTML = (es, cl, st, deep, fin) => { const got = EBADGES.map(b => b[3](es, st, deep, fin || [])), n = got.filter(Boolean).length;
-    return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${EBADGES.length}</span></h3><div class="badges">${EBADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`
+    return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${EBADGES.length}</span></h3><div class="badges">${EBADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${(window.bkEmo||(x=>x))(b[0])}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`
 ; };
   // where you finished in each Endless daily (everyone who played that day, signed in or not; needs rankings.sql)
   const finishes = async (sp, es) => { const out = [];
@@ -279,7 +281,7 @@ body[data-s=hockey] .acct-b{color:#fff}
       out.push({ day: r.day, points: r.points, rank: 1 + pts.filter(p => p > r.points).length, n: pts.length }); } catch (e) {} }));
     return out.sort((a, b) => a.rank / a.n - b.rank / b.n || a.rank - b.rank || (a.day < b.day ? 1 : -1)); };
   const badgesHTML = (rs, st, deep) => { const got = BADGES.map(b => b[3](rs, st, deep)), n = got.filter(Boolean).length;
-    return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${BADGES.length}</span></h3><div class="badges">${BADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${b[0]}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`; };
+    return `<h3>Badges <span class="small" style="font:600 14px Inter,sans-serif;color:var(--mute)">${n} of ${BADGES.length}</span></h3><div class="badges">${BADGES.map((b, i) => `<div class="bdg${got[i] ? '' : ' off'}" title="${esc(b[2])}"><i>${(window.bkEmo||(x=>x))(b[0])}</i><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div>`; };
 
   // ---------- friends (Connor 2026-12-19): add by username, both need accounts; needs friends.sql ----------
   // world leaderboard (Connor 2026-12-19: "you should be ranked by the world"): top 10 by longest run + your row; needs world_everyone.sql, hides until run; guests (no username) count too

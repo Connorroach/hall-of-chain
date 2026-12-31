@@ -56,3 +56,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f7ae0;outline-offset:2p
 [hidden]{display:none!important}
 @media(max-width:480px){#sports b{font-size:17px}#sports a{padding-inline:0;border-width:2px}#sports svg{width:40px}h1{font-size:36px}.arr{width:20px}#path{gap:14px 0}.many .stop{width:82px}.many .yr{font-size:23px}.many .stop b{font-size:14px}.many .arr{margin-top:22px}#steps button{font-size:14px}}
 @media(max-width:370px){#sports b{font-size:16px}#sports{gap:4px}}
+
+/* motion (2026-12-31): sport and round buttons press in, the result card pops (keyframes in nav.css) */
+@media(prefers-reduced-motion:no-preference){
+  #sports a,#steps button,#levels button{transition:transform .14s cubic-bezier(.3,1.5,.5,1),border-color .15s,background-color .15s}
+  #sports a:active,#steps button:not(:disabled):active,#levels button:active{transform:scale(.94)}
+  #sports svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}#sports a:hover svg{transform:scale(1.12) rotate(-6deg)}
+  #done:not([hidden]),#sum:not([hidden]){animation:hocPop .45s ease-out}
+}
