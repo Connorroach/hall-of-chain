@@ -26,3 +26,24 @@
 #sitemenu .smf{display:flex;gap:18px;margin-top:10px;padding:0 12px}#sitemenu .smf a{padding:8px 0;color:#b9c4bb;font-size:14px}
 .menub:focus-visible,#sitemenu :focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 @media(max-width:560px){#sitemenu{border-radius:0 0 20px 20px;padding-inline:14px}#sitemenu .smg a{padding-inline:10px;font-size:14.5px}}
+
+/* Sharp icons and motion (2026-12-31): shared by every page. Icons come from bkIco / bkEmo in nav.js. Every animation is off for people who ask their device for less motion. */
+.hico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+@keyframes hocShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+@keyframes hocPop{0%{transform:scale(.96);opacity:.5}60%{transform:scale(1.03);opacity:1}100%{transform:none}}
+@keyframes hocRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes hocFade{from{opacity:0}to{opacity:1}}
+@keyframes hocMenu{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes hocMenuUp{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .hoc-shake{animation:hocShake .45s cubic-bezier(.36,.07,.19,.97)}
+  .hoc-pop{animation:hocPop .35s ease-out}
+  #sitemenu[open]{animation:hocMenu .28s cubic-bezier(.2,.8,.2,1)}
+  #sitemenu[open]::backdrop{animation:hocFade .28s ease-out}
+  #sitemenu[open] nav>*{animation:hocRise .35s cubic-bezier(.2,.8,.2,1) both}
+  #sitemenu[open] nav>:nth-child(n+3){animation-delay:.04s}#sitemenu[open] nav>:nth-child(n+5){animation-delay:.08s}
+  .menub,.navr a.homeb,.top .homeb,.btn,button.go{transition:transform .14s cubic-bezier(.3,1.5,.5,1),background-color .15s,border-color .15s,color .15s,filter .15s}
+  .menub:active,.navr a.homeb:active,.top .homeb:active,.btn:active,button.go:active{transform:scale(.95)}
+  .btn:hover,button.go:hover{filter:brightness(1.08)}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:560px){#sitemenu[open]{animation-name:hocMenuUp}}

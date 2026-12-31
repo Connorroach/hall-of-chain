@@ -74,3 +74,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd2
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:480px){.top #tocat{display:none}.top nav{align-items:center;gap:4px 12px;flex-wrap:nowrap}}
 .top nav{align-items:center}
+
+/* motion (2026-12-31): the category tiles rise in and lift, the referee's call springs in (keyframes in nav.css) */
+@keyframes ssCall{from{transform:translateX(-50%) scale(.7)}to{transform:translateX(-50%) scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+  #tiles .tile{transition:transform .2s cubic-bezier(.3,1.4,.5,1),border-color .15s,box-shadow .2s;animation:hocRise .45s cubic-bezier(.2,.8,.2,1) both}
+  #tiles .tile:nth-child(n+3){animation-delay:.05s}#tiles .tile:nth-child(n+5){animation-delay:.1s}#tiles .tile:nth-child(n+7){animation-delay:.15s}#tiles .tile:nth-child(n+9){animation-delay:.2s}
+  #tiles .tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+  #tiles .tile svg{transition:transform .45s cubic-bezier(.2,.8,.2,1)}#tiles .tile:hover svg{transform:scale(1.05)}
+  #call.on{animation:ssCall .35s cubic-bezier(.3,1.5,.5,1)}
+  #chips button{transition:transform .14s,background-color .15s,border-color .15s}#chips button:active{transform:scale(.94)}
+}
