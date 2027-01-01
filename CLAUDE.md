@@ -105,6 +105,8 @@ secrets, passwords or anyone's email address.
 
 - Dec 25, 2026 only: everything is free (Connor 2026-12-24). `bkFreeDay` in `config.js` opens Unlimited and State Lines to everyone by the visitor's own date, hides the $5 buttons and marks nobody as paid. After that day it does nothing and can be deleted.
 
+- No example answers in a question (Connor 2027-01-01: "(like Rice)" gives it away). `noHint` in `index.html` cuts "(like X)" from every question as it loads (`D.raw` keeps the old wording, which the daily rotation depends on: rewording a question in the data shifts dailies); don't write new ones with examples. Brackets that explain a rule stay.
+
 ## Scoring
 - No points in the chain games (Connor 2026-12-23): the score is the chain length, and that's all players see. The saved `points` / `pts` fields hold the chain length and drive the ranks, so keep them. State Lines keeps its own points.
 

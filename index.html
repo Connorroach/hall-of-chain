@@ -603,6 +603,8 @@ function dropMovies(j){
   const n = j.cats.findIndex(c=>c[0]==='mset'); if (n < 0) return;
   j.cats.length = n; if (j.p0) j.players.length = j.p0; for (const p of j.players) if (p[4].some(c=>c>=n)) p[4] = p[4].filter(c=>c<n);
 }
+// Connor 2027-01-01: no example answers in a question ("has a food in their name (like Rice or Curry)" gave them away). The data files keep the examples; the wording is cleaned here as it loads, and D.raw keeps the original because the daily rotation is worked out from it (ROT, ROT2)
+const noHint = l => l.replace(/ \(like [^)]*\)/g, '').replace(/, like [^,)]*\)/, ')').replace('has a group word in', 'has a word for a group in');
 const DATA = {};
 // Connor 2026-12-30: practice-squad and preseason-only players don't count for a team (snap counts, 2013 on), but a guess says why. p[6] = the teams they never took a snap for (scripts/verify/nfl_facts.py)
 const COLLEGE_FACT = new Set(['col','hstate','transfer','natty','heis','dyear','dteam','dround','pick','pick1','dtrade']);
@@ -634,7 +636,7 @@ async function load(sp, onp, oldBall=''){
   const j = JSON.parse(text); if (dayNo() < POST_DAY) dropPost(j); if (dayNo() < MOVIE_DAY) dropMovies(j);
   const C0 = j.c0||j.cats.length, duo = addDuos(sp, j);
   const C = j.cats.length, P = j.players;
-  const type = j.cats.map(c=>c[0]), label = j.cats.map(c=>c[1]);
+  const type = j.cats.map(c=>c[0]), raw = j.cats.map(c=>c[1]), label = raw.map(noHint);
   const members = Array.from({length:C},()=>[]), ncount = new Int32Array(C);
   const pc = P.map(p=>new Set(p[4]));
   P.forEach((p,i)=>{for(const c of p[4]){members[c].push(i); if(p[3])ncount[c]++}});
@@ -643,7 +645,7 @@ async function load(sp, onp, oldBall=''){
   const lastYr = P.map(p=>{ const m = String(p[1]).match(/\d{4}/g); return m ? +m[m.length-1] : 2026; });
   const old = new Uint8Array(C); for (let c=0;c<C;c++){ let n=0, mod=0; for (const q of members[c]) if (P[q][3]){ n++; if (lastYr[q] >= ERA) mod++; } old[c] = n && mod*2 < n ? 1 : 0; }
   if (j.noera) old.fill(0);
-  return DATA[sp] = {sp,v:j.v||1,oldMusic,oldBall,P,pc,type,label,members,ncount,nm,C,C0,op:j.op,old,duo};
+  return DATA[sp] = {sp,v:j.v||1,oldMusic,oldBall,P,pc,type,raw,label,members,ncount,nm,C,C0,op:j.op,old,duo};
 }
 
 // ---------- engine ----------
@@ -721,7 +723,7 @@ const endTarget = (D, qi) => Math.max(1, Math.pow(endBase(D), Math.max(0, 1 - qi
 const famousN = D => D.NK || (D.NK = D.P.reduce((a,p)=>a+(p[3]?1:0),0));
 const turnOf = (D, c) => { const s = D.ncount[c]/famousN(D); return D.type[c]==='decade' ? 12 : s >= .1 ? 9 : s >= .05 ? 6 : 4; };
 const noPost = (D, c) => D.type[c]==='post' && (LV.vd + hash(D.sp)%3) % 3 !== 0;  // "played in the 2019 playoffs", with one year or another: every third day
-const mixRest = (D, c) => { const R = D.ROT2 || (D.ROT2 = D.label.map((l,i)=>hash('m'+l)%turnOf(D, i)));
+const mixRest = (D, c) => { const R = D.ROT2 || (D.ROT2 = D.raw.map((l,i)=>hash('m'+l)%turnOf(D, i)));
   const off = x => LV.seen.has(D.label[x]) || noPost(D, x) || (R[x] + LV.vd) % turnOf(D, x) !== 0;
   if (!(D.duo && D.duo.has(c))) return off(c);
   return LV.seen.has(D.label[c]) || D.duo.get(c).some(x=>D.type[x]==='decade' ? off(x) : LV.seen.has(D.label[x]) || (R[x] + LV.vd) % 3 !== 0); };
@@ -730,7 +732,7 @@ const dull = (D, c) => (D.duo && D.duo.get(c) || [c]).some(x=>D.type[x]==='decad
 // how often each kind of question is picked: kinds with many different questions (teams) more than kinds with a handful (decades, positions)
 const DULL = {year:.5, post:1, career:.7, num:2, event:2, collab:2};  // the same question over and over with another number in it, or answers fewer people know
 const kindWeight = (D, f) => { if (DULL[f]) return DULL[f]; if (!D.KW){ const n = {}; for (let i=0;i<D.C;i++) if (TIER[D.type[i]]<=2 || EASY.has(D.type[i])){ const k = famsOf(D, i)[0]; n[k] = (n[k]||0)+1; } D.KW = n; } return Math.min(6, Math.sqrt(D.KW[f]||1)); };
-const resting = (D, c) => { if (LV.mix) return mixRest(D, c); const n = D.C0 < 250 || friendly(D) ? 3 : 5, R = D.ROT || (D.ROT = D.label.map(l=>hash('r'+l)%n)); return (R[c] + LV.vd) % n !== 0; };
+const resting = (D, c) => { if (LV.mix) return mixRest(D, c); const n = D.C0 < 250 || friendly(D) ? 3 : 5, R = D.ROT || (D.ROT = D.raw.map(l=>hash('r'+l)%n)); return (R[c] + LV.vd) % n !== 0; };
 // what a category is about: one family, or for a two-fact question both of its facts' families
 const FAM2 = {rival:'team',oscar:'oscar',nombp:'oscar',bp:'oscar',oscarcat:'oscar',mrazz:'oscar',gmaj:'major',gmajany:'major',gmajdec:'major',gmulti:'major',gone:'major',gslam:'major',
   tv:'tv',tvown:'tv',toon:'toon',toonown:'toon',anim:'anim',animown:'anim',ryder:'ryder',ryderdec:'ryder',ryderyr:'ryder',pres:'pres',presyr:'pres',pgawin:'pga',wyr:'pga',zcls:'zkind',zgrp:'zkind',zsub:'zkind'};
@@ -745,7 +747,7 @@ const MOVIE_MORE = ["has scenes in Chicago", "has scenes in San Francisco", "has
 // Movies starts easier (Connor 2026-12-23): household-name stars, directors, series and simple genres only. FRIENDLY.movies = the daily openers in
 // order (a star one day, another kind the next); changing that order changes future puzzles. FRIENDLY_MORE = also fine for questions 2-6, with any decade.
 const FRIENDLY = {movies:["stars Tom Hanks","is a superhero movie","stars Will Smith","was made or released by Walt Disney Animation Studios","stars Adam Sandler","was directed by Steven Spielberg","stars Leonardo DiCaprio","is a horror movie","stars Dwayne Johnson","is part of the Marvel Cinematic Universe","stars Tom Cruise","is animated","stars Jim Carrey","is a sports movie","stars Brad Pitt","is a sequel","stars Sandra Bullock","was made or released by Pixar","stars Johnny Depp","is a musical","stars Denzel Washington","is a comedy","stars Robin Williams","is a war movie","stars Ryan Reynolds","is based on a comic book","stars Morgan Freeman","is a romance","stars Arnold Schwarzenegger","was made or released by DreamWorks Animation","stars Matt Damon","is a sci-fi movie","stars Samuel L. Jackson","is a family movie","stars Julia Roberts","is an action movie","stars Will Ferrell","is a fantasy movie","stars Harrison Ford","is a western","stars Scarlett Johansson","won at least one Oscar","stars Eddie Murphy","was directed by Tim Burton","stars Keanu Reeves","is a crime movie","stars Sylvester Stallone","is a James Bond movie"]};
-const FRIENDLY_MORE = {movies:["stars Ben Stiller","stars Robert De Niro","stars Bruce Willis","stars Nicolas Cage","stars Jackie Chan","stars Mark Wahlberg","stars Christian Bale","stars Hugh Jackman","stars Robert Downey Jr.","stars Angelina Jolie","stars Jack Black","stars Seth Rogen","stars Steve Carell","stars Chris Evans","stars Chris Hemsworth","stars Vin Diesel","stars Jennifer Aniston","stars Jennifer Lawrence","stars Ryan Gosling","stars Emma Stone","stars Anne Hathaway","stars George Clooney","stars Matthew McConaughey","stars Meryl Streep","stars Bill Murray","stars Al Pacino","stars Jack Nicholson","stars Jason Statham","stars Cameron Diaz","stars Mel Gibson","stars Ben Affleck","stars Reese Witherspoon","stars Clint Eastwood","stars Bradley Cooper","stars Channing Tatum","stars Paul Rudd","was directed by Martin Scorsese","was directed by Christopher Nolan","was directed by Quentin Tarantino","was directed by James Cameron","was directed by Alfred Hitchcock","was made or released by Marvel Studios","is part of the Batman franchise","is part of the Star Wars franchise","is part of the X-Men franchise","is part of the Fast & Furious franchise","is part of the Harry Potter or Fantastic Beasts franchise","is part of the Spider-Man franchise","is a drama","is a thriller","is an adventure movie","is a biopic","is a martial arts movie","is a teen movie","is a remake","is based on a novel or book","was nominated for at least one Oscar","has a one-word title","has a number in the title","has a title starting with \"The\"","has a colon in the title (like Mission: Impossible)","has \"Man\" in the title","has \"Love\" in the title","has \"Last\" in the title","has \"Black\" in the title","has \"Star\" in the title","has \"Dead\" in the title","has \"World\" in the title","has \"Day\" in the title","has \"King\" in the title","has \"Night\" in the title","has \"Story\" in the title","has \"American\" in the title","has \"Big\" in the title","has \"Little\" in the title","has \"Time\" in the title","has \"War\" in the title","has \"Dark\" in the title","has \"City\" in the title","has \"House\" in the title","has \"Dragon\" in the title"]};
+const FRIENDLY_MORE = {movies:["stars Ben Stiller","stars Robert De Niro","stars Bruce Willis","stars Nicolas Cage","stars Jackie Chan","stars Mark Wahlberg","stars Christian Bale","stars Hugh Jackman","stars Robert Downey Jr.","stars Angelina Jolie","stars Jack Black","stars Seth Rogen","stars Steve Carell","stars Chris Evans","stars Chris Hemsworth","stars Vin Diesel","stars Jennifer Aniston","stars Jennifer Lawrence","stars Ryan Gosling","stars Emma Stone","stars Anne Hathaway","stars George Clooney","stars Matthew McConaughey","stars Meryl Streep","stars Bill Murray","stars Al Pacino","stars Jack Nicholson","stars Jason Statham","stars Cameron Diaz","stars Mel Gibson","stars Ben Affleck","stars Reese Witherspoon","stars Clint Eastwood","stars Bradley Cooper","stars Channing Tatum","stars Paul Rudd","was directed by Martin Scorsese","was directed by Christopher Nolan","was directed by Quentin Tarantino","was directed by James Cameron","was directed by Alfred Hitchcock","was made or released by Marvel Studios","is part of the Batman franchise","is part of the Star Wars franchise","is part of the X-Men franchise","is part of the Fast & Furious franchise","is part of the Harry Potter or Fantastic Beasts franchise","is part of the Spider-Man franchise","is a drama","is a thriller","is an adventure movie","is a biopic","is a martial arts movie","is a teen movie","is a remake","is based on a novel or book","was nominated for at least one Oscar","has a one-word title","has a number in the title","has a title starting with \"The\"","has a colon in the title","has \"Man\" in the title","has \"Love\" in the title","has \"Last\" in the title","has \"Black\" in the title","has \"Star\" in the title","has \"Dead\" in the title","has \"World\" in the title","has \"Day\" in the title","has \"King\" in the title","has \"Night\" in the title","has \"Story\" in the title","has \"American\" in the title","has \"Big\" in the title","has \"Little\" in the title","has \"Time\" in the title","has \"War\" in the title","has \"Dark\" in the title","has \"City\" in the title","has \"House\" in the title","has \"Dragon\" in the title"]};
 const friendly = D => { if (D.FR === undefined){ const l = FRIENDLY[D.sp]; D.FR = l ? new Set([...l, ...FRIENDLY_MORE[D.sp], ...(D.sp==='movies' ? [...MOVIE_OPEN, ...MOVIE_MORE] : [])]) : null; } return D.FR; };
 function earlyPick(D, pool, rem, asked, qi, R){
   const N = famousN(D), floor = Math.sqrt(N)*(qi<3?.9:.7);
@@ -821,7 +823,7 @@ function computerPick(D, cs, seed, rem, move){
 // walking a fixed shuffle so it doesn't repeat until the list runs out. Same for every player and every mode.
 function openers(D, type){
   // frozen opener order (saved in the data file) so fixing or adding categories never changes the daily puzzles
-  if (D.op && D.op[type]){ const m = new Map(D.label.map((l,i)=>[l,i])); return D.op[type].map(l=>m.get(l)).filter(c=>c!=null); }
+  if (D.op && D.op[type]){ const m = new Map(D.raw.map((l,i)=>[l,i])); return D.op[type].map(l=>m.get(l)).filter(c=>c!=null); }
   const last = p => +String(D.P[p][1]).slice(-4), ok=[];
   let ok2=[];
   const gone = /^played for the (Oilers|Bobcats|SuperSonics|Bullets|Expos|Senators|Browns|Pilots|Colt \.45s|Indians|Thrashers|Coyotes|Nordiques|North Stars|Whalers|Scouts|Rockies|Barons|Seals|Golden Seals)$/;
