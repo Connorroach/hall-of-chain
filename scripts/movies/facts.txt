@@ -5195,7 +5195,7 @@ Fired Up!	2009
 Can't Hardly Wait	1998
 Do Revenge	2022
 Jawbreaker	1999
-Rock 'n' Roll High School	1978
+Rock 'n' Roll High School	1979
 Sierra Burgess Is a Loser	2018
 Drive Me Crazy	1999
 Bottoms	2023
@@ -6677,7 +6677,6 @@ Them!	1954
 The Beast from 20,000 Fathoms	1953
 Love and Monsters	2020
 Monsters vs. Aliens	2009
-The Road to Hong Kong	1962
 King Kong Escapes	1967
 Ghostbusters	1984
 King Kong Lives	1986
@@ -6792,7 +6791,7 @@ M3GAN 2.0	2025
 Metropolis	1927
 Ghost in the Shell	1995
 Next Gen	2018
-Companion	2013
+Companion	2025
 Simone	2002
 Batteries Not Included	1987
 Autómata	2014
@@ -8846,7 +8845,6 @@ Snow White and the Huntsman	2012
 Mulan	2020
 The Princess Bride	1987
 Into the Woods	2014
-Spellbound	1945
 The Brothers Grimm	2005
 The Princess Diaries	2001
 Jack the Giant Slayer	2013
@@ -9412,7 +9410,7 @@ Vox Lux	2018
 Gimme Shelter	1970
 Country Strong	2010
 Drumline	2002
-Rock 'n' Roll High School	1978
+Rock 'n' Roll High School	1979
 Josie and the Pussycats	2001
 Metallica: Through the Never	2013
 Loving You	1957
@@ -9907,7 +9905,6 @@ The Dead Zone	1983
 Doctor Sleep	2019
 Cujo	1983
 Pet Sematary	1989
-The Cell	2000
 Children of the Corn	1984
 Firestarter	1984
 Creepshow	1982
@@ -9937,7 +9934,6 @@ Silver Bullet	1985
 The Dark Half	1993
 The Boogeyman	2023
 Mr. Harrigan's Phone	2022
-It	1927
 Cat's Eye	1985
 Needful Things	1993
 Tales from the Darkside: The Movie	1990

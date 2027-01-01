@@ -64,6 +64,7 @@ secrets, passwords or anyone's email address.
   Each June add the new draft class: year, team and pick (the 2025 and 2026 classes had no draft year until this audit).
 - **Coaches (Connor):** "coached by" counts assistant and coordinator jobs too, for every coach
   (for example Joe Brady counts for Joe Burrow).
+  A pro spring-league team is not the college of the same city (Jeff Fisher's Michigan Panthers, Wade Phillips's Houston Roughnecks): `PRO` in `assistant_coaches.py`, `fixes/2027-01-01-coaches.py`.
 - "Drafted by" = the team that made the pick; draft-night trades are a separate category.
 - Current college players only count for college questions, and must count for all of them (Connor 2026-12-31: Jeremiah Smith was marked wrong for "won a college national title"). After `college_now.py`, and after each national
   title game (add the champion to `NATCH` in `scripts/nfl.py`), run `scripts/verify/college_facts.py` (titles, earlier schools, transfers, college coaches). "Went to X and played wide receiver" counts them through `addDuos` in `index.html`.
