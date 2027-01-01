@@ -28,7 +28,7 @@ for full, nk in [('Arizona Cardinals','Cardinals'),('Phoenix Cardinals','Cardina
     ('Boston Patriots','Patriots'),('New Orleans Saints','Saints'),('New York Giants','Giants'),('New York Jets','Jets'),('New York Titans','Jets'),
     ('Philadelphia Eagles','Eagles'),('Pittsburgh Steelers','Steelers'),('San Francisco 49ers','49ers'),('Seattle Seahawks','Seahawks'),
     ('Tampa Bay Buccaneers','Buccaneers'),('Washington Redskins','Washington Commanders'),('Washington Football Team','Washington Commanders'),
-    ('Washington Commanders','Washington Commanders')]:
+    ('Washington Commanders','Washington Commanders'),('Washington Football Team / Commanders','Washington Commanders'),('Washington Redskins / Football Team / Commanders','Washington Commanders')]:
     NFL[full.lower()] = nk
 def nfl_team(label, link):
     for s in (link, label):
@@ -63,7 +63,11 @@ ALIAS = {'Miami (FL)': 'Miami', 'Pittsburgh': 'Pitt', "Hawai'i": 'Hawaii', 'USC 
          'Mississippi': 'Ole Miss', 'Louisiana State': 'LSU', 'Brigham Young': 'BYU', 'Central Florida': 'UCF', 'Southern Methodist': 'SMU', 'Texas Christian': 'TCU',
          'NC State': 'NC State', 'North Carolina State': 'NC State', 'UConn': 'UConn', 'Connecticut': 'UConn', 'Massachusetts': 'UMass'}
 gcol = {C[i][1][8:]: i for i in range(len(C)) if C[i][0] == 'col' and C[i][1].startswith('went to ')}
+# Pro teams named after a college's city or state: the Washington Commanders are not the Washington Huskies, nor the USFL's Houston Gamblers the Cougars
+PRO = re.compile(r'Commanders|Redskins|Washington Football Team|Roughnecks|Gamblers|Showboats|Michigan Panthers|Memphis Express|Arizona (Hotshots|Outlaws|Wranglers|Cardinals|Rattlers)|San Diego Fleet|'
+                 r'Maulers|Tuskers|Redwoods|Mountain Lions|Destroyers|Barnstormers|Louisville Fire|Colorado Stampede|Lightning Bolts|Miami Seahawks|San Diego Chargers|Breakers|Stallions|Renegades|Defenders|Buffalo Bills|Houston (Oilers|Texans)|Cincinnati Bengals|Pittsburgh Steelers|USFL|UFL|XFL|AAF|WFL|NFL', re.I)
 def college(label, link):
+    if PRO.search(link) or PRO.search(label): return None
     for s in (label, link):
         s = re.sub(r'\s+football$', '', s.strip()); s = ALIAS.get(s, s)
         w = s.split()
@@ -115,7 +119,7 @@ for l in open(os.path.join(os.path.dirname(__file__), 'coaches/stints_football.t
         ss = set()
         for nm in names(p): ss |= seen.get((norm(nm), sch), set())
         if nfl0: ss = {s for s in ss if nfl0 - 6 <= s < nfl0 + 1}
-        if college_now: ss = {s for s in ss if s >= 2022}
+        if college_now: ss = {s for s in ss if (y[0] <= s <= y[1] if y and y[1] < 2026 else s >= 2022)}   # past college players: only their own seasons (namesakes)
         if any(a <= s <= b for s in ss):
             ci = ci or coach_cat(coach)
             if ci not in p[4]: p[4].append(ci); p[4].sort(); adds[coach] += 1; log.append(f'{p[0]} | {sch} {sorted(s for s in ss if a <= s <= b)} | {coach} ({role})')

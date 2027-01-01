@@ -1,0 +1,295 @@
+# Hand-checked fixes, daily check for 2027-01-01 and 2027-01-02
+movies | - | Halloween (2007) | was directed by John Carpenter | a remake with its own director; the original film had this one
+movies | - | The Fog (2005) | was directed by John Carpenter | a remake with its own director; the original film had this one
+movies | - | A Star Is Born (1954) | was directed by William A. Wellman | a remake with its own director; the original film had this one
+movies | - | All the King's Men (2006) | was directed by Robert Rossen | a remake with its own director; the original film had this one
+movies | - | A Nightmare on Elm Street (2010) | was directed by Wes Craven | a remake with its own director; the original film had this one
+movies | - | Stagecoach (1966) | was directed by John Ford | a remake with its own director; the original film had this one
+movies | - | M (1951) | was directed by Fritz Lang | a remake with its own director; the original film had this one
+movies | - | The Color Purple (2023) | was directed by Steven Spielberg | a remake with its own director; the original film had this one
+movies | - | Romeo and Juliet (2013) | was directed by Franco Zeffirelli | a remake with its own director; the original film had this one
+movies | - | Miracle on 34th Street (1994) | was directed by George Seaton | a remake with its own director; the original film had this one
+movies | - | The Producers (2005) | was directed by Mel Brooks | a remake with its own director; the original film had this one
+movies | - | Lost Horizon (1973) | was directed by Andrew Marton | a remake with its own director; the original film had this one
+movies | - | Lost Horizon (1937) | was directed by Andrew Marton | a remake with its own director; the original film had this one
+movies | - | Lost Horizon (1973) | was directed by Frank Capra | a remake with its own director; the original film had this one
+movies | - | To Be or Not to Be (1983) | was directed by Ernst Lubitsch | a remake with its own director; the original film had this one
+movies | - | Straw Dogs (2011) | was directed by Sam Peckinpah | a remake with its own director; the original film had this one
+movies | - | Candyman (2021) | was directed by Bernard Rose | a remake with its own director; the original film had this one
+movies | - | After the Wedding (2019) | was directed by Susanne Bier | a remake with its own director; the original film had this one
+movies | - | The Women (2008) | was directed by George Cukor | a remake with its own director; the original film had this one
+movies | - | Tank Force! (1958) | was directed by Cary Joji Fukunaga | a remake with its own director; the original film had this one
+movies | - | The Blue Angel (1959) | was directed by Josef von Sternberg | a remake with its own director; the original film had this one
+movies | + | Halloween (2007) | was directed by Rob Zombie | director
+movies | - | Bad Boys (1983) | is part of the Bad Boys franchise | a different film with the same title
+movies | - | Twilight (1998) | is part of the Twilight franchise | a different film with the same title
+movies | - | Child's Play (1972) | is part of the Chucky / Child's Play franchise | a different film with the same title
+movies | - | Jigsaw (1968) | is part of the Saw franchise | a different film with the same title
+movies | - | Twister (1989) | is part of the Twister franchise | a different film with the same title
+movies | - | Prey (2019) | is part of the Predator franchise | a different film with the same title
+movies | - | Puss in Boots (1988) | is part of the Shrek franchise | a different film with the same title
+movies | - | Frozen (2010) | is part of the Frozen franchise | a different film with the same title
+movies | - | Gladiator (1992) | is part of the Gladiator franchise | a different film with the same title
+movies | - | The Road to Hong Kong (1962) | is part of the King Kong franchise | a different film with the same title
+movies | - | It (1927) | is based on a Stephen King story | a different film with the same title
+movies | - | The Cell (2000) | is based on a Stephen King story | a different film with the same title
+movies | - | The Road to Hong Kong (1962) | has a giant monster in it | a different film with the same title
+movies | - | Spellbound (1945) | is a princess or fairy tale movie | a different film with the same title
+movies | - | The Merry Widow (1934) | stars Jason Robards | that is his father, Jason Robards Sr.
+movies | - | Trumbo (2015) | stars Audrey Hepburn | old footage only
+movies | - | Trumbo (2015) | stars Cary Grant | old footage only
+movies | - | Trumbo (2015) | stars Deborah Kerr | old footage only
+movies | - | Trumbo (2015) | stars Gregory Peck | old footage only
+movies | - | Trumbo (2015) | stars Humphrey Bogart | old footage only
+movies | - | Trumbo (2015) | stars Laurence Olivier | old footage only
+movies | - | Trumbo (2015) | stars Robert Taylor | old footage only
+movies | - | She's Funny That Way (2014) | stars Charles Boyer | old footage only
+movies | - | She's Funny That Way (2014) | stars Jennifer Jones | old footage only
+movies | - | Horsemen (2009) | stars Thomas Mitchell | died in 1962
+movies | + | King Kong vs. Godzilla (1962) | is part of the King Kong franchise | series
+movies | + | Son of Kong (1933) | is part of the King Kong franchise | series
+movies | + | Magnolia (1999) | stars Jason Robards | in the cast (voice and cameo parts count)
+movies | + | Beloved (1998) | stars Jason Robards | in the cast (voice and cameo parts count)
+movies | + | Enemy of the State (1998) | stars Jason Robards | in the cast (voice and cameo parts count)
+movies | + | Crimson Tide (1995) | stars Jason Robards | in the cast (voice and cameo parts count)
+movies | + | Pat Garrett and Billy the Kid (1973) | stars Jason Robards | in the cast (voice and cameo parts count)
+movies | + | Johnny Got His Gun (1971) | stars Jason Robards | in the cast (voice and cameo parts count)
+movies | + | Training Day (2001) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | Sucker Punch (2011) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | The Bourne Legacy (2012) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | W. (2008) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | Vertical Limit (2000) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | Absolute Power (1997) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | Nashville (1975) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | Apocalypse Now (1979) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | The Virgin Suicides (1999) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | The Shipping News (2001) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | The Paperboy (2012) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | Greenland (2020) | stars Scott Glenn | in the cast (voice and cameo parts count)
+movies | + | Inside Out (2015) | stars Kyle MacLachlan | in the cast (voice and cameo parts count)
+movies | + | Inside Out 2 (2024) | stars Kyle MacLachlan | in the cast (voice and cameo parts count)
+movies | + | Traffic (2000) | stars Topher Grace | in the cast (voice and cameo parts count)
+movies | + | Ocean's Eleven (2001) | stars Topher Grace | in the cast (voice and cameo parts count)
+movies | + | Ocean's Twelve (2004) | stars Topher Grace | in the cast (voice and cameo parts count)
+movies | + | Mona Lisa Smile (2003) | stars Topher Grace | in the cast (voice and cameo parts count)
+movies | + | Interstellar (2014) | stars Topher Grace | in the cast (voice and cameo parts count)
+movies | + | Heretic (2024) | stars Topher Grace | in the cast (voice and cameo parts count)
+movies | + | Glass Onion: A Knives Out Mystery (2022) | stars Kate Hudson | in the cast (voice and cameo parts count)
+movies | + | Deepwater Horizon (2016) | stars Kate Hudson | in the cast (voice and cameo parts count)
+movies | + | Kung Fu Panda 3 (2016) | stars Kate Hudson | in the cast (voice and cameo parts count)
+movies | + | Nine (2009) | stars Kate Hudson | in the cast (voice and cameo parts count)
+movies | + | Shang-Chi and the Legend of the Ten Rings (2021) | stars Ben Kingsley | in the cast (voice and cameo parts count)
+movies | + | A.I. Artificial Intelligence (2001) | stars Ben Kingsley | in the cast (voice and cameo parts count)
+movies | + | The Love Guru (2008) | stars Ben Kingsley | in the cast (voice and cameo parts count)
+movies | + | Exodus: Gods and Kings (2014) | stars Ben Kingsley | in the cast (voice and cameo parts count)
+movies | + | Rules of Engagement (2000) | stars Ben Kingsley | in the cast (voice and cameo parts count)
+movies | + | Autómata (2014) | stars Ben Kingsley | in the cast (voice and cameo parts count)
+movies | + | Mary Poppins Returns (2018) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | Little Women (2019) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | Lemony Snicket's A Series of Unfortunate Events (2004) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | Don't Look Up (2021) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | Suffragette (2015) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | Evening (2007) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | Before and After (1996) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | Evil Angels (1988) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | Still of the Night (1982) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | A Prairie Home Companion (2006) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | A.I. Artificial Intelligence (2001) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | Stuck on You (2003) | stars Meryl Streep | in the cast (voice and cameo parts count)
+movies | + | The Outsiders (1983) | stars Tom Cruise | in the cast (voice and cameo parts count)
+movies | + | Endless Love (1981) | stars Tom Cruise | in the cast (voice and cameo parts count)
+movies | + | Austin Powers in Goldmember (2002) | stars Tom Cruise | in the cast (voice and cameo parts count)
+movies | + | Wayne's World (1992) | is based on a TV show | from a TV show or its characters
+movies | + | Wayne's World 2 (1993) | is based on a TV show | from a TV show or its characters
+movies | + | The Blues Brothers (1980) | is based on a TV show | from a TV show or its characters
+movies | + | Blues Brothers 2000 (1998) | is based on a TV show | from a TV show or its characters
+movies | + | A Night at the Roxbury (1998) | is based on a TV show | from a TV show or its characters
+movies | + | The Muppets (2011) | is based on a TV show | from a TV show or its characters
+movies | + | Muppets Most Wanted (2014) | is based on a TV show | from a TV show or its characters
+movies | + | The Muppet Movie (1979) | is based on a TV show | from a TV show or its characters
+movies | + | The Great Muppet Caper (1981) | is based on a TV show | from a TV show or its characters
+movies | + | The Muppet Christmas Carol (1992) | is based on a TV show | from a TV show or its characters
+movies | + | Muppets from Space (1999) | is based on a TV show | from a TV show or its characters
+movies | + | The Untouchables (1987) | is based on a TV show | from a TV show or its characters
+movies | + | Josie and the Pussycats (2001) | is based on a TV show | from a TV show or its characters
+movies | + | Speed Racer (2008) | is based on a TV show | from a TV show or its characters
+movies | + | The Green Hornet (2011) | is based on a TV show | from a TV show or its characters
+movies | + | Scooby-Doo on Zombie Island (1998) | is based on a TV show | from a TV show or its characters
+movies | + | The Transformers: The Movie (1986) | is based on a TV show | from a TV show or its characters
+movies | + | The Adventures of Elmo in Grouchland (1999) | is based on a TV show | from a TV show or its characters
+movies | + | And Now for Something Completely Different (1971) | is based on a TV show | from a TV show or its characters
+movies | + | Requiem for a Heavyweight (1962) | is based on a TV show | from a TV show or its characters
+movies | + | 12 Angry Men (1957) | is based on a TV show | from a TV show or its characters
+movies | + | Borat Subsequent Moviefilm (2020) | is based on a TV show | from a TV show or its characters
+movies | + | Ben 10: Race Against Time (2007) | is based on a TV show | from a TV show or its characters
+movies | + | Ben 10: Alien Swarm (2009) | is based on a TV show | from a TV show or its characters
+movies | + | Pennies from Heaven (1981) | is based on a TV show | from a TV show or its characters
+movies | + | Pokémon the Movie 2000 (1999) | is based on a TV show | from a TV show or its characters
+movies | + | The Lost City (2022) | takes place on an island | main setting
+movies | + | Enter the Dragon (1973) | takes place on an island | main setting
+movies | + | How to Train Your Dragon (2010) | takes place on an island | main setting
+movies | + | How to Train Your Dragon 2 (2014) | takes place on an island | main setting
+movies | + | How to Train Your Dragon: The Hidden World (2019) | takes place on an island | main setting
+movies | + | How to Train Your Dragon (2025) | takes place on an island | main setting
+movies | + | Zombi 2 (1979) | takes place on an island | main setting
+movies | + | Survival of the Dead (2009) | takes place on an island | main setting
+movies | + | Scooby-Doo on Zombie Island (1998) | takes place on an island | main setting
+movies | + | Scooby-Doo (2002) | takes place on an island | main setting
+movies | + | The Tempest (2010) | takes place on an island | main setting
+movies | + | Spy Kids 2: The Island of Lost Dreams (2002) | takes place on an island | main setting
+movies | + | The Guns of Navarone (1961) | takes place on an island | main setting
+movies | + | Hell in the Pacific (1968) | takes place on an island | main setting
+movies | + | Robinson Crusoe (1997) | takes place on an island | main setting
+movies | + | Mortal Kombat (1995) | takes place on an island | main setting
+movies | + | Flags of Our Fathers (2006) | takes place on an island | main setting
+movies | + | The Thin Red Line (1998) | takes place on an island | main setting
+movies | + | Practical Magic (1998) | takes place on an island | main setting
+movies | + | Hawaii (1966) | takes place on an island | main setting
+movies | + | Blue Hawaii (1961) | takes place on an island | main setting
+movies | + | Donovan's Reef (1963) | takes place on an island | main setting
+movies | + | From Here to Eternity (1953) | takes place on an island | main setting
+movies | + | Tabu: A Story of the South Seas (1931) | takes place on an island | main setting
+movies | + | Malcolm X (1992) | has scenes in Boston | scenes set there
+movies | + | The Equalizer 2 (2018) | has scenes in Boston | scenes set there
+movies | + | Glory (1989) | has scenes in Boston | scenes set there
+movies | + | Field of Dreams (1989) | has scenes in Boston | scenes set there
+movies | + | Moneyball (2011) | has scenes in Boston | scenes set there
+movies | + | American Fiction (2023) | has scenes in Boston | scenes set there
+movies | + | The Paper Chase (1973) | has scenes in Boston | scenes set there
+movies | + | CODA (2021) | has scenes in Boston | scenes set there
+movies | + | Now, Voyager (1942) | has scenes in Boston | scenes set there
+movies | + | Leap Year (2010) | has scenes in Boston | scenes set there
+movies | + | The Next Karate Kid (1994) | has scenes in Boston | scenes set there
+movies | + | The Last Detail (1973) | has scenes in Boston | scenes set there
+movies | + | Charly (1968) | has scenes in Boston | scenes set there
+movies | + | Here Comes the Boom (2012) | has scenes in Boston | scenes set there
+movies | + | The Great Debaters (2007) | has scenes in Boston | scenes set there
+movies | + | The Princess Switch (2018) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | Barbie in the Nutcracker (2001) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | Barbie of Swan Lake (2003) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | The Nutcracker and the Four Realms (2018) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | The Return of Jafar (1994) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | Aladdin and the King of Thieves (1996) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | Cinderella II: Dreams Come True (2001) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | Cinderella III: A Twist in Time (2007) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | Mulan II (2004) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | The Little Mermaid II: Return to the Sea (2000) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | Pocahontas II: Journey to a New World (1998) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | The Adventures of Pinocchio (1996) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | Puss in Boots (1988) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | Descendants (2015) | is a princess or fairy tale movie | fairy tale or princess story
+movies | + | Mad Max (1980) | came out in 1979 | first released in Australia in April 1979
+movies | + | Mad Max (1980) | came out in the 1970s | first released in Australia in April 1979
+movies | + | 1900 (1977) | came out in 1976 | first released in Italy in 1976
+movies | + | Tammy (2014) | was made or released by New Line Cinema | New Line film
+movies | + | Into the Storm (2014) | was made or released by New Line Cinema | New Line film
+movies | + | Hot Pursuit (2015) | was made or released by New Line Cinema | New Line film
+movies | + | If I Stay (2014) | was made or released by New Line Cinema | New Line film
+movies | + | Malignant (2021) | was made or released by New Line Cinema | New Line film
+movies | + | Those Who Wish Me Dead (2021) | was made or released by New Line Cinema | New Line film
+movies | + | Evil Dead Rise (2023) | was made or released by New Line Cinema | New Line film
+movies | + | The Astronaut's Wife (1999) | was made or released by New Line Cinema | New Line film
+movies | + | Raise Your Voice (2004) | was made or released by New Line Cinema | New Line film
+movies | + | Take the Lead (2006) | was made or released by New Line Cinema | New Line film
+movies | + | Domino (2005) | was made or released by New Line Cinema | New Line film
+movies | + | Son of the Mask (2005) | was made or released by New Line Cinema | New Line film
+movies | + | After the Sunset (2004) | was made or released by New Line Cinema | New Line film
+movies | + | Cellular (2004) | was made or released by New Line Cinema | New Line film
+movies | + | Laws of Attraction (2004) | was made or released by New Line Cinema | New Line film
+movies | + | The New World (2005) | was made or released by New Line Cinema | New Line film
+movies | + | Just Friends (2005) | was made or released by New Line Cinema | New Line film
+movies | + | Be Kind Rewind (2008) | was made or released by New Line Cinema | New Line film
+movies | + | Pride and Glory (2008) | was made or released by New Line Cinema | New Line film
+movies | + | The Nativity Story (2006) | was made or released by New Line Cinema | New Line film
+movies | + | Little Children (2006) | was made or released by New Line Cinema | New Line film
+movies | + | Love in the Time of Cholera (2007) | was made or released by New Line Cinema | New Line film
+movies | + | The Bachelor (1999) | was made or released by New Line Cinema | New Line film
+movies | + | Blast from the Past (1999) | was made or released by New Line Cinema | New Line film
+movies | + | 15 Minutes (2001) | was made or released by New Line Cinema | New Line film
+movies | + | In the Mouth of Madness (1995) | was made or released by New Line Cinema | New Line film
+movies | + | Loaded Weapon 1 (1993) | was made or released by New Line Cinema | New Line film
+movies | + | Leatherface: The Texas Chainsaw Massacre III (1990) | was made or released by New Line Cinema | New Line film
+movies | + | The Hidden (1987) | was made or released by New Line Cinema | New Line film
+movies | + | The Evil Dead (1981) | was made or released by New Line Cinema | New Line film
+movies | + | Mortal Kombat: Annihilation (1997) | was made or released by New Line Cinema | New Line film
+movies | + | Poison Ivy (1992) | was made or released by New Line Cinema | New Line film
+movies | + | Toy Story 4 (2019) | has dinosaurs in it | dinosaurs on screen (toys count, as for Toy Story)
+movies | + | Toy Story 5 (2026) | has dinosaurs in it | dinosaurs on screen (toys count, as for Toy Story)
+movies | + | Super Mario Bros. (1993) | has dinosaurs in it | dinosaurs on screen (toys count, as for Toy Story)
+movies | + | Night at the Museum: Battle of the Smithsonian (2009) | has dinosaurs in it | dinosaurs on screen (toys count, as for Toy Story)
+movies | + | Night at the Museum: Secret of the Tomb (2014) | has dinosaurs in it | dinosaurs on screen (toys count, as for Toy Story)
+movies | + | Ready Player One (2018) | has dinosaurs in it | dinosaurs on screen (toys count, as for Toy Story)
+movies | + | The Ice Age Adventures of Buck Wild (2022) | has dinosaurs in it | dinosaurs on screen (toys count, as for Toy Story)
+movies | + | The Sand Pebbles (1966) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Sink the Bismarck! (1960) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | In Which We Serve (1942) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Boat Trip (2002) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Jungle Cruise (2021) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Virus (1999) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | The Navigator (1924) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Captains Courageous (1937) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Titanic II (2010) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Steamboat Bill, Jr. (1928) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Captain Horatio Hornblower (1951) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Sinbad: Legend of the Seven Seas (2003) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Fitzcarraldo (1982) | takes place mostly on a ship, boat or submarine | main setting
+movies | + | Super 8 (2011) | has a giant monster in it | giant monster
+movies | + | A Monster Calls (2016) | has a giant monster in it | giant monster
+movies | + | Monster Hunter (2020) | has a giant monster in it | giant monster
+movies | + | Underwater (2020) | has a giant monster in it | giant monster
+movies | + | Wrath of the Titans (2012) | has a giant monster in it | giant monster
+movies | + | Nope (2022) | has a giant monster in it | giant monster
+movies | + | Tremors 2: Aftershocks (1996) | has a giant monster in it | giant monster
+movies | + | Anacondas: The Hunt for the Blood Orchid (2004) | has a giant monster in it | giant monster
+movies | + | Monsters (2010) | has a giant monster in it | giant monster
+movies | + | The Blob (1958) | has a giant monster in it | giant monster
+movies | + | The Blob (1988) | has a giant monster in it | giant monster
+movies | + | Sharktopus (2010) | has a giant monster in it | giant monster
+movies | + | Ruby Gillman, Teenage Kraken (2023) | has a giant monster in it | giant monster
+movies | + | The 7th Voyage of Sinbad (1958) | has a giant monster in it | giant monster
+heroes | - | Alex Mercer | is a DC character | not a DC Comics character
+heroes | - | Ben 10 | is a DC character | not a DC Comics character
+heroes | - | Kevin 11 | is a DC character | not a DC Comics character
+heroes | - | Space Ghost | is a DC character | not a DC Comics character
+heroes | + | Alex Mercer | is from an indie publisher (not Marvel or DC) | video game / Hanna-Barbera character
+heroes | + | Space Ghost | is from an indie publisher (not Marvel or DC) | video game / Hanna-Barbera character
+heroes | + | Kick-Ass | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Hit-Girl | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Big Daddy | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Red Mist | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Happy Hogan | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | J. Jonah Jameson | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Clock King | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Heat Wave | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Captain Cold | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Mad Hatter | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Booster Gold | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Black Manta | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Tinkerer | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Shocker | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Okoye | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Agent Bob | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Wyatt Wingfoot | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Adam Strange | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Rip Hunter | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Moira MacTaggert | has no superpowers (just skills, gadgets or money) | no powers of their own
+heroes | + | Doctor Doom | uses magic | sorcery
+heroes | + | Goblin Queen | uses magic | sorcery
+heroes | + | Mister Mxyzptlk | uses magic | sorcery
+heroes | + | Odin | uses magic | sorcery
+heroes | + | Utgard-Loki | uses magic | sorcery
+heroes | + | Taskmaster | has been a member of the Thunderbolts | comics or 2025 film team
+heroes | + | Crossbones | has been a member of the Thunderbolts | comics or 2025 film team
+heroes | + | Ghost Rider | has been a member of the Thunderbolts | comics or 2025 film team
+heroes | + | Cyborg Superman | is a Green Lantern villain | destroyed Coast City, Sinestro Corps
+animals | + | Pigeon | is a bird native to Australia | native species there (crested pigeon, Australian raven)
+animals | + | Pigeon | is native to Australia | native species there (crested pigeon, Australian raven)
+animals | + | Pigeon | is native to both Africa and Australia | native species there (crested pigeon, Australian raven)
+animals | + | Pigeon | is native to both Asia and Australia | native species there (crested pigeon, Australian raven)
+animals | + | Pigeon | is native to both Australia and Europe | native species there (crested pigeon, Australian raven)
+animals | + | Raven | is a bird native to Australia | native species there (crested pigeon, Australian raven)
+animals | + | Raven | is native to Australia | native species there (crested pigeon, Australian raven)
+animals | + | Raven | is native to both Africa and Australia | native species there (crested pigeon, Australian raven)
+animals | + | Raven | is native to both Asia and Australia | native species there (crested pigeon, Australian raven)
+animals | + | Raven | is native to both Australia and Europe | native species there (crested pigeon, Australian raven)
+animals | + | Raven | is native to both Australia and North America | native species there (crested pigeon, Australian raven)

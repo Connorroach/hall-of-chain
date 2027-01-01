@@ -131,7 +131,13 @@ def football(repo, dry):
     seas = old.groupby('gsis_id').season.nunique()
     for gid, p in by.items(): s.tenure(p, int(seas.get(gid, 0)) + 1)
     q = re.search(r'STATQ = (\[.*?\])\nSTAT', t, re.S).group(1)
+    # return touchdowns from play-by-play: the season stat also counts blocked kicks and fumbles picked up, which aren't returns (Connor's audit rule)
+    pb = pd.read_parquet(io.BytesIO(raw(f'{G}/pbp/play_by_play_{NFL_SEASON}.parquet')), columns=['season_type', 'return_touchdown', 'td_player_id', 'kickoff_returner_player_id', 'punt_returner_player_id', 'punt_blocked'])
+    pb = pb[(pb.season_type == 'REG') & (pb.return_touchdown == 1) & (pb.punt_blocked != 1) & ((pb.td_player_id == pb.kickoff_returner_player_id) | (pb.td_player_id == pb.punt_returner_player_id))]
+    for gid in pb.td_player_id.dropna().unique():
+        if gid in by: s.add(by[gid], 'scored a kick or punt return touchdown')
     for col, thr, l in eval(q):
+        if col == 'special_teams_tds': continue
         for gid in st.loc[pd.to_numeric(st[col], errors='coerce') >= thr, 'player_id'].dropna() if col in st else []:
             if gid in by: s.add(by[gid], l)
     s.save(dry)
