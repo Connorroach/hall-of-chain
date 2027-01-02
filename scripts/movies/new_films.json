@@ -3824,7 +3824,7 @@
 ],
 [
 "Companion",
-"2013",
+"2025",
 "Drew Hancock",
 1,
 [
@@ -5063,22 +5063,6 @@
 31
 ],
 [
-"Revolver",
-"2005",
-"Guy Ritchie",
-1,
-[
-"is a crime movie",
-"is a drama",
-"stars Jason Statham",
-"stars Mark Strong",
-"stars Ray Liotta",
-"was directed by Guy Ritchie"
-],
-"Q583869",
-31
-],
-[
 "Home",
 "2009",
 "Yann Arthus-Bertrand",
@@ -5510,18 +5494,6 @@
 "stars Richard Burton"
 ],
 "Q228867",
-30
-],
-[
-"Battle for Terra",
-"2007",
-"Aristomenis Tsirbas",
-1,
-[
-"is a sci-fi movie",
-"is animated"
-],
-"Q2298194",
 30
 ],
 [
@@ -6327,7 +6299,6 @@
 "stars Holly Hunter",
 "stars Imogen Poots",
 "stars Jason Clarke",
-"stars Matthew McConaughey",
 "stars Michael Fassbender",
 "stars Ryan O'Neal",
 "stars Teresa Palmer",
@@ -8134,26 +8105,6 @@
 "stars Reese Witherspoon"
 ],
 "Q106639064",
-27
-],
-[
-"Penelope",
-"2006",
-"Mark Palansky",
-1,
-[
-"is a comedy",
-"is a fantasy movie",
-"is a romance",
-"stars Catherine O'Hara",
-"stars Christina Ricci",
-"stars James McAvoy",
-"stars Nick Frost",
-"stars Reese Witherspoon",
-"stars Richard E. Grant",
-"stars Russell Brand"
-],
-"Q1074032",
 27
 ],
 [
@@ -10295,24 +10246,6 @@
 26
 ],
 [
-"The Current War",
-"2017",
-"Alfonso Gomez-Rejon",
-0,
-[
-"is a biopic",
-"is a drama",
-"is a historical movie",
-"stars Benedict Cumberbatch",
-"stars Katherine Waterston",
-"stars Michael Shannon",
-"stars Nicholas Hoult",
-"stars Tom Holland"
-],
-"Q27765260",
-26
-],
-[
 "Mary Magdalene",
 "2018",
 "Garth Davis",
@@ -10359,23 +10292,6 @@
 "stars Jennifer Tilly"
 ],
 "Q28130946",
-26
-],
-[
-"The Upside",
-"2017",
-"Neil Burger",
-0,
-[
-"is a comedy",
-"is a drama",
-"stars Bryan Cranston",
-"stars Golshifteh Farahani",
-"stars Kevin Hart",
-"stars Nicole Kidman",
-"was directed by Neil Burger"
-],
-"Q28793040",
 26
 ],
 [
@@ -11979,19 +11895,6 @@
 "won at least one Oscar"
 ],
 "Q533638",
-25
-],
-[
-"The Fall",
-"2006",
-"Tarsem Singh",
-0,
-[
-"is a drama",
-"is a fantasy movie",
-"was directed by Tarsem Singh"
-],
-"Q547120",
 25
 ],
 [
@@ -20991,7 +20894,6 @@
 "stars Adrien Brody",
 "stars Alfre Woodard",
 "stars Carla Gugino",
-"stars Haley Joel Osment",
 "stars Jeremy Northam",
 "stars Katie Holmes",
 "stars Mel Gibson",
@@ -22610,7 +22512,6 @@
 "is a thriller",
 "is an action movie",
 "stars Brian Cox",
-"stars Kyle MacLachlan",
 "stars Stephen Tobolowsky",
 "stars Steven Seagal",
 "was made or released by Warner Bros."
@@ -34811,7 +34712,7 @@
 ],
 [
 "Rock 'n' Roll High School",
-"1978",
+"1979",
 "Allan Arkush",
 1,
 [
@@ -43833,5 +43734,145 @@
 ],
 "Q955057",
 6
+],
+[
+"Clockers",
+"1995",
+"Spike Lee",
+0,
+[
+"has scenes in New York City",
+"is a crime movie",
+"is a drama",
+"is based on a novel or book",
+"stars Delroy Lindo",
+"stars Harvey Keitel",
+"stars John Turturro",
+"stars Mekhi Phifer",
+"was directed by Spike Lee",
+"was made or released by Universal Pictures"
+],
+"",
+0
+],
+[
+"Crooklyn",
+"1994",
+"Spike Lee",
+0,
+[
+"has scenes in New York City",
+"is a comedy",
+"is a drama",
+"stars Alfre Woodard",
+"stars Delroy Lindo",
+"was directed by Spike Lee",
+"was made or released by Universal Pictures"
+],
+"",
+0
+],
+[
+"She's Gotta Have It",
+"1986",
+"Spike Lee",
+0,
+[
+"has scenes in New York City",
+"is a comedy",
+"is a romance",
+"was directed by Spike Lee"
+],
+"",
+0
+],
+[
+"Bamboozled",
+"2000",
+"Spike Lee",
+0,
+[
+"has scenes in New York City",
+"is a comedy",
+"is a drama",
+"stars Damon Wayans",
+"stars Jada Pinkett Smith",
+"was directed by Spike Lee",
+"was made or released by New Line Cinema"
+],
+"",
+0
+],
+[
+"Chi-Raq",
+"2015",
+"Spike Lee",
+0,
+[
+"has scenes in Chicago",
+"is a comedy",
+"is a drama",
+"is a musical",
+"stars Angela Bassett",
+"stars Dave Chappelle",
+"stars Jennifer Hudson",
+"stars John Cusack",
+"stars Nick Cannon",
+"stars Samuel L. Jackson",
+"stars Wesley Snipes",
+"was directed by Spike Lee"
+],
+"",
+0
+],
+[
+"Get on the Bus",
+"1996",
+"Spike Lee",
+0,
+[
+"is a drama",
+"stars Andre Braugher",
+"stars Bernie Mac",
+"stars Charles S. Dutton",
+"stars Ossie Davis",
+"was directed by Spike Lee",
+"was made or released by Columbia Pictures"
+],
+"",
+0
+],
+[
+"Meatballs",
+"1979",
+"Ivan Reitman",
+0,
+[
+"is a comedy",
+"stars Bill Murray",
+"was directed by Ivan Reitman",
+"was made or released by Paramount Pictures"
+],
+"",
+0
+],
+[
+"Wide Awake",
+"1998",
+"M. Night Shyamalan",
+0,
+[
+"is a comedy",
+"is a drama",
+"stars Dana Delany",
+"stars Denis Leary",
+"stars Julia Stiles",
+"stars Robert Loggia",
+"stars Rosie O'Donnell",
+"was directed by M. Night Shyamalan",
+"was made or released by Miramax"
+],
+"",
+0
 ]
 ]

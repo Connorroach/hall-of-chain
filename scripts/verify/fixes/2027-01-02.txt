@@ -1,0 +1,456 @@
+# Daily check for 2027-01-02 and 2027-01-03: subject | +/- | name | category | why
+movies | + | Home Alone 3 (1997) | is a sequel | sequel
+movies | + | Star Trek III: The Search for Spock (1984) | is a sequel | sequel
+movies | + | Star Trek VI: The Undiscovered Country (1991) | is a sequel | sequel
+movies | + | Transporter 3 (2008) | is a sequel | sequel
+movies | + | Taken 2 (2012) | is a sequel | sequel
+movies | + | Superman IV: The Quest for Peace (1987) | is a sequel | sequel
+movies | + | Halloween 4: The Return of Michael Myers (1988) | is a sequel | sequel
+movies | + | Taken 3 (2015) | is a sequel | sequel
+movies | + | Paranormal Activity 2 (2010) | is a sequel | sequel
+movies | + | Spy Kids 2: The Island of Lost Dreams (2002) | is a sequel | sequel
+movies | + | Psycho III (1986) | is a sequel | sequel
+movies | + | Hellbound: Hellraiser II (1988) | is a sequel | sequel
+movies | + | Death Wish 3 (1985) | is a sequel | sequel
+movies | + | The Godfather Part II (1974) | is a sequel | sequel
+movies | + | Back to the Future Part III (1990) | is a sequel | sequel
+movies | + | Beverly Hills Cop III (1994) | is a sequel | sequel
+movies | + | Charlotte's Web 2: Wilbur's Great Adventure (2003) | is a sequel | sequel
+movies | + | The Lion King II: Simba's Pride (1998) | is a sequel | sequel
+movies | + | The Fox and the Hound 2 (2006) | is a sequel | sequel
+movies | + | Bambi II (2005) | is a sequel | sequel
+movies | + | 101 Dalmatians II: Patch's London Adventure (2003) | is a sequel | sequel
+movies | + | The Little Mermaid II: Return to the Sea (2000) | is a sequel | sequel
+movies | + | Mulan II (2004) | is a sequel | sequel
+movies | + | Brother Bear 2 (2006) | is a sequel | sequel
+movies | + | The Nun II (2023) | is a sequel | sequel
+movies | + | Descendants 3 (2019) | is a sequel | sequel
+movies | + | Cinderella II: Dreams Come True (2001) | is a sequel | sequel
+movies | + | The Hunchback of Notre Dame II (2002) | is a sequel | sequel
+movies | + | Tarzan II (2005) | is a sequel | sequel
+movies | + | The Scorpion King 2: Rise of a Warrior (2008) | is a sequel | sequel
+movies | + | Undisputed III: Redemption (2010) | is a sequel | sequel
+movies | + | Cube 2: Hypercube (2002) | is a sequel | sequel
+movies | + | Cyborg 2 (1993) | is a sequel | sequel
+movies | + | The Exorcist III (1990) | is a sequel | sequel
+movies | + | Father of the Bride Part II (1995) | is a sequel | sequel
+movies | + | Hostel: Part III (2011) | is a sequel | sequel
+movies | + | Undisputed II: Last Man Standing (2006) | is a sequel | sequel
+movies | + | My Girl 2 (1994) | is a sequel | sequel
+movies | + | Jeepers Creepers 2 (2003) | is a sequel | sequel
+movies | + | Sinister 2 (2015) | is a sequel | sequel
+movies | + | Agent Cody Banks 2: Destination London (2004) | is a sequel | sequel
+movies | + | Stuart Little 3: Call of the Wild (2006) | is a sequel | sequel
+movies | + | Balto II: Wolf Quest (2001) | is a sequel | sequel
+movies | + | Hocus Pocus 2 (2022) | is a sequel | sequel
+movies | + | Piranha II: The Spawning (1981) | is a sequel | sequel
+movies | + | Ride Along 2 (2016) | is a sequel | sequel
+movies | + | My Big Fat Greek Wedding 2 (2016) | is a sequel | sequel
+movies | + | Book of Shadows: Blair Witch 2 (2000) | is a sequel | sequel
+movies | + | The Rage: Carrie 2 (1999) | is a sequel | sequel
+movies | + | Creepshow 2 (1987) | is a sequel | sequel
+movies | + | Problem Child 2 (1991) | is a sequel | sequel
+movies | + | Poltergeist III (1988) | is a sequel | sequel
+movies | + | Brahms: The Boy II (2020) | is a sequel | sequel
+movies | + | Death Wish 4: The Crackdown (1987) | is a sequel | sequel
+movies | + | Death Wish V: The Face of Death (1994) | is a sequel | sequel
+movies | + | Delta Force 2: The Colombian Connection (1990) | is a sequel | sequel
+movies | + | Tremors 2: Aftershocks (1996) | is a sequel | sequel
+movies | + | I Spit on Your Grave 2 (2013) | is a sequel | sequel
+movies | + | Paul Blart: Mall Cop 2 (2015) | is a sequel | sequel
+movies | + | The Grudge 3 (2009) | is a sequel | sequel
+movies | + | All Dogs Go to Heaven 2 (1996) | is a sequel | sequel
+movies | + | The Scorpion King 3: Battle for Redemption (2012) | is a sequel | sequel
+movies | + | Beverly Hills Chihuahua 2 (2011) | is a sequel | sequel
+movies | + | Open Water 2: Adrift (2006) | is a sequel | sequel
+movies | + | Leprechaun 4: In Space (1997) | is a sequel | sequel
+movies | + | Short Circuit 2 (1988) | is a sequel | sequel
+movies | + | Murder Mystery 2 (2023) | is a sequel | sequel
+movies | + | Hot Tub Time Machine 2 (2015) | is a sequel | sequel
+movies | + | Return of the Living Dead Part II (1987) | is a sequel | sequel
+movies | + | Barbershop 2: Back in Business (2004) | is a sequel | sequel
+movies | + | My Big Fat Greek Wedding 3 (2023) | is a sequel | sequel
+movies | + | Weekend at Bernie's II (1993) | is a sequel | sequel
+movies | + | Major League II (1994) | is a sequel | sequel
+movies | + | Deep Blue Sea 3 (2020) | is a sequel | sequel
+movies | + | Deep Blue Sea 2 (2018) | is a sequel | sequel
+movies | + | Force of Nature: The Dry 2 (2024) | is a sequel | sequel
+movies | + | Mad Max Beyond Thunderdome (1985) | is a sequel | sequel
+movies | + | Mad Max: Fury Road (2015) | is a sequel | sequel
+movies | + | Die Hard with a Vengeance (1995) | is a sequel | sequel
+movies | + | A Good Day to Die Hard (2013) | is a sequel | sequel
+movies | + | Halloween: The Curse of Michael Myers (1995) | is a sequel | sequel
+movies | + | The Ice Age Adventures of Buck Wild (2022) | is a sequel | sequel
+movies | + | Son of Kong (1933) | is a sequel | sequel
+movies | + | King Kong vs. Godzilla (1962) | is a sequel | sequel
+movies | + | Paranormal Activity: The Ghost Dimension (2015) | is a sequel | sequel
+movies | + | Predators (2010) | is a sequel | sequel
+movies | + | Jigsaw (2017) | is a sequel | sequel
+movies | + | Spiral (2021) | is a sequel | sequel
+movies | + | Saw X (2023) | is a sequel | sequel
+movies | + | Star Trek Generations (1994) | is a sequel | sequel
+movies | + | Star Trek: First Contact (1996) | is a sequel | sequel
+movies | + | Star Trek: Insurrection (1998) | is a sequel | sequel
+movies | + | Star Trek Nemesis (2002) | is a sequel | sequel
+movies | + | Creed (2015) | is a sequel | sequel
+movies | + | Batman v Superman: Dawn of Justice (2016) | is a sequel | sequel
+movies | + | Logan (2017) | is a sequel | sequel
+movies | + | Wonder Woman 1984 (2020) | is a sequel | sequel
+movies | + | Blade: Trinity (2004) | is a sequel | sequel
+movies | + | The Return of Swamp Thing (1989) | is a sequel | sequel
+movies | + | Zack Snyder's Justice League (2021) | is a sequel | sequel
+movies | + | Evan Almighty (2007) | is a sequel | sequel
+movies | + | The Color of Money (1986) | is a sequel | sequel
+movies | + | The Two Jakes (1990) | is a sequel | sequel
+movies | + | Return to Oz (1985) | is a sequel | sequel
+movies | + | The Return of Jafar (1994) | is a sequel | sequel
+movies | + | Son of Frankenstein (1939) | is a sequel | sequel
+movies | + | Dawn of the Dead (1978) | is a sequel | sequel
+movies | + | Day of the Dead (1985) | is a sequel | sequel
+movies | + | Land of the Dead (2005) | is a sequel | sequel
+movies | + | Split (2017) | is a sequel | sequel
+movies | + | Bill & Ted Face the Music (2020) | is a sequel | sequel
+movies | + | The Exorcist: Believer (2023) | is a sequel | sequel
+movies | + | The Good, the Bad and the Ugly (1967) | is a sequel | sequel
+movies | + | Magnum Force (1973) | is a sequel | sequel
+movies | + | The Enforcer (1976) | is a sequel | sequel
+movies | + | Sudden Impact (1983) | is a sequel | sequel
+movies | + | The Dead Pool (1988) | is a sequel | sequel
+movies | + | Muppets Most Wanted (2014) | is a sequel | sequel
+movies | + | Look Who's Talking Too (1990) | is a sequel | sequel
+movies | + | A Very Brady Sequel (1996) | is a sequel | sequel
+movies | + | Jay and Silent Bob Strike Back (2001) | is a sequel | sequel
+movies | + | Jay and Silent Bob Reboot (2019) | is a sequel | sequel
+movies | + | Alvin and the Chipmunks: Chipwrecked (2011) | is a sequel | sequel
+movies | + | The Girl in the Spider's Web (2018) | is a sequel | sequel
+movies | + | Beethoven's 2nd (1993) | is a sequel | sequel
+movies | + | Rings (2017) | is a sequel | sequel
+movies | + | Son of the Pink Panther (1993) | is a sequel | sequel
+movies | + | Be Cool (2005) | is a sequel | sequel
+movies | + | 300: Rise of an Empire (2014) | is a sequel | sequel
+movies | + | Sin City: A Dame to Kill For (2014) | is a sequel | sequel
+movies | + | National Lampoon's European Vacation (1985) | is a sequel | sequel
+movies | + | Vegas Vacation (1997) | is a sequel | sequel
+movies | + | The Lion King 1½ (2004) | is a sequel | sequel
+movies | + | American Pie Presents: Band Camp (2005) | is a sequel | sequel
+movies | + | The Mummy: Tomb of the Dragon Emperor (2008) | is a sequel | sequel
+movies | + | Diary of a Wimpy Kid: Rodrick Rules (2011) | is a sequel | sequel
+movies | + | Teen Wolf Too (1987) | is a sequel | sequel
+movies | + | Cocoon: The Return (1988) | is a sequel | sequel
+movies | + | 2010: The Year We Make Contact (1984) | is a sequel | sequel
+movies | + | Next Friday (2000) | is a sequel | sequel
+movies | + | Think Like a Man Too (2014) | is a sequel | sequel
+movies | + | Desperado (1995) | is a sequel | sequel
+movies | + | Jason X (2002) | is a sequel | sequel
+movies | + | Freddy vs. Jason (2003) | is a sequel | sequel
+movies | + | Wes Craven's New Nightmare (1994) | is a sequel | sequel
+movies | + | Curse of Chucky (2013) | is a sequel | sequel
+movies | + | Cult of Chucky (2017) | is a sequel | sequel
+movies | - | Freaky Friday (2003) | is a sequel | a remake, not a sequel
+movies | - | Alien Dead (1980) | is part of the Alien franchise | not an Alien film, only the title
+movies | - | Alien Nation (1988) | is part of the Alien franchise | not an Alien film, only the title
+movies | - | Alien from L.A. (1988) | is part of the Alien franchise | not an Alien film, only the title
+movies | - | Alien Seed (1989) | is part of the Alien franchise | not an Alien film, only the title
+movies | - | Alien Hunter (2003) | is part of the Alien franchise | not an Alien film, only the title
+movies | - | Aliens in the Attic (2009) | is part of the Alien franchise | not an Alien film, only the title
+movies | - | Alien Trespass (2009) | is part of the Alien franchise | not an Alien film, only the title
+movies | - | Alien Abduction (2014) | is part of the Alien franchise | not an Alien film, only the title
+movies | - | Monsters vs. Aliens (2009) | is part of the Monsters, Inc. franchise | not in the series, only the title
+movies | - | Monsters (2010) | is part of the Monsters, Inc. franchise | not in the series, only the title
+movies | - | Halloweentown High (2004) | is part of the Halloween franchise | not in the series, only the title
+movies | - | Halloweenight (2009) | is part of the Halloween franchise | not in the series, only the title
+movies | - | Ralph S. Mouse (1990) | is part of the Wreck-It Ralph franchise | not in the series, only the title
+movies | - | King Ralph (1991) | is part of the Wreck-It Ralph franchise | not in the series, only the title
+movies | - | Wicked, Wicked (1973) | is part of the Wicked franchise | not in the series, only the title
+movies | - | Wicked Stepmother (1989) | is part of the Wicked franchise | not in the series, only the title
+movies | - | Batman Dracula (1964) | is part of the Batman franchise | an unauthorized Andy Warhol film
+movies | + | Jason X (2002) | is part of the Friday the 13th franchise | in the series
+movies | + | Jason Goes to Hell: The Final Friday (1993) | is part of the Friday the 13th franchise | in the series
+movies | + | Freddy vs. Jason (2003) | is part of the Friday the 13th franchise | in the series
+movies | + | Freddy vs. Jason (2003) | is part of the A Nightmare on Elm Street franchise | in the series
+movies | + | Wes Craven's New Nightmare (1994) | is part of the A Nightmare on Elm Street franchise | in the series
+movies | + | Freddy's Dead: The Final Nightmare (1991) | is part of the A Nightmare on Elm Street franchise | in the series
+movies | + | Curse of Chucky (2013) | is part of the Chucky / Child's Play franchise | in the series
+movies | + | Cult of Chucky (2017) | is part of the Chucky / Child's Play franchise | in the series
+movies | + | The Final Destination (2009) | is part of the Final Destination franchise | in the series
+movies | + | Mission Impossible: Rogue Nation (2015) | is part of the Mission: Impossible franchise | in the series
+movies | + | Alien vs. Predator (2004) | is part of the Predator franchise | in the series
+movies | + | Aliens vs. Predator: Requiem (2007) | is part of the Predator franchise | in the series
+movies | - | The Ring (1927) | is a ghost story | a boxing film by Hitchcock
+movies | + | Star Trek Nemesis (2002) | stars Dina Meyer | filmography (Wikipedia)
+movies | + | Saw (2004) | stars Dina Meyer | filmography (Wikipedia)
+movies | + | Saw IV (2007) | stars Dina Meyer | filmography (Wikipedia)
+movies | + | D-Tox (2002) | stars Dina Meyer | filmography (Wikipedia)
+movies | + | Piranha 3D (2010) | stars Dina Meyer | filmography (Wikipedia)
+movies | + | Mamma Mia! Here We Go Again (2018) | stars Meryl Streep | filmography (Wikipedia)
+movies | + | 54 (1998) | stars Mark Ruffalo | filmography (Wikipedia)
+movies | + | My Life Without Me (2003) | stars Mark Ruffalo | filmography (Wikipedia)
+movies | + | Reservation Road (2007) | stars Mark Ruffalo | filmography (Wikipedia)
+movies | + | Date Night (2010) | stars Mark Ruffalo | filmography (Wikipedia)
+movies | + | Iron Man 3 (2013) | stars Mark Ruffalo | filmography (Wikipedia)
+movies | + | Shang-Chi and the Legend of the Ten Rings (2021) | stars Mark Ruffalo | filmography (Wikipedia)
+movies | + | Arco (2025) | stars Mark Ruffalo | filmography (Wikipedia)
+movies | + | Crime 101 (2026) | stars Mark Ruffalo | filmography (Wikipedia)
+movies | + | Spider-Man: Brand New Day (2026) | stars Mark Ruffalo | filmography (Wikipedia)
+movies | + | The Boy and the Heron (2023) | stars Christian Bale | filmography (Wikipedia)
+movies | + | Young Guns (1988) | stars Tom Cruise | filmography (Wikipedia)
+movies | + | This Boy's Life (1993) | stars Tobey Maguire | filmography (Wikipedia)
+movies | + | Deconstructing Harry (1997) | stars Tobey Maguire | filmography (Wikipedia)
+movies | + | Fear and Loathing in Las Vegas (1998) | stars Tobey Maguire | filmography (Wikipedia)
+movies | + | Don's Plum (2001) | stars Tobey Maguire | filmography (Wikipedia)
+movies | + | Tropic Thunder (2008) | stars Tobey Maguire | filmography (Wikipedia)
+movies | + | Pawn Sacrifice (2014) | stars Tobey Maguire | filmography (Wikipedia)
+movies | + | Spider-Man: No Way Home (2021) | stars Tobey Maguire | filmography (Wikipedia)
+movies | + | Babylon (2022) | stars Tobey Maguire | filmography (Wikipedia)
+movies | + | Avengers: Doomsday (2026) | stars Tobey Maguire | filmography (Wikipedia)
+movies | + | The Greatest Story Ever Told (1965) | stars Robert Loggia | filmography (Wikipedia)
+movies | + | Revenge of the Pink Panther (1978) | stars Robert Loggia | filmography (Wikipedia)
+movies | + | S.O.B. (1981) | stars Robert Loggia | filmography (Wikipedia)
+movies | + | An Officer and a Gentleman (1982) | stars Robert Loggia | filmography (Wikipedia)
+movies | + | Oliver & Company (1988) | stars Robert Loggia | filmography (Wikipedia)
+movies | + | Bad Girls (1994) | stars Robert Loggia | filmography (Wikipedia)
+movies | + | I Love Trouble (1994) | stars Robert Loggia | filmography (Wikipedia)
+movies | + | Independence Day (1996) | stars Robert Loggia | filmography (Wikipedia)
+movies | + | Independence Day: Resurgence (2016) | stars Robert Loggia | filmography (Wikipedia)
+movies | + | Bullet (1996) | stars Adrien Brody | filmography (Wikipedia)
+movies | + | Fantastic Mr. Fox (2009) | stars Adrien Brody | filmography (Wikipedia)
+movies | + | Asteroid City (2023) | stars Adrien Brody | filmography (Wikipedia)
+movies | + | Step Up 2: The Streets (2008) | stars Channing Tatum | filmography (Wikipedia)
+movies | + | Don Jon (2013) | stars Channing Tatum | filmography (Wikipedia)
+movies | + | The Lego Movie (2014) | stars Channing Tatum | filmography (Wikipedia)
+movies | + | The Lego Batman Movie (2017) | stars Channing Tatum | filmography (Wikipedia)
+movies | + | Smallfoot (2018) | stars Channing Tatum | filmography (Wikipedia)
+movies | + | The Lego Movie 2: The Second Part (2019) | stars Channing Tatum | filmography (Wikipedia)
+movies | + | Free Guy (2021) | stars Channing Tatum | filmography (Wikipedia)
+movies | + | Bullet Train (2022) | stars Channing Tatum | filmography (Wikipedia)
+movies | + | The Smashing Machine (2025) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | The Rundown (2003) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Walking Tall (2004) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Be Cool (2005) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Doom (2005) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Southland Tales (2006) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Gridiron Gang (2006) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | The Game Plan (2007) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Reno 911!: Miami (2007) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | The Other Guys (2010) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | You Again (2010) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Fast Five (2011) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Free Guy (2021) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Fast X (2023) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Zootopia 2 (2025) | stars Dwayne Johnson | filmography (Wikipedia)
+movies | + | Little Shop of Horrors (1986) | stars Bill Murray | filmography (Wikipedia)
+movies | + | The Royal Tenenbaums (2001) | stars Bill Murray | filmography (Wikipedia)
+movies | + | Coffee and Cigarettes (2004) | stars Bill Murray | filmography (Wikipedia)
+movies | + | Get Smart (2008) | stars Bill Murray | filmography (Wikipedia)
+movies | + | Zombieland (2009) | stars Bill Murray | filmography (Wikipedia)
+movies | + | Dumb and Dumber To (2014) | stars Bill Murray | filmography (Wikipedia)
+movies | + | Ghostbusters (2016) | stars Bill Murray | filmography (Wikipedia)
+movies | + | Zombieland: Double Tap (2019) | stars Bill Murray | filmography (Wikipedia)
+movies | + | The French Dispatch (2021) | stars Bill Murray | filmography (Wikipedia)
+movies | + | Ghostbusters: Afterlife (2021) | stars Bill Murray | filmography (Wikipedia)
+movies | + | Ant-Man and the Wasp: Quantumania (2023) | stars Bill Murray | filmography (Wikipedia)
+movies | + | Ghostbusters: Frozen Empire (2024) | stars Bill Murray | filmography (Wikipedia)
+movies | + | New Year's Eve (2011) | stars Robert De Niro | filmography (Wikipedia)
+movies | + | Amsterdam (2022) | stars Robert De Niro | filmography (Wikipedia)
+movies | + | Beauty and the Beast: The Enchanted Christmas (1997) | stars Haley Joel Osment | filmography (Wikipedia)
+movies | + | The Hunchback of Notre Dame II (2002) | stars Haley Joel Osment | filmography (Wikipedia)
+movies | + | Extremely Wicked, Shockingly Evil and Vile (2019) | stars Haley Joel Osment | filmography (Wikipedia)
+movies | - | The Glimmer Man (1996) | stars Kyle MacLachlan | not in the cast
+movies | - | Knight of Cups (2015) | stars Matthew McConaughey | not in the cast
+movies | - | The Singing Detective (2003) | stars Haley Joel Osment | not in the cast
+movies | + | The Conjuring: Last Rites (2025) | is a ghost story | ghosts drive the plot
+movies | + | A Haunting in Venice (2023) | is a ghost story | ghosts drive the plot
+movies | + | Scrooge (1970) | is a ghost story | ghosts drive the plot
+movies | + | Talk to Me (2022) | is a ghost story | ghosts drive the plot
+movies | + | Always (1989) | is a ghost story | ghosts drive the plot
+movies | + | The Haunting in Connecticut (2009) | is a ghost story | ghosts drive the plot
+movies | + | The Grudge 3 (2009) | is a ghost story | ghosts drive the plot
+movies | + | Shutter (2008) | is a ghost story | ghosts drive the plot
+movies | + | Pulse (2006) | is a ghost story | ghosts drive the plot
+movies | + | Ocean's 11 (1960) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Knocked Up (2007) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Get Him to the Greek (2010) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Rush Hour 2 (2001) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Bolt (2008) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | F1 (2025) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Cool World (1992) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Percy Jackson & the Olympians: The Lightning Thief (2010) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | The Godfather (1972) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Race to Witch Mountain (2009) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Starman (1984) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Intolerable Cruelty (2003) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Midnight Run (1988) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Rat Race (2001) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Beavis and Butt-Head Do America (1996) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Tomcats (2001) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Herbie: Fully Loaded (2005) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Iron Man (2008) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Creed II (2018) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Rocky IV (1985) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Southpaw (2015) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Melvin and Howard (1980) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Wild Card (2015) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Behind the Candelabra (2013) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | The Mexican (2001) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | The Gauntlet (1977) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Step Up: All In (2014) | has scenes in Las Vegas | scenes in Las Vegas
+movies | + | Smurfs (2025) | is based on a TV show | made from a TV series
+movies | + | Smurfs: The Lost Village (2017) | is based on a TV show | made from a TV series
+movies | + | Jackass Presents: Bad Grandpa (2013) | is based on a TV show | made from a TV series
+movies | + | Clifford's Really Big Movie (2004) | is based on a TV show | made from a TV series
+heroes | + | Big Daddy | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Hit-Girl | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Kick-Ass | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Red Mist | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | T-800 | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | T-1000 | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | T-X | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | T-850 | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Leonardo | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Donatello | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Raphael | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Michelangelo | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Buffy | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Predator | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Alien | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Happy Hogan | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Pepper Potts | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Malekith | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Grandmaster | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Collector | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Adam Warlock | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Gorr | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Ikaris | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Whiplash | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Dr Manhattan | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Rorschach | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Ozymandias | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | The Comedian | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Black Canary | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Black Canary (Laurel Lance) | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Huntress | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Ajax | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Angel Dust | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Agent Zero | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | John Wraith | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Angel Salvadore | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Archangel | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Carnage | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Dazzler | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Flash (Wally West) | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Impulse | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Stargirl | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Superboy | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Speedy | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | White Canary | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Wonder Girl | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Vixen | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Zoom | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Solomon Grundy | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Shadow King | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Polaris | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Plastique | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Red Tornado | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Ray | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Rip Hunter | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Oracle | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Miss Martian | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Mister Mxyzptlk | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Mister Zsasz | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Metallo | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Lightning Lad | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Leech | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Hercules | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Hawk | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Elongated Man | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Brainiac | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Brainiac 5 | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Bizarro | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Batgirl (Cassandra Cain) | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Cannonball | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Wolfsbane | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Clock King | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Blackout | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Adam Strange | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Maxima | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Ben 10 | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Kevin 11 | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Thunderbird | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Sage | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Siryn | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Isis | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Captain Marvel (Frederick Christopher Freeman) | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Shatterstar | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Vanisher | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Anti-Monitor | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Abin Sur | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Robin (Jason Todd) | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Red Hood | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Robin (Tim Drake) | has been played by a real actor in a live-action movie or show | played on screen by an actor
+heroes | + | Shang-Chi | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Elektra | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Ant-Man (Hank Pym) | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Ant-Man (Scott Lang) | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Star-Lord | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Ironheart | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Franklin Storm | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Mach-IV | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Batman (Dick Grayson) | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | White Canary | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Harley Quinn | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Atom (Ray Palmer) | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Steel | has no superpowers (just skills, gadgets or money) | no powers of their own, skills or gear only
+heroes | + | Isis | uses magic | powers come from magic
+heroes | + | Osiris | uses magic | powers come from magic
+heroes | + | Captain Marvel (Frederick Christopher Freeman) | uses magic | powers come from magic
+heroes | + | Malekith | uses magic | powers come from magic
+heroes | + | Venom | has been a member of the Thunderbolts | Agent Venom was on the 2012 team
+animals | + | Red fox | is an omnivore (eats plants and animals) | eats plants and animals
+animals | + | Coyote | is an omnivore (eats plants and animals) | eats plants and animals
+animals | + | Fennec fox | is an omnivore (eats plants and animals) | eats plants and animals
+music | + | Lauryn Hill | has been on a Hot 100 song with Nas | If I Ruled the World, No. 53 in 1996
+soccer | - | Guillermo Varela | played for both Manchester United and Real Madrid | only the B team, on loan
+soccer | - | Guillermo Varela | played defense for Real Madrid | only the B team, on loan
+soccer | - | Guillermo Varela | played for Real Madrid | only the B team, on loan
+golf | + | Alec Ross | is from Scotland | major champion born in Scotland
+golf | + | Alex Smith | is from Scotland | major champion born in Scotland
+golf | + | Andrew Strath | is from Scotland | major champion born in Scotland
+golf | + | Bob Ferguson | is from Scotland | major champion born in Scotland
+golf | + | Bob Martin | is from Scotland | major champion born in Scotland
+golf | + | David Brown | is from Scotland | major champion born in Scotland
+golf | + | Fred Herd | is from Scotland | major champion born in Scotland
+golf | + | Fred McLeod | is from Scotland | major champion born in Scotland
+golf | + | Hugh Kirkaldy | is from Scotland | major champion born in Scotland
+golf | + | Jack Burns | is from Scotland | major champion born in Scotland
+golf | + | Jack Simpson | is from Scotland | major champion born in Scotland
+golf | + | Jack White | is from Scotland | major champion born in Scotland
+golf | + | James Braid | is from Scotland | major champion born in Scotland
+golf | + | James Foulis | is from Scotland | major champion born in Scotland
+golf | + | Jamie Anderson | is from Scotland | major champion born in Scotland
+golf | + | Jock Hutchison | is from Scotland | major champion born in Scotland
+golf | + | Laurie Auchterlonie | is from Scotland | major champion born in Scotland
+golf | + | Mungo Park | is from Scotland | major champion born in Scotland
+golf | + | Old Tom Morris | is from Scotland | major champion born in Scotland
+golf | + | Sandy Herd | is from Scotland | major champion born in Scotland
+golf | + | Tom Kidd | is from Scotland | major champion born in Scotland
+golf | + | Willie Anderson | is from Scotland | major champion born in Scotland
+golf | + | Willie Auchterlonie | is from Scotland | major champion born in Scotland
+golf | + | Willie Fernie | is from Scotland | major champion born in Scotland
+golf | + | Willie Park Sr. | is from Scotland | major champion born in Scotland
+golf | + | Willie Smith | is from Scotland | major champion born in Scotland
+golf | + | Young Tom Morris | is from Scotland | major champion born in Scotland
+golf | + | Joe Lloyd | is from England | major champion born in England
+golf | + | George Sargent | is from England | major champion born in England
+golf | + | Horace Rawlins | is from England | major champion born in England
+golf | + | Harold Hilton | is from England | major champion born in England
+golf | + | John Ball | is from England | major champion born in England
+golf | + | John Henry Taylor | is from England | major champion born in England
+golf | + | Cyril Walker | is from England | major champion born in England
+golf | + | Chick Evans | is from the United States | major champion born in the United States
+golf | + | Francis Ouimet | is from the United States | major champion born in the United States
+golf | + | Jerome Travers | is from the United States | major champion born in the United States
+golf | + | John McDermott | is from the United States | major champion born in the United States
+golf | + | Johnny Goodman | is from the United States | major champion born in the United States
+golf | + | Tom Creavy | is from the United States | major champion born in the United States
+golf | + | Arnaud Massy | is from France | nationality
+golf | + | Rory Sabbatini | is from South Africa | nationality
