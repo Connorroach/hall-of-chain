@@ -2210,7 +2210,7 @@ Ratatouille	2007
 Cars 2	2011
 Superman II	1980
 Chariots of Fire	1981
-Superman II	1981
+Superman II	1980
 A View to a Kill	1985
 Home Alone	1990
 Rush Hour 3	2007
@@ -2810,7 +2810,7 @@ Atlantis: The Lost Empire	2001
 Captain America: The Winter Soldier	2014
 Spider-Man: Homecoming	2017
 Superman II	1980
-Superman II	1981
+Superman II	1980
 Die Hard 2	1990
 Forrest Gump	1994
 X-Men	2000
@@ -4464,7 +4464,7 @@ Mickey 17	2025
 The Mandalorian and Grogu	2026
 Star Wars Holiday Special	1978
 Battle for Terra	2007
-Battle for Terra	2009
+Battle for Terra	2007
 Planet of the Apes	2001
 Stargate	1994
 
@@ -6436,7 +6436,6 @@ Dark Water	2005
 Opening Night	1977
 The Woman in Black: Angel of Death	2014
 Carnival of Souls	1962
-The Ring	1927
 The Grudge	2020
 13 Ghosts	1960
 Stir of Echoes	1999
@@ -6543,7 +6542,7 @@ Captain Marvel	2019
 Eternals	2021
 Superman	1978
 Superman II	1980
-Superman II	1981
+Superman II	1980
 Predator	1987
 Alien Nation	1988
 Predator 2	1990
@@ -8860,7 +8859,7 @@ Beauty and the Beast	1991
 Sydney White	2007
 Beastly	2011
 Damsel	2023
-Penelope	2008
+Penelope	2006
 Disenchanted	2022
 Cinderella	2021
 The Little Mermaid	1989
@@ -9196,7 +9195,7 @@ Annie	1982
 Monsters vs. Aliens	2009
 Captain America: Civil War	2016
 Superman II	1980
-Superman II	1981
+Superman II	1980
 Forrest Gump	1994
 Scary Movie 3	2003
 X2: X-Men United	2003
@@ -10131,7 +10130,7 @@ The Losers	2010
 Batman Dracula	1964
 Superman	1978
 Superman II	1980
-Superman II	1981
+Superman II	1980
 Batman	1989
 Batman Returns	1992
 Batman: Mask of the Phantasm	1993
